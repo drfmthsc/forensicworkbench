@@ -7,6 +7,15 @@
   Author:  Dr Harvinder Singh Chhabra
   Contact: dr.fmt.hsc@gmail.com
 
+  CONSTRUCTION OF THE 3D MODEL
+    Dr Harvinder Singh Chhabra: the 3D model, including the anatomy and
+    the autopsy steps.
+  ORIGINAL IDEA
+    Sparsh Pandey, MBBS 3rd Year Part I, who is working on haptic feedback
+    to make it feel as real as possible.
+  ACKNOWLEDGEMENT
+    Dr Sanjoy Das, for always encouraging new innovation.
+
   LICENCE (text, captions, narration, design and code of this page)
     Copyright (c) 2026 Harvinder Singh Chhabra.
     Creative Commons Attribution-NonCommercial-NoDerivatives 4.0
@@ -111,6 +120,7 @@
  ],
  "keywords": "brain removal autopsy, intermastoid incision, calvaria removal, dura mater, circle of Willis, brain cutting, coronal sections, 3D anatomy, forensic medicine",
  "isAccessibleForFree": true,
+ "contributor": {"@type":"Person","name":"Sparsh Pandey","description":"Original idea; MBBS 3rd Year Part I"},
  "author": {
   "@type": "Person",
   "name": "Dr Harvinder Singh Chhabra",
@@ -177,6 +187,7 @@ header span{color:var(--mute);font-size:13px}
 #card{position:fixed}
 #card.folded .term,#card.folded #cTxt,#card.folded .note,#card.folded #cLeg,#card.folded #cLook{display:none!important}
 #card.folded h2{margin-bottom:0}
+#mCredit{display:none;margin-top:10px;padding-top:8px;border-top:1px solid var(--line);font-size:11px;line-height:1.4;color:#8b9799}#mCredit p{margin:0 0 3px;color:inherit}#card.folded #mCredit{display:none!important}
 #cLook{margin:8px 0 0;padding-left:18px;font-size:13px;color:#cfd5d3}#cLook li{margin:0 0 5px}#cLook b{color:var(--ink)}
 #cLeg{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:8px;font-size:12px;color:#cfd5d3}#cLeg span{display:inline-flex;align-items:center;gap:5px}#cLeg i{width:11px;height:11px;border-radius:3px;display:inline-block}
 #card .note{font-size:13px;color:var(--mute);border-left:2px solid var(--acc);padding-left:9px;margin-top:8px}
@@ -188,6 +199,9 @@ header span{color:var(--mute);font-size:13px}
 #tools{position:fixed;top:52px;right:14px;display:flex;flex-direction:column;gap:6px;z-index:5}
 #tools label,#tools button{all:unset;cursor:pointer;font-size:12.5px;color:var(--mute);background:rgba(17,21,24,.75);border:1px solid var(--line);padding:6px 10px;border-radius:8px;display:flex;gap:6px;align-items:center}
 #tools input{accent-color:var(--acc);margin:0}
+#tBody{display:flex;flex-direction:column;gap:6px}
+#tools.shut #tBody{display:none}
+#tools #tToggle{justify-content:center;color:var(--ink);border-color:#5c6b6e}
 #sv{position:fixed;inset:0;pointer-events:none;z-index:7}
 #svBar{position:absolute;top:12px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 8px;pointer-events:auto;max-width:calc(100vw - 24px)}
 #svBar button{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:7px;padding:5px 10px;font-size:13px;color:var(--ink)}
@@ -218,6 +232,7 @@ body.nolabels .lbl{display:none}
  #card .note{display:none}
  #card .term{font-size:13.5px}
  #credit{display:none}
+ #mCredit{display:block}
  #tools{top:44px;right:8px}
 }
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
@@ -231,6 +246,8 @@ body.nolabels .lbl{display:none}
 <header><h1>Brain Removal at Autopsy</h1><span>3D layer by layer · from scalp incision to the brain on the board</span></header>
 <nav id="steps"></nav>
 <div id="tools">
+ <button id="tToggle" aria-expanded="true" aria-controls="tBody">Hide options</button>
+ <div id="tBody">
  <label><input type="checkbox" id="tLabels" checked> Labels</label>
  <label><input type="checkbox" id="tArach" checked> Arachnoid</label>
  <label><input type="checkbox" id="tVoice" checked> Narration</label>
@@ -238,7 +255,16 @@ body.nolabels .lbl{display:none}
  <label><input type="checkbox" id="tPan"> Drag to move</label>
  <button id="tView">Reset view</button>
  <div id="hint">Drag to turn · right-drag or two fingers to move · scroll or pinch to zoom</div>
+ </div>
 </div>
+<script>
+(function(){
+  var t=document.getElementById('tools'), b=document.getElementById('tToggle');
+  function set(shut){ t.classList.toggle('shut',shut); b.textContent=shut?'Options':'Hide options'; b.setAttribute('aria-expanded',String(!shut)); }
+  b.addEventListener('click',function(){ set(!t.classList.contains('shut')); });
+  set(window.matchMedia('(max-width:820px)').matches);
+})();
+</script>
 <section id="card">
  <button id="cFold" title="Hide or show the text" aria-label="Hide or show the text">Hide text</button>
  <div class="k" id="cK"></div>
@@ -254,8 +280,9 @@ body.nolabels .lbl{display:none}
   <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Step progress">
   <button id="next" title="Next step" aria-label="Next step">&#9654;&#9654;</button>
  </div>
+ <div id="mCredit"><p>3D model, including the anatomy and the autopsy steps, constructed by Dr Harvinder Singh Chhabra.</p><p>Based on an original idea by Sparsh Pandey, MBBS 3rd Year Part I, who is working on haptic feedback to make it feel as real as possible.</p><p>Acknowledgement: Dr Sanjoy Das, for always encouraging new innovation.</p></div>
 </section>
-<div id="credit">3D anatomy: <a href="https://www.z-anatomy.com" target="_blank" rel="noopener">Z-Anatomy</a> (G. Kervyn, M. Zielinski), derived from BodyParts3D © DBCLS. Scalp, convexity dura and arachnoid were generated from these meshes for this model. 3D model licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Text, narration and code © 2026 Dr Harvinder Singh Chhabra, <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a>. Technique after Ludwig J, <i>Handbook of Autopsy Practice</i>. Teaching model, not to scale for measurement.</div>
+<div id="credit">3D anatomy: <a href="https://www.z-anatomy.com" target="_blank" rel="noopener">Z-Anatomy</a> (G. Kervyn, M. Zielinski), derived from BodyParts3D © DBCLS. Scalp, convexity dura and arachnoid were generated from these meshes for this model. 3D model licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Text, narration and code © 2026 Dr Harvinder Singh Chhabra, <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a>. Technique after Ludwig J, <i>Handbook of Autopsy Practice</i>. Teaching model, not to scale for measurement.<br>3D model, including the anatomy and the autopsy steps, constructed by Dr Harvinder Singh Chhabra.<br>Based on an original idea by Sparsh Pandey, MBBS 3rd Year Part I, who is working on haptic feedback to make it feel as real as possible. Acknowledgement: Dr Sanjoy Das, for always encouraging new innovation.</div>
 <div id="sv" hidden>
  <div id="svBar"><button id="svPrev" aria-label="Previous slice">&#9664;</button><div id="svTitle"></div><button id="svNext" aria-label="Next slice">&#9654;</button><button id="svBack">Back to the board</button></div>
  <svg id="svLines"></svg><div id="svLabels"></div>
@@ -279,6 +306,9 @@ body.nolabels .lbl{display:none}
 <li><h3>Step 11 · Brain cutting: Cerebellum and brainstem</h3><p><b>Separation of the cerebellum and serial sections of the cerebellum and brainstem.</b> The cerebellar peduncles are cut on each side, which frees the cerebellum from the brainstem. The cerebellum is cut horizontally through both hemispheres to show its white matter core and the dentate nuclei. The brainstem is cut across every 5 to 10 mm, from the midbrain down to the medulla, and the slices are laid out in order.</p><ul><li><b>Secondary brainstem (Duret) haemorrhages.</b> Streaks of bleeding in the midline of the midbrain and pons follow raised pressure and herniation.</li><li><b>Primary pontine haemorrhage.</b> A large bleed filling the pons is usually hypertensive.</li><li><b>Cerebellar haemorrhage or infarct.</b> A bleed in one cerebellar hemisphere can kill quickly by squeezing the brainstem.</li><li><b>Fourth ventricle.</b> Look for blood inside it and for anything narrowing it and blocking the flow of fluid.</li></ul></li>
 <li><h3>Step 12 · Brain cutting: Coronal slices of the cerebrum</h3><p><b>Serial coronal sections of the cerebral hemispheres.</b> The cerebrum is laid base down and cut from front to back in parallel coronal slices about 1 cm thick. The slices are laid out in order, front face up, so the two sides can be compared at every level.</p><ul><li><b>Midline shift.</b> A septum and third ventricle pushed off the midline mean a mass on one side, such as a haematoma or swelling.</li><li><b>Ventricles.</b> Their size and symmetry are noted, along with any blood inside them (intraventricular haemorrhage).</li><li><b>Contusions.</b> Bruising of the cortex at the crests of the gyri, most often under the frontal and temporal poles. Injuries opposite the point of impact are contrecoup contusions.</li><li><b>Basal ganglia and internal capsule.</b> A bleed in the putamen or thalamus is the classic hypertensive haemorrhage.</li><li><b>Corpus callosum and deep white matter.</b> Small bleeds here suggest diffuse axonal injury.</li><li><b>Infarcts and tumours.</b> Soft, pale or discoloured areas, or a mass that distorts the normal anatomy.</li></ul></li>
 </ol>
+<p>3D model, including the anatomy and the autopsy steps, constructed by Dr Harvinder Singh Chhabra.</p>
+<p>Based on an original idea by Sparsh Pandey, MBBS 3rd Year Part I, who is working on haptic feedback to make it feel as real as possible.</p>
+<p>Acknowledgement: Dr Sanjoy Das, for always encouraging new innovation.</p>
 <p>Part of the <a href="https://forensicworkbench.com/">Forensic Medicine Workbench</a>. Page text © 2026 Dr Harvinder Singh Chhabra, CC BY-NC-ND 4.0. 3D model data derived from Z-Anatomy and BodyParts3D, CC BY-SA 4.0.</p>
 </section>
 <div id="loading"><div>Loading 3D head model…<div class="bar"><i id="lbar"></i></div></div></div>
