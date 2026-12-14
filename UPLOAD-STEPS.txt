@@ -1,0 +1,13 @@
+FMT-11 · Brain removal at autopsy — upload steps (GitHub web UI, repo drfmthsc/forensicworkbench)
+
+1. Open the repo on github.com > Add file > Upload files.
+2. Drag the whole "brain-autopsy" FOLDER from this zip into the box (drag the folder itself, not its contents,
+   so the audio/, sections/ and vendor/ sub-folders keep their paths). 51 files, about 13 MB. Commit.
+3. Upload index.html, licence.html and sitemap.xml from this zip into the repo ROOT, replacing the old ones. Commit.
+   These three were patched from the live repo as of the 13 Oct 2026 commit. If you have edited any of them
+   since then on your computer, tell me and I will re-apply the changes to your copy instead.
+4. Wait 1-2 minutes, then open https://forensicworkbench.com/brain-autopsy/
+5. Search Console and Bing: inspect the new URL and request indexing. Resubmit sitemap.xml.
+
+Live URL:  https://forensicworkbench.com/brain-autopsy/
+Counter key in Firestore: counters/brain-autopsy (created on the first visit)
