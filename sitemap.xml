@@ -73,6 +73,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://forensicworkbench.com/patient-consent/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://forensicworkbench.com/sim/</loc>
     <lastmod>2026-09-17</lastmod>
     <changefreq>monthly</changefreq>
