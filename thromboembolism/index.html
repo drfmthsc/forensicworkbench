@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<!--
+  FMT-13 · Thromboembolism: from calf to lung, in 3D
+  Forensic Medicine Workbench · https://forensicworkbench.com/
+  Version 1.0 · 24 December 2026
+
+  Author:  Dr Harvinder Singh Chhabra
+  Contact: dr.fmt.hsc@gmail.com
+
+  LICENCE (text, captions, narration, design and code of this page)
+    Copyright (c) 2026 Harvinder Singh Chhabra.
+    Creative Commons Attribution-NonCommercial-NoDerivatives 4.0
+    International (CC BY-NC-ND 4.0).
+    https://creativecommons.org/licenses/by-nc-nd/4.0/
+
+  3D MODEL DATA (model.js, slabs.js and lung-cut.jpg): a DIFFERENT licence
+    Derived from Z-Anatomy (G. Kervyn, M. Zielinski), itself derived from
+    BodyParts3D (c) The Database Center for Life Science (DBCLS).
+    CHANGED for this page: parts selected, simplified, recoloured and cut;
+    pulmonary artery rebuilt so that it opens; clots, soleal veins,
+    pericardium, skin flaps and cut surfaces added.
+    Licensed CC BY-SA 4.0. The ShareAlike term carries over to these
+    derived files, so they stay CC BY-SA 4.0 and are NOT covered by the
+    CC BY-NC-ND licence above.
+    https://creativecommons.org/licenses/by-sa/4.0/
+
+  THIRD-PARTY CODE
+    three.js and its addons (vendor/three/), MIT licence, (c) three.js authors.
+    Licence text in LICENCES.txt.
+
+  NARRATION
+    Computer-generated voice, recorded with Kokoro text-to-speech
+    (Apache 2.0) from the page text. No real person's voice.
+
+  SOURCE CITED, NOT REPRODUCED
+    Ro A, Kageyama N. Ann Vasc Dis. 2016;9(1):15-21.
+    doi:10.3400/avd.oa.15-00088
+
+  NOT MEDICAL, FORENSIC OR LEGAL ADVICE. A teaching aid for supervised
+  training, not a substitute for it. Not to scale for measurement.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pulmonary Embolism at Autopsy: 3D Model, Calf to Lung, for MBBS &amp; MD</title>
+<meta name="description" content="Free interactive 3D model of deep vein thrombosis and pulmonary embolism at autopsy: the clot's journey from calf to lung, opening the pulmonary artery, calf vein dissection, and thrombus or post-mortem clot, with narration.">
+<meta name="author" content="Dr Harvinder Singh Chhabra">
+<link rel="canonical" href="https://forensicworkbench.com/thromboembolism/">
+<meta name="keywords" content="pulmonary embolism autopsy, deep vein thrombosis, saddle embolus, calf vein dissection, serial transverse sectioning, lines of Zahn, post-mortem clot, chicken fat clot, pulmonary infarct, forensic medicine, MBBS, MD forensic medicine">
+<meta name="theme-color" content="#0d1012">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Thromboembolism: from calf to lung, in 3D">
+<meta property="og:description" content="Follow a clot from the calf to the lung, then find it at autopsy. 19 narrated steps you can turn and zoom. Free. Forensic Medicine Workbench.">
+<meta property="og:url" content="https://forensicworkbench.com/thromboembolism/">
+<meta property="og:site_name" content="Forensic Medicine Workbench">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image" content="https://forensicworkbench.com/seal-card.jpg">
+<meta property="og:image:alt" content="Forensic Medicine Workbench">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Thromboembolism: from calf to lung, in 3D">
+<meta name="twitter:description" content="Follow a clot from the calf to the lung, then find it at autopsy. 19 narrated steps you can turn and zoom. Free. Forensic Medicine Workbench.">
+<meta name="twitter:image" content="https://forensicworkbench.com/seal-card.jpg">
+<meta property="article:modified_time" content="2026-12-24">
+<meta name="license" content="https://creativecommons.org/licenses/by-nc-nd/4.0/">
+<meta name="copyright" content="© 2026 Dr Harvinder Singh Chhabra">
+<meta name="dcterms.rights" content="CC BY-NC-ND 4.0 (page); CC BY-SA 4.0 (3D model data)">
+<meta name="dcterms.rightsHolder" content="Harvinder Singh Chhabra">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%236b2f2a'/%3E%3Cpath d='M16 5v22M8 12h16' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "@id": "https://forensicworkbench.com/thromboembolism/",
+ "url": "https://forensicworkbench.com/thromboembolism/",
+ "name": "Thromboembolism: from calf to lung, in 3D",
+ "headline": "Thromboembolism: from calf to lung",
+ "description": "Free interactive 3D model of deep vein thrombosis and pulmonary embolism at autopsy: the clot's journey from calf to lung, opening the pulmonary artery, calf vein dissection, and thrombus or post-mortem clot, with narration.",
+ "inLanguage": "en",
+ "learningResourceType": [
+  "Interactive 3D model",
+  "Simulation",
+  "Narrated walkthrough"
+ ],
+ "educationalLevel": [
+  "MBBS undergraduate",
+  "MD postgraduate"
+ ],
+ "educationalUse": [
+  "Self study",
+  "Teaching",
+  "Demonstration"
+ ],
+ "teaches": "How a deep vein thrombus of the calf reaches the pulmonary arteries, and how it is found at autopsy: opening the pulmonary artery, recognising right ventricular strain and lung infarct, dissecting and slicing the calf, and telling a thrombus from a post-mortem clot.",
+ "about": [
+  {
+   "@type": "Thing",
+   "name": "Forensic medicine"
+  },
+  {
+   "@type": "Thing",
+   "name": "Forensic pathology"
+  },
+  {
+   "@type": "Thing",
+   "name": "Autopsy technique"
+  },
+  {
+   "@type": "Thing",
+   "name": "Pulmonary embolism"
+  },
+  {
+   "@type": "Thing",
+   "name": "Deep vein thrombosis"
+  }
+ ],
+ "keywords": "pulmonary embolism autopsy, deep vein thrombosis, saddle embolus, calf vein dissection, serial transverse sectioning, lines of Zahn, post-mortem clot, chicken fat clot, pulmonary infarct, forensic medicine, MBBS, MD forensic medicine",
+ "isAccessibleForFree": true,
+ "author": {
+  "@type": "Person",
+  "name": "Dr Harvinder Singh Chhabra",
+  "email": "dr.fmt.hsc@gmail.com"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Forensic Medicine Workbench",
+  "url": "https://forensicworkbench.com/"
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "name": "Forensic Medicine Workbench",
+  "url": "https://forensicworkbench.com/"
+ },
+ "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+ "isBasedOn": [
+  {
+   "@type": "CreativeWork",
+   "name": "Z-Anatomy",
+   "url": "https://www.z-anatomy.com",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  }
+ ],
+ "citation": {
+  "@type": "ScholarlyArticle",
+  "name": "Clinical Significance of the Soleal Vein and Related Drainage Veins, in Calf Vein Thrombosis in Autopsy Cases with Massive Pulmonary Thromboembolism",
+  "sameAs": "https://doi.org/10.3400/avd.oa.15-00088"
+ },
+ "datePublished": "2026-12-24",
+ "dateModified": "2026-12-24",
+ "image": "https://forensicworkbench.com/seal-card.jpg"
+}
+</script>
+<style>
+:root{--bg:#0d1012;--panel:rgba(17,21,24,.93);--line:#2a3136;--ink:#eceeec;--mute:#a2acae;--acc:#d9644f;--acc2:#e8b04a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+#view{position:fixed;inset:0}#view canvas{display:block}
+#lines{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+#labs{position:fixed;inset:0;pointer-events:none;z-index:3}
+#labs div{position:absolute;left:0;top:0;font-size:12.5px;line-height:1.25;color:#fff;background:rgba(10,12,14,.84);border:1px solid rgba(255,255,255,.24);padding:3px 8px;border-radius:6px;white-space:nowrap}
+#labs div.num{padding:0;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--acc2);color:#17120a;border:0}
+header{position:fixed;top:0;left:0;right:0;padding:14px 18px 16px;background:linear-gradient(rgba(13,16,18,.92),rgba(13,16,18,.75) 70%,transparent);display:flex;align-items:baseline;gap:14px;pointer-events:none;z-index:5}
+header h1{margin:0;font-size:17px;font-weight:650}header span{color:var(--mute);font-size:13px}
+#steps{position:fixed;top:50px;left:14px;width:262px;max-height:calc(100vh - 98px);overflow:auto;display:flex;flex-direction:column;gap:2px;z-index:5;scrollbar-width:thin;background:rgba(13,16,18,.86);border-radius:12px;padding:4px}
+#steps button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:10px;align-items:center;padding:2px 9px;border-radius:8px;color:var(--mute);font-size:12.5px;line-height:1.2;background:none;border:1px solid transparent}
+#steps button b{flex:none;display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:50%;border:1px solid var(--line);font-size:11.5px;font-weight:600}
+#steps button:hover{color:var(--ink)}#steps button:focus-visible,#ctl button:focus-visible,#tools button:focus-visible{outline:2px solid var(--acc2)}
+#steps button.on{color:var(--ink);background:var(--panel);border-color:var(--line)}
+#steps button.on b{background:var(--acc);border-color:var(--acc);color:#fff}
+#steps button.done b{border-color:#5c6b6e;color:var(--ink)}
+#steps .grp{font-size:12px;color:#8d989a;padding:6px 10px 1px}
+#card{position:fixed;right:14px;bottom:14px;width:min(440px,calc(100vw - 28px));background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px 18px 13px;z-index:6;max-height:min(66vh,660px);overflow:auto}
+#card .k{font-size:12px;color:var(--acc2);font-weight:600}
+#card h2{margin:2px 70px 7px 0;font-size:19px;line-height:1.2}
+#card .term{font-weight:600;margin:0 0 5px}#card p{margin:0 0 6px;color:#d4dad8}
+#cFold{all:unset;cursor:pointer;position:absolute;top:12px;right:14px;font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:3px 8px}
+#card.folded .term,#card.folded #cTxt,#card.folded .note,#card.folded #cLook,#card.folded #cNum{display:none!important}
+#cLook{margin:8px 0 0;padding-left:18px;font-size:14px;color:#d4dad8}#cLook li{margin:0 0 4px}#cLook b{color:var(--ink)}
+#cNum{display:none;margin:8px 0 0;padding:0;list-style:none;font-size:13px;color:#d4dad8}#cNum li{display:inline-block;margin:0 12px 3px 0}#cNum b{color:var(--acc2)}
+#card .note{font-size:13.5px;color:#b9c2c2;border-left:2px solid var(--acc2);padding-left:9px;margin-top:8px}
+#ctl{display:flex;align-items:center;gap:10px;margin-top:11px}
+#ctl button{all:unset;box-sizing:border-box;cursor:pointer;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--ink)}
+#ctl #play{background:var(--acc);border-color:var(--acc)}#scrub{flex:1;min-width:0;accent-color:var(--acc)}
+#tools{position:fixed;top:50px;right:14px;display:flex;flex-direction:column;gap:6px;z-index:5}
+#tools label,#tools button{all:unset;cursor:pointer;font-size:12.5px;color:var(--mute);background:rgba(17,21,24,.78);border:1px solid var(--line);padding:6px 10px;border-radius:8px;display:flex;gap:6px;align-items:center}
+#tools input{accent-color:var(--acc);margin:0}#tools #tTour{color:#fff;background:#b94a37;border-color:var(--acc);font-weight:600}
+#credit{position:fixed;left:12px;bottom:6px;font-size:11px;line-height:1.35;color:#849092;max-width:calc(100vw - 490px);z-index:4;background:rgba(13,16,18,.8);padding:3px 8px;border-radius:6px}#credit a{color:#a3b0b2}
+#loading{position:fixed;inset:0;display:grid;place-items:center;z-index:20;background:var(--bg);font-size:14px;color:var(--mute);text-align:center}
+#loading i{display:block;height:3px;width:0;background:var(--acc);margin-top:10px}
+body.nolabels #labs,body.nolabels #lines{display:none}
+@media (max-width:820px){
+ header{padding:9px 12px}header span{display:none}header h1{font-size:15px}
+ #steps{top:auto;bottom:calc(var(--cardh,260px) + 14px);left:0;right:0;width:auto;flex-direction:row;overflow-x:auto;padding:0 10px;gap:6px}
+ #steps button{flex:0 0 auto;padding:5px}#steps button b{min-width:30px;height:30px}#steps button span,#steps .grp{display:none}
+ #card{right:8px;left:8px;bottom:8px;width:auto;padding:11px 14px;max-height:46vh}
+ #card h2{font-size:17px}#card p,#cLook{font-size:14px}#cNum{display:block}
+ #tools{top:38px;right:8px;flex-direction:row;flex-wrap:wrap;justify-content:flex-end;left:8px}#tools label,#tools button{font-size:12px;padding:5px 8px}#tools .wide{display:none}
+ #steps{background:none;padding-block:0!important}#steps button{background:rgba(13,16,18,.85)}
+ #ctl{position:sticky;bottom:-11px;background:#111518;margin:8px -14px -11px;padding:8px 14px}
+ #credit{position:static;background:none;padding:0;max-width:none;display:block;margin-top:10px}
+}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head>
+<body>
+<div id="view" role="img" aria-label="Interactive 3D model. The text of every step is given below for screen readers."></div><svg id="lines" aria-hidden="true"></svg><div id="labs"></div>
+<header><h1>Thromboembolism: from calf to lung</h1><span>The clot's journey, and how to find it at autopsy</span></header>
+<nav id="steps" aria-label="Steps"></nav>
+<div id="tools">
+ <button id="tTour" aria-pressed="false">&#9654; Guided tour</button>
+ <label><input type="checkbox" id="tVoice"> Narration</label>
+ <label><input type="checkbox" id="tLabels" checked> Labels</label>
+ <label class="wide"><input type="checkbox" id="tPan"> Drag to move</label>
+ <button id="tView">Reset view</button>
+</div>
+<section id="card">
+ <button id="cFold">Hide text</button>
+ <div class="k" id="cK"></div><h2 id="cT"></h2><p class="term" id="cTerm"></p><p id="cTxt"></p>
+ <ul id="cLook"></ul><div class="note" id="cNote"></div><ul id="cNum"></ul>
+ <div id="ctl">
+  <button id="prev" aria-label="Previous step">&#9664;</button><button id="play" aria-label="Play this step">&#9654;</button>
+  <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Step progress">
+  <button id="next" aria-label="Next step">&#9654;&#9654;</button>
+ </div>
+</section>
+<div id="credit">3D anatomy: <a href="https://www.z-anatomy.com" target="_blank" rel="noopener">Z-Anatomy</a> (G. Kervyn, M. Zielinski), derived from BodyParts3D © DBCLS, changed for this page. The clots, soleal veins, pericardium, opened pulmonary artery, skin flaps and cut surfaces were added. 3D model: <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="license noopener">CC BY-SA 4.0</a>. Text, narration and code © 2026 Dr Harvinder Singh Chhabra, <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="license noopener">CC BY-NC-ND 4.0</a>. The voice is computer-generated. Site of leg thrombi and calf incision: <a href="https://doi.org/10.3400/avd.oa.15-00088" target="_blank" rel="noopener">Ro and Kageyama, 2016</a>. Teaching aid, not to scale, not medical or legal advice. <a href="../">Forensic Medicine Workbench</a> · <a href="../licence.html">Licence</a></div>
+<section class="sr-only" aria-label="Text of every step">
+<h2>Thromboembolism from calf to lung, step by step</h2>
+<p>An interactive 3D teaching model from the Forensic Medicine Workbench (FMT-13), for MBBS and MD forensic medicine. The same text appears on the step cards beside the 3D view.</p>
+<ol>
+<li><h3>Introduction: Thromboembolism</h3><p><b>Venous thromboembolism: a clot forms in a deep vein, breaks loose and blocks an artery of the lung.</b> Two words matter here. A thrombus is a clot that forms inside a vessel during life. An embolus is a piece of it that has come loose and travelled. We'll first follow the clot from the calf to the lung, and then see how to find it at autopsy.</p></li>
+<li><h3>Journey 1: Where the clot starts</h3><p><b>Deep vein thrombosis (DVT), beginning in the soleal veins.</b> The soleal veins lie inside the soleus muscle of the calf. Blood moves through them only when the muscle squeezes. In a person lying still, the blood pools and a thrombus can form. In a study of 100 fatal cases, the soleal veins were the commonest site.</p><ul><li><b>Stasis.</b> Blood that is slow or still, as in bed rest or a long journey.</li><li><b>Vessel wall injury.</b> Damage to the lining, as in a fracture or an operation.</li><li><b>Hypercoagulability.</b> Blood that clots too easily, as in cancer or pregnancy.</li></ul><p>These three causes together are called Virchow's triad.</p></li>
+<li><h3>Journey 2: The clot grows upwards</h3><p><b>Proximal propagation: the thrombus extends with the flow of blood, towards the heart.</b> New layers are added at the upper end. The clot passes into the popliteal vein behind the knee, and then into the femoral vein in the thigh. Its lower end is fixed to the vein wall. Its upper end floats free, and that's the part that can break off.</p></li>
+<li><h3>Journey 3: The clot breaks loose</h3><p><b>Embolisation: the loose piece is now an embolus.</b> A movement as small as bending the knee or getting out of bed can free it. The embolus travels up the femoral vein, the external iliac vein and the common iliac vein, and enters the inferior vena cava. The veins get wider all the way up, so nothing stops it before the heart.</p></li>
+<li><h3>Journey 4: Through the right side of the heart</h3><p><b>Right atrium, tricuspid valve, right ventricle, pulmonary trunk.</b> The embolus enters the right atrium and passes through the tricuspid valve into the right ventricle. The next beat throws it into the pulmonary trunk. A long clot often folds on itself here, so the embolus we find may look coiled.</p></li>
+<li><h3>Journey 5: The clot lodges in the lung arteries</h3><p><b>Saddle embolus: a clot sitting astride the division of the pulmonary trunk.</b> The pulmonary arteries get narrower as they branch, so the embolus sticks. A large one straddles the bifurcation and blocks both sides at once. Blood can't reach the lungs, the right ventricle strains and stretches, and the left side of the heart is left with almost nothing to pump. Death can follow within minutes.</p><p>Smaller emboli pass further out and block the branch arteries.</p></li>
+<li><h3>Autopsy 1: Look at the legs first</h3><p><b>External examination: swelling (oedema) of one leg.</b> Before the body is opened, compare the two calves. Measure the circumference of each at the same level and write both figures down. One calf thicker than the other raises the suspicion of deep vein thrombosis. Equal calves don't rule it out.</p><ul><li><b>Skin colour.</b> A swollen leg may look dusky or pale.</li><li><b>Other signs.</b> Plaster casts, operation scars, varicose veins and injection marks.</li></ul></li>
+<li><h3>Autopsy 2: Open the pericardium</h3><p><b>Pericardiotomy, with the heart and lungs still in place.</b> The chest plate has been lifted off. The pericardium is opened at the front and its edges fall apart. Look at the heart before touching it. A right ventricle that bulges forward is the first hint of a block in the lung arteries.</p><p>Handle the heart gently at this stage. Squeezing it can push a clot out of place.</p></li>
+<li><h3>Autopsy 3a: First way: open the pulmonary artery in situ</h3><p><b>In situ examination of the pulmonary trunk, before the heart is removed.</b> The scalpel opens the front of the pulmonary trunk, and scissors carry the cut into the left and right pulmonary arteries. The embolus is seen exactly where it lodged. The heart comes out later by cutting across this same trunk, and a loose embolus could slip out unnoticed. Looking first avoids that.</p><p>Photograph the embolus in place before lifting it. The aorta is drawn see-through here so that the bifurcation shows.</p></li>
+<li><h3>Autopsy 3b: Second way: remove the heart and lungs together</h3><p><b>Thoracic block, dissected on the board.</b> The heart and lungs are lifted out as one block and laid on the board. The pulmonary trunk is opened, and the scissors follow each artery out into the lung. This way suits the smaller emboli in the branch arteries, which are easy to miss inside the chest.</p><p>Many pathologists do both: a quick look in situ, then a full tracing on the board.</p></li>
+<li><h3>Findings 1: The right heart under strain</h3><p><b>Acute right ventricular dilatation (acute cor pulmonale).</b> These are slices across both ventricles. In the normal heart, the left ventricle is round and the right ventricle wraps around it as a thin crescent. When the lung arteries are blocked suddenly, the right ventricle balloons and pushes the septum to the left. The left ventricle becomes D-shaped.</p><p>The right ventricular wall stays thin in a sudden death, because muscle needs time to thicken. A thick wall points to strain that has gone on for weeks or months, as with repeated small emboli.</p></li>
+<li><h3>Findings 2: Infarct of the lung</h3><p><b>Haemorrhagic pulmonary infarct: a wedge of dead, blood-filled lung.</b> The right lung is cut from top to bottom and opened like a book. The infarct is a dark red wedge. Its base lies on the pleura and its tip points to the blocked artery. It feels firmer than the lung around it. The lower lobes are the usual place.</p><p>Many emboli cause no infarct, because the bronchial arteries also supply the lung. An infarct takes hours to days to form, so its presence means the person survived for some time after that embolus. Its absence doesn't exclude embolism.</p></li>
+<li><h3>Leg 1: Turn the body and incise the calf</h3><p><b>Prone position: midline incision from the back of the knee to the heel.</b> The body is turned face down. One straight cut runs down the middle of the calf, from the popliteal fossa to just above the heel. It goes through skin and fat only. Do the same on both legs, even if just one looks swollen.</p><p>The femoral veins are best opened from the front, before the body is turned.</p></li>
+<li><h3>Leg 2: Reflect the skin</h3><p><b>Skin and subcutaneous fat reflected to either side.</b> The flaps are turned outwards to uncover the calf. The two heads of the gastrocnemius lie on top. They join the soleus below to form the calcaneal tendon, also called the Achilles tendon.</p></li>
+<li><h3>Leg 3: Reflect the calf muscles</h3><p><b>Calcaneal tendon divided; gastrocnemius and soleus turned upwards.</b> The tendon is cut near the heel. The gastrocnemius and soleus are freed from the bones and turned up towards the knee as one sheet. The deep veins now lie in view, beside their arteries and the tibial nerve.</p><p>A vein with a thrombus looks full and dark, and feels like a firm cord. An empty vein is flat.</p></li>
+<li><h3>Leg 4: Open the deep veins</h3><p><b>Venotomy, with the thrombus seen in place.</b> Fine scissors open each vein along its length. The thrombus fills the vein and sticks to its wall. The soleus is then sliced across, because the first clot often hides in the small veins inside the muscle.</p><p>Squeezing the calf is not a substitute for dissection. A clot that sticks to the wall won’t come out.</p></li>
+<li><h3>Leg 5: Another way: slice the calf muscles</h3><p><b>Serial transverse sectioning of the calf muscles.</b> The gastrocnemius and soleus are taken out with the deep veins still attached. A long knife cuts the block across, from the knee end to the ankle end, at about one centimetre each time. The slices are laid out in order. Every vein is now seen end-on, and a thrombus shows as a dark plug that fills it.</p><ul><li><b>Extent.</b> The first and the last slice with a plug tell us how far the clot runs.</li><li><b>Soleal veins.</b> Small clots deep inside the muscle come into view. They are easy to miss when only the large veins are opened.</li></ul><p>Keep the slices in order. Once they're mixed up, the level and length of the clot can't be worked out.</p></li>
+<li><h3>Comparison: Thrombus or post-mortem clot?</h3><p><b>Ante-mortem thrombus compared with post-mortem clot (cruor).</b> Blood also clots after death, so a clot in the pulmonary artery isn't proof of embolism. A thrombus is built up in layers while blood is flowing. A post-mortem clot sets in still blood, where the red cells sink and the pale plasma stays on top.</p><ul><li><b>Thrombus.</b> Firm, dry and dull. It crumbles. Pale and dark layers alternate on the cut surface: the lines of Zahn. An embolus may carry the shape or valve marks of the leg vein.</li><li><b>Post-mortem clot.</b> Soft, moist and shiny, like jelly. Dark red below (currant jelly) and yellow above (chicken fat). It is never stuck to the wall and takes the shape of the vessel it lies in.</li></ul><p>Chicken-fat clots can also form around the time of death (agonal). When in doubt, take the clot with its vessel wall for histology.</p></li>
+<li><h3>Summary: Put the findings together</h3><p><b>Source, route, site of lodgement, effect.</b> The finding is strongest when each link in the chain is shown. Record what was found at every point, and also what was looked for and not found.</p><ul><li><b>Source.</b> Thrombus in the deep veins of the leg: which vein, which side, and whether it was stuck to the wall.</li><li><b>Embolus.</b> Its place, length and thickness, and whether it is wider than the artery branch or shaped like a leg vein.</li><li><b>Effect.</b> A dilated right ventricle, and an infarct if there is one.</li><li><b>Samples.</b> Embolus, leg vein with thrombus, lung and right ventricle for histology. This confirms the thrombus and helps to judge its age.</li></ul></li>
+</ol>
+<p>Part of the <a href="https://forensicworkbench.com/">Forensic Medicine Workbench</a>. Page text © 2026 Dr Harvinder Singh Chhabra, CC BY-NC-ND 4.0. 3D model data derived from Z-Anatomy and BodyParts3D, CC BY-SA 4.0.</p>
+</section>
+<div id="loading"><div>Loading 3D body model<i id="lbar"></i></div></div>
+<script type="module" src="./app.js"></script>
+<!-- visit counter: counts this page and the whole Workbench in the site's
+     Firebase project, once per browser session. Not shown on this page because
+     the 3D view fills the screen; the numbers still add to the site total. -->
+<script>
+(function(){
+  var PROJECT="ospe-runner", KEY="AIzaSyAy_9SKkCaNTR1rYFZYF_6JLYtmwnk0MfM";
+  var base="https://firestore.googleapis.com/v1/projects/"+PROJECT+"/databases/(default)/documents";
+  var page=(location.pathname.replace(/^\/|\/$|index\.html$/g,"")||"home").replace(/[^A-Za-z0-9_-]+/g,"-").slice(0,80);
+  try{ if(sessionStorage.getItem("fw-counted:"+page)==="1") return; }catch(e){}
+  function docPath(k){ return "projects/"+PROJECT+"/databases/(default)/documents/counters/"+k; }
+  function post(body){
+    return fetch(base+":commit?key="+KEY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})
+      .then(function(r){ return r.ok?r.json():Promise.reject(r.status); });
+  }
+  function bump(k){
+    return post({writes:[{transform:{document:docPath(k),fieldTransforms:[{fieldPath:"hits",increment:{integerValue:"1"}}]},currentDocument:{exists:true}}]})
+      .catch(function(){ return post({writes:[{update:{name:docPath(k),fields:{hits:{integerValue:"1"}}},currentDocument:{exists:false}}]}); });
+  }
+  bump(page).then(function(){ try{ sessionStorage.setItem("fw-counted:"+page,"1"); }catch(e){} }).catch(function(){});
+  bump("_site").catch(function(){});
+})();
+</script>
+</body>
+</html>

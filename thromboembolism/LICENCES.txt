@@ -1,0 +1,36 @@
+FMT-13 Thromboembolism: from calf to lung. Licences of the parts.
+
+1. Text, narration, design and code of the page
+   (c) 2026 Dr Harvinder Singh Chhabra. CC BY-NC-ND 4.0
+   https://creativecommons.org/licenses/by-nc-nd/4.0/
+
+2. 3D model data: model.js, slabs.js, lung-cut.jpg
+   CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+   Derived from Z-Anatomy (G. Kervyn, M. Zielinski), https://www.z-anatomy.com,
+   itself derived from BodyParts3D (c) The Database Center for Life Science.
+   Changes: parts selected, simplified, recoloured and cut; pulmonary artery
+   rebuilt; clots, soleal veins, pericardium, skin flaps and cut surfaces added.
+
+3. Voice
+   Computer-generated with Kokoro text-to-speech (Apache License 2.0).
+
+4. three.js and addons (vendor/three/)
+   The MIT License. Copyright (c) 2010-2024 three.js authors
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy
+   of this software and associated documentation files (the "Software"), to deal
+   in the Software without restriction, including without limitation the rights
+   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   copies of the Software, and to permit persons to whom the Software is
+   furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in
+   all copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE.
