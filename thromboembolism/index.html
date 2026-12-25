@@ -166,7 +166,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1
 #labs div.num{padding:0;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--acc2);color:#17120a;border:0}
 header{position:fixed;top:0;left:0;right:0;padding:14px 18px 16px;background:linear-gradient(rgba(13,16,18,.92),rgba(13,16,18,.75) 70%,transparent);display:flex;align-items:baseline;gap:14px;pointer-events:none;z-index:5}
 header h1{margin:0;font-size:17px;font-weight:650}header span{color:var(--mute);font-size:13px}
-#steps{position:fixed;top:50px;left:14px;width:262px;max-height:calc(100vh - 98px);overflow:auto;display:flex;flex-direction:column;gap:2px;z-index:5;scrollbar-width:thin;background:rgba(13,16,18,.86);border-radius:12px;padding:4px}
+#steps{position:fixed;top:50px;left:14px;width:262px;max-height:calc(100vh - 64px - var(--ch,60px));overflow:auto;display:flex;flex-direction:column;gap:2px;z-index:5;scrollbar-width:thin;background:rgba(13,16,18,.86);border-radius:12px;padding:4px}
 #steps button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:10px;align-items:center;padding:2px 9px;border-radius:8px;color:var(--mute);font-size:12.5px;line-height:1.2;background:none;border:1px solid transparent}
 #steps button b{flex:none;display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:50%;border:1px solid var(--line);font-size:11.5px;font-weight:600}
 #steps button:hover{color:var(--ink)}#steps button:focus-visible,#ctl button:focus-visible,#tools button:focus-visible{outline:2px solid var(--acc2)}
@@ -258,6 +258,7 @@ body.nolabels #labs,body.nolabels #lines{display:none}
 <p>Part of the <a href="https://forensicworkbench.com/">Forensic Medicine Workbench</a>. Page text © 2026 Dr Harvinder Singh Chhabra, CC BY-NC-ND 4.0. 3D model data derived from Z-Anatomy and BodyParts3D, CC BY-SA 4.0.</p>
 </section>
 <div id="loading"><div>Loading 3D body model<i id="lbar"></i></div></div>
+<script>/* keep the step list clear of the credit lines at every width */(function(){var c=document.getElementById("credit"),f=function(){document.documentElement.style.setProperty("--ch",(innerWidth>820?c.offsetHeight:0)+"px")};f();new ResizeObserver(f).observe(c);addEventListener("resize",f)})();</script>
 <script type="module" src="./app.js"></script>
 <!-- visit counter: counts this page and the whole Workbench in the site's
      Firebase project, once per browser session. Not shown on this page because
