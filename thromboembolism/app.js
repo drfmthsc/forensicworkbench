@@ -4,6 +4,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {META,default as B64} from './model.js';
 import {STEPS} from './steps.js';
+import {SAY} from './narration.js?v=2';
 import {SLAB,default as SB64} from './slabs.js';
 
 const $=id=>document.getElementById(id),params=new URLSearchParams(location.search),FAST=params.has('fast');
@@ -438,12 +439,11 @@ function card(){const s=STEPS[cur];$('cK').textContent=s.k;$('cT').textContent=s
  $('cLook').innerHTML=(s.look||[]).map(([a,b])=>`<li><b>${a}</b> ${b}</li>`).join('');$('cLook').style.display=s.look?'':'none';$('card').scrollTop=0;
  btns.forEach((b,i)=>{b.classList.toggle('on',i===cur);b.classList.toggle('done',i<cur)});btns[cur].scrollIntoView({block:'nearest',inline:'nearest'});mkLabels();
  const dis=!DUR[cur];playB.style.visibility=scrub.style.visibility=dis?'hidden':'';document.documentElement.style.setProperty('--cardh',$('card').offsetHeight+'px')}
-if(innerWidth<=820)$('card').appendChild($('credit'));
+$('tLic').onclick=()=>$('lic').showModal();$('licX').onclick=()=>$('lic').close();$('lic').onclick=e=>{if(e.target===$('lic'))$('lic').close()};
 let voiceOn=false,tour=false,narrDone=true,aud=null,tok=0,tourAt=0;
-const stepText=i=>{const s=STEPS[i];return[s.t+(/[.?!]$/.test(s.t)?'':'.'),s.term,s.txt,...(s.look||[]).map(([a,b])=>a+' '+b),s.note||''].filter(Boolean)};
 function stopNarr(){tok++;if(aud){aud.pause();aud=null}try{speechSynthesis.cancel()}catch(e){}}
-function speak(i,k){if(!('speechSynthesis'in window)){narrDone=true;return}const q=stepText(i).join(' ').split(/(?<=[.!?])\s+/);let n=0;const nx=()=>{if(k!==tok)return;if(n>=q.length){narrDone=true;return}const u=new SpeechSynthesisUtterance(q[n++]);u.lang='en-GB';u.rate=.9;u.onend=()=>setTimeout(nx,400);speechSynthesis.speak(u)};nx()}
-function narrate(i){stopNarr();narrDone=true;if(!voiceOn)return;narrDone=false;const k=tok,a=new Audio('audio/s'+i+'.mp3');aud=a;const bad=()=>{if(k===tok&&aud===a){aud=null;speak(i,k)}};a.onended=()=>{if(k===tok)narrDone=true};a.onerror=bad;a.play().catch(e=>{if(e.name!=='AbortError')bad()})}
+function speak(i,k){if(!('speechSynthesis'in window)){narrDone=true;return}const q=SAY[i].replace(/\s+/g,' ').split(/(?<=[.!?])\s+/);let n=0;const nx=()=>{if(k!==tok)return;if(n>=q.length){narrDone=true;return}const u=new SpeechSynthesisUtterance(q[n++]);u.lang='en-GB';u.rate=.9;u.onend=()=>setTimeout(nx,400);speechSynthesis.speak(u)};nx()}
+function narrate(i){stopNarr();narrDone=true;if(!voiceOn)return;narrDone=false;const k=tok,a=new Audio('audio/s'+i+'.mp3?v=2');aud=a;const bad=()=>{if(k===tok&&aud===a){aud=null;speak(i,k)}};a.onended=()=>{if(k===tok)narrDone=true};a.onerror=bad;a.play().catch(e=>{if(e.name!=='AbortError')bad()})}
 $('tVoice').onchange=e=>{voiceOn=e.target.checked;if(voiceOn)narrate(cur);else{stopNarr();narrDone=true;if(tour)setTour(false)}};
 function setTour(on){tour=on;tourAt=0;$('tTour').innerHTML=on?'&#10074;&#10074; Stop tour':'&#9654; Guided tour';$('tTour').setAttribute('aria-pressed',on);if(on){voiceOn=true;$('tVoice').checked=true;const c=cur===STEPS.length-1?0:cur;cur=-1;go(c,true)}else{stopNarr();narrDone=true}}
 $('tTour').onclick=()=>setTour(!tour);
@@ -453,7 +453,7 @@ $('prev').onclick=()=>go(cur-1,true);$('next').onclick=()=>go(cur+1,true);$('tVi
 $('tLabels').onchange=e=>document.body.classList.toggle('nolabels',!e.target.checked);
 $('tPan').onchange=e=>{const o=e.target.checked;controls.mouseButtons.LEFT=o?THREE.MOUSE.PAN:THREE.MOUSE.ROTATE;controls.mouseButtons.RIGHT=o?THREE.MOUSE.ROTATE:THREE.MOUSE.PAN};
 renderer.domElement.addEventListener('pointerdown',()=>camA=null);
-addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'&&e.target.type==='range')return;if(e.key==='ArrowRight')go(cur+1,true);if(e.key==='ArrowLeft')go(cur-1,true);if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();playB.click()}});
+addEventListener('keydown',e=>{if($('lic').open)return;if(e.target.tagName==='INPUT'&&e.target.type==='range')return;if(e.key==='ArrowRight')go(cur+1,true);if(e.key==='ArrowLeft')go(cur-1,true);if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();playB.click()}});
 $('cFold').onclick=()=>{const f=$('card').classList.toggle('folded');$('cFold').textContent=f?'Show text':'Hide text';document.documentElement.style.setProperty('--cardh',$('card').offsetHeight+'px');goCam(cur)};
 let rz;addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);offs();clearTimeout(rz);rz=setTimeout(()=>{card();goCam(cur,true)},150)});
 
