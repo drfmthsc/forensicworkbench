@@ -1,0 +1,1865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* one colour per part of the chapter */
+  --c1:#2F6BF2;  /* basics: oxygen blue */
+  --c2:#E0457B;  /* signs: petechial pink */
+  --c3:#E08A00;  /* hanging: rope amber */
+  --c4:#D6342F;  /* strangulation: crimson */
+  --c5:#7B4AE2;  /* suffocation: violet */
+  --c6:#0C9DAE;  /* drowning: aqua */
+  --c7:#3341A8;  /* law: indigo */
+  --c8:#13A36E;  /* success: oxygenated green */
+  --paper:#F5F6FB; --card:#FFFFFF; --ink:#161A2E; --ink2:#454B66; --muted:#6E7490;
+  --line:#E1E4F0; --soft:#EEF0F8;
+  --night:#0F1230; --night2:#1B1F4B;
+  --shadow:0 1px 2px rgba(22,26,46,.05),0 8px 24px rgba(22,26,46,.07);
+  --lift:0 2px 4px rgba(22,26,46,.06),0 16px 36px rgba(22,26,46,.12);
+  --serif:"Newsreader","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:"Atkinson Hyperlegible","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --c1:#6E9BFF;--c2:#FF6FA0;--c3:#FFB23E;--c4:#FF6A63;--c5:#A98BFF;--c6:#3FD3E0;--c7:#8C98FF;--c8:#3DDC9C;
+    --paper:#0D0F22; --card:#161936; --ink:#ECEEFA; --ink2:#BCC1DC; --muted:#8C92B3; --line:#262A52; --soft:#1C2044;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3); --lift:0 16px 36px rgba(0,0,0,.45);
+  }
+}
+:root[data-theme="dark"]{
+  --c1:#6E9BFF;--c2:#FF6FA0;--c3:#FFB23E;--c4:#FF6A63;--c5:#A98BFF;--c6:#3FD3E0;--c7:#8C98FF;--c8:#3DDC9C;
+  --paper:#0D0F22; --card:#161936; --ink:#ECEEFA; --ink2:#BCC1DC; --muted:#8C92B3; --line:#262A52; --soft:#1C2044;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3); --lift:0 16px 36px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.58;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+svg{max-width:100%}
+a{color:var(--c1)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--c1);outline-offset:2px;border-radius:8px}
+.wm{position:fixed;inset:0;pointer-events:none;z-index:0;display:flex;align-items:center;justify-content:center;opacity:.03;font-family:var(--serif);font-size:7vw;transform:rotate(-24deg);white-space:nowrap;color:var(--ink)}
+.ico{width:1.1em;height:1.1em;vertical-align:-.18em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.tint{background:color-mix(in srgb,var(--k) 12%,var(--card))}
+
+/* ---------- masthead ---------- */
+header.mast{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.mastin{max-width:1200px;margin:0 auto;padding:10px 20px 0;display:flex;align-items:center;gap:12px}
+.logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;background:conic-gradient(from 200deg,var(--c1),var(--c6),var(--c3),var(--c4),var(--c2),var(--c1))}
+.brand{font-family:var(--serif);font-weight:700;font-size:20px;white-space:nowrap}
+.brand small{font-family:var(--sans);font-weight:400;color:var(--muted);font-size:13px;margin-left:8px}
+.mastright{margin-left:auto;display:flex;gap:10px;align-items:center}
+.meter{display:flex;gap:6px}
+.meter span{font-family:var(--mono);font-size:12px;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--ink2);white-space:nowrap}
+.iconbtn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;font-size:13px;display:inline-flex;gap:6px;align-items:center}
+nav.tabs{max-width:1200px;margin:0 auto;padding:10px 14px 12px;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{--k:var(--c1);flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px 6px 10px;font-size:14.5px;color:var(--ink2);transition:background .25s,color .25s,border-color .25s,transform .15s}
+nav.tabs button .ico{color:var(--k)}
+nav.tabs button:hover{transform:translateY(-1px);border-color:var(--k)}
+nav.tabs button[aria-selected="true"]{background:var(--k);border-color:var(--k);color:#fff;box-shadow:0 6px 16px color-mix(in srgb,var(--k) 40%,transparent)}
+nav.tabs button[aria-selected="true"] .ico{color:#fff}
+nav.tabs button .dot{width:7px;height:7px;border-radius:50%;background:var(--c2);display:none}
+nav.tabs button.fresh .dot{display:inline-block}
+
+main{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:28px 20px 60px}
+section.tab{display:none}
+section.tab.on{display:block;animation:tabin .4s ease}
+@keyframes tabin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.18;margin:0}
+.pagehero{--k:var(--c1);position:relative;border-radius:24px;padding:26px 28px 24px;margin-bottom:24px;overflow:hidden;color:#fff;background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--k) 100%,#fff 0%) 0%,color-mix(in srgb,var(--k) 70%,#101333) 60%,#101333 100%)}
+.pagehero:after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),rgba(255,255,255,0) 70%)}
+.pagehero h2{font-size:clamp(30px,3.6vw,42px);display:flex;align-items:center;gap:12px}
+.pagehero h2 .ico{width:.9em;height:.9em;opacity:.9}
+.pagehero p{margin:8px 0 0;max-width:66ch;color:rgba(255,255,255,.88)}
+.micro{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.2px}
+.src{font-size:13.5px;color:var(--muted);margin-top:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.note{border-radius:14px;padding:14px 16px;margin:14px 0;background:var(--soft);border:1px solid var(--line)}
+.note h4{font-size:17px;margin-bottom:4px;display:flex;gap:8px;align-items:center}
+.note.warn{background:color-mix(in srgb,var(--c3) 13%,var(--card));border-color:color-mix(in srgb,var(--c3) 40%,var(--line))}
+.note.warn h4{color:color-mix(in srgb,var(--c3) 70%,var(--ink))}
+.note.ok{background:color-mix(in srgb,var(--c8) 12%,var(--card));border-color:color-mix(in srgb,var(--c8) 40%,var(--line))}
+.note.ok h4{color:color-mix(in srgb,var(--c8) 70%,var(--ink))}
+.note.bad{background:color-mix(in srgb,var(--c4) 11%,var(--card));border-color:color-mix(in srgb,var(--c4) 40%,var(--line))}
+.btn{--k:var(--c1);border:1px solid var(--k);background:var(--k);color:#fff;border-radius:999px;padding:8px 18px;font-size:15px;display:inline-flex;gap:8px;align-items:center;transition:transform .15s,box-shadow .2s;text-decoration:none}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px color-mix(in srgb,var(--k) 35%,transparent)}
+.btn.ghost{background:var(--card);color:var(--k)}
+.btn.done{--k:var(--c8);background:var(--k);color:#fff}
+.chip{--k:var(--c1);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--ink2);display:inline-flex;gap:7px;align-items:center;transition:all .2s}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--k)}
+.chip[aria-pressed="true"]{background:var(--k);border-color:var(--k);color:#fff}
+.chip[aria-pressed="true"] i{background:#fff}
+
+/* ---------- start ---------- */
+.hero{position:relative;border-radius:28px;overflow:hidden;color:#fff;padding:44px 40px 36px;margin-bottom:22px;
+  background:
+   radial-gradient(60% 80% at 10% 10%,rgba(123,74,226,.75),transparent 60%),
+   radial-gradient(50% 70% at 90% 20%,rgba(12,157,174,.6),transparent 60%),
+   radial-gradient(60% 70% at 70% 100%,rgba(224,69,123,.55),transparent 60%),
+   radial-gradient(50% 60% at 20% 100%,rgba(47,107,242,.55),transparent 60%),
+   var(--night)}
+.hero .bubbles{position:absolute;inset:0;pointer-events:none;transition:opacity 1.6s ease}
+.hero .bubbles span{position:absolute;bottom:-30px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.9),rgba(255,255,255,.25) 45%,rgba(255,255,255,.05) 70%);border:1px solid rgba(255,255,255,.35);animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0) translateX(0);opacity:0}10%{opacity:.9}100%{transform:translateY(-520px) translateX(24px);opacity:0}}
+.hero.still .bubbles{opacity:0}
+.herogrid{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:center}
+.hero h1{font-size:clamp(46px,7vw,92px);letter-spacing:-1px;line-height:.98;font-weight:700}
+.hero h1 em{font-style:italic;font-weight:500;background:linear-gradient(90deg,#FFD28A,#FF8FB7,#B9A6FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .ety{margin:18px 0 0;font-size:18px;color:rgba(255,255,255,.88);max-width:46ch}
+.hero .ety b{font-family:var(--serif);font-weight:700;color:#fff;font-size:20px}
+.wavebox{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:18px 18px 10px;backdrop-filter:blur(6px)}
+.wavebox svg:not(.ico){display:block;width:100%;height:auto;overflow:visible}
+.wavebox path.trace{fill:none;stroke:url(#wg);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(255,160,200,.55))}
+.wavebox.play path.trace{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 4.2s ease-in-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.wavecap{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 2px 4px}
+.wavecap .micro{color:rgba(255,255,255,.7)}
+.wavecap .iconbtn{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-bottom:22px}
+.stat{--k:var(--c1);grid-column:span 3;border-radius:20px;padding:18px 18px 16px;color:#fff;background:linear-gradient(145deg,var(--k),color-mix(in srgb,var(--k) 55%,#101333));box-shadow:0 10px 24px color-mix(in srgb,var(--k) 25%,transparent);position:relative;overflow:hidden}
+.stat:after{content:"";position:absolute;right:-30px;bottom:-30px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.12)}
+.stat .n{font-family:var(--serif);font-size:44px;font-weight:700;line-height:1}
+.stat .l{font-size:14.5px;margin-top:8px;color:rgba(255,255,255,.9)}
+.stat .s{font-size:12px;margin-top:6px;color:rgba(255,255,255,.7)}
+.route{--k:var(--c1);grid-column:span 3;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px;transition:transform .2s,box-shadow .2s,border-color .2s}
+.route:hover{transform:translateY(-3px);box-shadow:var(--lift);border-color:var(--k)}
+.route .badge{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--k),color-mix(in srgb,var(--k) 60%,#101333));margin-bottom:4px}
+.route .badge .ico{width:22px;height:22px}
+.route h3{font-size:20px}
+.route p{margin:0;color:var(--ink2);font-size:15px}
+.carry{padding:22px 24px}
+.carry h3{font-size:24px;margin-bottom:12px}
+.carrylist{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;counter-reset:c}
+.carrylist div{--k:var(--c1);border-radius:14px;padding:12px 14px 12px 52px;position:relative;background:color-mix(in srgb,var(--k) 9%,var(--card));font-size:15.5px}
+.carrylist div:before{counter-increment:c;content:counter(c);position:absolute;left:12px;top:12px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--k);color:#fff;font-family:var(--serif);font-weight:700}
+.care{margin-top:16px;font-size:14.5px;color:var(--ink2)}
+
+/* ---------- mind maps ---------- */
+.mapsw{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.mapstage{border-radius:24px;padding:10px;background:radial-gradient(80% 90% at 50% 45%,color-mix(in srgb,var(--c5) 10%,var(--card)),var(--card) 70%);border:1px solid var(--line)}
+.map{position:relative;display:grid;grid-template-columns:1fr minmax(190px,240px) 1fr;gap:26px 76px;align-items:center;padding:22px 14px}
+.map svg.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.map svg.wires path{fill:none;stroke-width:3;stroke-linecap:round;opacity:.8;stroke-dasharray:var(--l);stroke-dashoffset:var(--l);transition:stroke-dashoffset 1s ease}
+.map.drawn svg.wires path{stroke-dashoffset:0}
+.mcol{display:flex;flex-direction:column;gap:16px}
+.mcenter{position:relative;z-index:1;border-radius:50%;aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;color:#fff;background:radial-gradient(circle at 32% 28%,#8E7BFF,var(--c5) 45%,#2A1C6E);box-shadow:0 0 0 10px color-mix(in srgb,var(--c5) 14%,transparent),0 18px 40px color-mix(in srgb,var(--c5) 40%,transparent);animation:pulse 3.2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 18px color-mix(in srgb,var(--c5) 8%,transparent),0 18px 40px color-mix(in srgb,var(--c5) 40%,transparent)}}
+.mcenter .ico{width:34px;height:34px;margin-bottom:6px}
+.mcenter h3{font-size:25px}
+.mcenter span{font-size:13.5px;opacity:.9;margin-top:4px}
+.mnode{--k:var(--c1);position:relative;z-index:1;text-align:left;background:var(--card);border:1px solid color-mix(in srgb,var(--k) 30%,var(--line));border-radius:16px;padding:0;box-shadow:var(--shadow);overflow:hidden;transition:transform .2s,box-shadow .2s}
+.mnode:hover{transform:translateY(-2px);box-shadow:var(--lift)}
+.mnode .mh{display:flex;align-items:center;gap:10px;padding:10px 14px;background:color-mix(in srgb,var(--k) 14%,var(--card))}
+.mnode .mh .b{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--k);color:#fff}
+.mnode h4{font-size:17.5px;flex:1}
+.mnode .go{font-size:12.5px;color:var(--k);white-space:nowrap}
+.mnode ul{margin:0;padding:8px 14px 12px 32px;font-size:14.5px;color:var(--ink2)}
+.map .mnode{opacity:0;transform:translateY(8px) scale(.98);transition:opacity .45s ease,transform .45s ease,box-shadow .2s}
+.map.drawn .mnode{opacity:1;transform:none}
+
+/* ---------- learn ---------- */
+.learnwrap{display:grid;grid-template-columns:240px 1fr;gap:26px;align-items:start}
+.learnwrap > *{min-width:0}
+.toc{position:sticky;top:128px;display:flex;flex-direction:column;gap:6px}
+.toc button{--k:var(--c1);display:flex;align-items:center;gap:10px;text-align:left;border:1px solid transparent;background:none;padding:8px 10px;border-radius:12px;color:var(--ink2);font-size:15px;transition:background .2s}
+.toc button .n{width:26px;height:26px;flex:0 0 26px;border-radius:8px;display:grid;place-items:center;background:color-mix(in srgb,var(--k) 16%,var(--card));color:var(--k);font-family:var(--serif);font-weight:700}
+.toc button[aria-current="true"]{background:color-mix(in srgb,var(--k) 12%,var(--card));color:var(--ink);border-color:color-mix(in srgb,var(--k) 30%,var(--line))}
+.toc button.isread .n{background:var(--c8);color:#fff}
+.chapter{--k:var(--c1);margin-bottom:24px;scroll-margin-top:136px;overflow:hidden}
+.chhead{position:relative;padding:22px 24px 20px;color:#fff;background:linear-gradient(120deg,var(--k),color-mix(in srgb,var(--k) 55%,#101333));overflow:hidden}
+.chhead .big{position:absolute;right:18px;top:-14px;font-family:var(--serif);font-weight:700;font-size:150px;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.28)}
+.chhead .ico{position:absolute;right:120px;bottom:16px;width:54px;height:54px;opacity:.25}
+.chhead .micro{color:rgba(255,255,255,.75)}
+.chhead h3{font-size:clamp(25px,2.8vw,32px);margin:2px 0 6px;max-width:80%}
+.chhead p{margin:0;max-width:66ch;color:rgba(255,255,255,.9);position:relative}
+.chbody{padding:6px 24px 22px}
+.group{margin-top:18px}
+.group > h4{font-size:19.5px;margin-bottom:8px;color:color-mix(in srgb,var(--k) 75%,var(--ink));display:flex;align-items:center;gap:10px}
+.group > h4:before{content:"";width:22px;height:4px;border-radius:4px;background:var(--k)}
+.item{display:grid;grid-template-columns:16px 1fr;gap:8px;padding:9px 0;border-top:1px dashed var(--line)}
+.group h4 + .item{border-top:0}
+.item .bul{width:9px;height:9px;border-radius:50%;background:var(--k);margin-top:8px;box-shadow:0 0 0 4px color-mix(in srgb,var(--k) 18%,transparent)}
+.item .t{font-weight:700}
+.item .s{font-size:12.5px;color:var(--k);margin-left:6px;white-space:nowrap;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--k) 11%,var(--card))}
+.gotit{margin-top:18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tablewrap{overflow-x:auto;margin-top:10px;border-radius:14px;border:1px solid var(--line)}
+table.cmp{border-collapse:collapse;width:100%;min-width:620px;font-size:15.5px}
+table.cmp th,table.cmp td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+table.cmp thead th{font-family:var(--mono);font-size:12px;font-weight:500;color:#fff;background:var(--night2)}
+table.cmp thead th.h{background:var(--c3)} table.cmp thead th.s{background:var(--c4)}
+table.cmp tr.grp td{font-family:var(--serif);font-weight:600;font-size:16.5px;background:var(--soft)}
+table.cmp td:first-child{font-weight:700;width:28%}
+table.cmp td.h{background:color-mix(in srgb,var(--c3) 6%,var(--card))} table.cmp td.s{background:color-mix(in srgb,var(--c4) 5%,var(--card))}
+
+/* ---------- neck lab ---------- */
+.lab{display:grid;grid-template-columns:minmax(270px,430px) 1fr;gap:26px;align-items:start}
+.lab > *{min-width:0}
+.neckcard{padding:16px;background:linear-gradient(160deg,color-mix(in srgb,var(--c3) 10%,var(--card)),var(--card) 55%,color-mix(in srgb,var(--c4) 8%,var(--card)))}
+.neckcard svg:not(.ico){display:block;width:100%;height:auto}
+.neck .skin{fill:url(#skin);stroke:var(--ink2);stroke-width:2}
+.neck .feat{fill:none;stroke:var(--ink2);stroke-width:2;stroke-linecap:round}
+.neck .ear{fill:color-mix(in srgb,var(--c2) 18%,var(--card));stroke:var(--ink2);stroke-width:2}
+.neck .rope{stroke:#A0702C;stroke-width:6;fill:none;stroke-linecap:round;stroke-dasharray:2 7}
+.neck .rope2{stroke:#C98E3C;stroke-width:6;fill:none;stroke-linecap:round}
+.neck .mark{fill:none;stroke-width:8;stroke-linecap:round;filter:drop-shadow(0 0 5px rgba(214,52,47,.45))}
+.neck #m-hang .mark{stroke:var(--c3)} .neck #m-strang .mark{stroke:var(--c4)}
+.neck .knot{fill:#8A5A1F}
+.neck .lbl{font-family:var(--sans);font-size:12.5px;fill:var(--ink);font-weight:700}
+.neck .lblline{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+.neck g.mode{opacity:0;transition:opacity .4s ease}
+.neck g.mode.on{opacity:1}
+.neck g.mode.on .mark{stroke-dasharray:260;stroke-dashoffset:260;animation:draw 1.1s .15s ease forwards}
+.labtoggle{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.labinfo{padding:22px 24px}
+.labinfo h3{font-size:26px;margin-bottom:8px;color:var(--k)}
+.sorter{margin-top:30px}
+.sorthead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.sorthead h3{font-size:28px}
+.ring{display:flex;align-items:center;gap:12px}
+.ring svg:not(.ico){width:64px;height:64px}
+.ring circle{fill:none;stroke-width:8}
+.ring .bg{stroke:var(--soft)} .ring .fg{stroke:var(--c8);stroke-linecap:round;transition:stroke-dashoffset .6s ease;transform:rotate(-90deg);transform-origin:50% 50%}
+.ring b{font-family:var(--serif);font-size:22px}
+.sortgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin-top:14px}
+.sortcard{padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);transition:transform .25s,background .3s,border-color .3s}
+.sortcard p{margin:0 0 12px;font-weight:700}
+.sortcard .row{display:flex;gap:8px}
+.sortcard .row button{flex:1;border:0;border-radius:999px;padding:7px 8px;font-size:14px;color:#fff;background:var(--c3);transition:transform .15s,opacity .2s}
+.sortcard .row button[data-v="S"]{background:var(--c4)}
+.sortcard .row button:hover:not([disabled]){transform:translateY(-1px)}
+.sortcard .row button[disabled]{opacity:.35}
+.sortcard.right{border-color:var(--c8);background:color-mix(in srgb,var(--c8) 10%,var(--card));animation:pop .35s}
+.sortcard.wrong{border-color:var(--c4);background:color-mix(in srgb,var(--c4) 9%,var(--card));animation:shake .35s}
+@keyframes pop{50%{transform:scale(1.03)}}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.sortcard .why{font-size:14px;color:var(--ink2);margin-top:10px;display:none}
+.sortcard.right .why,.sortcard.wrong .why{display:block}
+
+/* ---------- tricks ---------- */
+.trickgrid{columns:3 300px;column-gap:16px}
+.trick{--k:var(--c1);break-inside:avoid;margin-bottom:16px;overflow:hidden}
+.trick .th{padding:16px 18px 14px;background:linear-gradient(135deg,color-mix(in srgb,var(--k) 16%,var(--card)),var(--card));position:relative}
+.trick .tag{position:absolute;top:14px;right:14px;color:var(--k)}
+.trick h3{font-size:20px;margin:0 90px 8px 0}
+.trick .hook{font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.3;color:color-mix(in srgb,var(--k) 80%,var(--ink))}
+.trick .tb{padding:4px 18px 16px}
+.letters{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 10px}
+.letters span{display:inline-flex;flex-direction:column;align-items:center;min-width:48px;padding:6px 7px 5px;border-radius:12px;background:var(--k);color:rgba(255,255,255,.92);font-size:11.5px;line-height:1.2;text-align:center;box-shadow:0 4px 10px color-mix(in srgb,var(--k) 30%,transparent);transition:transform .2s}
+.letters span:hover{transform:translateY(-3px) rotate(-3deg)}
+.letters span b{font-family:var(--serif);font-size:23px;color:#fff;font-weight:700}
+.trick p{margin:8px 0 4px;font-size:15.5px}
+
+/* ---------- flashcards ---------- */
+.fcbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.deck{position:relative;max-width:640px;margin:0 auto}
+.deck:before,.deck:after{content:"";position:absolute;left:14px;right:14px;height:100%;border-radius:22px;background:var(--card);border:1px solid var(--line);z-index:0}
+.deck:before{top:10px;transform:rotate(-2deg);opacity:.7}
+.deck:after{top:18px;left:28px;right:28px;transform:rotate(1.5deg);opacity:.45}
+.flip{position:relative;z-index:1;perspective:1400px}
+.flipin{position:relative;height:320px;transition:transform .7s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d;cursor:pointer}
+.flip.turned .flipin{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px}
+.face.front{--k:var(--c1);color:#fff;background:radial-gradient(90% 90% at 20% 10%,color-mix(in srgb,var(--k) 80%,#fff 20%),var(--k) 45%,color-mix(in srgb,var(--k) 50%,#101333));box-shadow:0 20px 40px color-mix(in srgb,var(--k) 30%,transparent)}
+.face.back{transform:rotateY(180deg);background:var(--card);border:2px solid var(--k,var(--c1));box-shadow:var(--lift)}
+.face .q{font-family:var(--serif);font-size:clamp(23px,3vw,30px);line-height:1.25}
+.face .big{font-family:var(--serif);font-size:clamp(26px,3.4vw,38px);line-height:1.18;font-weight:700;color:var(--k,var(--c1))}
+.face .line{margin-top:10px;color:var(--ink2);font-size:16.5px}
+.face .fsrc{position:absolute;bottom:16px;left:0;right:0;font-size:13px}
+.face.front .fsrc{color:rgba(255,255,255,.75)}
+.face.back .fsrc{color:var(--muted)}
+.face .ftop{position:absolute;top:16px;left:20px;right:20px;display:flex;justify-content:space-between}
+.face.front .micro{color:rgba(255,255,255,.8)}
+.fcnav{display:flex;justify-content:center;gap:10px;margin-top:30px;align-items:center;flex-wrap:wrap}
+.star{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;display:inline-flex;gap:6px;align-items:center}
+.star[aria-pressed="true"]{background:#FFC53D;border-color:#FFC53D;color:#3A2A00}
+
+/* ---------- quiz ---------- */
+.quizbox{max-width:780px;padding:24px 26px;position:relative;overflow:visible}
+.qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.qprog{height:10px;border-radius:10px;background:var(--soft);overflow:hidden;margin-bottom:18px}
+.qprog i{display:block;height:100%;background:linear-gradient(90deg,var(--c1),var(--c5),var(--c2));width:0;transition:width .5s;border-radius:10px}
+.qtext{font-family:var(--serif);font-size:clamp(22px,2.5vw,26px);line-height:1.3;margin-bottom:16px}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{position:relative;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:11px 14px 11px 52px;transition:background .2s,border-color .2s,transform .15s}
+.opt .L{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-family:var(--serif);font-weight:700;background:var(--soft);color:var(--ink2);transition:all .2s}
+.opt:hover:not([disabled]){border-color:var(--c1);transform:translateX(3px)}
+.opt:hover:not([disabled]) .L{background:var(--c1);color:#fff}
+.opt.right{background:color-mix(in srgb,var(--c8) 13%,var(--card));border-color:var(--c8)}
+.opt.right .L{background:var(--c8);color:#fff}
+.opt.wrong{background:color-mix(in srgb,var(--c4) 11%,var(--card));border-color:var(--c4);animation:shake .35s}
+.opt.wrong .L{background:var(--c4);color:#fff}
+.expl{display:none}
+.expl.on{display:block;animation:tabin .3s}
+.qfoot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px;flex-wrap:wrap}
+.final{text-align:center;padding:10px 0}
+.final .ringbig{width:170px;height:170px;margin:6px auto 4px;position:relative}
+.final .ringbig svg{width:100%;height:100%}
+.final .ringbig circle{fill:none;stroke-width:14}
+.final .ringbig .bg{stroke:var(--soft)}
+.final .ringbig .fg{stroke:url(#rg);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset 1.2s ease}
+.final .ringbig b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:40px}
+.reviewlist{text-align:left;margin-top:18px}
+.reviewlist div{padding:10px 0;border-top:1px dashed var(--line);font-size:15px}
+.spark{position:fixed;width:9px;height:9px;border-radius:50%;pointer-events:none;z-index:50;animation:spark .8s ease-out forwards}
+@keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
+
+/* ---------- cases ---------- */
+.casegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:30px 20px;padding-top:18px}
+.case{--k:var(--c3);position:relative;padding:22px 22px 20px;border-radius:4px 18px 18px 18px;background:color-mix(in srgb,var(--k) 8%,var(--card));border:1px solid color-mix(in srgb,var(--k) 30%,var(--line))}
+.case .ftab{position:absolute;top:-17px;left:-1px;padding:3px 16px 2px;border-radius:10px 12px 0 0;background:var(--k);color:#fff;font-family:var(--mono);font-size:12px}
+.case h3{font-size:22px;margin:0 0 8px}
+.case ul.find{margin:6px 0 14px;padding:10px 14px 10px 30px;background:var(--card);border-radius:12px;border:1px dashed color-mix(in srgb,var(--k) 40%,var(--line))}
+.case ul.find li{margin:3px 0}
+.case .opt{padding-left:14px;font-size:15.5px}
+
+/* ---------- history ---------- */
+.factbox{position:relative;padding:34px 28px 28px;text-align:center;max-width:780px;margin:0 auto 10px;color:#fff;border:0;overflow:hidden;background:
+  radial-gradient(60% 90% at 0% 0%,rgba(224,69,123,.85),transparent 60%),
+  radial-gradient(60% 90% at 100% 100%,rgba(12,157,174,.8),transparent 60%),
+  linear-gradient(135deg,#3B2A9E,#1B1F4B)}
+.factbox .qm{position:absolute;left:18px;top:-24px;font-family:var(--serif);font-size:150px;opacity:.18;line-height:1}
+.factbox .micro{color:rgba(255,255,255,.8)}
+.factbox .fact{font-family:var(--serif);font-size:clamp(21px,2.6vw,28px);line-height:1.35;min-height:3.4em;margin-top:8px;transition:opacity .3s,transform .3s}
+.factbox .fact.fade{opacity:0;transform:translateY(8px)}
+.factbox .src{color:rgba(255,255,255,.75)}
+.factbox .btn{--k:#fff;color:#1B1F4B;background:#fff;border-color:#fff}
+.timeline{position:relative;margin:14px 0 30px;padding-left:34px}
+.timeline:before{content:"";position:absolute;left:21px;top:10px;bottom:10px;width:3px;border-radius:3px;background:linear-gradient(var(--c5),var(--c2),var(--c3),var(--c6))}
+.tl{--k:var(--c5);position:relative;display:grid;grid-template-columns:54px 1fr;gap:14px;padding:14px 16px;margin-bottom:14px;margin-left:10px;transition:transform .2s}
+.tl:hover{transform:translateX(4px)}
+.tl .av{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:var(--serif);font-weight:700;font-size:19px;background:linear-gradient(135deg,var(--k),color-mix(in srgb,var(--k) 50%,#101333));box-shadow:0 0 0 4px var(--paper)}
+.tl .yr{font-family:var(--mono);font-size:12.5px;color:var(--k)}
+.tl h3{font-size:20px;margin:2px 0 4px}
+.tl p{margin:0;font-size:15.5px}
+
+/* ---------- watch ---------- */
+.vidgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.vid{--k:var(--c4);display:flex;flex-direction:column;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.vid:hover{transform:translateY(-3px);box-shadow:var(--lift)}
+.vid .thumb{position:relative;height:140px;display:grid;place-items:center;color:#fff;background:
+  radial-gradient(70% 90% at 20% 20%,color-mix(in srgb,var(--k) 70%,#fff 30%),transparent 60%),
+  linear-gradient(135deg,var(--k),color-mix(in srgb,var(--k) 45%,#101333))}
+.vid .thumb .play{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.7);backdrop-filter:blur(4px);transition:transform .2s}
+.vid:hover .thumb .play{transform:scale(1.1)}
+.vid .thumb .play .ico{width:26px;height:26px;fill:#fff;stroke:none}
+.vid .thumb .kind{position:absolute;left:14px;top:12px;font-family:var(--mono);font-size:12px;padding:2px 9px;border-radius:999px;background:rgba(0,0,0,.25)}
+.vid .vb{padding:14px 18px 18px;display:flex;flex-direction:column;flex:1}
+.vid h3{font-size:19px;margin:0 0 6px}
+.vid p{margin:0 0 12px;font-size:15px;color:var(--ink2);flex:1}
+.vid .btn{align-self:flex-start}
+
+
+/* ---------- post-mortem ---------- */
+.pmorder{padding:22px 24px;margin-bottom:20px}
+.pmorder h3{font-size:24px;margin-bottom:14px}
+.pmsteps{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:14px}
+.pmtrack{position:absolute;left:8%;right:8%;top:19px;height:4px;border-radius:4px;background:var(--soft);z-index:0}
+.pmtrack i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#8A3B12,var(--c4),var(--c2));width:0;transition:width .5s ease}
+.pmstep{position:relative;z-index:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:0 2px}
+.pmstep .dotn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:18px;background:var(--card);border:2px solid var(--line);color:var(--ink2);transition:all .3s}
+.pmstep .lab{font-size:13.5px;color:var(--ink2);line-height:1.25}
+.pmstep.past .dotn{border-color:#8A3B12;color:#8A3B12}
+.pmstep.on .dotn{background:#8A3B12;border-color:#8A3B12;color:#fff;transform:scale(1.12);box-shadow:0 6px 16px rgba(138,59,18,.35)}
+.pmstep.on .lab{color:var(--ink);font-weight:700}
+.pmstepbody{border-radius:14px;padding:14px 16px;background:color-mix(in srgb,#8A3B12 8%,var(--card));border:1px solid color-mix(in srgb,#8A3B12 25%,var(--line));animation:tabin .3s}
+.pmstepbody h4{font-size:19px;margin:2px 0 4px}
+.pmstepbody p{margin:0}
+.pmstepbody .s,.art .s{font-size:12.5px;color:var(--muted)}
+.pmbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+#pmbody{--k:var(--c3);scroll-margin-top:136px}
+.note.pointer{background:color-mix(in srgb,#8A3B12 8%,var(--card));border-color:color-mix(in srgb,#8A3B12 30%,var(--line))}
+.pmhead{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-radius:20px;padding:18px 22px;margin-bottom:14px;color:#fff;background:linear-gradient(120deg,var(--k),color-mix(in srgb,var(--k) 50%,#101333))}
+.pmhead h3{font-size:clamp(26px,3vw,34px)}
+.pmhead .micro{color:rgba(255,255,255,.75)}
+.glance{display:flex;gap:8px;flex-wrap:wrap}
+.glance span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 12px;font-size:14px}
+.pmgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pmcol{padding:16px 18px;--k2:var(--k)}
+.pmcol h4{font-size:20px;display:flex;gap:9px;align-items:center;margin-bottom:6px;color:color-mix(in srgb,var(--k2) 80%,var(--ink))}
+.pmcol h4 .ico{color:var(--k2)}
+.pmcol .item .bul{background:var(--k2);box-shadow:0 0 0 4px color-mix(in srgb,var(--k2) 18%,transparent)}
+.pmcol.life{--k2:var(--c8);background:color-mix(in srgb,var(--c8) 7%,var(--card))}
+.pmcol.trap{--k2:#C2410C;background:color-mix(in srgb,#C2410C 6%,var(--card))}
+.pmcol .item:first-of-type{border-top:0}
+#pmbody.recall .pmi .x{filter:blur(6px);opacity:.55;transition:filter .3s,opacity .3s;cursor:pointer}
+#pmbody.recall .pmi.shown .x{filter:none;opacity:1}
+.pmhandle{padding:16px 18px;margin-top:16px;background:color-mix(in srgb,var(--c3) 8%,var(--card))}
+.pmhandle h4{font-size:20px;display:flex;gap:9px;align-items:center;margin-bottom:8px}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 18px;font-size:15.5px}
+.pmartwrap{padding:20px 22px;margin-top:22px}
+.pmartwrap h3{font-size:24px}
+.artgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.art{border-radius:14px;padding:14px 16px;background:color-mix(in srgb,#C2410C 7%,var(--card));border:1px dashed color-mix(in srgb,#C2410C 40%,var(--line))}
+.art h4{font-size:18px;margin-bottom:4px}
+.art p{margin:0 0 6px;font-size:15px}
+@media (max-width:900px){.pmgrid{grid-template-columns:1fr}}
+@media (max-width:700px){.pmsteps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}.pmtrack{display:none}}
+
+
+/* ---------- thermal additions ---------- */
+.hero .embers span{background:radial-gradient(circle at 40% 40%,#FFE08A,#FF8A3D 45%,rgba(214,52,47,.2) 75%);border:0;box-shadow:0 0 10px rgba(255,140,60,.7)}
+.hero{background:
+   radial-gradient(60% 80% at 10% 10%,rgba(47,107,242,.55),transparent 60%),
+   radial-gradient(50% 70% at 90% 15%,rgba(214,52,47,.65),transparent 60%),
+   radial-gradient(60% 70% at 75% 100%,rgba(224,138,0,.6),transparent 60%),
+   radial-gradient(50% 60% at 15% 100%,rgba(12,157,174,.45),transparent 60%),
+   var(--night)}
+#ladder .tick{opacity:0;transform:translateY(6px);transition:opacity .4s ease,transform .4s ease}
+#ladder.play .tick{opacity:1;transform:none}
+#ladder .lt{font-family:var(--sans);font-size:11.5px;fill:#fff}
+#ladder .lv{font-family:var(--serif);font-weight:700;font-size:15px;fill:#fff}
+#ladder .mer{transition:width 3.2s cubic-bezier(.4,.1,.2,1)}
+.labblock{padding:20px 22px;margin-bottom:22px}
+.labhead{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start;margin-bottom:10px}
+.labhead h3{font-size:26px}
+.labhead p{margin:4px 0 0;color:var(--ink2)}
+.nines{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:start}
+.nines > *{min-width:0}
+.bodies{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bodies figure{margin:0;text-align:center}
+.bodies figcaption{font-family:var(--mono);font-size:12px;color:var(--muted)}
+svg.body{width:100%;max-width:220px;height:auto}
+svg.body .rg{fill:color-mix(in srgb,var(--c3) 10%,var(--card));stroke:var(--ink2);stroke-width:1.5;cursor:pointer;transition:fill .25s}
+svg.body .rg:hover{fill:color-mix(in srgb,var(--c3) 30%,var(--card))}
+svg.body .rg.on{fill:var(--c4)}
+svg.body .rg:focus-visible{outline:none;stroke:var(--c1);stroke-width:3}
+.bigpct{font-family:var(--serif);font-weight:700;font-size:72px;line-height:1;color:var(--c4)}
+.bigpct small{font-size:32px}
+.gauge{position:relative;height:14px;border-radius:14px;background:var(--soft);overflow:hidden;margin-top:12px}
+.gauge i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--c3),var(--c4));border-radius:14px;transition:width .5s ease}
+.gauge span{position:absolute;top:0;bottom:0;width:2px;background:var(--ink)}
+.gauge .t15{left:15%}.gauge .t50{left:50%}
+.gaugelbl{position:relative;height:16px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.gaugelbl span{position:absolute;transform:translateX(-50%)}
+.gaugelbl span:nth-child(1){left:0;transform:none}.gaugelbl span:nth-child(2){left:15%}.gaugelbl span:nth-child(3){left:50%}.gaugelbl span:nth-child(4){right:0;left:auto;transform:none}
+.ninesbtns{display:flex;gap:8px;flex-wrap:wrap}
+.nineslist{margin-top:10px;font-size:14.5px;color:var(--ink2)}
+.depth{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;align-items:center}
+.depth > *{min-width:0}
+#skinsec{width:100%;height:auto;border-radius:14px;background:var(--soft)}
+#skinsec .lay{transition:fill .5s ease,opacity .5s ease}
+#skinsec .dead{fill:#3A2A22}
+#skinsec .lname{font-family:var(--sans);font-size:12px;fill:var(--ink);font-weight:700}
+#skinsec .band{transition:height .7s cubic-bezier(.3,.7,.3,1)}
+#depthtext h4{font-size:21px;margin:10px 0 4px}
+#depthtext p{margin:0 0 8px}
+.sortcard .row button[data-v="A"]{background:var(--c8)}
+.sortcard .row button[data-v="D"]{background:var(--c4)}
+.sortcard .row button[data-v="N"]{background:#6B7288}
+@media (max-width:900px){.nines,.depth{grid-template-columns:1fr}}
+
+
+/* ---------- infanticide additions ---------- */
+.hero .motes span{background:radial-gradient(circle at 40% 40%,#fff,rgba(255,220,240,.6) 45%,rgba(255,255,255,0) 75%);border:0;box-shadow:0 0 8px rgba(255,210,235,.6)}
+.hero{background:
+   radial-gradient(60% 80% at 10% 10%,rgba(168,85,247,.6),transparent 60%),
+   radial-gradient(50% 70% at 90% 15%,rgba(224,69,123,.55),transparent 60%),
+   radial-gradient(60% 70% at 75% 100%,rgba(12,157,174,.5),transparent 60%),
+   radial-gradient(50% 60% at 15% 100%,rgba(47,107,242,.5),transparent 60%),
+   var(--night)}
+.hydro{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;align-items:start;margin-top:12px}
+.hydro > *{min-width:0}
+#beaker{width:100%;height:auto;border-radius:14px;background:var(--soft)}
+#beaker .pc{transition:transform 1.1s cubic-bezier(.3,.7,.3,1)}
+#beaker .lbl{font-family:var(--sans);font-size:12px;fill:var(--ink);font-weight:700}
+.hysteps{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.hysteps span{font-family:var(--mono);font-size:12px;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--muted)}
+.hysteps span.on{background:var(--c1);color:#fff}
+.hysteps span.done{background:color-mix(in srgb,var(--c1) 18%,var(--card));color:var(--ink2)}
+#hytext h4{font-size:20px;margin:4px 0}
+#hytext p{margin:0 0 8px}
+.haase{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
+.haase > *{min-width:0}
+#baby{width:100%;height:auto;border-radius:14px;background:var(--soft)}
+#hlen{width:100%;accent-color:var(--c1)}
+.hout{display:flex;align-items:baseline;gap:14px;margin:8px 0}
+.hout .bigpct{color:var(--c1);font-size:60px}
+.harrow{font-size:28px;color:var(--muted)}
+.sortcard .row button[data-v="A"]{background:var(--c8)}
+.sortcard .row button[data-v="D"]{background:#64748B}
+.sortcard .row button[data-v="N"]{background:var(--c5)}
+@media (max-width:900px){.hydro,.haase{grid-template-columns:1fr}}
+
+
+/* ---------- starvation additions ---------- */
+.hero{background:
+   radial-gradient(60% 80% at 10% 10%,rgba(224,138,0,.55),transparent 60%),
+   radial-gradient(50% 70% at 90% 15%,rgba(214,52,47,.5),transparent 60%),
+   radial-gradient(60% 70% at 75% 100%,rgba(123,74,226,.45),transparent 60%),
+   radial-gradient(50% 60% at 15% 100%,rgba(12,157,174,.4),transparent 60%),
+   var(--night)}
+#w0,#w1{width:100%;accent-color:var(--c4);margin:4px 0 12px}
+.gauge .t40{position:absolute;top:0;bottom:0;width:2px;background:var(--ink)}
+.fpbar{position:relative;height:22px;border-radius:22px;background:var(--soft);overflow:hidden;margin:14px 0 4px}
+.fpbar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:22px;background:linear-gradient(90deg,var(--c3),var(--c4));transition:width 1.6s cubic-bezier(.3,.7,.3,1)}
+.fpbar b{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,rgba(0,0,0,.18) 0 6px,transparent 6px 12px)}
+.fpscale{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.sortcard .row button[data-v="S"]{background:var(--c4)}
+.sortcard .row button[data-v="D"]{background:var(--c1)}
+.sortcard .row button[data-v="N"]{background:#6B7288}
+
+
+/* ---------- anaesthetic additions ---------- */
+@media (max-width:760px){.brand{white-space:normal;font-size:16px;line-height:1.15;min-width:0}.mastin{gap:8px}}
+.hero{background:
+   radial-gradient(60% 80% at 10% 10%,rgba(12,157,174,.6),transparent 60%),
+   radial-gradient(50% 70% at 90% 15%,rgba(47,107,242,.55),transparent 60%),
+   radial-gradient(60% 70% at 75% 100%,rgba(19,163,110,.45),transparent 60%),
+   radial-gradient(50% 60% at 15% 100%,rgba(123,74,226,.4),transparent 60%),
+   var(--night)}
+#donut{width:100%;max-width:260px;height:auto;margin:0 auto;display:block}
+#donut circle.seg{fill:none;stroke-width:28;transition:stroke-dasharray 1s ease}
+#guess{width:100%;accent-color:var(--c1)}
+.dlegend{margin-top:12px;display:grid;gap:6px;font-size:15px}
+.dlegend div{display:flex;gap:8px;align-items:center}
+.dlegend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.asagrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.asacard{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;transition:all .2s}
+.asacard:hover{border-color:var(--c6)}
+.asacard b.g{display:none;font-family:var(--serif);font-size:26px;color:var(--c6)}
+.asacard .d{display:none;font-size:14px;color:var(--ink2);margin-top:4px}
+.asacard.open{background:color-mix(in srgb,var(--c6) 10%,var(--card));border-color:var(--c6)}
+.asacard.open b.g,.asacard.open .d{display:block}
+.sortcard .row button[data-v="D"]{background:var(--c6)}
+.sortcard .row button[data-v="S"]{background:var(--c4)}
+.sortcard .row button[data-v="A"]{background:var(--c1)}
+
+/* ---------- footer ---------- */
+footer{position:relative;z-index:1;margin-top:30px;background:var(--night);color:rgba(255,255,255,.82)}
+footer:before{content:"";display:block;height:5px;background:linear-gradient(90deg,var(--c1),var(--c5),var(--c2),var(--c3),var(--c6))}
+.footin{max-width:1200px;margin:0 auto;padding:26px 20px 40px;display:grid;grid-template-columns:1.2fr 1fr;gap:26px;font-size:14.5px}
+.footin h4{font-size:18px;color:#fff;margin-bottom:6px}
+.footin .iconbtn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff}
+.footin a{color:#B9C6FF}
+
+@media (max-width:980px){
+  .route,.stat{grid-column:span 6}
+}
+@media (max-width:900px){
+  .herogrid{grid-template-columns:1fr}
+  .learnwrap{grid-template-columns:1fr}
+  .toc{position:static;flex-direction:row;overflow-x:auto}
+  .toc button{white-space:nowrap}
+  .lab{grid-template-columns:1fr}
+  .footin{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .map{grid-template-columns:1fr;gap:14px}
+  .map svg.wires{display:none}
+  .mcenter{aspect-ratio:auto;border-radius:18px;order:-1;animation:none}
+  .meter{display:none}
+  .brand small{display:none}
+  body{font-size:16.5px}
+  .hero{padding:30px 22px 26px;border-radius:22px}
+  nav.tabs{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  .chhead .big{font-size:110px}
+}
+@media (max-width:520px){
+  .route,.stat{grid-column:span 12}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important}
+  .wavebox.play path.trace{stroke-dashoffset:0}
+  .map svg.wires path{stroke-dashoffset:0}
+  .map .mnode{opacity:1;transform:none}
+  .hero .bubbles{display:none}
+}
+@media print{
+  header.mast,nav.tabs,.wm,.hero .bubbles{display:none}
+  section.tab{display:block!important}
+}
+
+/* clinic lab */
+.whorow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+#whosvg .wl{font-family:var(--mono);font-size:10.5px;fill:var(--ink2)}
+#whosvg .wpulse{transform-box:fill-box;transform-origin:center}
+#whosvg .wpulse.go{animation:wpop .5s ease both;animation-delay:var(--d)}
+@keyframes wpop{0%{transform:scale(.6);opacity:.2}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+.asacard b.g{font-size:21px}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+header.mast{top:env(safe-area-inset-top,0px)}
+@media (prefers-reduced-motion: reduce){#whosvg .wpulse.go{animation:none}}
+</style>
+<title>Impotence and Sterility: Forensic Medicine Notes for MBBS</title>
+<meta name="description" content="Impotence and Sterility: Two powers, and why the law asks; causes in the male; causes in the female. Study notes, flashcards, quiz and cases for MBBS.">
+<meta name="author" content="Dr Harvinder Singh Chhabra">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://forensicworkbench.com/notes/impotence-sterility/">
+<link rel="alternate" hreflang="en" href="https://forensicworkbench.com/notes/impotence-sterility/">
+<link rel="alternate" hreflang="hi" href="https://forensicworkbench.com/notes/impotence-sterility/hi/">
+<link rel="alternate" hreflang="x-default" href="https://forensicworkbench.com/notes/impotence-sterility/">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
+<link rel="icon" href="/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Forensic Medicine Workbench">
+<meta property="og:title" content="Impotence and Sterility: a study companion for MBBS">
+<meta property="og:description" content="Impotence and Sterility: Two powers, and why the law asks; causes in the male; causes in the female. Study notes, flashcards, quiz and cases for MBBS.">
+<meta property="og:url" content="https://forensicworkbench.com/notes/impotence-sterility/">
+<meta property="og:image" content="https://forensicworkbench.com/seal-card.jpg">
+<meta property="og:image:alt" content="Forensic Medicine Workbench">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "Impotence and Sterility: a study companion for MBBS",
+ "alternateName": "FMT-09",
+ "description": "Impotence and Sterility: Two powers, and why the law asks; causes in the male; causes in the female. Study notes, flashcards, quiz and cases for MBBS.",
+ "url": "https://forensicworkbench.com/notes/impotence-sterility/",
+ "inLanguage": "en-IN",
+ "learningResourceType": [
+  "Study notes",
+  "Flashcards",
+  "Quiz"
+ ],
+ "isAccessibleForFree": true,
+ "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+ "dateModified": "2026-12-27",
+ "author": {
+  "@type": "Person",
+  "name": "Dr Harvinder Singh Chhabra"
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "name": "Forensic Medicine Workbench",
+  "url": "https://forensicworkbench.com/"
+ }
+}
+</script>
+</head>
+<body>
+<style>.fw-top{display:flex;gap:8px 16px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:9px 16px;font:500 13px/1.4 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;background:#fff;color:#1b2333;border-bottom:1px solid #d9dde6;position:relative;z-index:3}.fw-top a{color:inherit;text-decoration:none}.fw-top a:hover,.fw-top a:focus-visible{text-decoration:underline}@media print{.fw-top{display:none}}body.playing .fw-top{display:none}</style>
+<nav class="fw-top" aria-label="Forensic Workbench"><a href="/">&larr; Forensic Workbench</a><span><a href="/notes/">All chapters</a> &nbsp; <a href="/notes/impotence-sterility/hi/" hreflang="hi" lang="hi">हिन्दी में पढ़ें</a></span></nav>
+
+<div class="wm" aria-hidden="true">Dr H S Chhabra</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="wg" x1="0" x2="1"><stop offset="0" stop-color="#8FB3FF"/><stop offset=".45" stop-color="#B9A6FF"/><stop offset=".7" stop-color="#FF8FB7"/><stop offset="1" stop-color="#FF5A5A"/></linearGradient>
+    <linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#2F6BF2"/><stop offset=".5" stop-color="#7B4AE2"/><stop offset="1" stop-color="#E0457B"/></linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBE3D3"/><stop offset="1" stop-color="#F1C7AE"/></linearGradient>
+  </defs>
+</svg>
+
+<header class="mast">
+  <div class="mastin">
+    <div class="logo" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20l6-6M10 14l8-8a2 2 0 013 3l-8 8M14 6l4 4"/></svg></div>
+    <div class="brand">Impotence and Sterility <small>a study companion for MBBS</small></div>
+    <div class="mastright">
+      <span class="meter" id="meter"></span>
+      <button class="iconbtn" id="themeBtn" aria-label="Switch light or dark"><svg class="ico" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg><span>Theme</span></button>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Sections" id="tabs"></nav>
+</header>
+
+<main id="main">
+
+<!-- START -->
+<section class="tab" id="t-start" role="tabpanel">
+  <div class="hero" id="hero">
+    <div class="bubbles motes" id="bubbles" aria-hidden="true"></div>
+    <div class="herogrid">
+      <div>
+        <h1>Impotence<br><em>and Sterility</em></h1>
+        <p class="ety">Two different powers: the power to have intercourse and the power to have children. The doctor’s job is to find out <b>which one is lost</b>, whether for good, and to say only what the examination can prove.</p>
+      </div>
+      <div class="wavebox" id="wave">
+        <div class="micro" style="color:rgba(255,255,255,.75);margin-bottom:6px">from desire to implantation</div>
+        <svg viewBox="0 0 520 196" role="img" aria-label="The steps from desire to implantation; loss of the early steps is impotence, loss of the later ones is sterility" id="ladder"></svg>
+        <div class="wavecap">
+          <span class="micro">where each power sits</span>
+          <button class="iconbtn" id="replay"><svg class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 109-9 9 9 0 00-6.4 2.6L3 8M3 3v5h5"/></svg>Replay</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bento" id="bento"></div>
+
+  <div class="card carry">
+    <h3>Five ideas to carry out of this chapter</h3>
+    <div class="carrylist">
+      <div style="--k:var(--c1)">Impotence and sterility are two different powers. Castration after puberty takes fertility and leaves potency; an imperforate hymen does the reverse.</div>
+      <div style="--k:var(--c3)">Potency is presumed within the usual limits of age. In a normal person the opinion says there is nothing to suggest incapacity, and no more.</div>
+      <div style="--k:var(--c2)">Most causes are temporary or curable, and impotence may exist with one partner only. Ask whether, with whom and for how long.</div>
+      <div style="--k:var(--c4)">A failed sterilisation isn’t negligence in itself. Consent that warns of failure, and proper follow-up, are the doctor’s protection.</div>
+      <div style="--k:var(--c7)">Since 2021 the ART and Surrogacy Acts decide parenthood. A child born this way belongs to the couple, and donors have no claim.</div>
+    </div>
+  </div>
+</section>
+
+<!-- MAPS -->
+<section class="tab" id="t-maps" role="tabpanel">
+  <div class="pagehero" style="--k:var(--c5)"><h2 data-ico="maps">Mind maps</h2><p>See the whole shape first, then fill it in. Each branch opens the matching part of the notes.</p></div>
+  <div class="mapsw" id="mapsw"></div>
+  <div class="mapstage"><div class="map" id="map"><svg class="wires" id="wires" aria-hidden="true"></svg></div></div>
+</section>
+
+<!-- LEARN -->
+<section class="tab" id="t-learn" role="tabpanel">
+  <div class="pagehero" style="--k:var(--c6)"><h2 data-ico="learn">Study notes</h2><p>Each point gives the term first, then one plain sentence on what it means. The source sits beside it so you can go back to the book.</p></div>
+  <div class="learnwrap">
+    <div class="toc" id="toc"></div>
+    <div id="chapters"></div>
+  </div>
+</section>
+
+<!-- POST-MORTEM -->
+<section class="tab" id="t-pm" role="tabpanel">
+  <div class="pagehero" style="--k:#8A3B12"><h2 data-ico="pm">The examination</h2><p>The practical core of the chapter. The six steps of a potency or fertility examination, then what to ask, look for and test in each kind of case.</p></div>
+  <div class="card pmorder">
+    <h3>Examine in order</h3>
+    <div class="pmsteps" id="pmsteps"></div>
+    <div class="pmstepbody" id="pmstepbody"></div>
+  </div>
+  <div class="pmbar"><div class="mapsw" id="pmchips" style="margin:0"></div><button class="btn ghost" id="pmrecall" style="--k:#8A3B12" aria-pressed="false">Hide the details and test yourself</button></div>
+  <div id="pmbody"></div>
+  <div class="card pmartwrap">
+    <h3>Things that mislead</h3>
+    <p style="margin:4px 0 12px;color:var(--ink2)">Four points on which a sound examination can still lead to a wrong opinion.</p>
+    <div class="artgrid" id="pmart"></div>
+  </div>
+</section>
+
+<!-- CLINIC LAB -->
+<section class="tab" id="t-lab" role="tabpanel">
+  <div class="pagehero" style="--k:var(--c1)"><h2 data-ico="lab">Clinic lab</h2><p>Build a pregnancy from its three parts and see who the law calls the parents, match everyday situations to the law, then sort the conditions into impotence, sterility or both.</p></div>
+
+  <div class="card labblock">
+    <div class="labhead"><div><h3>Whose egg, whose sperm, whose womb?</h3><p>Pick one of each. The page names the technique, the legal parents, and whether Indian law allows it.</p></div></div>
+    <div class="haase">
+      <svg viewBox="0 0 320 220" id="whosvg" role="img" aria-label="Egg and sperm join to make an embryo, which goes into a womb"></svg>
+      <div>
+        <div id="whorows"></div>
+        <div id="whoout"></div>
+      </div>
+    </div>
+    <p class="src">Techniques from Reddy and Vij; the law from the ART (Regulation) Act 2021 and the Surrogacy (Regulation) Act 2021 with its 2024 rules. Check the current rules before you advise anyone.</p>
+  </div>
+
+  <div class="card labblock">
+    <div class="labhead"><div><h3>Which law?</h3><p>Read the situation and name the law, then tap the card to check.</p></div></div>
+    <div class="asagrid" id="asagrid"></div>
+    <p class="src">Statutes and cases as stated in the notes. Confirm sections against the bare Acts.</p>
+  </div>
+
+  <div class="sorter">
+    <div class="sorthead">
+      <div>
+        <h3>Impotence, sterility or both?</h3>
+        <p style="margin:6px 0 0;color:var(--ink2);max-width:62ch">Each card is a condition. Which power does it take away?</p>
+      </div>
+      <div class="ring"><svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="26"/><circle class="fg" id="sortring" cx="32" cy="32" r="26"/></svg><div><b id="sortnum">0/14</b><div class="micro" id="sortscore"></div></div></div>
+    </div>
+    <div style="margin-top:10px"><button class="btn ghost" id="sortreset" style="--k:var(--c1)">Shuffle and start again</button></div>
+    <div class="sortgrid" id="sortgrid"></div>
+  </div>
+</section>
+
+<!-- TRICKS -->
+<section class="tab" id="t-tricks" role="tabpanel">
+  <div class="pagehero" style="--k:var(--c2)"><h2 data-ico="tricks">Memory tricks</h2><p>These are memory devices made for this page, not statements from the books. Each one carries the fact it helps you hold, with its source.</p></div>
+  <div class="trickgrid" id="trickgrid"></div>
+</section>
+
+<!-- CARDS -->
+<section class="tab" id="t-cards" role="tabpanel">
+  <div class="pagehero" style="--k:var(--c8)"><h2 data-ico="cards">Flashcards</h2><p>Say the answer out loud before you turn the card. Star the ones that slip away, then study only the starred pile.</p></div>
+  <div class="fcbar" id="fcbar"></div>
+  <div class="deck">
+    <div class="flip" id="flip" tabindex="0" aria-live="polite">
+      <div class="flipin">
+        <div class="face front"><div class="ftop"><span class="micro" id="fcTopic"></span><span class="micro" id="fcCount"></span></div><div class="q" id="fcQ"></div><div class="fsrc">Tap or press space to turn</div></div>
+        <div class="face back"><div class="big" id="fcA"></div><div class="line" id="fcL"></div><div class="fsrc" id="fcS"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="fcnav">
+    <button class="btn ghost" id="fcPrev"><svg class="ico" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>Previous</button>
+    <button class="star" id="fcStar" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></svg><span>Star</span></button>
+    <button class="btn" id="fcNext">Next<svg class="ico" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="tab" id="t-quiz" role="tabpanel">
+  <div class="pagehero" style="--k:var(--c4)"><h2 data-ico="quiz">Test yourself</h2><p>Pick an answer and read the reason, whether you were right or not. The reason is where the learning sits. Keys 1 to 4 work too.</p></div>
+  <div class="card quizbox" id="quiz"></div>
+</section>
+
+<!-- CASES -->
+<section class="tab" id="t-cases" role="tabpanel">
+  <div class="pagehero" style="--k:#B7791F"><h2 data-ico="cases">Case files</h2><p>Short scenes, the kind you’ll meet in a viva or in your first year of medicolegal work. Read the findings, then decide.</p></div>
+  <div class="casegrid" id="casegrid"></div>
+</section>
+
+<!-- HISTORY -->
+<section class="tab" id="t-history" role="tabpanel">
+  <div class="pagehero" style="--k:var(--c7)"><h2 data-ico="history">People and fun facts</h2><p>Much of this chapter was made in courtrooms. Knowing the cases and the people makes the rules stick.</p></div>
+  <div class="card factbox">
+    <div class="qm" aria-hidden="true">“</div>
+    <div class="micro">Did you know?</div>
+    <div class="fact" id="fact"></div>
+    <div class="src" id="factsrc"></div>
+    <div style="margin-top:16px"><button class="btn" id="factNext">Another one</button></div>
+  </div>
+  <h3 style="font-size:28px;margin:34px 0 6px">A timeline of names</h3>
+  <div class="timeline" id="timeline"></div>
+</section>
+
+<!-- WATCH -->
+<section class="tab" id="t-watch" role="tabpanel">
+  <div class="pagehero" style="--k:#C026D3"><h2 data-ico="watch">Watch and read</h2><p>Links open in a new tab. These videos are by other people, chosen as starting points and not checked line by line. Where one disagrees with your textbook, go with the textbook and bring the question to class.</p></div>
+  <div class="vidgrid" id="vidgrid"></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footin">
+    <div>
+      <h4>Please read</h4>
+      <p>This page guides your study. It doesn’t replace your textbook, your teachers or your own judgement, and any opinion you give in a report or in court is yours alone. The legal sections follow the BNS, BNSS and BSA of 2023, the Hindu Marriage Act 1955, and the ART and Surrogacy (Regulation) Acts of 2021; check them against the bare Acts and current rules before you rely on them. For guidance, write to Dr Harvinder Singh Chhabra at <a href="mailto:dr.fmt.hsc@gmail.com">dr.fmt.hsc@gmail.com</a>.</p>
+      <p>Sources: Reddy KSN, The Essentials of Forensic Medicine and Toxicology; Vij K, Textbook of Forensic Medicine and Toxicology, 5th ed; WHO laboratory manual for the examination of human semen, 6th ed (2021), for semen reference values. Facts are restated in our own words; no text or figure is reproduced.</p>
+    </div>
+    <div>
+      <h4>Credits and licence</h4>
+      <p>Prepared by Dr Harvinder Singh Chhabra.</p>
+      <p>Licensed CC BY-NC-ND 4.0. You may copy and share it for teaching, with credit, unchanged and not for sale.</p>
+      <button class="iconbtn" id="resetAll">Clear my progress on this device</button>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ================= DATA: IMPOTENCE AND STERILITY ================= */
+const TABS=[
+ ["start","Start"],["maps","Mind maps"],["learn","Study notes"],["pm","The examination"],["lab","Clinic lab"],["tricks","Memory tricks"],
+ ["cards","Flashcards"],["quiz","Quiz"],["cases","Case files"],["history","People and facts"],["watch","Watch and read"]
+];
+
+const CH=[
+ {id:"c1",title:"Two powers, and why the law asks",lede:"Potency and fertility are separate powers. A man or woman can lose one and keep the other, and the courts ask about each for different reasons.",
+  groups:[
+   {h:"The terms",items:[
+    ["Impotence","The inability to perform sexual intercourse, or in a woman to permit it. It is about the act, not about children.","Reddy, Vij"],
+    ["Sterility","In a man, the inability to beget children. In a woman, the inability to conceive.","Reddy"],
+    ["Two separate powers","Either power can go on its own, or both can go together. Castration after puberty is the classic example of the first.","Reddy, Vij"],
+    ["Frigidity","A woman’s inability to start or keep up sexual arousal.","Reddy"],
+    ["Premature ejaculation","Ejaculation just before or just after penetration.","Reddy"],
+    ["Sexual dysfunction","An impairment either of the desire for sexual gratification or of the ability to achieve it.","Reddy"],
+    ["How common","About 10 to 15% of married couples are sterile against their wishes; about 5% of men are infertile.","Reddy"]]},
+   {h:"Absolute and relative impotence",items:[
+    ["Absolute impotence","Intromission can’t happen at all. An absent penis, or an absent or rudimentary vagina, makes the act physically impossible.","Vij"],
+    ["Relative impotence","The organs are fit but the act fails, mostly for psychological reasons. It is the hard kind to judge.","Vij"],
+    ["Impotence quoad hanc (as to this woman)","Impotent with one particular partner but not with others. Courts in India have accepted it where there is an invincible aversion to the act with the spouse (Venkateshwar Rao v Nagamani, AIR 1962 AP 151). Reddy calls it quoad hoc.","Vij, Reddy"],
+    ["Vera copula (true intercourse)","Erection and intromission: penetration of the woman by the man. Emission isn’t needed for the act to count.","Vij"]]},
+   {h:"When the question comes to court",items:[
+    ["Civil: nullity and divorce","A marriage that can’t be consummated because of impotence can be annulled.","Reddy, Vij"],
+    ["Civil: paternity, legitimacy and adoption","A man denies a child is his, pleading that he is impotent or sterile.","Reddy, Vij"],
+    ["Civil: damages","Someone claims an assault or accident left them unable to have sex.","Reddy, Vij"],
+    ["Criminal: sexual offences","The accused pleads impotence as a defence to a charge of rape or another sexual offence.","Reddy, Vij"],
+    ["Criminal: a supposititious child","A sterile woman passes off another’s baby as her own to claim property.","Vij"]]}
+  ],
+  tables:["side"]},
+ {id:"c2",title:"Causes in the male",lede:"Look at the man, not his birth certificate. Development of the parts matters more than age, and most causes are either curable or temporary.",
+  groups:[
+   {h:"Age",items:[
+    ["Puberty","Boys are taken as potent at puberty, around 15 or 16 in India. Coitus may be possible a year or two earlier, because the power of coitus starts before the power to procreate.","Vij"],
+    ["Development over age","An underdeveloped penis often explains impotence, so the state of the organs counts for more than the years. Precocious puberty from gonadal or adrenal tumours, or McCune–Albright syndrome, brings the organs on early.","Reddy"],
+    ["No upper limit","There is no age at which a man must be taken as sterile. Men over 80 have fathered children, and live sperm have been found at 96. While live sperm are present, the man is presumed fertile.","Reddy, Vij"],
+    ["Sterility of old age","When it happens, it is usually excretory, not secretory: the epididymis or vas closes off, so semen is made but can’t get out.","Vij"]]},
+   {h:"Malformations and missing parts",items:[
+    ["Absent penis","Absolute impotence. Partial amputation may prevent the act, but the man isn’t sterile if semen can still be deposited in the vagina.","Vij"],
+    ["Hypospadias (urethra opening underneath)","Usually doesn’t prevent intercourse unless the penis is badly deformed. Sperm deposited at the vulva can still swim up.","Vij"],
+    ["Epispadias (urethra opening on top)","Rare. It often comes with a stunted penis and an exposed bladder (exstrophy), which make intercourse impossible.","Vij"],
+    ["Castration before puberty","Impotence is the rule, and sterility follows.","Reddy, Vij"],
+    ["Castration after puberty","Erection and coitus remain possible; sterility follows once stored semen is used up.","Reddy, Vij"],
+    ["One testis (monorchism)","Doesn’t affect potency or fertility.","Reddy, Vij"],
+    ["Undescended testes (cryptorchidism)","Not necessarily impotent or sterile, but sterility is common.","Reddy, Vij"],
+    ["Azoospermia (no sperm in the semen)","A man with two normal testes can still be sterile.","Reddy"]]},
+   {h:"Local disease and injury",items:[
+    ["Mechanical obstruction","A large hydrocele or scrotal hernia, elephantiasis, phimosis, paraphimosis or an adherent foreskin can block intercourse. Surgery cures it, so the impotence is temporary.","Reddy, Vij"],
+    ["Infection","Mumps orchitis in adolescence can shrink the testes and cause sterility rather than impotence. Chronic gonorrhoea can seal the ejaculatory ducts.","Reddy, Vij"],
+    ["Nerve injury","Fracture of the pelvis, fracture of the spine at L4–5 damaging the sacral segments, cauda equina lesions, spina bifida and bilateral lumbar sympathectomy can all cause impotence.","Reddy"],
+    ["The nerve supply","Erection runs on parasympathetic fibres from S2 to S4 (the nervi erigentes). The pudendal nerve carries sensation from the glans.","Reddy"],
+    ["Radiation","X-ray workers without protection can develop temporary azoospermia with no loss of sexual power.","Reddy, Vij"],
+    ["Surgery on the ducts","A lithotomy can damage the ejaculatory ducts; a cut or tied vas causes sterility.","Reddy"]]},
+   {h:"General disease, drugs and poisons",items:[
+    ["Acute illness","Impotence during any acute illness is usual and recovers in convalescence.","Reddy"],
+    ["Chronic disease","Diabetes (especially with neuropathy), tuberculosis and chronic nephritis can cause temporary or permanent impotence with normal-looking genitals. Prolonged priapism can too.","Reddy, Vij"],
+    ["Endocrine disease","Can leave the man sexually infantile and impotent.","Reddy, Vij"],
+    ["Neurological disease","Tabes dorsalis, paraplegia, hemiplegia, syringomyelia, multiple sclerosis and general paralysis of the insane. Early on some of these increase desire instead (satyriasis).","Reddy, Vij"],
+    ["Drugs","Alcohol, anabolic steroids, heroin, cannabis, opiates, antihypertensives, psychotropics and tranquillisers.","Reddy, Vij"],
+    ["Tobacco","Heavy smoking damages the penile arteries.","Reddy"],
+    ["Poisons","Chronic lead or arsenic exposure can cause impotence, sterility or both. Painters and workers handling lead are at risk.","Reddy, Vij"]]},
+   {h:"Psychological and vascular",items:[
+    ["Psychogenic impotence","Fear, anxiety, guilt, timidity, depression, dislike of the partner, or excess. Common, but mostly temporary.","Reddy, Vij"],
+    ["First-night impotence","The anxious bridegroom who fails on the wedding night. It usually passes.","Reddy"],
+    ["The newer view","Nocturnal penile tumescence studies show that most impotence has an organic cause, even though psychological causes were once thought to dominate.","Reddy"],
+    ["Vasculogenic impotence","About 40% of erectile failure. Arteriogenic: narrowed arteries from atherosclerosis, diabetes, hypertension or pelvic injury. Venogenic: blood leaks out of the penis too fast.","Reddy"],
+    ["Other shares","Diabetes about 20%, psychogenic about 12%, neurogenic about 7%, endocrine and trauma about 20%.","Reddy"]]}
+  ]},
+ {id:"c3",title:"Causes in the female",lede:"A woman’s potency rests on a patent vagina. Most female causes affect fertility, not the act, and the main psychological cause, vaginismus, works by spasm.",
+  groups:[
+   {h:"Age",items:[
+    ["No age bar to the act","The woman’s role in intercourse is taken as passive, so age alone doesn’t make her impotent.","Reddy, Vij"],
+    ["Fertile years","From puberty to menopause. Menarche in India is usually at 13 to 14. Early cycles are often anovulatory.","Vij"],
+    ["Edges of the range","Ovulation can precede the first period and outlast the last one. Glaister reported pregnancy at 47 after a year without periods; Kennedy recorded a 22nd child born at 63.","Vij, Reddy"]]},
+   {h:"Malformations",items:[
+    ["Absent vagina","Seen in malformed females and Turner-type intersex states. It makes the woman completely and permanently impotent and sterile.","Reddy"],
+    ["Curable barriers","A fully closed vagina, fused labia or a thick hymen with no opening will stop intercourse. Each can be put right by an operation.","Reddy, Vij"],
+    ["Internal defects","Absent uterus, ovaries or tubes, an infantile or septate uterus, or a conical cervix cause sterility, not impotence.","Reddy, Vij"],
+    ["Occlusion isn’t sterility","A blocked vagina doesn’t mean sterility if the internal organs are healthy.","Reddy"]]},
+   {h:"Disease",items:[
+    ["Genital disease","Rarely causes impotence if the vagina is normal, but inflammation of the cervix, uterus, tubes or ovaries, such as gonorrhoea, causes sterility.","Reddy, Vij"],
+    ["Temporary impotence","Prolapse of the uterus or bladder, vulval or vaginal tumours, and a hypersensitive vagina.","Reddy"],
+    ["Narrowing in old age","Kraurosis vulvae can narrow the vagina in older women.","Reddy"],
+    ["Other contributors to sterility","Rectovaginal fistula, a ruptured perineum, menstrual disorders.","Reddy, Vij"],
+    ["General disease","Infective, metabolic and hormonal conditions, drug dependence, lead and unprotected X-rays can cause sterility, but not impotence.","Reddy, Vij"]]},
+   {h:"Vaginismus",items:[
+    ["What it is","An involuntary, painful spasm of the perineal muscles, levator ani and thigh adductors whenever penetration is attempted, expected or even imagined. A classic psychosomatic illness.","Reddy, Vij"],
+    ["How severe","In a full case penetration is impossible; the woman may be unable to part her legs for examination. It happens in women who have had children as well as in virgins.","Reddy"],
+    ["Causes","The husband’s own impotence and her frustration; severe moral or religious restraint; earlier sexual trauma; painful intercourse (dyspareunia) from local disease; rarely, plain disgust at the act.","Reddy, Vij"],
+    ["Treatment","Psychotherapy helps.","Reddy, Vij"],
+    ["The male and female difference","In the man psychic impotence is passive: no erection. In the woman it is active: spasm.","Reddy"]]},
+   {h:"Fecundation ab extra (conception from outside)",items:[
+    ["What it means","Pregnancy without penetration: semen deposited on the vulva, sperm swimming up to the uterus.","Reddy, Vij"],
+    ["Why it matters","The birth of a child doesn’t prove the marriage was consummated.","Vij"]]}
+  ]},
+ {id:"c4",title:"Examining the case and giving the opinion",lede:"Potency can’t be proved in a clinic. It is presumed, and the examination looks for a reason to doubt it. The opinion is written to match.",
+  groups:[
+   {h:"Before you begin",items:[
+    ["On requisition only","Examine for potency only when the court or the police ask.","Reddy, Vij"],
+    ["Consent","Take informed written consent before examining.","Vij"],
+    ["A woman examined","A female attendant is present throughout.","General practice"]]},
+   {h:"The opinion",items:[
+    ["Casper’s principle","Virility and the power to procreate needn’t and can’t be proved by any doctor. Like any normal function, they are presumed within the usual limits of age.","Vij"],
+    ["Opinion in the negative form","If the person is normal, write that there is nothing to suggest the person is incapable of sexual intercourse. Don’t certify that he or she is potent.","Reddy, Vij"],
+    ["Marked deviation","Impotence or diminished potency can’t be certified unless the person differs clearly from normal.","Reddy"],
+    ["Inference, not proof","Proof of potency is largely inferential. Physical causes give the safest basis for an opinion of impotence.","Reddy, Vij"],
+    ["The date of the opinion","The examination speaks for the day of examination. When asked about an earlier date, rely on the presumption of normal function.","Vij"]]},
+   {h:"The full examination",pointer:"mi",text:"The history, the local examination, the tests and the traps for men and women, and for sterility and injury claims, are in The examination tab."}
+  ]},
+ {id:"c5",title:"Sterilisation",lede:"Sterilisation removes fertility and leaves potency alone. The legal risk isn’t the operation itself but consent, follow-up and failure.",
+  groups:[
+   {h:"What it is",items:[
+    ["Sterilisation","A procedure that makes a man or woman sterile without affecting potency.","Reddy, Vij"],
+    ["Direct and indirect","Direct when sterility is the aim. Indirect when it is the unintended result of an operation done for another reason, such as removing a diseased uterus.","Reddy"]]},
+   {h:"Types",items:[
+    ["Compulsory","Ordered by the State, once used on the mentally disabled or as punishment for sexual offenders. It isn’t done in India.","Reddy, Vij"],
+    ["Voluntary: therapeutic","To protect a woman whose life or health a future pregnancy would endanger.","Reddy, Vij"],
+    ["Voluntary: eugenic","To prevent children likely to inherit a serious physical or mental defect.","Reddy, Vij"],
+    ["Voluntary: contraceptive","To limit the size of the family.","Reddy, Vij"]]},
+   {h:"Methods",items:[
+    ["Permanent","Vasectomy in the man, tubectomy in the woman.","Reddy, Vij"],
+    ["Temporary","Safe period, withdrawal (coitus interruptus), condom and diaphragm, spermicides, intrauterine devices, hormonal pills.","Reddy, Vij"]]},
+   {h:"Precautions",items:[
+    ["Written consent","Both textbooks advise written consent of both spouses for contraceptive sterilisation.","Reddy, Vij"],
+    ["A separate consent form","The form should make two things clear: the operation is intended to last for life, and it can still fail, though rarely.","Vij"],
+    ["After vasectomy","Stored sperm survive in the ducts. Use contraception for about three months, or until two semen tests show no sperm.","Reddy, Vij"],
+    ["The stricter protocol","Two negative samples two weeks apart, starting two months after the operation, and a third a month later, before declaring the man sterile.","Vij"]]},
+   {h:"When sterilisation fails",items:[
+    ["Wrongful pregnancy (wrongful conception)","Parents sue for an unplanned pregnancy, usually of a normal child. Causes: a failed sterilisation or failure to check it; poor contraceptive advice; a pregnancy missed in time for abortion; a failed abortion.","Vij"],
+    ["State of Punjab v Shiv Ram (2005)","Pregnancy after sterilisation doesn’t by itself make the surgeon liable. The claim rests on negligence in the operation, not on the birth. A couple who knowingly continue the pregnancy can’t claim the cost of bringing up the child.","Vij"],
+    ["Wrongful birth","Parents claim a disabled child was born because the doctor failed to foresee or test for a defect they would have acted on.","Vij"],
+    ["Wrongful life","The disabled child sues, arguing that never being born would have been better.","Vij"]]}
+  ],
+  notes:[["Consent today","Current government standards for sterilisation services may differ from the textbooks on spousal consent. Check the guideline in force before you rely on either.","warn"]]},
+ {id:"c6",title:"Artificial insemination, IVF and surrogacy",lede:"Assisted reproduction separates sex from conception. Every technique is a different answer to three questions: whose egg, whose sperm, whose womb.",
+  groups:[
+   {h:"Artificial insemination",items:[
+    ["Artificial insemination (AI)","Semen is placed in the vagina, cervix or uterus with an instrument to produce a pregnancy that intercourse can’t.","Reddy, Vij"],
+    ["AIH (homologous)","The husband’s semen. Used when his semen is normal but he can’t deposit it, or her cervix blocks it.","Reddy, Vij"],
+    ["AID (donor)","Semen from another healthy man. Used when the husband’s semen is the problem.","Reddy, Vij"],
+    ["AIHD (pooled)","The husband’s semen mixed with a donor’s, where his count is low. The couple can believe the child may be his.","Reddy, Vij"]]},
+   {h:"How it’s done",items:[
+    ["The procedure","About 1 mL of semen is placed near the cervix or above the internal os with a sterile syringe, around ovulation (about day 14).","Reddy, Vij"],
+    ["Fresh semen","Obtained by masturbation after roughly seven days without ejaculation, and used within a couple of hours.","Vij"],
+    ["Frozen semen (cryopreservation)","Glycerol is added, then slow cooling and rapid deep freezing.","Reddy, Vij"],
+    ["Repeat cycles","Sperm and egg survive only briefly, so insemination on several days a month improves the chance. About 70 to 75% conceive within three to four months.","Reddy"]]},
+   {h:"Indications",items:[
+    ["In the husband","Impotent but fertile; unable to deposit semen, as in hypospadias; sterile; carrying a hereditary disease.","Reddy, Vij"],
+    ["In the couple","Rh incompatibility between husband and wife.","Reddy, Vij"]]},
+   {h:"Donor precautions in the textbooks",items:[
+    ["Consent","Written, informed consent of both spouses, and agreement of the donor’s wife.","Reddy, Vij"],
+    ["Anonymity","Donor and recipient don’t learn each other’s identity, and the donor doesn’t learn the result.","Reddy, Vij"],
+    ["The donor","Healthy, under 40, unrelated to either spouse, with children of his own, free of hereditary disease, and resembling the husband as closely as possible.","Vij"],
+    ["Screening","Tested for HIV at donation and again three months later, with the semen frozen until the second result is known. Chromosomal screening protects against a claim over a defective child.","Vij"],
+    ["The doctor","The doctor who inseminates shouldn’t deliver the child, so he is never asked to write a false birth record. A witness or female attendant should be present.","Reddy, Vij"],
+    ["Limit","One donor’s semen usually isn’t used for more than ten children.","Reddy"]]},
+   {h:"In vitro fertilisation (the test tube baby)",items:[
+    ["What it is","Eggs and sperm meet in the laboratory; the embryo goes back into a uterus. Legally it is comparable to AIH when the couple’s own gametes are used.","Reddy, Vij"],
+    ["Indications","Blocked or absent tubes, too few motile sperm, hostile cervical mucus, refractory endometriosis, unexplained infertility.","Vij"],
+    ["Permutations","Her egg with her husband’s or a donor’s sperm; a donor’s egg; returned to her own uterus or another woman’s.","Reddy, Vij"],
+    ["Frozen embryos","Spare embryos can be frozen and used later. The first births from frozen embryos came in 1984.","Vij"]]},
+   {h:"Surrogacy",items:[
+    ["Surrogate mother","A woman who agrees to carry a child for someone else and hand it over after birth.","Reddy"],
+    ["Traditional (genetic) surrogacy","The surrogate is inseminated with the husband’s semen, so the child is from her own egg. Not permitted in India now.","Reddy; Statute"],
+    ["Gestational surrogacy","An embryo made by IVF is placed in the surrogate, who has no genetic link to the child.","Reddy"],
+    ["Cloning","A genetically identical copy made from a single donor cell fused with an emptied egg. Therapeutic cloning grows embryos only to about 14 days for stem cells.","Reddy"]]}
+  ]},
+ {id:"c7",title:"The law today",lede:"The textbooks were written before India had laws on ART and surrogacy, and before adultery stopped being a crime. Know the textbook reasoning, then apply the law as it now stands.",
+  groups:[
+   {h:"Marriage",items:[
+    ["Voidable marriage, Hindu Marriage Act 1955 S 12(1)(a)","The marriage can be annulled if it wasn’t consummated owing to the respondent’s impotence. It stays valid until the court annuls it.","Statute; Vij"],
+    ["Special Marriage Act 1954","Impotence at marriage and at filing makes the marriage void (S 24); wilful refusal to consummate makes it voidable (S 25).","Statute; Reddy"],
+    ["What consummation needs","Erection and penetration. Emission isn’t needed (R v R, 1952; Moina Khosla v Amardeep Khosla, AIR 1986 Del 399), and the degree of satisfaction is irrelevant (Rajinder Kaur v Manmohan Singh, AIR 1972 P&H 142).","Case law; Vij"],
+    ["Contraception doesn’t undo it","Withdrawal or a condom doesn’t invalidate consummation (Baxter v Baxter, 1947).","Case law; Vij"],
+    ["Curability is irrelevant","That the impotence could be cured doesn’t defeat the petition (Samar v Snigdha, AIR 1977 Cal 413).","Case law; Vij"],
+    ["AI and consummation","A child by AIH doesn’t prove consummation. AI done because the husband is impotent leaves the wife’s petition for nullity open, even after a child.","Reddy, Vij"]]},
+   {h:"Parenthood and legitimacy",items:[
+    ["Presumption of legitimacy, Bharatiya Sakshya Adhiniyam 2023 S 116 (Evidence Act S 112)","Birth during a valid marriage is conclusive proof of legitimacy unless the husband had no access to the wife when the child could have been conceived.","Statute"],
+    ["Child born by ART, ART (Regulation) Act 2021 S 31","The child is the biological child of the commissioning couple, with all the rights of a child born to them. The donor has no parental rights.","Statute"],
+    ["The older textbook view","Reddy and Vij state that an AID child is illegitimate. Vij adds that the majority view now treats the child as legitimate so as not to stigmatise an innocent child; the ART Act settles it.","Reddy, Vij"],
+    ["Posthumous insemination","The husband’s frozen semen used after his death raises unsettled questions of legitimacy and inheritance.","Vij"]]},
+   {h:"The ART (Regulation) Act 2021",items:[
+    ["Registration","ART clinics and banks must be registered.","Statute"],
+    ["Ages","Commissioning woman 21 to 50, man 21 to 55. Sperm donor 21 to 55. Egg donor 23 to 35, married with a child of her own, donating once, no more than seven eggs.","Statute"],
+    ["Prohibited","Sex selection, and buying or selling gametes or embryos.","Statute"]]},
+   {h:"The Surrogacy (Regulation) Act 2021",items:[
+    ["Altruistic only","Commercial surrogacy is banned; the surrogate gets only medical expenses and insurance.","Statute"],
+    ["The intending couple","Married Indians, wife 23 to 50, husband 26 to 55, with a certificate that surrogacy is medically needed. A widowed or divorced woman may also apply, using her own egg and donor sperm.","Statute"],
+    ["The surrogate","A married woman with a child of her own, aged 25 to 35, a surrogate only once, and never with her own egg.","Statute"],
+    ["Donor gametes, 2024 rules","A donor egg or sperm is allowed where a District Medical Board certifies the need, but at least one gamete must come from the couple.","Statute"],
+    ["The child","Deemed the biological child of the intending couple, who can’t abandon it.","Statute"]]},
+   {h:"Criminal law",items:[
+    ["Rape, BNS S 63","Rape covers penetration of any extent, and also insertion of an object or another body part and oral acts. An impotent penis is no answer to every limb of the definition.","Statute"],
+    ["Examination of the accused, BNSS S 52 (CrPC S 53A)","A man accused of rape is examined by a registered medical practitioner, who records injuries, takes samples for DNA and notes other material particulars. Police often ask about potency at the same time.","Statute; General practice"],
+    ["Emasculation, BNS S 116 (IPC S 320)","The first kind of grievous hurt: depriving a man of his sexual power.","Statute"],
+    ["Adultery","No longer a crime (Joseph Shine v Union of India, 2018; the BNS has no such offence). It remains a ground for divorce under HMA S 13(1)(i). The textbook point that AI isn’t adultery is now only of historical interest.","Case law; Statute"],
+    ["Sex selection, PCPNDT Act 1994","Selecting the sex of a child before or after conception is an offence.","Statute"]]}
+  ],
+  notes:[["Check before you quote","The statute points come from the Acts and rules, not the textbooks, and the surrogacy rules have changed more than once. Confirm every section and age limit against the bare Act and the current rules.","warn"]]}
+];
+
+const TABLES={
+ side:{title:"Impotent, sterile or both",head:["Condition","Impotent?","Sterile?"],rows:[
+  ["In the male",null],
+  ["Castration before puberty","Yes","Yes"],
+  ["Castration after puberty","No","Yes, once stored semen is used up"],
+  ["Vasectomy","No","Yes, after clearance"],
+  ["One testis","No","No"],
+  ["Hypospadias without deformity","No","Not necessarily"],
+  ["Phimosis or large hydrocele","Temporarily","No"],
+  ["In the female",null],
+  ["Absent vagina","Yes","Yes"],
+  ["Imperforate hymen","Until corrected","No, if internal organs are healthy"],
+  ["Absent uterus","No","Yes"],
+  ["Vaginismus","Yes, often temporarily","No"]],
+  note:"Drawn from Reddy and Vij, arranged for this page."}
+};
+
+const SORT=[
+ ["Both testes removed after puberty for cancer","S","Erection is kept; sperm production stops."],
+ ["Both testes removed before puberty","B","Without puberty’s hormones the man is neither potent nor fertile."],
+ ["Vasectomy, with two clear semen tests","S","Sterilisation leaves potency alone."],
+ ["Mumps orchitis in adolescence with shrunken testes","S","Reddy notes it tends to cause sterility rather than impotence."],
+ ["A large hydrocele that blocks intercourse","I","Mechanical obstruction; curable, so temporary."],
+ ["Phimosis","I","Another mechanical and curable cause."],
+ ["An X-ray technician without shielding, with no sperm in his semen","S","Temporary azoospermia with no loss of sexual power."],
+ ["A lead worker with a very low sperm count","S","Occupational lead exposure affects fertility."],
+ ["An anxious bridegroom who fails on the wedding night","I","First-night impotence: psychic and usually temporary."],
+ ["Painful spasm of the thigh and pelvic muscles whenever penetration is attempted","I","Vaginismus: active psychic impotence in the woman."],
+ ["Absent uterus with a normal vagina","S","Intercourse is possible; conception isn’t."],
+ ["A tough imperforate hymen","I","A barrier to coitus that surgery corrects."],
+ ["Absent vagina in a Turner-type intersex","B","Complete and permanent on both counts."],
+ ["Tubes blocked after gonorrhoea","S","Genital infection in the woman causes sterility, not impotence."]
+];
+
+const TRICKS=[
+ {t:"Two powers",col:"var(--c1)",hook:"Can do, can make.",letters:[["Do","impotence is loss of the act"],["Make","sterility is loss of children"]],p:"Either can be lost alone, or both together.",src:"Reddy, Vij"},
+ {t:"Castration timing",col:"var(--c6)",hook:"Before puberty both go; after puberty only the seed goes.",p:"Castration after puberty leaves erection and coitus possible.",src:"Reddy, Vij"},
+ {t:"Testes",col:"var(--c6)",hook:"One is enough; hidden ones often fail.",p:"A monorchid is potent and fertile. A cryptorchid often, but not always, is sterile.",src:"Reddy, Vij"},
+ {t:"Casper’s principle",col:"var(--c3)",hook:"Presumed, not proved.",p:"Write that nothing suggests incapacity. Never certify potency.",src:"Vij"},
+ {t:"Quoad hanc",col:"var(--c1)",hook:"Only with her.",p:"Impotence with one partner but not with others; recognised in nullity cases.",src:"Vij"},
+ {t:"Vera copula",col:"var(--c7)",hook:"Up and in; out isn’t needed.",p:"Erection and penetration consummate a marriage; emission isn’t required.",src:"Vij; case law"},
+ {t:"Vaginismus",col:"var(--c2)",hook:"His failure is passive, hers is active.",letters:[["P","perineal muscles"],["L","levator ani"],["A","thigh adductors"]],p:"An involuntary spasm on any attempt at penetration.",src:"Reddy"},
+ {t:"Fecundation ab extra",col:"var(--c2)",hook:"Seed at the gate can still get in.",p:"Pregnancy without penetration, so a child doesn’t prove consummation.",src:"Reddy, Vij"},
+ {t:"Vasectomy clearance",col:"var(--c4)",hook:"Two clean samples before the all-clear.",p:"Contraception for about three months, or until two semen tests show no sperm.",src:"Reddy, Vij"},
+ {t:"Types of AI",col:"var(--c5)",hook:"H, D, and HD.",letters:[["AIH","husband"],["AID","donor"],["AIHD","pooled, both"]],p:"",src:"Reddy, Vij"},
+ {t:"Surrogacy ages",col:"var(--c7)",hook:"Wife 23 to 50, husband 26 to 55, surrogate 25 to 35.",p:"Altruistic only, a surrogate once, and never with her own egg.",src:"Statute"},
+ {t:"Donor ages under the ART Act",col:"var(--c7)",hook:"Sperm 21 to 55, egg 23 to 35.",p:"An egg donor gives once, and no more than seven eggs.",src:"Statute"}
+];
+
+const CARDS=[
+ ["Basics","Impotence","Inability to perform, or permit, sexual intercourse","","Vij"],
+ ["Basics","Sterility","Inability to beget (man) or conceive (woman)","","Reddy"],
+ ["Basics","Couples involuntarily sterile","About 10–15%","","Reddy"],
+ ["Basics","Impotence quoad hanc","Impotent with one partner, not others","Reddy: quoad hoc","Vij"],
+ ["Basics","Vera copula","Erection and intromission","emission not needed","Vij"],
+ ["Basics","Frigidity","A woman’s inability to start or keep sexual arousal","","Reddy"],
+ ["Male","Castration after puberty","Potency kept, sterility follows","","Reddy, Vij"],
+ ["Male","Castration before puberty","Impotent and sterile","","Reddy, Vij"],
+ ["Male","Monorchid","Potent and fertile","","Reddy, Vij"],
+ ["Male","Oldest reported age with live sperm","96","","Vij"],
+ ["Male","Sterility of old age is…","Excretory, not secretory","ducts close off","Vij"],
+ ["Male","Commonest organic cause of erectile failure","Vasculogenic, about 40%","","Reddy"],
+ ["Male","Nerves of erection","Parasympathetic, S2–S4 (nervi erigentes)","","Reddy"],
+ ["Male","Mumps orchitis tends to cause","Sterility rather than impotence","","Reddy"],
+ ["Male","X-ray workers without protection","Temporary azoospermia","potency kept","Reddy, Vij"],
+ ["Female","Main factor in female potency","A patent vagina","","Vij"],
+ ["Female","Vaginismus","Involuntary spasm of perineal, levator ani and adductor muscles","psychosomatic","Reddy"],
+ ["Female","Absent uterus causes","Sterility, not impotence","","Reddy"],
+ ["Female","Fecundation ab extra","Conception without penetration","","Reddy, Vij"],
+ ["Examination","Who can ask for a potency examination","The court or the police","","Reddy, Vij"],
+ ["Examination","Form of opinion in a normal man","Negative: nothing to suggest incapacity","","Reddy, Vij"],
+ ["Examination","Penis measured from","Mons to tip of glans","girth at mid-shaft","Reddy, Vij"],
+ ["Examination","Bulbocavernosus reflex","Squeeze the glans; the anus contracts","tests penile sensation","Reddy"],
+ ["Examination","Abstinence before semen analysis","About a week","","Vij"],
+ ["Sterilisation","Sterilisation affects","Fertility only, not potency","","Reddy, Vij"],
+ ["Sterilisation","After vasectomy, contraception until","About 3 months or two negative tests","","Reddy, Vij"],
+ ["Sterilisation","Failed sterilisation liability","Only on proof of negligence","State of Punjab v Shiv Ram, 2005","Vij"],
+ ["ART","AIHD","Pooled: husband’s and donor’s semen","","Reddy, Vij"],
+ ["ART","Semen deposited in AI","About 1 mL near the cervix","around day 14","Reddy, Vij"],
+ ["ART","Donor HIV retest","After 3 months, semen frozen meanwhile","","Vij"],
+ ["ART","Surrogate’s age range","25 to 35","married, with own child","Statute"],
+ ["Law","Nullity for impotence (Hindu)","HMA S 12(1)(a)","voidable","Statute"],
+ ["Law","Presumption of legitimacy","BSA S 116","Evidence Act S 112","Statute"],
+ ["Law","Emasculation","Grievous hurt, BNS S 116","IPC S 320","Statute"],
+ ["Law","Legal parents of an ART child","The commissioning couple","ART Act S 31","Statute"]
+];
+
+const QUIZ=[
+ {q:"A man castrated after puberty is usually:",o:["Impotent and sterile","Potent but sterile","Impotent but fertile","Unaffected"],a:1,e:"Erection and coitus remain possible; fertility goes once stored semen is used up.",s:"Reddy, Vij"},
+ {q:"Impotence with one particular partner but not with others is called impotence:",o:["Ab extra","Quoad hanc","Vera copula","Relative ab initio"],a:1,e:"‘As to this woman’. Reddy spells it quoad hoc. Courts have accepted it in nullity petitions.",s:"Vij"},
+ {q:"In a normal man examined for potency, the opinion should be written:",o:["He is potent","He is capable of sexual intercourse","There is nothing to suggest he is incapable of sexual intercourse","Potency can’t be commented on"],a:2,e:"Potency is presumed, not proved (Casper). The negative form says only what the examination can support.",s:"Reddy, Vij"},
+ {q:"Which is a cause of sterility but not impotence in a woman?",o:["Absent vagina","Vaginismus","Imperforate hymen","Absent uterus"],a:3,e:"Intercourse is possible, conception isn’t. An absent vagina causes both.",s:"Reddy"},
+ {q:"Vaginismus is best described as:",o:["Dryness of the vagina","An involuntary spasm of perineal, levator ani and thigh muscles on attempted penetration","Narrowing from infection","Absence of sexual desire"],a:1,e:"Active psychic impotence, in contrast to the passive failure of erection in the man.",s:"Reddy"},
+ {q:"Fecundation ab extra shows that:",o:["The husband is fertile","The birth of a child doesn’t prove consummation","The wife is impotent","AI is illegal"],a:1,e:"Semen on the vulva can lead to pregnancy without penetration.",s:"Reddy, Vij"},
+ {q:"The commonest organic cause of erectile failure, according to Reddy, is:",o:["Neurogenic","Endocrine","Vasculogenic","Drugs"],a:2,e:"About 40%: narrowed arteries (arteriogenic) or leaking veins (venogenic).",s:"Reddy"},
+ {q:"After vasectomy, the man should use contraception until:",o:["The wound heals","One week has passed","Two semen tests show no sperm, or about three months","His next birthday"],a:2,e:"Sperm stored beyond the cut can still cause pregnancy.",s:"Reddy, Vij"},
+ {q:"In State of Punjab v Shiv Ram (2005), the Supreme Court held that pregnancy after sterilisation:",o:["Always proves negligence","Doesn’t by itself make the surgeon liable","Entitles the couple to upbringing costs in every case","Is a criminal offence"],a:1,e:"The claim rests on negligence, not on the birth. Continuing a known pregnancy defeats a claim for upbringing.",s:"Vij"},
+ {q:"Artificial insemination with pooled semen of husband and donor is called:",o:["AIH","AID","AIHD","IVF"],a:2,e:"Used where the husband’s count is low; the couple can believe the child may be his.",s:"Reddy, Vij"},
+ {q:"Under the Surrogacy (Regulation) Act 2021, the surrogate must be:",o:["Any woman aged 18 to 45","A married woman with a child of her own, aged 25 to 35","A close relative only","Unmarried"],a:1,e:"She can be a surrogate only once and can’t use her own egg.",s:"Statute"},
+ {q:"Under the ART (Regulation) Act 2021, a child born by donor insemination is:",o:["Illegitimate","The donor’s child","The biological child of the commissioning couple","A ward of the court"],a:2,e:"The donor has no parental rights. The older textbook view that an AID child is illegitimate no longer holds.",s:"Statute"},
+ {q:"A marriage not consummated owing to the respondent’s impotence is, under HMA S 12(1)(a):",o:["Void","Voidable","Valid and unchallengeable","A ground only for judicial separation"],a:1,e:"It stays valid until the court annuls it.",s:"Statute"},
+ {q:"To consummate a marriage, the law needs:",o:["Emission of semen","Erection and penetration","Conception","Mutual satisfaction"],a:1,e:"Emission isn’t needed (R v R; Moina Khosla), and satisfaction is irrelevant.",s:"Case law"},
+ {q:"Emasculation is:",o:["Simple hurt","Grievous hurt under BNS S 116","Not an offence","An offence only if intended"],a:1,e:"It is the first kind of grievous hurt listed, as it was in IPC S 320.",s:"Statute"},
+ {q:"Hypospadias usually:",o:["Makes a man sterile","Makes intercourse impossible","Doesn’t prevent intercourse unless the penis is badly deformed","Needs AI in every case"],a:2,e:"Sperm deposited at the vulva can still swim up; AI is used only if deposition fails.",s:"Vij"}
+];
+
+const CASES=[
+ {t:"The seven-month gap",f:["A man accused of rape is examined seven months after the alleged act","He is well built with normal genitals and secondary sex characters","No disease or drug history bearing on potency","In court the defence says the opinion speaks only for the day of examination"],
+  q:"How should the doctor answer?",o:["Withdraw the opinion","Say he can’t comment on any earlier date","Explain that potency is presumed within the usual limits of age, and nothing suggests incapacity then or now","Certify that the man is potent"],a:2,
+  e:"Casper’s principle: normal function is presumed, not proved. Vij records this case and suggests the doctor state the principle."},
+ {t:"The unconsummated marriage",f:["A wife seeks annulment a year after the wedding","The husband says he is fine with other women","He has normal genitals and good general health","He admits he feels revulsion towards his wife"],
+  q:"What best describes his state?",o:["He can’t be impotent, because he is normal","Impotence quoad hanc","Sterility","Frigidity"],a:1,
+  e:"Relative impotence towards one person. For nullity, potency is judged in relation to the spouse, and courts have accepted it."},
+ {t:"The child after the operation",f:["A woman has a tubectomy after her third child","Two years later she is pregnant","The operation notes are complete and the technique standard","She was told of a small failure rate and signed a separate consent form"],
+  q:"Is the surgeon liable?",o:["Yes, the pregnancy proves negligence","No, not without proof of negligence","Yes, for the child’s upbringing in any case","Only if the child is a boy"],a:1,
+  e:"State of Punjab v Shiv Ram (2005): failure alone isn’t negligence. The consent form warning of failure matters."},
+ {t:"The clinic’s offer",f:["An infertile couple are offered a surrogate for a fee","The surrogate would also give her own egg","The clinic promises to choose a boy","The wife is 47 and the husband 52"],
+  q:"Which part is lawful?",o:["All of it","Only the payment","Only the couple’s ages","The sex selection"],a:2,
+  e:"Their ages are within the Act’s limits. Payment beyond expenses and insurance, the surrogate’s own egg, and sex selection are all prohibited."}
+];
+
+const PEOPLE=[
+ {y:"1813",n:"The Banbury peerage case",p:"The putative father was about 80 when the claimant was born. The court held that there is no legal age at which a man’s power to father a child ends.",s:"Vij"},
+ {y:"1850s",n:"Johann Ludwig Casper",p:"The Berlin forensic physician whose principle is still quoted in court: potency is presumed within the usual limits of age, and no doctor can prove it.",s:"Vij; general history"},
+ {y:"1947",n:"Baxter v Baxter",p:"The House of Lords held that having children isn’t the only purpose of marriage, and that intercourse with a condom still consummates it.",s:"Vij"},
+ {y:"1952",n:"R v R",p:"Erection and penetration, without emission, were held enough to consummate a marriage.",s:"Vij"},
+ {y:"1978",n:"Louise Brown and Durga",p:"The world’s first IVF baby was born in England in July 1978. India’s first, Durga, was born in Kolkata that October through the work of Dr Subhash Mukhopadhyay.",s:"General history"},
+ {y:"1984",n:"Frozen embryos",p:"The first births from frozen, thawed embryos, in Australia and the Netherlands.",s:"Vij"},
+ {y:"2005",n:"State of Punjab v Shiv Ram",p:"The Supreme Court held that a failed sterilisation isn’t negligence in itself.",s:"Vij"},
+ {y:"2018",n:"Joseph Shine v Union of India",p:"The Supreme Court struck down adultery as a crime, leaving it only as a ground for divorce.",s:"Case law"},
+ {y:"2021",n:"The ART and Surrogacy Acts",p:"India’s first laws on assisted reproduction and surrogacy, replacing the ICMR guidelines the textbooks describe.",s:"Statute"}
+];
+
+const FACTS=[
+ ["The size of the penis bears less relation to general body build than any other organ.","Reddy, Vij"],
+ ["The erect penis points on average about 26 degrees above the horizontal, with a range of 16 to 36.","Reddy, Vij"],
+ ["Boys of nine and men of 94 have been recorded as fathers.","Reddy"],
+ ["A man can make a woman pregnant after vasectomy until the semen already stored beyond the cut is used up.","Vij"],
+ ["Vaginismus can be so severe that a woman arches off the couch resting only on her head and heels.","Reddy"],
+ ["Kennedy recorded a woman who had her 22nd child at 63 and still menstruated afterwards.","Reddy"],
+ ["The courts have held that curability of impotence is no bar to annulling a marriage.","Vij"],
+ ["A couple who died in a plane crash in 1984 left two frozen embryos in Australia and a question nobody had answered: who owned them?","Vij"]
+];
+
+const VIDEOS=[
+ {t:"Forensic medicine lectures by Dr J. Magendran",w:"A YouTube channel of FMT lectures. Search it for impotence, sterility or artificial insemination.",u:"https://www.youtube.com/channel/UC6GUO9kblfbGmihYJKfad8Q",k:"Channel"}
+];
+
+const MAPS={
+ whole:{label:"The whole chapter",center:["Impotence and sterility","two separate powers"],
+  L:[{h:"Terms and the courts",b:["Absolute, relative, quoad hanc","Civil and criminal questions"],go:"c1"},{h:"Causes in the male",b:["Age, malformation, local","General, psychic, vascular"],go:"c2"},{h:"Causes in the female",b:["Absent vagina, curable barriers","Vaginismus, ab extra"],go:"c3"},{h:"Examination and opinion",b:["Court or police only","Negative form, Casper"],go:"c4"}],
+  R:[{h:"Sterilisation",b:["Types and methods","Failure: Shiv Ram"],go:"c5"},{h:"AI, IVF, surrogacy",b:["AIH, AID, AIHD","Whose egg, sperm, womb"],go:"c6"},{h:"The law today",b:["HMA S 12, BSA S 116","ART and Surrogacy Acts"],go:"c7"}]},
+ pm:{label:"The examination at a glance",center:["The examination","presumed, not proved"],
+  L:[{h:"Male: alleged impotence",b:["Local exam and sensation","Negative-form opinion"],go:"pm:mi"},{h:"Male: alleged sterility",b:["Semen analysis","After a week’s abstinence"],go:"pm:ms"},{h:"After an injury",b:["Loss of function claimed","Emasculation"],go:"pm:inj"}],
+  R:[{h:"Female: alleged impotence",b:["Patent vagina?","Vaginismus"],go:"pm:fi"},{h:"Female: alleged sterility",b:["Ovulation","Patent tubes"],go:"pm:fs"}]}
+};
+
+/* ================= THE EXAMINATION TAB ================= */
+const PM_STEPS=[
+ ["Requisition and consent","Examine only on a request from the court or police. Take informed written consent, record identification marks, and have an attendant present for a woman.","Reddy, Vij; general practice"],
+ ["History","Illnesses, especially of the nervous system and mind; smoking, alcohol, drugs; diabetes; head or spinal injury; venereal disease; antihypertensives; occupation. Then the sexual history: development, marriage, children, deviations.","Reddy, Vij"],
+ ["General and systemic","Build and secondary sex characters, the nervous system, mental state, blood pressure, pulse and the peripheral pulses.","Reddy, Vij"],
+ ["Local examination","Injuries or malformations; the penis, testes, epididymis and cords, or the vulva, hymen and vagina; sensation over the parts; prostate and seminal vesicles per rectum.","Reddy, Vij"],
+ ["Tests","Semen analysis for fertility. Where erectile function is in question, specialist tests of the penile blood supply.","Reddy, Vij"],
+ ["Opinion","In a normal person, the negative form. Impotence only on clear evidence of a cause.","Reddy, Vij"]
+];
+
+const PM=[
+ {id:"mi",name:"Male: alleged impotence",col:"var(--c6)",glance:["Normal organs, normal presumption","Look for a physical cause","Negative-form opinion"],
+  out:[
+   ["Medical","Diabetes, spinal or pelvic injury, neurological disease, hypertension and its drugs, tertiary syphilis.","Reddy"],
+   ["Habits and work","Alcohol, cannabis, heroin, heavy smoking; lead exposure in painters and printers.","Reddy"],
+   ["Sexual history","Development, marriage, children, any deviation; whether the problem is with one partner only.","Reddy, Vij"],
+   ["Timing","Whether the impotence existed before the marriage.","Vij"]],
+  inn:[
+   ["The penis","Length from mons to tip of glans, girth at mid-shaft. Flaccid length is usually 8.5 to 10.5 cm and diameter 3 to 5 cm.","Reddy"],
+   ["Testes and cords","Size, consistency, epididymis, spermatic cord, hydrocele or hernia.","Reddy, Vij"],
+   ["Foreskin","Phimosis, paraphimosis, adhesions.","Reddy, Vij"],
+   ["Sensation and pulses","Sensation over the genitals; peripheral pulses and blood pressure for vascular disease.","Reddy"]],
+  life:[
+   ["Bulbocavernosus reflex","Squeeze the glans: the anal sphincter contracts if the sacral reflex arc is intact.","Reddy"],
+   ["Nocturnal penile tumescence","Erections during sleep point away from an organic cause.","Reddy"],
+   ["Vascular studies","Duplex ultrasound of the penile arteries after an injection of papaverine into the corpora, pudendal arteriography, cavernosometry and cavernosography.","Reddy; General practice"]],
+  traps:[
+   ["Normal isn’t proof","Normal genitals don’t prove potency; they only give nothing to suggest impotence.","Reddy, Vij"],
+   ["Size","The size of the penis predicts little about function.","Reddy, Vij"],
+   ["Quoad hanc","A man impotent with his wife may be potent with others; the examination can’t show it.","Vij"]]},
+ {id:"ms",name:"Male: alleged sterility",col:"var(--c1)",glance:["Semen analysis is the test","Two normal testes aren’t enough","Old age isn’t sterility"],
+  out:[
+   ["Past illness","Mumps orchitis, gonorrhoea, tuberculosis of the epididymis, hernia or scrotal surgery.","Reddy, Vij"],
+   ["Exposure","Radiation, lead, drugs, anabolic steroids.","Reddy, Vij"],
+   ["Operations","Vasectomy and the date of clearance, if any.","Reddy, Vij"]],
+  inn:[
+   ["Testes","Present, descended, normal size.","Reddy, Vij"],
+   ["Vas and epididymis","Palpable, thickened or interrupted.","General practice"]],
+  life:[
+   ["Collecting semen","By masturbation, or by pressing the seminal vesicles per rectum and stripping the urethra. After about a week’s abstinence; examine it early.","Reddy, Vij"],
+   ["Reading the count","Vij treats a count below about 60 million as clinically reduced fertility. WHO’s 2021 lower reference is 16 million per mL, 39 million per ejaculate, with 42% total motility and 4% normal forms.","Vij; WHO 2021"],
+   ["Live sperm","While live sperm are present, the man is presumed fertile, at any age.","Reddy"]],
+  traps:[
+   ["One sample","A single poor sample isn’t enough; counts vary.","General practice"],
+   ["Recent vasectomy","Stored sperm persist for weeks, so an early test may still be positive.","Reddy, Vij"]]},
+ {id:"fi",name:"Female: alleged impotence",col:"var(--c2)",glance:["A patent vagina decides it","Barriers are often curable","Vaginismus is spasm"],
+  out:[
+   ["Sexual history","Attempts at intercourse, pain, fear, earlier trauma.","Reddy"],
+   ["The husband","His own potency; his failure can lead to her vaginismus.","Reddy"]],
+  inn:[
+   ["Vulva and vagina","Labial adhesions, a tough imperforate hymen, vaginal occlusion, stricture or narrowing.","Reddy, Vij"],
+   ["Absent vagina","Look for Turner-type features and a rudimentary tract.","Reddy"],
+   ["Local disease","Prolapse, tumours, kraurosis vulvae.","Reddy"]],
+  life:[
+   ["Signs of vaginismus","Legs can’t be parted; a glass rod passed through the hymen is gripped tightly with severe pain.","Reddy"]],
+  traps:[
+   ["Temporary or permanent","Most barriers yield to surgery; the court will ask whether the defect is curable.","Reddy, Vij"],
+   ["Hyperaesthesia","Hysterical oversensitivity may be more obvious than the spasm itself.","Reddy"]]},
+ {id:"fs",name:"Female: alleged sterility",col:"var(--c5)",glance:["Ovaries, uterus, tubes","Age at the edges","Vaginal occlusion isn’t sterility"],
+  out:[
+   ["Menstruation","Menarche, regularity, menopause.","Vij"],
+   ["Infection and exposure","Pelvic infection, lead, X-rays, drug dependence.","Reddy, Vij"]],
+  inn:[
+   ["Organs","Development of the uterus and ovaries; a conical cervix.","Reddy, Vij"],
+   ["Secondary sex characters","Breasts, pubic and axillary hair.","Vij"]],
+  life:[
+   ["Tubal patency","Whether the fallopian tubes are open.","Vij"],
+   ["Ovulation","Evidence that the ovaries are releasing eggs.","Vij"]],
+  traps:[
+   ["Ovulation outlasts menstruation","Conception has been recorded after periods stopped and before the first one.","Vij"],
+   ["Blocked vagina","The woman can still be fertile if the internal organs are healthy.","Reddy"]]},
+ {id:"inj",name:"After an assault or accident",col:"var(--c4)",glance:["Loss of function claimed","Was it there before?","Emasculation is grievous hurt"],
+  out:[
+   ["Before the injury","Marriage, children and sexual function before the event.","General practice"],
+   ["The injury","Blow to the genitals, head or spine; pelvic fracture.","Reddy, Vij"]],
+  inn:[
+   ["Local damage","Loss or damage of penis or testes.","Reddy, Vij"],
+   ["Nerve damage","Sacral segments, cauda equina, pelvic nerves: check sensation and the bulbocavernosus reflex.","Reddy"]],
+  life:[
+   ["Tests","Semen analysis; specialist erectile studies as for impotence.","Reddy"],
+   ["Temporary or permanent","Head and spinal injury can cause either; review before a final opinion.","Vij"]],
+  traps:[
+   ["Pre-existing disease","Diabetes or vascular disease may explain the loss better than the injury.","Reddy"],
+   ["Exaggeration","The claim is subjective; the opinion rests on objective findings.","General practice"]]}
+];
+
+const PM_ART=[
+ ["The date","Your findings speak for the day of examination, not the day of the incident.","Vij"],
+ ["The child","A child doesn’t prove consummation, and conception can happen without penetration.","Reddy, Vij"],
+ ["The partner","Impotence may exist with one person only, which no examination can reveal.","Vij"],
+ ["The calendar","Age alone doesn’t make a man impotent or sterile.","Reddy, Vij"]
+];
+
+let pmSel="mi",pmRecall=false,pmStep=0;
+function buildPM(){
+  const st=$("#pmsteps");
+  st.innerHTML='<div class="pmtrack"><i id="pmfill"></i></div>'+PM_STEPS.map((s,i)=>'<button class="pmstep" data-i="'+i+'"><span class="dotn">'+(i+1)+'</span><span class="lab">'+esc(s[0])+'</span></button>').join("");
+  st.querySelectorAll(".pmstep").forEach(b=>b.addEventListener("click",()=>setStep(+b.dataset.i)));
+  setStep(0);
+  const ch=$("#pmchips");
+  PM.forEach(p=>{const b=el("button",{class:"chip","data-k":p.id,"aria-pressed":"false",style:"--k:"+p.col},'<i></i>'+esc(p.name));b.addEventListener("click",()=>{pmSel=p.id;drawPM()});ch.appendChild(b)});
+  $("#pmrecall").addEventListener("click",()=>{pmRecall=!pmRecall;drawPM()});
+  $("#pmart").innerHTML=PM_ART.map(([t,x,s])=>'<div class="art"><h4>'+esc(t)+'</h4><p>'+esc(x)+'</p><span class="s">'+esc(s)+'</span></div>').join("");
+  drawPM();
+}
+function setStep(i){
+  pmStep=i;
+  document.querySelectorAll("#pmsteps .pmstep").forEach((b,j)=>{b.classList.toggle("on",j===i);b.classList.toggle("past",j<i)});
+  $("#pmfill").style.width=(i/(PM_STEPS.length-1)*100)+"%";
+  const s=PM_STEPS[i];
+  $("#pmstepbody").innerHTML='<span class="micro">Step '+(i+1)+' of '+PM_STEPS.length+'</span><h4>'+esc(s[0])+'</h4><p>'+esc(s[1])+'</p><span class="s">'+esc(s[2])+'</span>';
+}
+function pmList(arr){return arr.map(([t,x,s])=>'<div class="item pmi" tabindex="0"><span class="bul"></span><div><span class="t">'+esc(t)+'.</span> <span class="x">'+esc(x)+'</span>'+(s?'<span class="s">'+esc(s)+'</span>':'')+'</div></div>').join("")}
+function drawPM(){
+  const p=PM.find(x=>x.id===pmSel);
+  document.querySelectorAll("#pmchips .chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.k===pmSel?"true":"false"));
+  const b=$("#pmrecall");b.setAttribute("aria-pressed",pmRecall?"true":"false");b.textContent=pmRecall?"Show everything":"Hide the details and test yourself";
+  const box=$("#pmbody");
+  box.style.setProperty("--k",p.col);
+  box.classList.toggle("recall",pmRecall);
+  let h='<div class="pmhead"><div><span class="micro">What to look for</span><h3>'+esc(p.name)+'</h3></div><div class="glance">'+p.glance.map(g=>'<span>'+esc(g)+'</span>').join("")+'</div></div>';
+  h+='<div class="pmgrid">';
+  h+='<div class="card pmcol"><h4>'+ico("learn")+'History</h4>'+pmList(p.out)+'</div>';
+  h+='<div class="card pmcol"><h4>'+ico("lab")+'Examination</h4>'+pmList(p.inn)+'</div>';
+  h+='<div class="card pmcol life"><h4>'+ico("quiz")+'Tests</h4>'+pmList(p.life)+'</div>';
+  h+='<div class="card pmcol trap"><h4>'+ico("warn")+'Traps</h4>'+pmList(p.traps)+'</div>';
+  h+='</div>';
+  h+='<p class="src">Mainly Reddy and Vij; lines marked General practice describe standard practice not set out in these books. Restated and arranged for this page.</p>';
+  box.innerHTML=h;
+  box.querySelectorAll(".pmi").forEach(it=>{const f=()=>{if(box.classList.contains("recall"))it.classList.toggle("shown")};it.addEventListener("click",f);it.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f()}})});
+}
+
+/* ================= LOOK: icons and colours ================= */
+const IC={
+ start:"M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z",
+ maps:"M9 12a3 3 0 106 0 3 3 0 10-6 0M3 5a2 2 0 104 0 2 2 0 10-4 0M17 5a2 2 0 104 0 2 2 0 10-4 0M3 19a2 2 0 104 0 2 2 0 10-4 0M17 19a2 2 0 104 0 2 2 0 10-4 0M6.5 6.5l3.2 3.2M17.5 6.5l-3.2 3.2M6.5 17.5l3.2-3.2M17.5 17.5l-3.2-3.2",
+ learn:"M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5zM4 20.5V5.5M8 7h8M8 11h6",
+ lab:"M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3M7.5 14h9",
+ tricks:"M9 18h6M10 21h4M12 3a6 6 0 00-3.8 10.6c.6.5.8 1.2.8 1.9V16h6v-.5c0-.7.2-1.4.8-1.9A6 6 0 0012 3z",
+ cards:"M4 7h12a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V9a2 2 0 012-2zM7 3h13a2 2 0 012 2v11",
+ quiz:"M3 12a9 9 0 1018 0 9 9 0 10-18 0M8 12l3 3 5-6",
+ cases:"M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z",
+ history:"M3 12a9 9 0 1018 0 9 9 0 10-18 0M12 7v5l3 3",
+ watch:"M3 12a9 9 0 1018 0 9 9 0 10-18 0M10 8.5l5 3.5-5 3.5z",
+ c1:"M8 12a4 4 0 108 0 4 4 0 10-8 0M3 12h5M16 12h5",
+ c2:"M5 14a5 5 0 1010 0 5 5 0 10-10 0M13.5 10.5L20 4M15 4h5v5",
+ c3:"M7 8a5 5 0 1010 0 5 5 0 10-10 0M12 13v8M9 18h6",
+ c4:"M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5",
+ c5:"M6 6l12 12M4 12a8 8 0 1016 0 8 8 0 10-16 0",
+ c6:"M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3M7.5 14h9",
+ c7:"M12 3v18M5 7h14M7 7l-3 7a3 3 0 006 0zM17 7l-3 7a3 3 0 006 0zM8 21h8",
+ warn:"M12 3l10 18H2zM12 10v5M12 18v.01",
+ play:"M8 5l12 7-12 7z",
+ pm:"M9 3h6v3H9zM7 4.5H5V21h14V4.5h-2M8 11h8M8 15h5"
+};
+const ico=(k,cls="ico")=>'<svg class="'+cls+'" viewBox="0 0 24 24" aria-hidden="true"><path d="'+IC[k]+'"/></svg>';
+const TABCOL={start:"var(--c6)",maps:"var(--c5)",learn:"var(--c6)",pm:"#8A3B12",lab:"var(--c1)",tricks:"var(--c2)",cards:"var(--c8)",quiz:"var(--c4)",cases:"#B7791F",history:"var(--c7)",watch:"#C026D3"};
+const CHCOL={c1:"var(--c1)",c2:"var(--c6)",c3:"var(--c2)",c4:"var(--c3)",c5:"var(--c4)",c6:"var(--c5)",c7:"var(--c7)"};
+const TOPICCOL={Basics:"var(--c1)",Male:"var(--c6)",Female:"var(--c2)",Examination:"#8A3B12",Sterilisation:"var(--c4)",ART:"var(--c5)",Law:"var(--c7)",All:"var(--c1)",Starred:"#E0A800"};
+const TRICKCOL=["var(--c1)","var(--c6)","var(--c2)","var(--c3)","var(--c4)","var(--c5)","var(--c7)"];
+const CASECOL=["var(--c3)","var(--c2)","var(--c4)","var(--c5)"];
+const PEOPLECOL=["var(--c5)","var(--c2)","var(--c3)","var(--c4)","var(--c1)","var(--c6)","var(--c5)","var(--c7)","var(--c8)"];
+const VIDCOL={Lecture:"var(--c1)",Short:"var(--c3)",Channel:"var(--c4)",Explainer:"var(--c6)",History:"var(--c5)",Reading:"var(--c7)"};
+
+/* ================= STATE ================= */
+const KEY="impotence.study.v1";
+let S={seen:[],read:[],stars:[],quizBest:null,sortBest:null};
+function load(){try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);S=Object.assign(S,o)}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function meter(){
+  const q=S.quizBest==null?"–":S.quizBest+"/"+QUIZ.length;
+  $("#meter").innerHTML='<span>read '+S.read.length+'/'+CH.length+'</span><span>quiz '+q+'</span><span>★ '+S.stars.length+'</span>';
+}
+const $=s=>document.querySelector(s);
+const el=(t,a={},h="")=>{const e=document.createElement(t);for(const k in a){if(k==="class")e.className=a[k];else if(k==="style")e.style.cssText=a[k];else e.setAttribute(k,a[k])}if(h)e.innerHTML=h;return e};
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const reduced=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ================= TABS ================= */
+let current="start";
+function buildTabs(){
+  const nav=$("#tabs");
+  TABS.forEach(([id,label])=>{
+    const b=el("button",{role:"tab","aria-selected":"false","aria-controls":"t-"+id,id:"tb-"+id,style:"--k:"+TABCOL[id]},ico(id)+"<span>"+esc(label)+'</span><span class="dot"></span>');
+    if(!S.seen.includes(id)&&id!=="start")b.classList.add("fresh");
+    b.addEventListener("click",()=>show(id));
+    nav.appendChild(b);
+  });
+  document.querySelectorAll(".pagehero h2[data-ico]").forEach(h=>h.insertAdjacentHTML("afterbegin",ico(h.dataset.ico)));
+}
+function show(id,opts={}){
+  current=id;
+  document.querySelectorAll("section.tab").forEach(s=>s.classList.toggle("on",s.id==="t-"+id));
+  document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-selected",b.id==="tb-"+id?"true":"false"));
+  const tb=$("#tb-"+id);tb.classList.remove("fresh");
+  tb.scrollIntoView({block:"nearest",inline:"nearest"});
+  if(!S.seen.includes(id)){S.seen.push(id);save()}
+  if(id==="maps")drawMap();
+  if(id==="start")playWave();
+  if(!opts.keepScroll)window.scrollTo(0,0);
+  try{history.replaceState(null,"","#"+id)}catch(e){}
+}
+
+/* ================= START ================= */
+const LADDER=[["Desire","libido","a"],["Erection","nerves, vessels","b1"],["Intromission","vera copula","a"],["Ejaculation","emission","b1"],["Sperm","count, motility","a"],["Passage","patent tubes","b1"],["Implantation","the uterus","a"]];
+function tx(i){return 55+i*68}
+function buildLadder(){
+  const s=$("#ladder");
+  let h='<defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#5EEAD4"/><stop offset=".55" stop-color="#60A5FA"/><stop offset=".6" stop-color="#F9A8D4"/><stop offset="1" stop-color="#C4B5FD"/></linearGradient></defs>';
+  h+='<g class="tick" style="transition-delay:.1s"><path d="M24 22v-6h262v6" fill="none" stroke="rgba(255,255,255,.55)"/><text class="lt" x="155" y="11" text-anchor="middle">the power of coitus: its loss is impotence</text></g>';
+  h+='<rect x="20" y="95" width="480" height="16" rx="8" fill="url(#lg)" opacity=".95"/>';
+  h+='<rect class="mer" id="mer" x="20" y="99" width="0" height="8" rx="4" fill="rgba(0,0,0,.3)"/>';
+  LADDER.forEach(([t,l,row],i)=>{
+    const x=tx(i).toFixed(1),d=(0.25+i*0.35).toFixed(2);
+    let g='<g class="tick" style="transition-delay:'+d+'s">';
+    if(row==="a"){g+='<line x1="'+x+'" y1="72" x2="'+x+'" y2="95" stroke="rgba(255,255,255,.7)"/><text class="lv" x="'+x+'" y="48" text-anchor="middle">'+t+'</text><text class="lt" x="'+x+'" y="64" text-anchor="middle">'+l+'</text>';}
+    else {g+='<line x1="'+x+'" y1="111" x2="'+x+'" y2="124" stroke="rgba(255,255,255,.7)"/><text class="lv" x="'+x+'" y="140" text-anchor="middle">'+t+'</text><text class="lt" x="'+x+'" y="155" text-anchor="middle">'+l+'</text>';}
+    g+='</g>';h+=g;
+  });
+  h+='<g class="tick" style="transition-delay:2.6s"><path d="M298 170v6h198v-6" fill="none" stroke="rgba(255,255,255,.55)"/><text class="lt" x="397" y="189" text-anchor="middle">the power to procreate: its loss is sterility</text></g>';
+  s.innerHTML=h;
+}
+function playWave(){
+  const s=$("#ladder"),m=$("#mer");
+  s.classList.remove("play");m.style.transition="none";m.setAttribute("width","0");void s.getBoundingClientRect();
+  m.style.transition="";
+  requestAnimationFrame(()=>{s.classList.add("play");m.setAttribute("width","480")});
+}
+function buildBubbles(){
+  const b=$("#bubbles");let h="";
+  for(let i=0;i<18;i++){
+    const sz=3+Math.random()*6,left=Math.random()*100,dur=8+Math.random()*7,del=-Math.random()*dur;
+    h+='<span style="left:'+left.toFixed(1)+'%;width:'+sz.toFixed(0)+'px;height:'+sz.toFixed(0)+'px;animation-duration:'+dur.toFixed(1)+'s;animation-delay:'+del.toFixed(1)+'s"></span>';
+  }
+  b.innerHTML=h;
+}
+function buildStart(){
+  buildBubbles();buildLadder();
+  const stats=[
+   ["10–15%","of married couples are sterile against their wishes","Reddy","var(--c1)"],
+   ["~40%","of erectile failure is vasculogenic","Reddy","var(--c6)"],
+   ["2","clear semen tests before a vasectomy is trusted","Reddy, Vij","var(--c4)"],
+   ["25–35","the age range for a surrogate under the 2021 Act","Statute","var(--c5)"]
+  ];
+  const routes=[
+   ["maps","New to the chapter?","Start with the whole-chapter map, then read the notes one part at a time."],
+   ["lab","Who is the parent?","Choose the egg, sperm and womb, then match situations to the law and sort 14 conditions."],
+   ["pm","Examining a case?","The six steps, and what to look for in men and women, for impotence, sterility or injury."],
+   ["cases","Facing a viva?","Work through the case files and say your reasoning aloud."]
+  ];
+  const g=$("#bento");
+  stats.forEach(([n,l,s,k])=>g.appendChild(el("div",{class:"stat",style:"--k:"+k},'<div class="n">'+esc(n)+'</div><div class="l">'+esc(l)+'</div><div class="s">'+esc(s)+'</div>')));
+  routes.forEach(([id,h,p])=>{const b=el("button",{class:"route",style:"--k:"+TABCOL[id]},'<span class="badge">'+ico(id)+'</span><span class="micro">'+esc(TABS.find(t=>t[0]===id)[1])+'</span><h3>'+esc(h)+'</h3><p>'+esc(p)+'</p>');b.addEventListener("click",()=>show(id));g.appendChild(b)});
+  $("#replay").addEventListener("click",playWave);
+}
+
+/* ================= CLINIC LAB ================= */
+const WHO_OPT={e:[["W","Wife’s egg"],["D","Donor egg"]],s:[["H","Husband’s sperm"],["D","Donor sperm"]],w:[["W","Wife’s womb"],["S","Surrogate’s womb"]]};
+const WHO={
+ WHW:["AIH, or IVF with the couple’s own gametes","The couple, genetically and legally.","Allowed. Legally it is comparable to AIH, and the clinic must be registered under the ART Act.","ok"],
+ WDW:["AID, or IVF with donor sperm","The couple. The sperm donor has no parental rights (ART Act S 31).","Allowed with written consent. The sperm donor must be 21 to 55.","ok"],
+ DHW:["IVF with a donor egg","The couple, who are the legal parents though the egg is not the wife’s.","Allowed. The egg donor must be 23 to 35, married with a child of her own, and may donate only once.","ok"],
+ DDW:["IVF with donor egg and donor sperm","The couple, under the ART Act.","The ART Act provides for donor gametes for a commissioning couple. Check the current rules before advising.","warn"],
+ WHS:["Gestational surrogacy","The intending couple, genetically and legally.","Allowed only if altruistic, with a certificate of medical need and a married surrogate aged 25 to 35 with her own child, acting once.","ok"],
+ WDS:["Gestational surrogacy with donor sperm","The intending couple.","Allowed since the 2024 rules if a District Medical Board certifies the husband’s medical need. A widowed or divorced woman uses this route too, with her own egg.","ok"],
+ DHS:["Gestational surrogacy with a donor egg","The intending couple.","Allowed since the 2024 rules if a District Medical Board certifies the wife’s medical need.","ok"],
+ DDS:["Surrogacy with both gametes donated","No one can lawfully become a parent this way.","Not allowed. At least one gamete must come from the intending couple.","bad"]
+};
+let who={e:"W",s:"H",w:"W"};
+function buildWho(){
+  const rows=$("#whorows");
+  Object.entries(WHO_OPT).forEach(([k,opts])=>{
+    const r=el("div",{class:"whorow"});
+    opts.forEach(([v,l])=>{const b=el("button",{class:"chip","aria-pressed":who[k]===v?"true":"false",style:"--k:"+(v==="W"||v==="H"?"var(--c6)":"var(--c2)")},'<i></i>'+esc(l));
+      b.addEventListener("click",()=>{who[k]=v;r.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");drawWho()});r.appendChild(b)});
+    rows.appendChild(r);
+  });
+  drawWho();
+}
+function drawWho(){
+  const key=who.e+who.s+who.w,R=WHO[key];
+  const cc=v=>v==="W"||v==="H"?"var(--c6)":"var(--c2)";
+  const lab={e:WHO_OPT.e.find(x=>x[0]===who.e)[1],s:WHO_OPT.s.find(x=>x[0]===who.s)[1],w:WHO_OPT.w.find(x=>x[0]===who.w)[1]};
+  let h='<g fill="none" stroke="var(--line)" stroke-width="3" stroke-linecap="round"><path d="M78 52 C118 52 118 110 150 110"/><path d="M78 168 C118 168 118 110 150 110"/><path d="M188 110 H222"/></g>';
+  h+='<g class="wpulse" style="--d:0s"><circle cx="54" cy="52" r="26" fill="'+cc(who.e)+'" opacity=".92"/><circle cx="54" cy="52" r="9" fill="#fff" opacity=".85"/></g>';
+  h+='<g class="wpulse" style="--d:.1s"><circle cx="54" cy="168" r="26" fill="'+cc(who.s)+'" opacity=".92"/><path d="M42 168 q6 -8 12 0 t12 0" stroke="#fff" stroke-width="3" fill="none"/><circle cx="68" cy="168" r="4" fill="#fff"/></g>';
+  h+='<g class="wpulse" style="--d:.2s"><circle cx="169" cy="110" r="19" fill="var(--c5)"/><circle cx="163" cy="105" r="5" fill="#fff" opacity=".8"/><circle cx="174" cy="106" r="5" fill="#fff" opacity=".8"/><circle cx="168" cy="116" r="5" fill="#fff" opacity=".8"/></g>';
+  h+='<g class="wpulse" style="--d:.3s"><path d="M232 80 q0 -14 14 -14 h40 q14 0 14 14 v26 q0 34 -34 40 q-34 -6 -34 -40z" fill="'+cc(who.w)+'" opacity=".92"/><circle cx="266" cy="106" r="11" fill="#fff" opacity=".85"/></g>';
+  h+='<text x="54" y="95" text-anchor="middle" class="wl">'+esc(lab.e)+'</text><text x="54" y="212" text-anchor="middle" class="wl">'+esc(lab.s)+'</text><text x="169" y="148" text-anchor="middle" class="wl">embryo</text><text x="266" y="170" text-anchor="middle" class="wl">'+esc(lab.w)+'</text>';
+  const s=$("#whosvg");s.innerHTML=h;
+  s.querySelectorAll(".wpulse").forEach(g=>{g.classList.remove("go");void g.getBoundingClientRect();g.classList.add("go")});
+  $("#whoout").innerHTML='<div class="note '+R[3]+'"><h4>'+esc(R[0])+'</h4><div><b>Legal parents:</b> '+esc(R[1])+'</div><div style="margin-top:6px"><b>The law:</b> '+esc(R[2])+'</div></div><p class="micro" style="margin:6px 0 0">Traditional surrogacy, using the surrogate’s own egg, isn’t allowed in any combination.</p>';
+}
+const LAWCARDS=[
+ ["A wife says her marriage of a year was never consummated because her husband is impotent","HMA S 12(1)(a)","A voidable marriage: valid until the court annuls it."],
+ ["A man loses both testes when kicked in a fight","BNS S 116","Emasculation, the first kind of grievous hurt (IPC S 320)."],
+ ["A man accused of rape pleads that he is impotent","BNS S 63","Rape includes penetration of any extent and acts other than penile penetration. Examination under BNSS S 52."],
+ ["A husband denies a child born during the marriage, saying he is sterile","BSA S 116","Birth in a valid marriage is conclusive proof of legitimacy unless he had no access (Evidence Act S 112)."],
+ ["A clinic offers to choose a boy embryo","PCPNDT Act","Sex selection before or after conception is an offence; the ART Act forbids it too."],
+ ["A couple pay a woman a fee to carry their child","Surrogacy Act 2021","Commercial surrogacy is banned; only medical expenses and insurance may be paid."],
+ ["A woman becomes pregnant after tubectomy and sues","Shiv Ram, 2005","Failure alone isn’t negligence; the claim needs proof of a negligent operation."],
+ ["A child is born by donor insemination to a married couple","ART Act S 31","The child is the couple’s biological child; the donor has no parental rights."]
+];
+function buildLaw(){
+  const g=$("#asagrid");
+  LAWCARDS.forEach(([p,gr,d])=>{const b=el("button",{class:"asacard"},'<b class="g">'+esc(gr)+'</b><div>'+esc(p)+'</div><div class="d">'+esc(d)+'</div>');b.addEventListener("click",()=>b.classList.toggle("open"));g.appendChild(b)});
+}
+function buildLab(){buildWho();buildLaw();buildSort();$("#sortreset").addEventListener("click",buildSort)}
+const SORTLBL={I:"Impotence",S:"Sterility",B:"Both"};
+let sortDone=0,sortRight=0;
+function buildSort(){
+  const g=$("#sortgrid");g.innerHTML="";sortDone=0;sortRight=0;
+  shuffle(SORT).forEach(([f,ans,why])=>{
+    const c=el("div",{class:"sortcard"},'<p>'+esc(f)+'</p><div class="row">'+["I","S","B"].map(v=>'<button data-v="'+v+'">'+esc(SORTLBL[v])+'</button>').join("")+'</div><div class="why"></div>');
+    c.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+      if(c.dataset.done)return;c.dataset.done=1;sortDone++;
+      const ok=b.dataset.v===ans;if(ok){sortRight++;burst(b)}
+      c.classList.add(ok?"right":"wrong");
+      c.querySelector(".why").textContent=(ok?"Right. ":"Better: "+SORTLBL[ans].toLowerCase()+". ")+why;
+      c.querySelectorAll("button").forEach(x=>{if(x.dataset.v!==ans)x.disabled=true;else x.style.pointerEvents="none"});
+      sortScore();
+    }));
+    g.appendChild(c);
+  });
+  sortScore();
+}
+function sortScore(){
+  const C=2*Math.PI*26,r=$("#sortring");
+  r.style.strokeDasharray=C;r.style.strokeDashoffset=C*(1-(sortDone?sortRight/SORT.length:0));
+  $("#sortnum").textContent=sortRight+"/"+SORT.length;
+  let t=(SORT.length-sortDone)+" left to sort";
+  if(sortDone===SORT.length){if(S.sortBest==null||sortRight>S.sortBest){S.sortBest=sortRight;save()}t="best so far "+S.sortBest+"/"+SORT.length}
+  $("#sortscore").textContent=t;
+}
+
+/* ================= MAPS ================= */
+let mapKey="whole";
+function buildMapSwitch(){
+  const sw=$("#mapsw");
+  Object.entries(MAPS).forEach(([k,m])=>{
+    const b=el("button",{class:"chip","aria-pressed":k===mapKey?"true":"false",style:"--k:var(--c5)"},'<i></i>'+esc(m.label));
+    b.addEventListener("click",()=>{mapKey=k;sw.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");drawMap()});
+    sw.appendChild(b);
+  });
+}
+function nodeEl(n,i){
+  const isPM=n.go.startsWith("pm");
+  const pmType=isPM&&n.go.includes(":")?n.go.split(":")[1]:null;
+  const k=isPM?(pmType?PM.find(x=>x.id===pmType).col:"#8A3B12"):CHCOL[n.go];
+  const icon=isPM?"pm":mapKey==="whole"?n.go:"c1";
+  const b=el("button",{class:"mnode",style:"--k:"+(mapKey==="whole"||mapKey==="pm"?k:["var(--c4)","var(--c3)","var(--c5)","var(--c6)","var(--c2)","var(--c1)","var(--c7)"][i%7])},
+   '<div class="mh"><span class="b">'+ico(icon)+'</span><h4>'+esc(n.h)+'</h4><span class="go">open notes</span></div><ul>'+n.b.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>");
+  b.addEventListener("click",()=>{if(isPM)openPM(pmType);else{show("learn");openChapter(n.go)}});
+  return b;
+}
+function drawMap(){
+  const m=MAPS[mapKey],map=$("#map");
+  map.classList.remove("drawn");
+  map.querySelectorAll(".mcol,.mcenter").forEach(e=>e.remove());
+  const L=el("div",{class:"mcol"}),R=el("div",{class:"mcol"});
+  const C=el("div",{class:"mcenter"},ico(mapKey==="pm"?"pm":"c1")+"<h3>"+esc(m.center[0])+"</h3><span>"+esc(m.center[1])+"</span>");
+  let i=0;m.L.forEach(n=>L.appendChild(nodeEl(n,i++)));m.R.forEach(n=>R.appendChild(nodeEl(n,i++)));
+  map.append(L,C,R);
+  map.querySelectorAll(".mnode").forEach((n,j)=>n.style.transitionDelay=(0.2+j*0.08)+"s");
+  requestAnimationFrame(()=>{wire();requestAnimationFrame(()=>map.classList.add("drawn"))});
+}
+function wire(){
+  const map=$("#map"),svg=$("#wires");
+  if(!map.offsetParent)return;
+  const mr=map.getBoundingClientRect(),c=map.querySelector(".mcenter");if(!c)return;
+  const cr=c.getBoundingClientRect(),cx=cr.left+cr.width/2-mr.left,cy=cr.top+cr.height/2-mr.top,rad=cr.width/2;
+  svg.setAttribute("viewBox","0 0 "+mr.width+" "+mr.height);
+  let html="";
+  map.querySelectorAll(".mcol").forEach((col,ci)=>{
+    col.querySelectorAll(".mnode").forEach(n=>{
+      const r=n.getBoundingClientRect(),left=ci===0;
+      const nx=left?r.right-mr.left:r.left-mr.left,ny=r.top+r.height/2-mr.top;
+      const ang=Math.atan2(ny-cy,nx-cx),sx=cx+Math.cos(ang)*rad,sy=cy+Math.sin(ang)*rad,dx=(nx-sx)*.5;
+      const k=getComputedStyle(n).getPropertyValue("--k").trim();
+      html+='<path style="stroke:'+k+'" d="M'+sx.toFixed(1)+' '+sy.toFixed(1)+' C'+(sx+dx).toFixed(1)+' '+sy.toFixed(1)+' '+(nx-dx).toFixed(1)+' '+ny.toFixed(1)+' '+nx.toFixed(1)+' '+ny.toFixed(1)+'"/>';
+    });
+  });
+  svg.innerHTML=html;
+  svg.querySelectorAll("path").forEach(p=>p.style.setProperty("--l",p.getTotalLength()));
+}
+window.addEventListener("resize",()=>{if(current==="maps")wire()});
+
+/* ================= LEARN ================= */
+function buildLearn(){
+  const toc=$("#toc"),box=$("#chapters");
+  CH.forEach((c,i)=>{
+    const k=CHCOL[c.id];
+    const tb=el("button",{"data-go":c.id,style:"--k:"+k},'<span class="n">'+(i+1)+'</span><span>'+esc(c.title)+'</span>');
+    tb.addEventListener("click",()=>openChapter(c.id));
+    toc.appendChild(tb);
+    const art=el("article",{class:"card chapter",id:c.id,style:"--k:"+k});
+    let h='<div class="chhead"><span class="big" aria-hidden="true">'+(i+1)+'</span>'+ico(c.id)+'<span class="micro">Part '+(i+1)+' of '+CH.length+'</span><h3>'+esc(c.title)+'</h3><p>'+esc(c.lede)+'</p></div><div class="chbody">';
+    c.groups.forEach(g=>{
+      if(g.pointer){h+='<div class="group"><h4>'+esc(g.h)+'</h4><div class="note pointer"><div>'+esc(g.text)+'</div><button class="btn" style="--k:#8A3B12;margin-top:10px" data-pm="'+g.pointer+'">'+ico("pm")+'Open the examination guide</button></div></div>';return}
+      h+='<div class="group"><h4>'+esc(g.h)+'</h4>';
+      g.items.forEach(([t,x,s])=>{h+='<div class="item"><span class="bul"></span><div><span class="t">'+esc(t)+'.</span> <span class="x">'+esc(x)+'</span>'+(s?'<span class="s">'+esc(s)+'</span>':'')+'</div></div>'});
+      h+='</div>';
+    });
+    (c.tables||[]).forEach(tk=>{const T=TABLES[tk];const n=T.head.length;
+      h+='<div class="group"><h4>'+esc(T.title)+'</h4><div class="tablewrap"><table class="cmp"><thead><tr>'+T.head.map((x,j)=>'<th'+(j===1?' class="h"':j===2?' class="s"':'')+'>'+esc(x)+'</th>').join("")+'</tr></thead><tbody>';
+      T.rows.forEach(r=>{h+=r[1]===null?'<tr class="grp"><td colspan="'+n+'">'+esc(r[0])+'</td></tr>':'<tr>'+r.map((x,j)=>'<td'+(j===1?' class="h"':j===2?' class="s"':'')+'>'+esc(x)+'</td>').join("")+'</tr>'});
+      h+='</tbody></table></div><p class="src">'+esc(T.note)+'</p></div>';});
+    (c.notes||[]).forEach(([t,x,kk])=>{h+='<div class="note '+(kk||"")+'"><h4>'+esc(t)+'</h4><div>'+esc(x)+'</div></div>'});
+    h+='<div class="gotit"><button class="btn ghost" style="--k:'+k+'" data-read="'+c.id+'">Mark as read</button>'+(i<CH.length-1?'<button class="btn ghost" style="--k:'+CHCOL[CH[i+1].id]+'" data-next="'+CH[i+1].id+'">Next: '+esc(CH[i+1].title)+'</button>':'<button class="btn" style="--k:var(--c4)" data-quiz="1">Go to the quiz</button>')+'</div></div>';
+    art.innerHTML=h;box.appendChild(art);
+  });
+  box.addEventListener("click",e=>{
+    const r=e.target.closest("[data-read]");if(r){toggleRead(r.dataset.read);return}
+    const n=e.target.closest("[data-next]");if(n){openChapter(n.dataset.next);return}
+    const pm=e.target.closest("[data-pm]");if(pm){openPM(pm.dataset.pm);return}
+    if(e.target.closest("[data-quiz]"))show("quiz");
+  });
+  paintRead();
+  const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)toc.querySelectorAll("button").forEach(b=>b.setAttribute("aria-current",b.dataset.go===en.target.id?"true":"false"))})},{rootMargin:"-40% 0px -55% 0px"});
+  CH.forEach(c=>io.observe(document.getElementById(c.id)));
+}
+function openPM(t){show("pm");if(t){pmSel=t;drawPM();setTimeout(()=>{const b=document.getElementById("pmbody");if(b)b.scrollIntoView({behavior:reduced()?"auto":"smooth",block:"start"})},60)}}
+function openChapter(id){const t=document.getElementById(id);if(t)setTimeout(()=>t.scrollIntoView({behavior:reduced()?"auto":"smooth",block:"start"}),40)}
+function toggleRead(id){const i=S.read.indexOf(id);if(i<0)S.read.push(id);else S.read.splice(i,1);save();paintRead();meter()}
+function paintRead(){
+  document.querySelectorAll("[data-read]").forEach(b=>{const on=S.read.includes(b.dataset.read);b.classList.toggle("done",on);b.classList.toggle("ghost",!on);b.textContent=on?"✓ Read":"Mark as read"});
+  document.querySelectorAll("#toc button").forEach(b=>b.classList.toggle("isread",S.read.includes(b.dataset.go)));
+}
+
+/* ================= CELEBRATION ================= */
+function burst(from){
+  if(reduced())return;
+  const r=from.getBoundingClientRect(),cols=["#2F6BF2","#E0457B","#E08A00","#7B4AE2","#0C9DAE","#13A36E","#FFC53D"];
+  for(let i=0;i<16;i++){
+    const s=el("span",{class:"spark"});const a=Math.random()*Math.PI*2,d=40+Math.random()*60;
+    s.style.left=(r.left+r.width/2)+"px";s.style.top=(r.top+r.height/2)+"px";s.style.background=cols[i%cols.length];
+    s.style.setProperty("--dx",(Math.cos(a)*d).toFixed(0)+"px");s.style.setProperty("--dy",(Math.sin(a)*d-20).toFixed(0)+"px");
+    document.body.appendChild(s);setTimeout(()=>s.remove(),850);
+  }
+}
+
+/* ================= TRICKS ================= */
+function buildTricks(){
+  const g=$("#trickgrid");
+  TRICKS.forEach((k,i)=>{
+    let h='<div class="th"><span class="micro tag">memory device</span><h3>'+esc(k.t)+'</h3><div class="hook">'+esc(k.hook)+'</div></div><div class="tb">';
+    if(k.letters)h+='<div class="letters">'+k.letters.map(([a,b])=>'<span><b>'+esc(a)+'</b>'+esc(b)+'</span>').join("")+'</div>';
+    if(k.p)h+='<p>'+esc(k.p)+'</p>';
+    h+='<div class="src">Fact from: '+esc(k.src)+'</div></div>';
+    g.appendChild(el("div",{class:"card trick",style:"--k:"+(k.col||TRICKCOL[i%TRICKCOL.length])},h));
+  });
+}
+
+/* ================= FLASHCARDS ================= */
+let fcTopic="All",fcList=[],fcI=0;
+function fcTopics(){return ["All","Starred"].concat([...new Set(CARDS.map(c=>c[0]))])}
+function buildCards(){
+  const bar=$("#fcbar");
+  fcTopics().forEach(t=>{const b=el("button",{class:"chip","aria-pressed":t===fcTopic?"true":"false","data-t":t,style:"--k:"+(TOPICCOL[t]||"var(--c1)")},'<i></i>'+esc(t));b.addEventListener("click",()=>{fcTopic=t;bar.querySelectorAll(".chip[data-t]").forEach(c=>c.setAttribute("aria-pressed",c.dataset.t===t?"true":"false"));fcFilter()});bar.appendChild(b)});
+  const sh=el("button",{class:"btn ghost",style:"--k:var(--c8)"},"Shuffle");sh.addEventListener("click",()=>{fcList=shuffle(fcList);fcI=0;fcShow()});bar.appendChild(sh);
+  const flip=$("#flip");
+  flip.addEventListener("click",()=>flip.classList.toggle("turned"));
+  flip.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();flip.classList.toggle("turned")}else if(e.key==="ArrowRight")fcMove(1);else if(e.key==="ArrowLeft")fcMove(-1)});
+  $("#fcNext").addEventListener("click",()=>fcMove(1));$("#fcPrev").addEventListener("click",()=>fcMove(-1));
+  $("#fcStar").addEventListener("click",e=>{if(!fcList.length)return;const id=fcList[fcI];const i=S.stars.indexOf(id);if(i<0){S.stars.push(id);burst(e.currentTarget)}else S.stars.splice(i,1);save();meter();fcShow()});
+  fcFilter();
+}
+function fcFilter(){fcList=CARDS.map((c,i)=>i).filter(i=>fcTopic==="All"||(fcTopic==="Starred"?S.stars.includes(i):CARDS[i][0]===fcTopic));fcI=0;fcShow()}
+function fcMove(d){if(!fcList.length)return;fcI=(fcI+d+fcList.length)%fcList.length;$("#flip").classList.remove("turned");setTimeout(fcShow,180)}
+function fcShow(){
+  const st=$("#fcStar"),flip=$("#flip");
+  if(!fcList.length){flip.style.setProperty("--k","#E0A800");$("#fcQ").textContent=fcTopic==="Starred"?"No starred cards yet. Star a card you find hard and it will wait for you here.":"No cards.";["#fcA","#fcL","#fcS","#fcCount"].forEach(s=>$(s).textContent="");$("#fcTopic").textContent=fcTopic;st.setAttribute("aria-pressed","false");return}
+  const i=fcList[fcI],c=CARDS[i];
+  flip.style.setProperty("--k",TOPICCOL[c[0]]||"var(--c1)");
+  flip.querySelectorAll(".face").forEach(f=>f.style.setProperty("--k",TOPICCOL[c[0]]||"var(--c1)"));
+  $("#fcTopic").textContent=c[0];$("#fcCount").textContent=(fcI+1)+" of "+fcList.length;
+  $("#fcQ").textContent=c[1];$("#fcA").textContent=c[2];$("#fcL").textContent=c[3];$("#fcS").textContent=c[4];
+  const on=S.stars.includes(i);st.setAttribute("aria-pressed",on?"true":"false");st.querySelector("span").textContent=on?"Starred":"Star";
+}
+
+/* ================= QUIZ ================= */
+let qOrder=[],qI=0,qScore=0,qWrong=[],qLocked=false;
+function quizStart(){qOrder=shuffle(QUIZ.map((_,i)=>i));qI=0;qScore=0;qWrong=[];quizShow()}
+function quizShow(){
+  const box=$("#quiz");qLocked=false;
+  if(qI>=qOrder.length){
+    if(S.quizBest==null||qScore>S.quizBest){S.quizBest=qScore;save()}meter();
+    const pct=qScore/QUIZ.length,C=2*Math.PI*70;
+    const msg=pct>=.8?"Strong. Now try the case files.":pct>=.6?"Good base. Go back over the ones below, then try again.":"Worth another pass through the notes first, then come back.";
+    box.innerHTML='<div class="final"><div class="micro">Your score</div><div class="ringbig"><svg viewBox="0 0 170 170"><circle class="bg" cx="85" cy="85" r="70"/><circle class="fg" id="qring" cx="85" cy="85" r="70" style="stroke-dasharray:'+C+';stroke-dashoffset:'+C+'"/></svg><b>'+qScore+'/'+QUIZ.length+'</b></div><p>'+esc(msg)+'</p><button class="btn" id="qAgain" style="--k:var(--c4)">Try again</button></div>'+(qWrong.length?'<div class="reviewlist"><h4 style="font-size:20px">Look again at these</h4>'+qWrong.map(i=>'<div><b>'+esc(QUIZ[i].q)+'</b><br>'+esc(QUIZ[i].o[QUIZ[i].a])+'. '+esc(QUIZ[i].e)+'</div>').join("")+'</div>':'');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{$("#qring").style.strokeDashoffset=C*(1-pct)}));
+    $("#qAgain").addEventListener("click",quizStart);return;
+  }
+  const Q=QUIZ[qOrder[qI]],order=shuffle(Q.o.map((_,i)=>i));
+  box.innerHTML='<div class="qhead"><span class="micro">Question '+(qI+1)+' of '+QUIZ.length+'</span><span class="micro">Score '+qScore+'</span></div><div class="qprog"><i style="width:'+(qI/QUIZ.length*100)+'%"></i></div><div class="qtext">'+esc(Q.q)+'</div><div class="opts">'+order.map((i,j)=>'<button class="opt" data-i="'+i+'"><span class="L">'+"ABCD"[j]+'</span>'+esc(Q.o[i])+'</button>').join("")+'</div><div class="expl note"></div><div class="qfoot"><span class="src">Source: '+esc(Q.s)+'</span><button class="btn" id="qNext" style="--k:var(--c4);visibility:hidden">Next question</button></div>';
+  box.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>answer(b,Q)));
+  $("#qNext").addEventListener("click",()=>{qI++;quizShow()});
+}
+function answer(b,Q){
+  if(qLocked)return;qLocked=true;
+  const box=$("#quiz"),ok=+b.dataset.i===Q.a;
+  box.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.i===Q.a)x.classList.add("right")});
+  if(ok){qScore++;burst(b)}else{b.classList.add("wrong");qWrong.push(qOrder[qI])}
+  const ex=box.querySelector(".expl");ex.classList.add("on",ok?"ok":"bad");ex.innerHTML='<h4>'+(ok?"Right.":"Not quite.")+'</h4><div>'+esc(Q.e)+'</div>';
+  const n=$("#qNext");n.style.visibility="visible";n.focus();
+}
+document.addEventListener("keydown",e=>{
+  if(current!=="quiz"||e.target.closest("input,textarea"))return;
+  const n="1234".indexOf(e.key);if(n<0)return;
+  const b=document.querySelectorAll("#quiz .opt")[n];if(b&&!b.disabled)b.click();
+});
+
+/* ================= CASES ================= */
+function buildCases(){
+  const g=$("#casegrid");
+  CASES.forEach((c,ci)=>{
+    const d=el("div",{class:"case",style:"--k:"+CASECOL[ci%CASECOL.length]});
+    d.innerHTML='<span class="ftab">CASE FILE '+(ci+1)+'</span><h3>'+esc(c.t)+'</h3><ul class="find">'+c.f.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul><p><b>'+esc(c.q)+'</b></p><div class="opts">'+c.o.map((o,i)=>'<button class="opt" data-i="'+i+'">'+esc(o)+'</button>').join("")+'</div><div class="expl note"></div>';
+    d.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{
+      if(d.dataset.done)return;d.dataset.done=1;
+      const ok=+b.dataset.i===c.a;
+      d.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.i===c.a)x.classList.add("right")});
+      if(ok)burst(b);else b.classList.add("wrong");
+      const ex=d.querySelector(".expl");ex.classList.add("on",ok?"ok":"bad");ex.innerHTML='<h4>'+(ok?"Right.":"Think again.")+'</h4><div>'+esc(c.e)+'</div>';
+    }));
+    g.appendChild(d);
+  });
+}
+
+/* ================= HISTORY ================= */
+let factOrder=[],factI=0;
+function nextFact(){
+  const f=$("#fact");f.classList.add("fade");
+  setTimeout(()=>{if(factI>=factOrder.length){factOrder=shuffle(FACTS.map((_,i)=>i));factI=0}const x=FACTS[factOrder[factI++]];f.textContent=x[0];$("#factsrc").textContent="Source: "+x[1];f.classList.remove("fade")},260);
+}
+function initials(n){return n.split(/\s+/).filter(w=>/^[A-Z]/.test(w)&&w!=="and").slice(0,2).map(w=>w[0]).join("")}
+function buildHistory(){
+  const tl=$("#timeline");
+  PEOPLE.forEach((p,i)=>tl.appendChild(el("div",{class:"card tl",style:"--k:"+PEOPLECOL[i%PEOPLECOL.length]},'<div class="av" aria-hidden="true">'+esc(initials(p.n))+'</div><div><div class="yr">'+esc(p.y)+'</div><h3>'+esc(p.n)+'</h3><p>'+esc(p.p)+'</p><div class="src">'+esc(p.s)+'</div></div>')));
+  factOrder=shuffle(FACTS.map((_,i)=>i));nextFact();
+  $("#factNext").addEventListener("click",nextFact);
+}
+
+/* ================= WATCH ================= */
+function buildWatch(){
+  const g=$("#vidgrid");
+  VIDEOS.forEach(v=>{
+    const read=v.k==="Reading";
+    g.appendChild(el("div",{class:"card vid",style:"--k:"+(VIDCOL[v.k]||"var(--c4)")},'<div class="thumb"><span class="kind">'+esc(v.k)+'</span><span class="play">'+(read?ico("learn"):'<svg class="ico" viewBox="0 0 24 24"><path d="'+IC.play+'"/></svg>')+'</span></div><div class="vb"><h3>'+esc(v.t)+'</h3><p>'+esc(v.w)+'</p><a class="btn" style="--k:'+(VIDCOL[v.k]||"var(--c4)")+'" href="'+esc(v.u)+'" target="_blank" rel="noopener noreferrer">'+(read?"Open the page":"Watch on YouTube")+'</a></div>'));
+  });
+}
+
+/* ================= THEME, RESET ================= */
+function buildTheme(){
+  let t=null;try{t=localStorage.getItem(KEY+".theme")}catch(e){}
+  if(t)document.documentElement.setAttribute("data-theme",t);
+  $("#themeBtn").addEventListener("click",()=>{
+    const cur=document.documentElement.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+    const nx=cur==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",nx);
+    try{localStorage.setItem(KEY+".theme",nx)}catch(e){}
+    if(current==="maps")setTimeout(wire,50);
+  });
+  $("#resetAll").addEventListener("click",()=>{if(!confirm("Clear your read marks, stars and best scores on this device?"))return;S={seen:[],read:[],stars:[],quizBest:null,sortBest:null};save();paintRead();fcFilter();meter()});
+}
+
+/* ================= BOOT (kept last so every declaration above exists) ================= */
+load();
+buildTabs();buildStart();buildMapSwitch();buildLearn();buildPM();buildLab();buildTricks();buildCards();quizStart();buildCases();buildHistory();buildWatch();buildTheme();meter();
+const start=(location.hash||"").slice(1);
+show(TABS.some(t=>t[0]===start)?start:"start");
+</script>
+<div id="fw-visits" class="fw-visits" hidden aria-hidden="true">
+  <div class="fw-dial"><span class="fw-lab">This page</span><span class="fw-reels" id="fw-page"></span></div>
+  <span class="fw-sep"></span>
+  <div class="fw-dial"><span class="fw-lab">The Workbench</span><span class="fw-reels" id="fw-site"></span></div>
+</div>
+<style>
+.fw-visits{
+  display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;
+  margin:0;padding:22px 20px 30px;
+  font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+.fw-dial{display:flex;align-items:center;gap:9px}
+.fw-lab{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.55}
+.fw-reels{display:inline-flex;gap:2px}
+.fw-reel{
+  position:relative;overflow:hidden;width:1.05em;height:1.55em;border-radius:3px;
+  font-size:16px;line-height:1.55em;text-align:center;
+}
+.fw-reel::before{content:"";position:absolute;inset:0;background:currentColor;opacity:.07;border-radius:3px}
+.fw-reel .fw-strip{position:absolute;left:0;right:0;top:0;z-index:1;transition:transform 1.05s cubic-bezier(.16,.84,.26,1)}
+.fw-reel .fw-strip i{display:block;height:1.55em;font-style:normal;opacity:.85}
+.fw-reel:nth-child(2) .fw-strip{transition-duration:1.18s}
+.fw-reel:nth-child(3) .fw-strip{transition-duration:1.31s}
+.fw-reel:nth-child(4) .fw-strip{transition-duration:1.44s}
+.fw-reel:nth-child(5) .fw-strip{transition-duration:1.57s}
+.fw-reel:nth-child(6) .fw-strip{transition-duration:1.7s}
+.fw-sep{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.3}
+@media (max-width:480px){ .fw-visits{gap:14px} .fw-reel{font-size:15px} .fw-lab{font-size:9.5px} }
+@media (prefers-reduced-motion: reduce){ .fw-reel .fw-strip{transition:none} }
+@media print{ .fw-visits{display:none} }
+</style>
+<script>
+(function(){
+  var PROJECT="ospe-runner", KEY="AIzaSyAy_9SKkCaNTR1rYFZYF_6JLYtmwnk0MfM";
+  var base="https://firestore.googleapis.com/v1/projects/"+PROJECT+"/databases/(default)/documents";
+  var page=(location.pathname.replace(/^\/|\/$|index\.html$/g,"")||"home").replace(/[^A-Za-z0-9_-]+/g,"-").slice(0,80);
+  var box=document.getElementById("fw-visits");
+  var got={};
+
+  function docPath(k){ return "projects/"+PROJECT+"/databases/(default)/documents/counters/"+k; }
+  function post(body){
+    return fetch(base+":commit?key="+KEY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})
+      .then(function(r){ return r.ok?r.json():Promise.reject(r.status); });
+  }
+  function bump(k){
+    return post({writes:[{transform:{document:docPath(k),fieldTransforms:[{fieldPath:"hits",increment:{integerValue:"1"}}]},currentDocument:{exists:true}}]})
+      .then(function(o){ var t=o.writeResults&&o.writeResults[0]&&o.writeResults[0].transformResults; return t&&t[0]?Number(t[0].integerValue):0; })
+      .catch(function(){
+        return post({writes:[{update:{name:docPath(k),fields:{hits:{integerValue:"1"}}},currentDocument:{exists:false}}]}).then(function(){ return 1; });
+      });
+  }
+  function read(k){
+    return fetch(base+"/counters/"+k+"?key="+KEY).then(function(r){ return r.ok?r.json():null; })
+      .then(function(o){ return o&&o.fields&&o.fields.hits?Number(o.fields.hits.integerValue):0; });
+  }
+  function seen(){ try{ return sessionStorage.getItem("fw-counted:"+page)==="1"; }catch(e){ return false; } }
+  function mark(){ try{ sessionStorage.setItem("fw-counted:"+page,"1"); }catch(e){} }
+
+  // Each digit is a reel of 0 to 9 that rolls to its place.
+  function roll(el,n){
+    var s=String(Math.max(0,Math.round(n)));
+    el.innerHTML=s.split("").map(function(){
+      return '<span class="fw-reel"><span class="fw-strip">'+
+        "0123456789".split("").map(function(d){ return "<i>"+d+"</i>"; }).join("")+"</span></span>";
+    }).join("");
+    var strips=el.querySelectorAll(".fw-strip");
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        s.split("").forEach(function(d,i){ strips[i].style.transform="translateY(-"+(Number(d)*1.55)+"em)"; });
+      });
+    });
+  }
+  function show(k,n){
+    got[k]=n;
+    if(got.page>0||got.site>0) box.hidden=false;
+    if(k==="page") roll(document.getElementById("fw-page"),n);
+    if(k==="site") roll(document.getElementById("fw-site"),n);
+  }
+  function fail(){ if(!(got.page>0||got.site>0)) box.hidden=true; }
+
+  if(seen()){
+    read(page).then(function(n){ show("page",n); }).catch(fail);
+    read("_site").then(function(n){ show("site",n); }).catch(fail);
+    return;
+  }
+  bump(page).then(function(n){ mark(); show("page",n); }).catch(fail);
+  bump("_site").then(function(n){ show("site",n); }).catch(fail);
+})();
+</script>
+</body>
+</html>

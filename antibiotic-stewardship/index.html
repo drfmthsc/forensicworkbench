@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141113);--ink:light-dark(#17130f,#f1ece8);--mute:light-dark(#5d554f,#b3aaa3);--line:light-dark(#e6dfd8,#352e2f);--card:light-dark(#faf7f4,#1d191b);--agar:#6d1020;--agar2:#8e1a2c;--A:light-dark(#1d7a45,#5cc98a);--W:light-dark(#9a6a00,#f0b93a);--R:light-dark(#b71c1c,#ff7a6e);--Abg:light-dark(#e3f4ea,#16301f);--Wbg:light-dark(#fff2d0,#3a2c0a);--Rbg:light-dark(#fde3e0,#3d1715);--Nbg:light-dark(#e9eef5,#1c2430);--N:light-dark(#2f4a6b,#9fbbe0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Public Sans",system-ui,sans-serif;line-height:1.1;margin:0}
+.band{padding:clamp(22px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--W);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<title>Antibiotic Stewardship Checker: Dose, Duration and De-escalation</title>
+<meta name="description" content="Check one patient’s antibiotics: not needed, too broad, wrong dose or duration, and when to narrow, switch to oral or stop. Adult decision support with WHO AWaRe groups.">
+<meta name="author" content="Dr Harvinder Singh Chhabra">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://forensicworkbench.com/antibiotic-stewardship/">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
+<link rel="icon" href="/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Forensic Medicine Workbench">
+<meta property="og:title" content="Antibiotic Stewardship Check">
+<meta property="og:description" content="Check one patient’s antibiotics: not needed, too broad, wrong dose or duration, and when to narrow, switch to oral or stop. Adult decision support with WHO AWaRe groups.">
+<meta property="og:url" content="https://forensicworkbench.com/antibiotic-stewardship/">
+<meta property="og:image" content="https://forensicworkbench.com/seal-card.jpg">
+<meta property="og:image:alt" content="Forensic Medicine Workbench">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "Antibiotic Stewardship Check",
+ "alternateName": "FMT-29",
+ "description": "Check one patient’s antibiotics: not needed, too broad, wrong dose or duration, and when to narrow, switch to oral or stop. Adult decision support with WHO AWaRe groups.",
+ "url": "https://forensicworkbench.com/antibiotic-stewardship/",
+ "inLanguage": "en-IN",
+ "learningResourceType": [
+  "Decision aid"
+ ],
+ "isAccessibleForFree": true,
+ "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+ "dateModified": "2026-12-27",
+ "author": {
+  "@type": "Person",
+  "name": "Dr Harvinder Singh Chhabra"
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "name": "Forensic Medicine Workbench",
+  "url": "https://forensicworkbench.com/"
+ }
+}
+</script>
+</head>
+<body>
+<style>.fw-top{display:flex;gap:8px 16px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:9px 16px;font:500 13px/1.4 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;background:#fff;color:#1b2333;border-bottom:1px solid #d9dde6;position:relative;z-index:3}.fw-top a{color:inherit;text-decoration:none}.fw-top a:hover,.fw-top a:focus-visible{text-decoration:underline}@media print{.fw-top{display:none}}body.playing .fw-top{display:none}</style>
+<nav class="fw-top" aria-label="Forensic Workbench"><a href="/">&larr; Forensic Workbench</a></nav>
+
+
+<style>
+header{background:var(--agar);color:#fff6ef}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+header h1{font-size:clamp(30px,5vw,48px);font-weight:800;color:#fff}
+header p{margin:10px 0 0;max-width:60ch;color:#f6dcd6}
+header svg{width:clamp(110px,22vw,230px);height:auto;display:block}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;padding:0 max(5vw,16px);overflow-x:auto}
+nav button{flex:none;background:none;border:0;border-bottom:3px solid transparent;padding:12px 12px;min-height:48px;font-weight:700;color:var(--mute);cursor:pointer}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--agar2)}
+</style>
+<header class="band">
+ <div class="wrap">
+  <div>
+   <h1>Antibiotic stewardship check</h1>
+   <p>Enter one patient's antibiotics. The check flags what isn't needed, what's broader than needed, the wrong dose or duration, and when to narrow, switch to oral or stop.</p>
+  </div>
+  <svg viewBox="0 0 220 220" role="img" aria-label="Culture plate with antibiotic discs: two Access discs with wide clear zones, a Watch disc with a narrow zone and a Reserve disc with growth right up to it">
+   <ellipse cx="114" cy="200" rx="92" ry="12" fill="#000" opacity=".25"/>
+   <circle cx="110" cy="110" r="100" fill="#d9d3c8"/>
+   <circle cx="110" cy="110" r="92" fill="#e8c06a"/>
+   <circle cx="110" cy="110" r="92" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/>
+   <path d="M40 60 A92 92 0 0 1 120 19" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/>
+   <g fill="#f4dfa6"><circle cx="72" cy="80" r="30"/><circle cx="150" cy="78" r="26"/><circle cx="74" cy="148" r="14"/></g>
+   <g stroke="#fff" stroke-width="2"><circle cx="72" cy="80" r="9" fill="#1d7a45"/><circle cx="150" cy="78" r="9" fill="#1d7a45"/><circle cx="74" cy="148" r="9" fill="#c98a00"/><circle cx="148" cy="150" r="9" fill="#b71c1c"/></g>
+   <g font-family="Public Sans,sans-serif" font-weight="800" font-size="10" fill="#fff" text-anchor="middle"><text x="72" y="84">A</text><text x="150" y="82">A</text><text x="74" y="152">W</text><text x="148" y="154">R</text></g>
+  </svg>
+ </div>
+</header>
+
+<nav aria-label="Sections"><div class="wrap" role="tablist">
+ <button role="tab" id="t-check" aria-selected="true" data-v="check">Check a case</button>
+ <button role="tab" id="t-form" aria-selected="false" data-v="formulary">Formulary</button>
+ <button role="tab" id="t-learn" aria-selected="false" data-v="learn">Learn</button>
+ <button role="tab" id="t-pt" aria-selected="false" data-v="patients">For patients</button>
+</div></nav>
+
+<style>
+#check .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:860px){#check .wrap{grid-template-columns:minmax(0,1fr)}}
+fieldset{border:0;margin:0 0 22px;padding:0}
+legend{font:800 19px "Public Sans",sans-serif;margin-bottom:10px;padding:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+label{display:flex;flex-direction:column;gap:4px;font-size:15px;font-weight:600;color:var(--mute)}
+label.chk{flex-direction:row;align-items:center;gap:10px;color:var(--ink);min-height:44px}
+input,select{min-height:44px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg);color:var(--ink);width:100%}
+input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--agar2)}
+.wide{grid-column:1/-1}
+.ex{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.ex span{font-size:14px;color:var(--mute);width:100%}
+.btn{min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--card);padding:8px 14px;font-weight:700;cursor:pointer}
+.btn.pri{background:var(--agar);border-color:var(--agar);color:#fff}
+.rx{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,1.1fr) 44px;gap:8px;align-items:end;padding:10px 0;border-bottom:1px solid var(--line)}
+@media(max-width:520px){.rx{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}.rx .dr{grid-column:1/-1}}
+.rx .x{min-height:44px;border:1px solid var(--line);border-radius:8px;background:none;cursor:pointer;font-size:20px;line-height:1}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:4px;padding:1px 6px;margin-left:4px;vertical-align:1px}
+.tA{background:var(--Abg);color:var(--A)}.tW{background:var(--Wbg);color:var(--W)}.tR{background:var(--Rbg);color:var(--R)}
+.hint{font-size:14px;color:var(--mute);margin:6px 0 0}
+</style>
+<main>
+<section id="check" class="band view"><div class="wrap">
+ <form id="f" autocomplete="off">
+  <div class="ex"><span>Load an example case (made-up patients):</span>
+   <button type="button" class="btn" data-ex="0">Cold on ceftriaxone</button>
+   <button type="button" class="btn" data-ex="1">ICU pneumonia, day 4</button>
+   <button type="button" class="btn" data-ex="2">Prophylaxis, day 3</button>
+   <button type="button" class="btn" data-ex="3">Cystitis, done right</button>
+   <button type="button" class="btn" data-ex="clear">Clear</button>
+  </div>
+  <fieldset><legend>Patient</legend><div class="grid">
+   <label>Age (years)<input id="age" type="number" inputmode="numeric" min="0" max="120"></label>
+   <label>Sex<select id="sex"><option value="M">Male</option><option value="F">Female</option></select></label>
+   <label>Weight (kg)<input id="wt" type="number" inputmode="decimal" min="1" max="300"></label>
+   <label>Serum creatinine (mg/dL)<input id="scr" type="number" inputmode="decimal" step="0.1" min="0"></label>
+   <label>Or CrCl if known (mL/min)<input id="crcl" type="number" inputmode="numeric" min="0"></label>
+   <label>Penicillin allergy<select id="allergy"><option value="none">None known</option><option value="mild">Mild rash in the past</option><option value="severe">Anaphylaxis or severe reaction</option></select></label>
+   <label class="chk wide"><input id="preg" type="checkbox"> Pregnant</label>
+  </div></fieldset>
+  <fieldset><legend>Indication</legend><div class="grid">
+   <label class="wide">Working diagnosis<select id="syn"></select></label>
+   <label>Setting<select id="setting"><option value="ward">Ward</option><option value="icu">ICU</option></select></label>
+   <label>Day of antibiotics (day 1 = first dose)<input id="day" type="number" inputmode="numeric" min="1" max="90"></label>
+   <label>Planned total days<input id="plan" type="number" inputmode="numeric" min="0" max="90"></label>
+  </div></fieldset>
+  <fieldset><legend>Antibiotics prescribed</legend>
+   <div id="rows"></div>
+   <button type="button" class="btn" id="add" style="margin-top:12px">+ Add antibiotic</button>
+   <p class="hint">Dose is per dose in mg, as written. For combinations, use the total strength (amoxicillin-clavulanate 1.2 g = 1200; piperacillin-tazobactam 4.5 g = 4500).</p>
+  </fieldset>
+  <fieldset><legend>Microbiology and progress</legend><div class="grid">
+   <label>Culture sent<select id="cult"><option value="before">Before the first dose</option><option value="after">After antibiotics started</option><option value="no">Not sent</option></select></label>
+   <label>Culture report<select id="res">
+    <option value="pending">Pending</option><option value="nogrowth">No growth</option><option value="sens">Organism, sensitive to Access drugs</option><option value="esbl">ESBL-producing Gram-negative</option><option value="mrsa">MRSA</option><option value="crgn">Carbapenem-resistant Gram-negative</option><option value="vre">VRE</option></select></label>
+   <label>Clinical course<select id="course"><option value="better">Improving</option><option value="same">No change</option><option value="worse">Worse</option></select></label>
+   <label>Taking orally and absorbing<select id="oral"><option value="yes">Yes</option><option value="no">No</option></select></label>
+  </div></fieldset>
+ </form>
+
+<style>
+#out{position:sticky;top:64px}
+@media(max-width:860px){#out{position:static}}
+.verdict{border-radius:12px;padding:18px 20px;margin-bottom:16px;background:var(--card)}
+.verdict h2{font-size:clamp(24px,3.4vw,32px)}
+.verdict p{margin:8px 0 0;color:var(--mute)}
+.verdict.s{background:var(--Rbg)}.verdict.s h2{color:var(--R)}
+.verdict.r{background:var(--Wbg)}.verdict.r h2{color:var(--W)}
+.verdict.ok{background:var(--Abg)}.verdict.ok h2{color:var(--A)}
+.counts{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-weight:700}
+.counts b{font:800 28px "Public Sans",sans-serif;margin-right:4px}
+.aw{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:6px 0 4px;background:var(--line)}
+.aw i{display:block}
+.awl{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.fl{border-left:5px solid var(--N);background:var(--Nbg);border-radius:0 10px 10px 0;padding:12px 14px;margin:10px 0}
+.fl.s{border-color:var(--R);background:var(--Rbg)}.fl.r{border-color:var(--W);background:var(--Wbg)}
+.fl h3{font-size:17px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.fl h3 small{font:700 12px "Source Sans 3",sans-serif;padding:1px 7px;border-radius:4px;background:var(--bg)}
+.fl p{margin:4px 0 0}
+.fl .a{font-weight:700}
+.fl .src{font-size:13px;color:var(--mute)}
+.passed{font-size:15px;color:var(--mute);margin-top:14px}
+.passed li{margin:2px 0}
+</style>
+ <aside id="out" aria-live="polite">
+  <div id="verdict" class="verdict"><h2>Checking…</h2></div>
+  <div id="awbox"></div>
+  <div id="flags"></div>
+  <div id="passed" class="passed"></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">
+   <button type="button" class="btn pri" id="copy">Copy report</button>
+   <span id="copied" class="hint" role="status"></span>
+  </div>
+  <p class="hint">Adult decision support only. It doesn't replace the treating team's judgement or your hospital&#39;s antibiogram. Nothing you enter is saved or sent anywhere.</p>
+ </aside>
+</div></section>
+
+<style>
+#formulary h2,#learn h2,#patients h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute)}
+#q{max-width:360px;margin:6px 0 16px}
+</style>
+<section id="formulary" class="band view" hidden><div class="wrap">
+ <h2>Formulary at a glance</h2>
+ <p style="max-width:70ch">Usual adult doses with normal kidney function, the WHO AWaRe group, the creatinine clearance below which the dose needs checking, and an oral step-down. Check every dose against your hospital&#39;s policy before use.</p>
+ <label style="max-width:360px">Search<input id="q" type="search" placeholder="Drug name"></label>
+ <div class="scroll"><table class="stack"><thead><tr><th>Drug</th><th>AWaRe</th><th>Usual adult regimen</th><th>Check dose if CrCl below</th><th>Oral step-down</th></tr></thead><tbody id="ftab"></tbody></table></div>
+</div></section>
+
+<style>
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(18px,3vw,36px)}
+.cols h3{font-size:20px;margin:0 0 8px}
+.cols p,.cols li{max-width:62ch}
+.steps{list-style:none;padding:0;margin:0}
+.steps li{padding:10px 0;border-bottom:1px solid var(--line)}
+.steps b{display:block}
+.awrow{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.awrow strong{font:800 18px "Public Sans",sans-serif}
+</style>
+<section id="learn" class="band view" hidden><div class="wrap">
+ <h2>How the check thinks</h2>
+ <div class="cols">
+  <div>
+   <h3>The three AWaRe groups</h3>
+   <div class="awrow"><strong style="color:var(--A)">Access</strong><div>Narrow, cheap, first choice for most common infections. Amoxicillin, cefazolin, doxycycline, nitrofurantoin. WHO wants at least 70% of a country's antibiotic use to come from this group.</div></div>
+   <div class="awrow"><strong style="color:var(--W)">Watch</strong><div>Broader drugs that select for resistance faster. Ceftriaxone, piperacillin-tazobactam, carbapenems, quinolones, azithromycin. Use them for set indications, then step down.</div></div>
+   <div class="awrow"><strong style="color:var(--R)">Reserve</strong><div>Last resort for proven multidrug-resistant infection. Colistin, polymyxin B, linezolid, tigecycline, ceftazidime-avibactam. Each prescription should have a culture report or a stewardship approval behind it.</div></div>
+  </div>
+  <div>
+   <h3>Five questions on every antibiotic chart</h3>
+   <ol class="steps">
+    <li><b>Diagnosis.</b> Is there a bacterial infection at all? Colds, most sore throats, watery diarrhoea and bacteria in urine without symptoms don't need antibiotics.</li>
+    <li><b>Drug.</b> Is this the narrowest drug that covers the likely organism? A Watch drug where an Access drug works is a broader drug than needed.</li>
+    <li><b>Dose.</b> Is the dose right for this patient's weight and kidneys? Underdosing breeds resistance; overdosing harms the kidney and ear.</li>
+    <li><b>Duration.</b> Is there a stop date? Pneumonia usually needs 5 to 7 days, cystitis 5, and surgical prophylaxis stops when the wound is closed.</li>
+    <li><b>De-escalation.</b> At 48 to 72 hours, read the culture report and narrow, switch to oral or stop. This is the antibiotic time-out.</li>
+   </ol>
+  </div>
+  <div>
+   <h3>Why it matters here</h3>
+   <p>India's surveillance network keeps reporting rising carbapenem resistance in <i>Klebsiella</i> and <i>Acinetobacter</i>. Once carbapenems fail, the next line is colistin, which is toxic to the kidney and is already failing in some ICUs.</p>
+   <p>Every unneeded day of a broad drug helps that along. The check is built on the NCDC National Treatment Guidelines (July 2025) and the WHO AWaRe classification (2025), with IDSA guidance where the Indian text is silent.</p>
+   <h3 style="margin-top:20px">Common errors the check catches</h3>
+   <ul>
+    <li>Metronidazole added to piperacillin-tazobactam or a carbapenem, which already cover anaerobes.</li>
+    <li>Vancomycin or colistin kept on after cultures show no MRSA or resistant Gram-negative.</li>
+    <li>Prophylaxis continued for days after surgery.</li>
+    <li>Full doses in poor kidney function.</li>
+   </ul>
+  </div>
+ </div>
+</div></section>
+
+<style>
+#patients .cols div{background:var(--card);border-radius:12px;padding:18px 20px}
+#patients ul{padding-left:20px;margin:0}
+#patients li{margin:6px 0}
+</style>
+<section id="patients" class="band view" hidden><div class="wrap">
+ <h2>Antibiotics: what every patient should know</h2>
+ <div class="cols">
+  <div><h3>Do</h3><ul>
+   <li>Take the antibiotic only when a doctor prescribes it for you.</li>
+   <li>Take each dose on time, for exactly the days written.</li>
+   <li>Ask your doctor, "Do I really need an antibiotic for this?"</li>
+   <li>Tell the doctor if you've ever reacted badly to an antibiotic.</li>
+   <li>Wash your hands and keep vaccinations up to date. Fewer infections mean fewer antibiotics.</li>
+  </ul></div>
+  <div><h3>Don't</h3><ul>
+   <li>Don't buy antibiotics from a chemist without a prescription.</li>
+   <li>Don't use antibiotics for a cold, cough, flu or most sore throats. These are caused by viruses, and antibiotics don't kill viruses.</li>
+   <li>Don't keep leftover tablets for next time or give them to family.</li>
+   <li>Don't stop or extend the course on your own. Ask first.</li>
+  </ul></div>
+  <div><h3>Why it matters</h3>
+   <p>Each time bacteria meet an antibiotic they don't need to face, the tougher ones survive and spread. Over time, the medicine stops working, for you and for everyone else. Some infections in Indian hospitals now respond to only one or two drugs.</p>
+  </div>
+ </div>
+</div></section>
+</main>
+
+<style>
+footer{background:var(--card);font-size:15px;color:var(--mute)}
+footer a{color:inherit}
+footer ul{padding-left:18px;margin:8px 0 0}
+</style>
+<footer class="band"><div class="wrap">
+ <strong style="color:var(--ink)">Sources</strong>
+ <ul>
+  <li><a href="https://ncdc.mohfw.gov.in/wp-content/uploads/2025/08/NTG-Version-31st-July-final.pdf">NCDC, National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes, July 2025</a></li>
+  <li><a href="https://www.who.int/publications/i/item/B09489">WHO AWaRe classification of antibiotics, 2025</a> and <a href="https://www.who.int/publications/i/item/9789240062382">The WHO AWaRe antibiotic book</a></li>
+  <li><a href="https://www.icmr.gov.in/guidelines">ICMR Antimicrobial Stewardship Program guideline and treatment guidelines</a></li>
+  <li>IDSA/ATS guideline on HAP and VAP (2016); STOP-IT trial on intra-abdominal infection (NEJM 2015); MERINO trial on ESBL bacteraemia (JAMA 2018)</li>
+ </ul>
+ <p style="margin-top:12px">Doses are usual adult doses for normal kidney function. Kidney flags tell you to check the dose, not what it should be. Always confirm against the hospital's own policy and antibiogram.</p>
+</div></footer>
+
+<script>
+{
+// ---------- DATA ----------
+// g: AWaRe group; c: class; rt: daily mg range per route; kg: daily mg/kg range (IV); rn: CrCl threshold for dose check; an: anaerobic cover; ms: anti-MRSA; pg: pregnancy caution; po: oral step-down; reg: usual regimen
+const D={
+ amoxicillin:{n:'Amoxicillin',g:'A',c:'pen',rt:{PO:[1500,3000]},rn:30,reg:'500 mg to 1 g PO every 8 h'},
+ amoxclav:{n:'Amoxicillin-clavulanate',g:'A',c:'pen',rt:{PO:[1250,3000],IV:[2400,3600]},rn:30,an:1,po:'Amoxicillin-clavulanate 625 mg PO every 8 h',reg:'1.2 g IV every 8 h; 625 mg PO every 8 h or 1 g every 12 h'},
+ ampicillin:{n:'Ampicillin',g:'A',c:'pen',rt:{IV:[4000,12000]},rn:30,po:'Amoxicillin PO, if the organism is sensitive',reg:'1 to 2 g IV every 4 to 6 h (2 g every 4 h for Listeria)'},
+ cloxacillin:{n:'Cloxacillin',g:'A',c:'pen',rt:{PO:[1000,4000],IV:[4000,12000]},po:'Cloxacillin 500 mg PO every 6 h',reg:'500 mg PO every 6 h; 1 to 2 g IV every 4 to 6 h'},
+ cefazolin:{n:'Cefazolin',g:'A',c:'ceph',rt:{IV:[1000,6000]},rn:35,po:'Cephalexin 500 mg PO every 6 h',reg:'1 to 2 g IV every 8 h; prophylaxis 2 g IV once'},
+ cephalexin:{n:'Cephalexin',g:'A',c:'ceph',rt:{PO:[1000,4000]},rn:30,reg:'500 mg PO every 6 h'},
+ gentamicin:{n:'Gentamicin',g:'A',c:'amg',kg:[3,7],rn:60,pg:1,reg:'5 to 7 mg/kg IV once daily, level-guided'},
+ amikacin:{n:'Amikacin',g:'A',c:'amg',kg:[15,20],rn:60,pg:1,reg:'15 mg/kg IV once daily, level-guided'},
+ doxycycline:{n:'Doxycycline',g:'A',c:'tet',rt:{PO:[100,200],IV:[100,200]},pg:1,po:'Doxycycline 100 mg PO every 12 h',reg:'100 mg every 12 h'},
+ nitrofurantoin:{n:'Nitrofurantoin',g:'A',c:'nit',rt:{PO:[100,400]},rn:45,pg:1,reg:'100 mg PO every 12 h for 5 days'},
+ cotrimoxazole:{n:'Cotrimoxazole',g:'A',c:'sul',rt:{PO:[960,1920],IV:[960,1920]},rn:30,pg:1,po:'Cotrimoxazole 960 mg PO every 12 h',reg:'960 mg every 12 h'},
+ metronidazole:{n:'Metronidazole',g:'A',c:'nim',rt:{PO:[800,2000],IV:[1000,1500]},an:1,po:'Metronidazole 400 mg PO every 8 h',reg:'500 mg IV every 8 h; 400 mg PO every 8 h'},
+ clindamycin:{n:'Clindamycin',g:'A',c:'lin',rt:{PO:[600,1800],IV:[1200,2700]},an:1,po:'Clindamycin 300 to 450 mg PO every 6 to 8 h',reg:'600 to 900 mg IV every 8 h; 300 to 450 mg PO every 6 to 8 h'},
+ ceftriaxone:{n:'Ceftriaxone',g:'W',c:'ceph',rt:{IV:[1000,4000]},po:'An oral drug the sensitivity report supports, Access group first',reg:'1 to 2 g IV once daily; 2 g every 12 h for meningitis'},
+ cefotaxime:{n:'Cefotaxime',g:'W',c:'ceph',rt:{IV:[3000,12000]},po:'An oral drug the sensitivity report supports',reg:'1 to 2 g IV every 8 h'},
+ cefuroxime:{n:'Cefuroxime',g:'W',c:'ceph',rt:{IV:[2250,4500],PO:[500,1000]},rn:30,po:'Cefuroxime 500 mg PO every 12 h',reg:'1.5 g IV every 8 h; 250 to 500 mg PO every 12 h'},
+ cefixime:{n:'Cefixime',g:'W',c:'ceph',rt:{PO:[400,1200]},reg:'200 mg PO every 12 h (20 mg/kg/day for enteric fever)'},
+ cefpodoxime:{n:'Cefpodoxime',g:'W',c:'ceph',rt:{PO:[200,800]},reg:'200 mg PO every 12 h'},
+ cefopsulb:{n:'Cefoperazone-sulbactam',g:'W',c:'ceph',rt:{IV:[2000,8000]},rn:30,an:1,po:'An oral drug the sensitivity report supports',reg:'3 g IV every 12 h'},
+ ceftazidime:{n:'Ceftazidime',g:'W',c:'ceph',rt:{IV:[3000,6000]},rn:50,po:'Ciprofloxacin PO, only if the organism is sensitive',reg:'1 to 2 g IV every 8 h'},
+ cefepime:{n:'Cefepime',g:'W',c:'ceph',rt:{IV:[2000,6000]},rn:60,po:'An oral drug the sensitivity report supports',reg:'1 to 2 g IV every 8 to 12 h'},
+ piptaz:{n:'Piperacillin-tazobactam',g:'W',c:'pen',rt:{IV:[13500,18000]},rn:40,an:1,po:'An oral drug the sensitivity report supports',reg:'4.5 g IV every 6 h (every 8 h in milder infection)'},
+ meropenem:{n:'Meropenem',g:'W',c:'carb',rt:{IV:[3000,6000]},rn:50,an:1,po:'An oral drug the sensitivity report supports',reg:'1 g IV every 8 h; 2 g every 8 h for meningitis'},
+ imipenem:{n:'Imipenem-cilastatin',g:'W',c:'carb',rt:{IV:[2000,4000]},rn:70,an:1,po:'An oral drug the sensitivity report supports',reg:'500 mg IV every 6 h (imipenem component)'},
+ ertapenem:{n:'Ertapenem',g:'W',c:'carb',rt:{IV:[1000,1000]},rn:30,an:1,po:'An oral drug the sensitivity report supports',reg:'1 g IV once daily'},
+ azithromycin:{n:'Azithromycin',g:'W',c:'mac',rt:{PO:[250,1000],IV:[500,500]},po:'Azithromycin 500 mg PO once daily',reg:'500 mg once daily'},
+ clarithromycin:{n:'Clarithromycin',g:'W',c:'mac',rt:{PO:[500,1000],IV:[1000,1000]},rn:30,po:'Clarithromycin 500 mg PO every 12 h',reg:'500 mg every 12 h'},
+ ciprofloxacin:{n:'Ciprofloxacin',g:'W',c:'fq',rt:{PO:[500,1500],IV:[400,1200]},rn:30,pg:1,po:'Ciprofloxacin 500 to 750 mg PO every 12 h',reg:'400 mg IV every 8 to 12 h; 500 to 750 mg PO every 12 h'},
+ levofloxacin:{n:'Levofloxacin',g:'W',c:'fq',rt:{PO:[500,750],IV:[500,750]},rn:50,pg:1,po:'Levofloxacin 750 mg PO once daily',reg:'750 mg once daily'},
+ ofloxacin:{n:'Ofloxacin',g:'W',c:'fq',rt:{PO:[400,800]},rn:50,pg:1,reg:'200 to 400 mg PO every 12 h'},
+ vancomycin:{n:'Vancomycin',g:'W',c:'gly',kg:[20,60],rn:50,ms:1,po:'Linezolid only if MRSA confirmed and stewardship approves',reg:'25 to 30 mg/kg load, then 15 to 20 mg/kg IV every 8 to 12 h, level-guided'},
+ teicoplanin:{n:'Teicoplanin',g:'W',c:'gly',kg:[6,24],rn:80,ms:1,reg:'6 to 12 mg/kg IV every 12 h for 3 doses, then once daily'},
+ fosfomycin:{n:'Fosfomycin (oral)',g:'W',c:'fos',rt:{PO:[3000,3000]},reg:'3 g PO single dose'},
+ linezolid:{n:'Linezolid',g:'R',c:'oxa',rt:{PO:[1200,1200],IV:[1200,1200]},ms:1,po:'Linezolid 600 mg PO every 12 h (same dose)',reg:'600 mg every 12 h'},
+ colistin:{n:'Colistin',g:'R',c:'poly',reg:'9 million units IV load, then maintenance set by CrCl'},
+ polymyxinb:{n:'Polymyxin B',g:'R',c:'poly',reg:'Weight-based load, then maintenance; no renal adjustment'},
+ tigecycline:{n:'Tigecycline',g:'R',c:'tet',rt:{IV:[100,200]},an:1,pg:1,reg:'100 mg IV load, then 50 mg every 12 h'},
+ cazavi:{n:'Ceftazidime-avibactam',g:'R',c:'ceph',rt:{IV:[6000,7500]},rn:50,reg:'2.5 g IV every 8 h'},
+ cefiderocol:{n:'Cefiderocol',g:'R',c:'ceph',rt:{IV:[6000,8000]},rn:60,reg:'2 g IV every 8 h'},
+ daptomycin:{n:'Daptomycin',g:'R',c:'lip',kg:[4,12],rn:30,ms:1,reg:'6 to 10 mg/kg IV once daily'},
+ faropenem:{n:'Faropenem',g:'R',c:'pnm',rt:{PO:[300,600]},rn:30,reg:'200 to 300 mg PO every 12 h'}
+};
+const BL=['pen','ceph','carb','pnm'];
+const NONE={noinf:'There is no documented bacterial infection. Fever alone is not an indication.',urti:'A cold or upper respiratory infection is viral. Antibiotics don\'t shorten it.',phar_low:'With a Centor score of 0 to 2 the sore throat is most likely viral.',diar_simple:'Acute watery diarrhoea without danger signs settles with fluids and ORS.',asb:'Bacteria in urine without symptoms (bacteriuria) shouldn\'t be treated, except in pregnancy or before a urological procedure.'};
+const S={
+ noinf:{n:'No infection found / fever without focus, no sepsis'},
+ urti:{n:'Common cold or viral upper respiratory infection'},
+ phar_low:{n:'Sore throat, Centor score 0 to 2'},
+ diar_simple:{n:'Acute watery diarrhoea, no danger signs'},
+ asb:{n:'Bacteria in urine, no symptoms'},
+ phar_high:{n:'Sore throat, Centor score 3 or more',f:['amoxicillin'],a:['cephalexin','azithromycin'],m:7},
+ diar_danger:{n:'Dysentery or diarrhoea with danger signs',f:['azithromycin'],a:['cefixime','ceftriaxone'],m:5},
+ cystitis:{n:'Uncomplicated cystitis, lower UTI',f:['nitrofurantoin'],a:['cotrimoxazole','fosfomycin'],m:5},
+ pyelo:{n:'Acute pyelonephritis or complicated UTI',f:['piptaz'],a:['ertapenem','cefopsulb','amikacin'],m:10,x:'Step down to an oral drug the sensitivity report supports.'},
+ cap_ward:{n:'Community-acquired pneumonia, ward',f:['ceftriaxone','azithromycin','doxycycline'],a:['cefotaxime','amoxclav'],m:7,cap:1},
+ cap_icu:{n:'Community-acquired pneumonia, ICU',f:['ceftriaxone','azithromycin','doxycycline'],a:['cefotaxime','piptaz','meropenem','imipenem'],m:7,cap:1,x:'Piperacillin-tazobactam or a carbapenem only with risk factors for Pseudomonas.'},
+ hap:{n:'Hospital-acquired or ventilator-associated pneumonia',f:['piptaz','cefepime','meropenem'],a:['imipenem','amikacin','vancomycin','teicoplanin','linezolid'],m:7,src:'IDSA/ATS 2016',x:'Choose by the unit antibiogram.'},
+ cell_mild:{n:'Cellulitis, mild, non-purulent',f:['cephalexin','amoxicillin','cloxacillin'],a:['clindamycin','cotrimoxazole','doxycycline'],m:7},
+ cell_sev:{n:'Cellulitis, moderate to severe',f:['cefazolin','amoxclav'],a:['cefuroxime','clindamycin','vancomycin','linezolid','piptaz'],m:10},
+ iai:{n:'Intra-abdominal infection, source controlled',f:['ceftriaxone','metronidazole','amoxclav'],a:['piptaz','ertapenem','cefopsulb'],m:7,src:'IDSA/SIS; STOP-IT',dx:'About 4 days after adequate source control is usually enough (STOP-IT trial).'},
+ sepsis:{n:'Sepsis, community-acquired, source unclear',f:['piptaz'],a:['cefopsulb','doxycycline'],m:7,dx:'Duration follows the source once it is found.'},
+ shock:{n:'Septic shock, community-acquired, source unclear',f:['meropenem','teicoplanin'],a:['imipenem','vancomycin'],m:7,crit:1},
+ mening:{n:'Acute bacterial meningitis',f:['ceftriaxone','vancomycin'],a:['meropenem','ampicillin'],m:14,crit:1,dx:'Listeria needs 21 days.'},
+ enteric_u:{n:'Enteric fever, uncomplicated',f:['azithromycin'],a:['cotrimoxazole','cefixime'],m:14},
+ enteric_c:{n:'Enteric fever, complicated',f:['ceftriaxone'],a:[],m:14},
+ proph:{n:'Surgical prophylaxis',f:['cefazolin'],a:['cefuroxime','clindamycin','vancomycin','metronidazole'],m:1,x:'Metronidazole is added only for colorectal and some gynaecological operations.'},
+ other:{n:'Other, or treating to a culture report'}
+};
+const FQ={1:'Once daily',2:'Every 12 h',3:'Every 8 h',4:'Every 6 h',6:'Every 4 h',0:'Single dose'};
+
+// ---------- ENGINE ----------
+function crcl(s){
+ if(+s.crcl>0)return +s.crcl;
+ const a=+s.age,w=+s.wt,c=+s.scr;
+ if(a>0&&w>0&&c>0)return Math.round((140-a)*w/(72*c)*(s.sex==='F'?.85:1));
+ return null;
+}
+function check(s){
+ const F=[],P=[],add=(lv,t,w,a,src)=>F.push({lv,t,w,a,src});
+ const rx=s.rows.filter(r=>D[r.d]),syn=S[s.syn]||S.other,day=+s.day||1,res=s.res,cl=crcl(s);
+ const g=k=>D[k];
+ const aw={A:0,W:0,R:0};rx.forEach(r=>aw[g(r.d).g]++);
+ const has=f=>rx.filter(r=>f(g(r.d),r.d));
+ const cultured=['sens','esbl','mrsa','crgn','vre'].includes(res);
+ const isNone=s.syn in NONE;
+
+ if(+s.age&&+s.age<18)add('n','Adult rules only','The patient is under 18. Doses and durations here are for adults.','Use paediatric weight-based guidance.');
+
+ // indication
+ if(isNone){
+  if(rx.length)add('s','Antibiotic not indicated',NONE[s.syn],'Stop the antibiotic. Treat symptoms and review if new signs appear.','NTG 2025');
+  else P.push('No antibiotic for a condition that doesn\'t need one.');
+ }else if(!rx.length){
+  P.push('No antibiotic entered yet.');
+ }
+
+ // guideline choice
+ if(!isNone&&syn.f&&rx.length&&!cultured){
+  const ok=[...syn.f,...syn.a];
+  const off=rx.filter(r=>!ok.includes(r.d));
+  if(off.length){
+   const broader=off.filter(r=>g(r.d).g!=='A');
+   const firstA=syn.f.some(k=>g(k).g==='A');
+   add('r',broader.length&&firstA?'Broader than needed':'Outside the guideline choice',
+    `${off.map(r=>g(r.d).n).join(', ')} ${off.length>1?'aren\'t listed choices':'isn\'t a listed choice'} for this diagnosis (${syn.n}).`,
+    `First choice: ${syn.f.map(k=>g(k).n).join(' + ')}${syn.a.length?'. Alternatives: '+syn.a.map(k=>g(k).n).join(', '):''}.${syn.x?' '+syn.x:''}`,syn.src||'NTG 2025');
+  }else P.push('Drug choice matches the guideline for this diagnosis.');
+  if(syn.cap&&!rx.some(r=>['azithromycin','doxycycline','clarithromycin','levofloxacin'].includes(r.d)))
+   add('n','No cover for atypical organisms','Pneumonia guidance pairs the beta-lactam with azithromycin or doxycycline.','Add one unless already excluded.','NTG 2025');
+ }
+
+ // reserve
+ has(d=>d.g==='R').forEach(r=>{
+  const d=g(r.d);
+  if(r.d==='faropenem'){add('s','Reserve oral penem in routine use','Faropenem is a WHO Reserve drug. It drives carbapenem resistance and has no first-line indication.','Stop. Use an Access oral drug the sensitivity report supports.','WHO AWaRe 2025');return;}
+  const fit=(d.c==='poly'||['cazavi','cefiderocol'].includes(r.d))?res==='crgn':['linezolid','daptomycin'].includes(r.d)?['mrsa','vre'].includes(res):r.d==='tigecycline'?['crgn','mrsa','vre'].includes(res):false;
+  if(!fit)add('s',`Reserve antibiotic without proof of resistance: ${d.n}`,'Reserve drugs are kept for infections where the culture shows no other option works.','Hold unless the culture report or a stewardship/ID approval justifies it.','WHO AWaRe 2025');
+  else P.push(`${d.n} matches a resistant organism on culture.`);
+  if(d.c==='poly')add('n','Polymyxin dosing','Colistin needs a loading dose and a CrCl-based maintenance dose; polymyxin B is weight-based.','Check the regimen with the stewardship team and monitor creatinine daily.');
+ });
+
+ // carbapenem
+ const carb=has(d=>d.c==='carb');
+ if(carb.length&&!syn.crit&&s.syn!=='hap'&&!['esbl','crgn'].includes(res)&&!isNone)
+  add('r','Carbapenem without a clear need',`${carb.map(r=>g(r.d).n).join(', ')} is being used without septic shock, hospital pneumonia or an ESBL on culture.`,'Use the guideline first choice. Keep carbapenems for ESBL infection or shock.','NTG 2025');
+ if(res==='esbl'&&rx.some(r=>r.d==='piptaz'))
+  add('n','ESBL on piperacillin-tazobactam','For serious ESBL bloodstream infection a carbapenem did better in the MERINO trial.','If the patient is bacteraemic or not improving, discuss switching to a carbapenem.','MERINO 2018');
+
+ // MRSA cover
+ const ms=has(d=>d.ms);
+ if(ms.length&&day>=3&&!['mrsa','vre','pending'].includes(res))
+  add('s','MRSA cover with no MRSA',`${ms.map(r=>g(r.d).n).join(', ')} is still running on day ${day} and the culture shows no MRSA.`,'Stop the anti-MRSA drug.','NTG 2025');
+ else if(ms.length&&day>=3&&res==='pending')add('r','MRSA cover still empirical','Day 3 or later and the culture is still pending.','Chase the report. Stop if MRSA isn\'t grown.');
+ if(ms.length>1)add('r','Two anti-MRSA drugs',`${ms.map(r=>g(r.d).n).join(' and ')} together add toxicity, not cover.`,'Keep one.');
+ if(res==='mrsa'&&!ms.length&&rx.length)add('r','MRSA grown but not covered','None of the current drugs treats MRSA.','Add vancomycin or teicoplanin; review with the stewardship team.');
+ const poly=has(d=>d.c==='poly');
+ if(poly.length&&day>=3&&!['crgn','pending'].includes(res))
+  add('s','Polymyxin with no resistant Gram-negative','The culture doesn\'t show a carbapenem-resistant organism.','Stop the polymyxin.','NTG 2025');
+ if(res==='crgn'&&rx.length&&!rx.some(r=>['polymyxinb','colistin','cazavi','cefiderocol','tigecycline'].includes(r.d)))
+  add('r','Carbapenem-resistant organism','None of the current drugs is a reliable choice for this organism.','Discuss the sensitivity report with microbiology or the ID physician.');
+
+ // duplicates
+ const an=has(d=>d.an);
+ if(an.length>1)add('r','Double anaerobic cover',`${an.map(r=>g(r.d).n).join(' and ')} both cover anaerobes.`,'Drop the extra one (usually metronidazole). Clindamycin for toxin suppression in necrotising fasciitis is the exception.','NTG 2025');
+ const bl=has(d=>BL.includes(d.c));
+ if(bl.length>1)add('r','Two beta-lactams together',`${bl.map(r=>g(r.d).n).join(' and ')} act the same way and add little.`,'Keep the one that fits the diagnosis.');
+ const cls={};rx.forEach(r=>{const c=g(r.d).c;if(!BL.includes(c)&&!['gly','poly'].includes(c)){(cls[c]=cls[c]||[]).push(g(r.d).n)}});
+ Object.values(cls).filter(v=>v.length>1).forEach(v=>add('r','Same class twice',`${v.join(' and ')} belong to one drug class.`,'Keep one.'));
+
+ // dose and route
+ rx.forEach(r=>{
+  const d=g(r.d),dose=+r.dose,fq=+r.fq,daily=dose*(fq||1);
+  if(d.rt&&!d.rt[r.r])add('r',`Unusual route: ${d.n}`,`${d.n} isn't usually given ${r.r==='IV'?'intravenously':'orally'}.`,`Usual: ${d.reg}.`);
+  if(!dose)return;
+  if(d.kg){
+   if(!(+s.wt>0)){add('n',`Weight needed: ${d.n}`,'This drug is dosed by weight.','Enter the weight to check the dose.');return;}
+   const pk=daily/(+s.wt);
+   if(pk<d.kg[0]||pk>d.kg[1])add('r',`Dose outside usual range: ${d.n}`,`${Math.round(pk*10)/10} mg/kg/day; usual ${d.kg[0]} to ${d.kg[1]} mg/kg/day.`,`Usual: ${d.reg}.`);
+   else P.push(`${d.n} dose fits the weight.`);
+  }else if(d.rt&&d.rt[r.r]){
+   const [lo,hi]=d.rt[r.r];
+   if(daily<lo)add('r',`Underdosed: ${d.n}`,`${daily} mg a day is below the usual ${lo} to ${hi} mg. A low dose selects resistant organisms.`,`Usual: ${d.reg}.`);
+   else if(daily>hi)add('r',`Above usual dose: ${d.n}`,`${daily} mg a day is above the usual ${lo} to ${hi} mg.`,`Usual: ${d.reg}.`);
+   else P.push(`${d.n} dose is in the usual range.`);
+  }
+ });
+
+ // kidney
+ if(cl!=null){
+  rx.forEach(r=>{const d=g(r.d);if(!d.rn||cl>=d.rn)return;
+   if(r.d==='nitrofurantoin')add('s','Nitrofurantoin with poor kidney function',`CrCl ${cl} mL/min. Below 45 the drug doesn't reach the urine well and toxicity rises.`,'Switch to another agent the culture supports.');
+   else add('r',`Kidney dose check: ${d.n}`,`CrCl ${cl} mL/min is below ${d.rn}, where the usual dose needs adjusting.`,'Check the dose against the hospital renal dosing table'+(d.c==='amg'||d.c==='gly'?' and drug levels.':'.'));});
+  if(rx.some(r=>g(r.d).rn))P.push(`Kidney function considered (CrCl ${cl} mL/min).`);
+ }else if(rx.some(r=>g(r.d).rn))add('n','Kidney function unknown','Several of these drugs need a lower dose in poor kidney function.','Enter creatinine, age and weight, or the CrCl.');
+
+ // duration
+ if(syn.m&&rx.length){
+  if(s.syn==='proph'){
+   if(day>=2)add('s','Prophylaxis continued after surgery',`Day ${day} of a prophylactic antibiotic. Extra days don't lower wound infection; they add resistance and C. difficile.`,'Stop. Prophylaxis ends at wound closure (single dose within 60 minutes before incision; redose if surgery runs over 4 hours).','NTG 2025');
+   else P.push('Prophylaxis limited to the day of surgery.');
+  }else if(day>syn.m)add('s','Beyond the recommended duration',`Day ${day}; ${syn.n.toLowerCase()} usually needs up to ${syn.m} days.${syn.dx?' '+syn.dx:''}`,'Stop unless there is a documented reason to continue.',syn.src||'NTG 2025');
+  else if(+s.plan>syn.m)add('r','Planned course too long',`${s.plan} days planned; ${syn.m} is usually enough.${syn.dx?' '+syn.dx:''}`,`Set a stop date at ${syn.m} days or fewer.`,syn.src||'NTG 2025');
+  else if(+s.plan)P.push('Stop date set within the recommended duration.');
+  else add('n','No stop date','A course without a stop date tends to run on.',`Write a stop date (usually ${syn.m} days or fewer).`);
+ }
+
+ // culture and time-out
+ if(rx.length&&!isNone&&!['proph','phar_high'].includes(s.syn)){
+  if(s.cult==='no')add('r','No culture sent','Without a culture there is nothing to de-escalate to later.','Send blood and site cultures now, before the next dose if possible.','NTG 2025');
+  else if(s.cult==='after')add('n','Culture sent after antibiotics','The yield drops once antibiotics have started.','Next time send cultures first.');
+  else P.push('Culture sent before the first dose.');
+  if(day>=3){
+   if(res==='pending'&&s.cult!=='no')add('n','48 to 72 hour time-out','The culture report should be back by now.','Chase it with the lab and review the plan today.');
+   if(res==='sens'&&rx.some(r=>g(r.d).g!=='A'))add('r','De-escalate to the sensitivity report','The organism is sensitive to Access drugs, but a Watch or Reserve drug is still running.','Narrow to the narrowest Access drug on the report.','NTG 2025');
+   if(res==='nogrowth'&&s.course==='better')add('r','Cultures negative and patient improving',syn.crit?'In shock or meningitis, review carefully before narrowing.':'The case for broad empirical cover has weakened.','Consider stopping or narrowing at this review.','NTG 2025');
+  }
+ }
+ if(rx.length&&s.course==='worse'&&day>=3)add('r','Not improving on day 3 or later','Failure is often a missed source, a collection or the wrong diagnosis, not too narrow a drug.','Look for the source and repeat cultures before escalating.');
+
+ // IV to oral
+ const iv=rx.filter(r=>r.r==='IV'&&!(g(r.d).ms&&!['mrsa','vre'].includes(res))&&!(g(r.d).c==='poly'));
+ if(iv.length&&day>=3&&s.course==='better'&&s.oral==='yes'&&!syn.crit&&s.syn!=='proph')
+  add('r','Ready for IV to oral switch',`Improving, taking orally, day ${day}.`,'Switch: '+iv.map(r=>`${g(r.d).n} to ${(g(r.d).po||'An oral drug the report supports').replace(/^An /,'an ')}`).join('; ')+'.','NTG 2025');
+
+ // safety
+ rx.forEach(r=>{const d=g(r.d);
+  if(s.preg&&d.pg)add('r',`Pregnancy caution: ${d.n}`,`${d.n} is generally avoided in pregnancy or at some stages of it.`,'Choose a safer alternative or confirm with obstetrics.');
+  if(s.allergy==='severe'&&d.c==='pen')add('s',`Penicillin given despite severe allergy: ${d.n}`,'A previous anaphylaxis can recur with any penicillin.','Stop and use a non-beta-lactam alternative.');
+  else if(s.allergy==='severe'&&['ceph','carb','pnm'].includes(d.c))add('n',`Cross-reactivity: ${d.n}`,'Cross-reaction with penicillin is low (about 1 to 3%) but real after severe reactions.','Use only with a documented risk assessment and monitoring.');
+  else if(s.allergy==='mild'&&d.c==='pen')add('n',`Past rash with penicillin: ${d.n}`,'Many reported penicillin rashes are not true allergy.','Proceed with care, or arrange allergy assessment.');
+  if(d.c==='fq'&&['diar_danger','diar_simple'].includes(s.syn))add('r',`Quinolone for diarrhoea: ${d.n}`,'Resistance to quinolones in gut pathogens is high in India.','Use azithromycin instead.','NTG 2025');
+  if(d.c==='fq'&&syn.cap)add('n',`Quinolone in pneumonia: ${d.n}`,'Quinolones can partly treat tuberculosis and delay its diagnosis.','Exclude TB first.');
+  if(d.c==='amg'&&day>5)add('n',`Aminoglycoside past day 5: ${d.n}`,'Kidney and ear toxicity rise with each day.','Check levels and creatinine, and plan to stop.');
+  if(r.d==='linezolid'&&day>=10)add('n','Linezolid past day 10','Bone marrow suppression becomes likely after about 2 weeks.','Check a blood count weekly.');
+ });
+
+ const ns=F.filter(x=>x.lv==='s').length,nr=F.filter(x=>x.lv==='r').length,nn=F.filter(x=>x.lv==='n').length;
+ let v;
+ if(isNone&&!rx.length)v={c:'ok',h:'No antibiotic needed. Right call.'};
+ else if(!rx.length)v={c:'',h:'Add the antibiotics prescribed.'};
+ else if(ns)v={c:'s',h:ns===1?'1 item to stop':`${ns} items to stop`};
+ else if(nr)v={c:'r',h:nr===1?'1 item to review':`${nr} items to review`};
+ else v={c:'ok',h:'No stewardship problems found'};
+ const ord={s:0,r:1,n:2};F.sort((a,b)=>ord[a.lv]-ord[b.lv]);
+ return {F,P,aw,v,cl,ns,nr,nn};
+}
+window.__check=check;window.__D=D;window.__S=S;
+
+// ---------- EXAMPLES ----------
+const EX=[
+ {age:34,sex:'F',wt:58,scr:0.8,crcl:'',allergy:'none',preg:false,syn:'urti',setting:'ward',day:2,plan:5,cult:'no',res:'pending',course:'better',oral:'yes',rows:[{d:'ceftriaxone',r:'IV',dose:1000,fq:1}]},
+ {age:68,sex:'M',wt:70,scr:1.6,crcl:'',allergy:'none',preg:false,syn:'cap_icu',setting:'icu',day:4,plan:10,cult:'before',res:'nogrowth',course:'better',oral:'yes',rows:[{d:'meropenem',r:'IV',dose:1000,fq:3},{d:'vancomycin',r:'IV',dose:1000,fq:2},{d:'metronidazole',r:'IV',dose:500,fq:3}]},
+ {age:45,sex:'F',wt:65,scr:0.9,crcl:'',allergy:'none',preg:false,syn:'proph',setting:'ward',day:3,plan:5,cult:'no',res:'pending',course:'better',oral:'yes',rows:[{d:'cefuroxime',r:'IV',dose:1500,fq:2},{d:'metronidazole',r:'IV',dose:500,fq:3}]},
+ {age:29,sex:'F',wt:55,scr:0.7,crcl:'',allergy:'none',preg:false,syn:'cystitis',setting:'ward',day:1,plan:5,cult:'before',res:'pending',course:'same',oral:'yes',rows:[{d:'nitrofurantoin',r:'PO',dose:100,fq:2}]}
+];
+const BLANK={age:'',sex:'M',wt:'',scr:'',crcl:'',allergy:'none',preg:false,syn:'other',setting:'ward',day:1,plan:'',cult:'before',res:'pending',course:'better',oral:'yes',rows:[{d:'',r:'IV',dose:'',fq:1}]};
+
+// ---------- UI ----------
+const $=i=>document.getElementById(i);
+const FIELDS=['age','sex','wt','scr','crcl','allergy','preg','syn','setting','day','plan','cult','res','course','oral'];
+let st;
+$('syn').innerHTML=Object.entries(S).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('');
+const drugOpts='<option value="">Choose drug</option>'+['A','W','R'].map(gp=>`<optgroup label="${{A:'Access',W:'Watch',R:'Reserve'}[gp]}">`+Object.entries(D).filter(([,d])=>d.g===gp).map(([k,d])=>`<option value="${k}">${d.n}</option>`).join('')+'</optgroup>').join('');
+const fqOpts=Object.entries(FQ).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+
+function drawRows(){
+ $('rows').innerHTML=st.rows.map((r,i)=>`<div class="rx" data-i="${i}">
+  <label class="dr">Antibiotic<select id="rd${i}" data-k="d">${drugOpts}</select></label>
+  <label>Route<select id="rr${i}" data-k="r"><option>IV</option><option>PO</option></select></label>
+  <label>Dose (mg)<input id="rm${i}" data-k="dose" type="number" inputmode="decimal" min="0"></label>
+  <label>How often<select id="rf${i}" data-k="fq">${fqOpts}</select></label>
+  <button type="button" class="x" aria-label="Remove this antibiotic" data-rm="${i}">×</button></div>`).join('');
+ st.rows.forEach((r,i)=>{$('rd'+i).value=r.d;$('rr'+i).value=r.r;$('rm'+i).value=r.dose;$('rf'+i).value=r.fq});
+}
+function load(o){
+ st=JSON.parse(JSON.stringify(o));
+ FIELDS.forEach(k=>{const e=$(k);if(e.type==='checkbox')e.checked=!!st[k];else e.value=st[k]??''});
+ drawRows();run();
+}
+function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+let last;
+function run(){
+ const r=last=check(st);
+ const vd=$('verdict');vd.className='verdict '+r.v.c;
+ vd.innerHTML=`<h2>${esc(r.v.h)}</h2>`+(st.rows.some(x=>x.d)?`<div class="counts"><span style="color:var(--R)"><b>${r.ns}</b>stop</span><span style="color:var(--W)"><b>${r.nr}</b>review</span><span style="color:var(--N)"><b>${r.nn}</b>note</span></div>`:'')+(r.cl!=null?`<p>Estimated CrCl ${r.cl} mL/min${st.crcl?'':' (Cockcroft-Gault)'}.</p>`:'');
+ const t=r.aw.A+r.aw.W+r.aw.R;
+ $('awbox').innerHTML=t?`<div class="awl"><span>AWaRe mix of this prescription</span></div><div class="aw">${['A','W','R'].map(k=>r.aw[k]?`<i style="width:${r.aw[k]/t*100}%;background:var(--${k})"></i>`:'').join('')}</div><div class="awl">${['A','W','R'].map(k=>`<span><span class="tag t${k}">${{A:'Access',W:'Watch',R:'Reserve'}[k]}</span> ${r.aw[k]}</span>`).join('')}</div>`:'';
+ const L={s:'Stop',r:'Review',n:'Note'};
+ $('flags').innerHTML=r.F.map(f=>`<div class="fl ${f.lv}"><h3>${esc(f.t)} <small>${L[f.lv]}</small></h3><p>${esc(f.w)}</p><p class="a">${esc(f.a)}</p>${f.src?`<p class="src">${esc(f.src)}</p>`:''}</div>`).join('');
+ $('passed').innerHTML=r.P.length?`<strong>Checks passed</strong><ul>${r.P.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:'';
+}
+$('f').addEventListener('input',onChange);$('f').addEventListener('change',onChange);
+function onChange(e){
+ const el=e.target;
+ if(el.dataset.k){const i=+el.closest('.rx').dataset.i;st.rows[i][el.dataset.k]=el.value;
+  if(el.dataset.k==='d'&&D[el.value]&&D[el.value].rt&&!D[el.value].rt[st.rows[i].r]){st.rows[i].r=Object.keys(D[el.value].rt)[0];$('rr'+i).value=st.rows[i].r}}
+ else if(FIELDS.includes(el.id))st[el.id]=el.type==='checkbox'?el.checked:el.value;
+ run();
+}
+$('rows').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;st.rows.splice(+b.dataset.rm,1);if(!st.rows.length)st.rows.push({d:'',r:'IV',dose:'',fq:1});drawRows();run()});
+$('add').addEventListener('click',()=>{st.rows.push({d:'',r:'IV',dose:'',fq:1});drawRows();run();$('rd'+(st.rows.length-1)).focus()});
+document.querySelector('.ex').addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(!b)return;load(b.dataset.ex==='clear'?BLANK:EX[+b.dataset.ex])});
+$('copy').addEventListener('click',async()=>{
+ const r=last,s=st,syn=S[s.syn];
+ const lines=['ANTIBIOTIC STEWARDSHIP CHECK',`Diagnosis: ${syn.n}; day ${s.day||1}; ${s.setting==='icu'?'ICU':'ward'}`,'Antibiotics: '+(s.rows.filter(x=>D[x.d]).map(x=>`${D[x.d].n} ${x.dose||'?'} mg ${x.r} ${FQ[x.fq]?.toLowerCase()}`).join('; ')||'none'),`Culture: ${$('res').selectedOptions[0].text}`,r.cl!=null?`CrCl: ${r.cl} mL/min`:'',`Result: ${r.v.h}`,'',...r.F.map(f=>`[${{s:'STOP',r:'REVIEW',n:'NOTE'}[f.lv]}] ${f.t}. ${f.w} ${f.a}`)].filter(x=>x!=='');
+ try{await navigator.clipboard.writeText(lines.join('\n'));$('copied').textContent='Copied.'}catch(_){$('copied').textContent='Copy was blocked by the browser.'}
+});
+
+// formulary
+function drawF(){const q=$('q').value.toLowerCase();
+ $('ftab').innerHTML=Object.values(D).filter(d=>d.n.toLowerCase().includes(q)).map(d=>`<tr><td><strong>${d.n}</strong></td><td><span class="tag t${d.g}">${{A:'Access',W:'Watch',R:'Reserve'}[d.g]}</span></td><td>${d.reg}</td><td>${d.rn?d.rn+' mL/min':'No adjustment'}</td><td>${d.po||''}</td></tr>`).join('')}
+$('q').addEventListener('input',drawF);drawF();
+
+// tabs
+const views=['check','formulary','learn','patients'];
+function show(v){if(!views.includes(v))v='check';views.forEach(x=>$(x).hidden=x!==v);document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v))}
+document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;location.hash=b.dataset.v==='check'?'':b.dataset.v;show(b.dataset.v)});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+
+// start
+const hot=window.claude?.hot;
+const start=d=>load(d&&d.rows?d:EX[1]);
+hot?.snapshot?.(()=>st);
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+<p class="fw-credit" style="max-width:900px;margin:28px auto 0;padding:14px 18px;font-size:13.5px;line-height:1.6;opacity:.85;text-align:center">© 2026 Dr Harvinder Singh Chhabra · <a href="mailto:dr.fmt.hsc@gmail.com" style="color:inherit">dr.fmt.hsc@gmail.com</a> · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license" style="color:inherit">CC BY-NC-ND 4.0</a>. A teaching aid. The opinion in any report belongs to the doctor who signs it.</p>
+<div id="fw-visits" class="fw-visits" hidden aria-hidden="true">
+  <div class="fw-dial"><span class="fw-lab">This page</span><span class="fw-reels" id="fw-page"></span></div>
+  <span class="fw-sep"></span>
+  <div class="fw-dial"><span class="fw-lab">The Workbench</span><span class="fw-reels" id="fw-site"></span></div>
+</div>
+<style>
+.fw-visits{
+  display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;
+  margin:0;padding:22px 20px 30px;
+  font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+.fw-dial{display:flex;align-items:center;gap:9px}
+.fw-lab{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.55}
+.fw-reels{display:inline-flex;gap:2px}
+.fw-reel{
+  position:relative;overflow:hidden;width:1.05em;height:1.55em;border-radius:3px;
+  font-size:16px;line-height:1.55em;text-align:center;
+}
+.fw-reel::before{content:"";position:absolute;inset:0;background:currentColor;opacity:.07;border-radius:3px}
+.fw-reel .fw-strip{position:absolute;left:0;right:0;top:0;z-index:1;transition:transform 1.05s cubic-bezier(.16,.84,.26,1)}
+.fw-reel .fw-strip i{display:block;height:1.55em;font-style:normal;opacity:.85}
+.fw-reel:nth-child(2) .fw-strip{transition-duration:1.18s}
+.fw-reel:nth-child(3) .fw-strip{transition-duration:1.31s}
+.fw-reel:nth-child(4) .fw-strip{transition-duration:1.44s}
+.fw-reel:nth-child(5) .fw-strip{transition-duration:1.57s}
+.fw-reel:nth-child(6) .fw-strip{transition-duration:1.7s}
+.fw-sep{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.3}
+@media (max-width:480px){ .fw-visits{gap:14px} .fw-reel{font-size:15px} .fw-lab{font-size:9.5px} }
+@media (prefers-reduced-motion: reduce){ .fw-reel .fw-strip{transition:none} }
+@media print{ .fw-visits{display:none} }
+</style>
+<script>
+(function(){
+  var PROJECT="ospe-runner", KEY="AIzaSyAy_9SKkCaNTR1rYFZYF_6JLYtmwnk0MfM";
+  var base="https://firestore.googleapis.com/v1/projects/"+PROJECT+"/databases/(default)/documents";
+  var page=(location.pathname.replace(/^\/|\/$|index\.html$/g,"")||"home").replace(/[^A-Za-z0-9_-]+/g,"-").slice(0,80);
+  var box=document.getElementById("fw-visits");
+  var got={};
+
+  function docPath(k){ return "projects/"+PROJECT+"/databases/(default)/documents/counters/"+k; }
+  function post(body){
+    return fetch(base+":commit?key="+KEY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})
+      .then(function(r){ return r.ok?r.json():Promise.reject(r.status); });
+  }
+  function bump(k){
+    return post({writes:[{transform:{document:docPath(k),fieldTransforms:[{fieldPath:"hits",increment:{integerValue:"1"}}]},currentDocument:{exists:true}}]})
+      .then(function(o){ var t=o.writeResults&&o.writeResults[0]&&o.writeResults[0].transformResults; return t&&t[0]?Number(t[0].integerValue):0; })
+      .catch(function(){
+        return post({writes:[{update:{name:docPath(k),fields:{hits:{integerValue:"1"}}},currentDocument:{exists:false}}]}).then(function(){ return 1; });
+      });
+  }
+  function read(k){
+    return fetch(base+"/counters/"+k+"?key="+KEY).then(function(r){ return r.ok?r.json():null; })
+      .then(function(o){ return o&&o.fields&&o.fields.hits?Number(o.fields.hits.integerValue):0; });
+  }
+  function seen(){ try{ return sessionStorage.getItem("fw-counted:"+page)==="1"; }catch(e){ return false; } }
+  function mark(){ try{ sessionStorage.setItem("fw-counted:"+page,"1"); }catch(e){} }
+
+  // Each digit is a reel of 0 to 9 that rolls to its place.
+  function roll(el,n){
+    var s=String(Math.max(0,Math.round(n)));
+    el.innerHTML=s.split("").map(function(){
+      return '<span class="fw-reel"><span class="fw-strip">'+
+        "0123456789".split("").map(function(d){ return "<i>"+d+"</i>"; }).join("")+"</span></span>";
+    }).join("");
+    var strips=el.querySelectorAll(".fw-strip");
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        s.split("").forEach(function(d,i){ strips[i].style.transform="translateY(-"+(Number(d)*1.55)+"em)"; });
+      });
+    });
+  }
+  function show(k,n){
+    got[k]=n;
+    if(got.page>0||got.site>0) box.hidden=false;
+    if(k==="page") roll(document.getElementById("fw-page"),n);
+    if(k==="site") roll(document.getElementById("fw-site"),n);
+  }
+  function fail(){ if(!(got.page>0||got.site>0)) box.hidden=true; }
+
+  if(seen()){
+    read(page).then(function(n){ show("page",n); }).catch(fail);
+    read("_site").then(function(n){ show("site",n); }).catch(fail);
+    return;
+  }
+  bump(page).then(function(n){ mark(); show("page",n); }).catch(fail);
+  bump("_site").then(function(n){ show("site",n); }).catch(fail);
+})();
+</script>
+</body>
+</html>

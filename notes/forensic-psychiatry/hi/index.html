@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Noto+Sans+Devanagari:wght@400;500;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* one colour per part of the chapter */
+  --c1:#2F6BF2;  /* basics: oxygen blue */
+  --c2:#E0457B;  /* signs: petechial pink */
+  --c3:#E08A00;  /* hanging: rope amber */
+  --c4:#D6342F;  /* strangulation: crimson */
+  --c5:#7B4AE2;  /* suffocation: violet */
+  --c6:#0C9DAE;  /* drowning: aqua */
+  --c7:#3341A8;  /* law: indigo */
+  --c8:#13A36E;  /* success: oxygenated green */
+  --paper:#F5F6FB; --card:#FFFFFF; --ink:#161A2E; --ink2:#454B66; --muted:#6E7490;
+  --line:#E1E4F0; --soft:#EEF0F8;
+  --night:#0F1230; --night2:#1B1F4B;
+  --shadow:0 1px 2px rgba(22,26,46,.05),0 8px 24px rgba(22,26,46,.07);
+  --lift:0 2px 4px rgba(22,26,46,.06),0 16px 36px rgba(22,26,46,.12);
+  --serif:"Newsreader","Tiro Devanagari Hindi","Iowan Old Style",Georgia,serif;
+  --sans:"Atkinson Hyperlegible","Noto Sans Devanagari","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:"IBM Plex Mono","Noto Sans Devanagari",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --c1:#6E9BFF;--c2:#FF6FA0;--c3:#FFB23E;--c4:#FF6A63;--c5:#A98BFF;--c6:#3FD3E0;--c7:#8C98FF;--c8:#3DDC9C;
+    --paper:#0D0F22; --card:#161936; --ink:#ECEEFA; --ink2:#BCC1DC; --muted:#8C92B3; --line:#262A52; --soft:#1C2044;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3); --lift:0 16px 36px rgba(0,0,0,.45);
+  }
+}
+:root[data-theme="dark"]{
+  --c1:#6E9BFF;--c2:#FF6FA0;--c3:#FFB23E;--c4:#FF6A63;--c5:#A98BFF;--c6:#3FD3E0;--c7:#8C98FF;--c8:#3DDC9C;
+  --paper:#0D0F22; --card:#161936; --ink:#ECEEFA; --ink2:#BCC1DC; --muted:#8C92B3; --line:#262A52; --soft:#1C2044;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3); --lift:0 16px 36px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.58;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+svg{max-width:100%}
+a{color:var(--c1)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--c1);outline-offset:2px;border-radius:8px}
+.wm{position:fixed;inset:0;pointer-events:none;z-index:0;display:flex;align-items:center;justify-content:center;opacity:.03;font-family:var(--serif);font-size:7vw;transform:rotate(-24deg);white-space:nowrap;color:var(--ink)}
+.ico{width:1.1em;height:1.1em;vertical-align:-.18em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.tint{background:color-mix(in srgb,var(--k) 12%,var(--card))}
+
+/* ---------- masthead ---------- */
+header.mast{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.mastin{max-width:1200px;margin:0 auto;padding:10px 20px 0;display:flex;align-items:center;gap:12px}
+.logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;background:conic-gradient(from 200deg,var(--c1),var(--c6),var(--c3),var(--c4),var(--c2),var(--c1))}
+.brand{font-family:var(--serif);font-weight:700;font-size:20px;white-space:nowrap}
+.brand small{font-family:var(--sans);font-weight:400;color:var(--muted);font-size:13px;margin-left:8px}
+.mastright{margin-left:auto;display:flex;gap:10px;align-items:center}
+.meter{display:flex;gap:6px}
+.meter span{font-family:var(--mono);font-size:12px;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--ink2);white-space:nowrap}
+.iconbtn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;font-size:13px;display:inline-flex;gap:6px;align-items:center}
+nav.tabs{max-width:1200px;margin:0 auto;padding:10px 14px 12px;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{--k:var(--c1);flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px 6px 10px;font-size:14.5px;color:var(--ink2);transition:background .25s,color .25s,border-color .25s,transform .15s}
+nav.tabs button .ico{color:var(--k)}
+nav.tabs button:hover{transform:translateY(-1px);border-color:var(--k)}
+nav.tabs button[aria-selected="true"]{background:var(--k);border-color:var(--k);color:#fff;box-shadow:0 6px 16px color-mix(in srgb,var(--k) 40%,transparent)}
+nav.tabs button[aria-selected="true"] .ico{color:#fff}
+nav.tabs button .dot{width:7px;height:7px;border-radius:50%;background:var(--c2);display:none}
+nav.tabs button.fresh .dot{display:inline-block}
+
+main{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:28px 20px 60px}
+section.tab{display:none}
+section.tab.on{display:block;animation:tabin .4s ease}
+@keyframes tabin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.18;margin:0}
+.pagehero{--k:var(--c1);position:relative;border-radius:24px;padding:26px 28px 24px;margin-bottom:24px;overflow:hidden;color:#fff;background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--k) 100%,#fff 0%) 0%,color-mix(in srgb,var(--k) 70%,#101333) 60%,#101333 100%)}
+.pagehero:after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),rgba(255,255,255,0) 70%)}
+.pagehero h2{font-size:clamp(30px,3.6vw,42px);display:flex;align-items:center;gap:12px}
+.pagehero h2 .ico{width:.9em;height:.9em;opacity:.9}
+.pagehero p{margin:8px 0 0;max-width:66ch;color:rgba(255,255,255,.88)}
+.micro{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.2px}
+.src{font-size:13.5px;color:var(--muted);margin-top:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.note{border-radius:14px;padding:14px 16px;margin:14px 0;background:var(--soft);border:1px solid var(--line)}
+.note h4{font-size:17px;margin-bottom:4px;display:flex;gap:8px;align-items:center}
+.note.warn{background:color-mix(in srgb,var(--c3) 13%,var(--card));border-color:color-mix(in srgb,var(--c3) 40%,var(--line))}
+.note.warn h4{color:color-mix(in srgb,var(--c3) 70%,var(--ink))}
+.note.ok{background:color-mix(in srgb,var(--c8) 12%,var(--card));border-color:color-mix(in srgb,var(--c8) 40%,var(--line))}
+.note.ok h4{color:color-mix(in srgb,var(--c8) 70%,var(--ink))}
+.note.bad{background:color-mix(in srgb,var(--c4) 11%,var(--card));border-color:color-mix(in srgb,var(--c4) 40%,var(--line))}
+.btn{--k:var(--c1);border:1px solid var(--k);background:var(--k);color:#fff;border-radius:999px;padding:8px 18px;font-size:15px;display:inline-flex;gap:8px;align-items:center;transition:transform .15s,box-shadow .2s;text-decoration:none}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px color-mix(in srgb,var(--k) 35%,transparent)}
+.btn.ghost{background:var(--card);color:var(--k)}
+.btn.done{--k:var(--c8);background:var(--k);color:#fff}
+.chip{--k:var(--c1);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--ink2);display:inline-flex;gap:7px;align-items:center;transition:all .2s}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--k)}
+.chip[aria-pressed="true"]{background:var(--k);border-color:var(--k);color:#fff}
+.chip[aria-pressed="true"] i{background:#fff}
+
+/* ---------- start ---------- */
+.hero{position:relative;border-radius:28px;overflow:hidden;color:#fff;padding:44px 40px 36px;margin-bottom:22px;
+  background:
+   radial-gradient(60% 80% at 10% 10%,rgba(123,74,226,.75),transparent 60%),
+   radial-gradient(50% 70% at 90% 20%,rgba(12,157,174,.6),transparent 60%),
+   radial-gradient(60% 70% at 70% 100%,rgba(224,69,123,.55),transparent 60%),
+   radial-gradient(50% 60% at 20% 100%,rgba(47,107,242,.55),transparent 60%),
+   var(--night)}
+.hero .bubbles{position:absolute;inset:0;pointer-events:none;transition:opacity 1.6s ease}
+.hero .bubbles span{position:absolute;bottom:-30px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.9),rgba(255,255,255,.25) 45%,rgba(255,255,255,.05) 70%);border:1px solid rgba(255,255,255,.35);animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0) translateX(0);opacity:0}10%{opacity:.9}100%{transform:translateY(-520px) translateX(24px);opacity:0}}
+.hero.still .bubbles{opacity:0}
+.herogrid{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:center}
+.hero h1{font-size:clamp(46px,7vw,92px);letter-spacing:-1px;line-height:.98;font-weight:700}
+.hero h1 em{font-style:italic;font-weight:500;background:linear-gradient(90deg,#FFD28A,#FF8FB7,#B9A6FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .ety{margin:18px 0 0;font-size:18px;color:rgba(255,255,255,.88);max-width:46ch}
+.hero .ety b{font-family:var(--serif);font-weight:700;color:#fff;font-size:20px}
+.wavebox{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:18px 18px 10px;backdrop-filter:blur(6px)}
+.wavebox svg:not(.ico){display:block;width:100%;height:auto;overflow:visible}
+.wavebox path.trace{fill:none;stroke:url(#wg);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(255,160,200,.55))}
+.wavebox.play path.trace{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 4.2s ease-in-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.wavecap{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 2px 4px}
+.wavecap .micro{color:rgba(255,255,255,.7)}
+.wavecap .iconbtn{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-bottom:22px}
+.stat{--k:var(--c1);grid-column:span 3;border-radius:20px;padding:18px 18px 16px;color:#fff;background:linear-gradient(145deg,var(--k),color-mix(in srgb,var(--k) 55%,#101333));box-shadow:0 10px 24px color-mix(in srgb,var(--k) 25%,transparent);position:relative;overflow:hidden}
+.stat:after{content:"";position:absolute;right:-30px;bottom:-30px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.12)}
+.stat .n{font-family:var(--serif);font-size:44px;font-weight:700;line-height:1}
+.stat .l{font-size:14.5px;margin-top:8px;color:rgba(255,255,255,.9)}
+.stat .s{font-size:12px;margin-top:6px;color:rgba(255,255,255,.7)}
+.route{--k:var(--c1);grid-column:span 3;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px;transition:transform .2s,box-shadow .2s,border-color .2s}
+.route:hover{transform:translateY(-3px);box-shadow:var(--lift);border-color:var(--k)}
+.route .badge{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--k),color-mix(in srgb,var(--k) 60%,#101333));margin-bottom:4px}
+.route .badge .ico{width:22px;height:22px}
+.route h3{font-size:20px}
+.route p{margin:0;color:var(--ink2);font-size:15px}
+.carry{padding:22px 24px}
+.carry h3{font-size:24px;margin-bottom:12px}
+.carrylist{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;counter-reset:c}
+.carrylist div{--k:var(--c1);border-radius:14px;padding:12px 14px 12px 52px;position:relative;background:color-mix(in srgb,var(--k) 9%,var(--card));font-size:15.5px}
+.carrylist div:before{counter-increment:c;content:counter(c);position:absolute;left:12px;top:12px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--k);color:#fff;font-family:var(--serif);font-weight:700}
+.care{margin-top:16px;font-size:14.5px;color:var(--ink2)}
+
+/* ---------- mind maps ---------- */
+.mapsw{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.mapstage{border-radius:24px;padding:10px;background:radial-gradient(80% 90% at 50% 45%,color-mix(in srgb,var(--c5) 10%,var(--card)),var(--card) 70%);border:1px solid var(--line)}
+.map{position:relative;display:grid;grid-template-columns:1fr minmax(190px,240px) 1fr;gap:26px 76px;align-items:center;padding:22px 14px}
+.map svg.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.map svg.wires path{fill:none;stroke-width:3;stroke-linecap:round;opacity:.8;stroke-dasharray:var(--l);stroke-dashoffset:var(--l);transition:stroke-dashoffset 1s ease}
+.map.drawn svg.wires path{stroke-dashoffset:0}
+.mcol{display:flex;flex-direction:column;gap:16px}
+.mcenter{position:relative;z-index:1;border-radius:50%;aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;color:#fff;background:radial-gradient(circle at 32% 28%,#8E7BFF,var(--c5) 45%,#2A1C6E);box-shadow:0 0 0 10px color-mix(in srgb,var(--c5) 14%,transparent),0 18px 40px color-mix(in srgb,var(--c5) 40%,transparent);animation:pulse 3.2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 18px color-mix(in srgb,var(--c5) 8%,transparent),0 18px 40px color-mix(in srgb,var(--c5) 40%,transparent)}}
+.mcenter .ico{width:34px;height:34px;margin-bottom:6px}
+.mcenter h3{font-size:25px}
+.mcenter span{font-size:13.5px;opacity:.9;margin-top:4px}
+.mnode{--k:var(--c1);position:relative;z-index:1;text-align:left;background:var(--card);border:1px solid color-mix(in srgb,var(--k) 30%,var(--line));border-radius:16px;padding:0;box-shadow:var(--shadow);overflow:hidden;transition:transform .2s,box-shadow .2s}
+.mnode:hover{transform:translateY(-2px);box-shadow:var(--lift)}
+.mnode .mh{display:flex;align-items:center;gap:10px;padding:10px 14px;background:color-mix(in srgb,var(--k) 14%,var(--card))}
+.mnode .mh .b{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--k);color:#fff}
+.mnode h4{font-size:17.5px;flex:1}
+.mnode .go{font-size:12.5px;color:var(--k);white-space:nowrap}
+.mnode ul{margin:0;padding:8px 14px 12px 32px;font-size:14.5px;color:var(--ink2)}
+.map .mnode{opacity:0;transform:translateY(8px) scale(.98);transition:opacity .45s ease,transform .45s ease,box-shadow .2s}
+.map.drawn .mnode{opacity:1;transform:none}
+
+/* ---------- learn ---------- */
+.learnwrap{display:grid;grid-template-columns:240px 1fr;gap:26px;align-items:start}
+.learnwrap > *{min-width:0}
+.toc{position:sticky;top:128px;display:flex;flex-direction:column;gap:6px}
+.toc button{--k:var(--c1);display:flex;align-items:center;gap:10px;text-align:left;border:1px solid transparent;background:none;padding:8px 10px;border-radius:12px;color:var(--ink2);font-size:15px;transition:background .2s}
+.toc button .n{width:26px;height:26px;flex:0 0 26px;border-radius:8px;display:grid;place-items:center;background:color-mix(in srgb,var(--k) 16%,var(--card));color:var(--k);font-family:var(--serif);font-weight:700}
+.toc button[aria-current="true"]{background:color-mix(in srgb,var(--k) 12%,var(--card));color:var(--ink);border-color:color-mix(in srgb,var(--k) 30%,var(--line))}
+.toc button.isread .n{background:var(--c8);color:#fff}
+.chapter{--k:var(--c1);margin-bottom:24px;scroll-margin-top:136px;overflow:hidden}
+.chhead{position:relative;padding:22px 24px 20px;color:#fff;background:linear-gradient(120deg,var(--k),color-mix(in srgb,var(--k) 55%,#101333));overflow:hidden}
+.chhead .big{position:absolute;right:18px;top:-14px;font-family:var(--serif);font-weight:700;font-size:150px;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.28)}
+.chhead .ico{position:absolute;right:120px;bottom:16px;width:54px;height:54px;opacity:.25}
+.chhead .micro{color:rgba(255,255,255,.75)}
+.chhead h3{font-size:clamp(25px,2.8vw,32px);margin:2px 0 6px;max-width:80%}
+.chhead p{margin:0;max-width:66ch;color:rgba(255,255,255,.9);position:relative}
+.chbody{padding:6px 24px 22px}
+.group{margin-top:18px}
+.group > h4{font-size:19.5px;margin-bottom:8px;color:color-mix(in srgb,var(--k) 75%,var(--ink));display:flex;align-items:center;gap:10px}
+.group > h4:before{content:"";width:22px;height:4px;border-radius:4px;background:var(--k)}
+.item{display:grid;grid-template-columns:16px 1fr;gap:8px;padding:9px 0;border-top:1px dashed var(--line)}
+.group h4 + .item{border-top:0}
+.item .bul{width:9px;height:9px;border-radius:50%;background:var(--k);margin-top:8px;box-shadow:0 0 0 4px color-mix(in srgb,var(--k) 18%,transparent)}
+.item .t{font-weight:700}
+.item .s{font-size:12.5px;color:var(--k);margin-left:6px;white-space:nowrap;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--k) 11%,var(--card))}
+.gotit{margin-top:18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tablewrap{overflow-x:auto;margin-top:10px;border-radius:14px;border:1px solid var(--line)}
+table.cmp{border-collapse:collapse;width:100%;min-width:620px;font-size:15.5px}
+table.cmp th,table.cmp td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+table.cmp thead th{font-family:var(--mono);font-size:12px;font-weight:500;color:#fff;background:var(--night2)}
+table.cmp thead th.h{background:var(--c3)} table.cmp thead th.s{background:var(--c4)}
+table.cmp tr.grp td{font-family:var(--serif);font-weight:600;font-size:16.5px;background:var(--soft)}
+table.cmp td:first-child{font-weight:700;width:28%}
+table.cmp td.h{background:color-mix(in srgb,var(--c3) 6%,var(--card))} table.cmp td.s{background:color-mix(in srgb,var(--c4) 5%,var(--card))}
+
+/* ---------- neck lab ---------- */
+.lab{display:grid;grid-template-columns:minmax(270px,430px) 1fr;gap:26px;align-items:start}
+.lab > *{min-width:0}
+.neckcard{padding:16px;background:linear-gradient(160deg,color-mix(in srgb,var(--c3) 10%,var(--card)),var(--card) 55%,color-mix(in srgb,var(--c4) 8%,var(--card)))}
+.neckcard svg:not(.ico){display:block;width:100%;height:auto}
+.neck .skin{fill:url(#skin);stroke:var(--ink2);stroke-width:2}
+.neck .feat{fill:none;stroke:var(--ink2);stroke-width:2;stroke-linecap:round}
+.neck .ear{fill:color-mix(in srgb,var(--c2) 18%,var(--card));stroke:var(--ink2);stroke-width:2}
+.neck .rope{stroke:#A0702C;stroke-width:6;fill:none;stroke-linecap:round;stroke-dasharray:2 7}
+.neck .rope2{stroke:#C98E3C;stroke-width:6;fill:none;stroke-linecap:round}
+.neck .mark{fill:none;stroke-width:8;stroke-linecap:round;filter:drop-shadow(0 0 5px rgba(214,52,47,.45))}
+.neck #m-hang .mark{stroke:var(--c3)} .neck #m-strang .mark{stroke:var(--c4)}
+.neck .knot{fill:#8A5A1F}
+.neck .lbl{font-family:var(--sans);font-size:12.5px;fill:var(--ink);font-weight:700}
+.neck .lblline{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+.neck g.mode{opacity:0;transition:opacity .4s ease}
+.neck g.mode.on{opacity:1}
+.neck g.mode.on .mark{stroke-dasharray:260;stroke-dashoffset:260;animation:draw 1.1s .15s ease forwards}
+.labtoggle{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.labinfo{padding:22px 24px}
+.labinfo h3{font-size:26px;margin-bottom:8px;color:var(--k)}
+.sorter{margin-top:30px}
+.sorthead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.sorthead h3{font-size:28px}
+.ring{display:flex;align-items:center;gap:12px}
+.ring svg:not(.ico){width:64px;height:64px}
+.ring circle{fill:none;stroke-width:8}
+.ring .bg{stroke:var(--soft)} .ring .fg{stroke:var(--c8);stroke-linecap:round;transition:stroke-dashoffset .6s ease;transform:rotate(-90deg);transform-origin:50% 50%}
+.ring b{font-family:var(--serif);font-size:22px}
+.sortgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin-top:14px}
+.sortcard{padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);transition:transform .25s,background .3s,border-color .3s}
+.sortcard p{margin:0 0 12px;font-weight:700}
+.sortcard .row{display:flex;gap:8px}
+.sortcard .row button{flex:1;border:0;border-radius:999px;padding:7px 8px;font-size:14px;color:#fff;background:var(--c3);transition:transform .15s,opacity .2s}
+.sortcard .row button[data-v="S"]{background:var(--c4)}
+.sortcard .row button:hover:not([disabled]){transform:translateY(-1px)}
+.sortcard .row button[disabled]{opacity:.35}
+.sortcard.right{border-color:var(--c8);background:color-mix(in srgb,var(--c8) 10%,var(--card));animation:pop .35s}
+.sortcard.wrong{border-color:var(--c4);background:color-mix(in srgb,var(--c4) 9%,var(--card));animation:shake .35s}
+@keyframes pop{50%{transform:scale(1.03)}}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.sortcard .why{font-size:14px;color:var(--ink2);margin-top:10px;display:none}
+.sortcard.right .why,.sortcard.wrong .why{display:block}
+
+/* ---------- tricks ---------- */
+.trickgrid{columns:3 300px;column-gap:16px}
+.trick{--k:var(--c1);break-inside:avoid;margin-bottom:16px;overflow:hidden}
+.trick .th{padding:16px 18px 14px;background:linear-gradient(135deg,color-mix(in srgb,var(--k) 16%,var(--card)),var(--card));position:relative}
+.trick .tag{position:absolute;top:14px;right:14px;color:var(--k)}
+.trick h3{font-size:20px;margin:0 90px 8px 0}
+.trick .hook{font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.3;color:color-mix(in srgb,var(--k) 80%,var(--ink))}
+.trick .tb{padding:4px 18px 16px}
+.letters{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 10px}
+.letters span{display:inline-flex;flex-direction:column;align-items:center;min-width:48px;padding:6px 7px 5px;border-radius:12px;background:var(--k);color:rgba(255,255,255,.92);font-size:11.5px;line-height:1.2;text-align:center;box-shadow:0 4px 10px color-mix(in srgb,var(--k) 30%,transparent);transition:transform .2s}
+.letters span:hover{transform:translateY(-3px) rotate(-3deg)}
+.letters span b{font-family:var(--serif);font-size:23px;color:#fff;font-weight:700}
+.trick p{margin:8px 0 4px;font-size:15.5px}
+
+/* ---------- flashcards ---------- */
+.fcbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.deck{position:relative;max-width:640px;margin:0 auto}
+.deck:before,.deck:after{content:"";position:absolute;left:14px;right:14px;height:100%;border-radius:22px;background:var(--card);border:1px solid var(--line);z-index:0}
+.deck:before{top:10px;transform:rotate(-2deg);opacity:.7}
+.deck:after{top:18px;left:28px;right:28px;transform:rotate(1.5deg);opacity:.45}
+.flip{position:relative;z-index:1;perspective:1400px}
+.flipin{position:relative;height:320px;transition:transform .7s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d;cursor:pointer}
+.flip.turned .flipin{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px}
+.face.front{--k:var(--c1);color:#fff;background:radial-gradient(90% 90% at 20% 10%,color-mix(in srgb,var(--k) 80%,#fff 20%),var(--k) 45%,color-mix(in srgb,var(--k) 50%,#101333));box-shadow:0 20px 40px color-mix(in srgb,var(--k) 30%,transparent)}
+.face.back{transform:rotateY(180deg);background:var(--card);border:2px solid var(--k,var(--c1));box-shadow:var(--lift)}
+.face .q{font-family:var(--serif);font-size:clamp(23px,3vw,30px);line-height:1.25}
+.face .big{font-family:var(--serif);font-size:clamp(26px,3.4vw,38px);line-height:1.18;font-weight:700;color:var(--k,var(--c1))}
+.face .line{margin-top:10px;color:var(--ink2);font-size:16.5px}
+.face .fsrc{position:absolute;bottom:16px;left:0;right:0;font-size:13px}
+.face.front .fsrc{color:rgba(255,255,255,.75)}
+.face.back .fsrc{color:var(--muted)}
+.face .ftop{position:absolute;top:16px;left:20px;right:20px;display:flex;justify-content:space-between}
+.face.front .micro{color:rgba(255,255,255,.8)}
+.fcnav{display:flex;justify-content:center;gap:10px;margin-top:30px;align-items:center;flex-wrap:wrap}
+.star{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;display:inline-flex;gap:6px;align-items:center}
+.star[aria-pressed="true"]{background:#FFC53D;border-color:#FFC53D;color:#3A2A00}
+
+/* ---------- quiz ---------- */
+.quizbox{max-width:780px;padding:24px 26px;position:relative;overflow:visible}
+.qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.qprog{height:10px;border-radius:10px;background:var(--soft);overflow:hidden;margin-bottom:18px}
+.qprog i{display:block;height:100%;background:linear-gradient(90deg,var(--c1),var(--c5),var(--c2));width:0;transition:width .5s;border-radius:10px}
+.qtext{font-family:var(--serif);font-size:clamp(22px,2.5vw,26px);line-height:1.3;margin-bottom:16px}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{position:relative;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:11px 14px 11px 52px;transition:background .2s,border-color .2s,transform .15s}
+.opt .L{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-family:var(--serif);font-weight:700;background:var(--soft);color:var(--ink2);transition:all .2s}
+.opt:hover:not([disabled]){border-color:var(--c1);transform:translateX(3px)}
+.opt:hover:not([disabled]) .L{background:var(--c1);color:#fff}
+.opt.right{background:color-mix(in srgb,var(--c8) 13%,var(--card));border-color:var(--c8)}
+.opt.right .L{background:var(--c8);color:#fff}
+.opt.wrong{background:color-mix(in srgb,var(--c4) 11%,var(--card));border-color:var(--c4);animation:shake .35s}
+.opt.wrong .L{background:var(--c4);color:#fff}
+.expl{display:none}
+.expl.on{display:block;animation:tabin .3s}
+.qfoot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px;flex-wrap:wrap}
+.final{text-align:center;padding:10px 0}
+.final .ringbig{width:170px;height:170px;margin:6px auto 4px;position:relative}
+.final .ringbig svg{width:100%;height:100%}
+.final .ringbig circle{fill:none;stroke-width:14}
+.final .ringbig .bg{stroke:var(--soft)}
+.final .ringbig .fg{stroke:url(#rg);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset 1.2s ease}
+.final .ringbig b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:40px}
+.reviewlist{text-align:left;margin-top:18px}
+.reviewlist div{padding:10px 0;border-top:1px dashed var(--line);font-size:15px}
+.spark{position:fixed;width:9px;height:9px;border-radius:50%;pointer-events:none;z-index:50;animation:spark .8s ease-out forwards}
+@keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
+
+/* ---------- cases ---------- */
+.casegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:30px 20px;padding-top:18px}
+.case{--k:var(--c3);position:relative;padding:22px 22px 20px;border-radius:4px 18px 18px 18px;background:color-mix(in srgb,var(--k) 8%,var(--card));border:1px solid color-mix(in srgb,var(--k) 30%,var(--line))}
+.case .ftab{position:absolute;top:-17px;left:-1px;padding:3px 16px 2px;border-radius:10px 12px 0 0;background:var(--k);color:#fff;font-family:var(--mono);font-size:12px}
+.case h3{font-size:22px;margin:0 0 8px}
+.case ul.find{margin:6px 0 14px;padding:10px 14px 10px 30px;background:var(--card);border-radius:12px;border:1px dashed color-mix(in srgb,var(--k) 40%,var(--line))}
+.case ul.find li{margin:3px 0}
+.case .opt{padding-left:14px;font-size:15.5px}
+
+/* ---------- history ---------- */
+.factbox{position:relative;padding:34px 28px 28px;text-align:center;max-width:780px;margin:0 auto 10px;color:#fff;border:0;overflow:hidden;background:
+  radial-gradient(60% 90% at 0% 0%,rgba(224,69,123,.85),transparent 60%),
+  radial-gradient(60% 90% at 100% 100%,rgba(12,157,174,.8),transparent 60%),
+  linear-gradient(135deg,#3B2A9E,#1B1F4B)}
+.factbox .qm{position:absolute;left:18px;top:-24px;font-family:var(--serif);font-size:150px;opacity:.18;line-height:1}
+.factbox .micro{color:rgba(255,255,255,.8)}
+.factbox .fact{font-family:var(--serif);font-size:clamp(21px,2.6vw,28px);line-height:1.35;min-height:3.4em;margin-top:8px;transition:opacity .3s,transform .3s}
+.factbox .fact.fade{opacity:0;transform:translateY(8px)}
+.factbox .src{color:rgba(255,255,255,.75)}
+.factbox .btn{--k:#fff;color:#1B1F4B;background:#fff;border-color:#fff}
+.timeline{position:relative;margin:14px 0 30px;padding-left:34px}
+.timeline:before{content:"";position:absolute;left:21px;top:10px;bottom:10px;width:3px;border-radius:3px;background:linear-gradient(var(--c5),var(--c2),var(--c3),var(--c6))}
+.tl{--k:var(--c5);position:relative;display:grid;grid-template-columns:54px 1fr;gap:14px;padding:14px 16px;margin-bottom:14px;margin-left:10px;transition:transform .2s}
+.tl:hover{transform:translateX(4px)}
+.tl .av{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:var(--serif);font-weight:700;font-size:19px;background:linear-gradient(135deg,var(--k),color-mix(in srgb,var(--k) 50%,#101333));box-shadow:0 0 0 4px var(--paper)}
+.tl .yr{font-family:var(--mono);font-size:12.5px;color:var(--k)}
+.tl h3{font-size:20px;margin:2px 0 4px}
+.tl p{margin:0;font-size:15.5px}
+
+/* ---------- watch ---------- */
+.vidgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.vid{--k:var(--c4);display:flex;flex-direction:column;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.vid:hover{transform:translateY(-3px);box-shadow:var(--lift)}
+.vid .thumb{position:relative;height:140px;display:grid;place-items:center;color:#fff;background:
+  radial-gradient(70% 90% at 20% 20%,color-mix(in srgb,var(--k) 70%,#fff 30%),transparent 60%),
+  linear-gradient(135deg,var(--k),color-mix(in srgb,var(--k) 45%,#101333))}
+.vid .thumb .play{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.7);backdrop-filter:blur(4px);transition:transform .2s}
+.vid:hover .thumb .play{transform:scale(1.1)}
+.vid .thumb .play .ico{width:26px;height:26px;fill:#fff;stroke:none}
+.vid .thumb .kind{position:absolute;left:14px;top:12px;font-family:var(--mono);font-size:12px;padding:2px 9px;border-radius:999px;background:rgba(0,0,0,.25)}
+.vid .vb{padding:14px 18px 18px;display:flex;flex-direction:column;flex:1}
+.vid h3{font-size:19px;margin:0 0 6px}
+.vid p{margin:0 0 12px;font-size:15px;color:var(--ink2);flex:1}
+.vid .btn{align-self:flex-start}
+
+
+/* ---------- post-mortem ---------- */
+.pmorder{padding:22px 24px;margin-bottom:20px}
+.pmorder h3{font-size:24px;margin-bottom:14px}
+.pmsteps{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:14px}
+.pmtrack{position:absolute;left:8%;right:8%;top:19px;height:4px;border-radius:4px;background:var(--soft);z-index:0}
+.pmtrack i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#8A3B12,var(--c4),var(--c2));width:0;transition:width .5s ease}
+.pmstep{position:relative;z-index:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:0 2px}
+.pmstep .dotn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:18px;background:var(--card);border:2px solid var(--line);color:var(--ink2);transition:all .3s}
+.pmstep .lab{font-size:13.5px;color:var(--ink2);line-height:1.25}
+.pmstep.past .dotn{border-color:#8A3B12;color:#8A3B12}
+.pmstep.on .dotn{background:#8A3B12;border-color:#8A3B12;color:#fff;transform:scale(1.12);box-shadow:0 6px 16px rgba(138,59,18,.35)}
+.pmstep.on .lab{color:var(--ink);font-weight:700}
+.pmstepbody{border-radius:14px;padding:14px 16px;background:color-mix(in srgb,#8A3B12 8%,var(--card));border:1px solid color-mix(in srgb,#8A3B12 25%,var(--line));animation:tabin .3s}
+.pmstepbody h4{font-size:19px;margin:2px 0 4px}
+.pmstepbody p{margin:0}
+.pmstepbody .s,.art .s{font-size:12.5px;color:var(--muted)}
+.pmbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+#pmbody{--k:var(--c3);scroll-margin-top:136px}
+.note.pointer{background:color-mix(in srgb,#8A3B12 8%,var(--card));border-color:color-mix(in srgb,#8A3B12 30%,var(--line))}
+.pmhead{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-radius:20px;padding:18px 22px;margin-bottom:14px;color:#fff;background:linear-gradient(120deg,var(--k),color-mix(in srgb,var(--k) 50%,#101333))}
+.pmhead h3{font-size:clamp(26px,3vw,34px)}
+.pmhead .micro{color:rgba(255,255,255,.75)}
+.glance{display:flex;gap:8px;flex-wrap:wrap}
+.glance span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 12px;font-size:14px}
+.pmgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pmcol{padding:16px 18px;--k2:var(--k)}
+.pmcol h4{font-size:20px;display:flex;gap:9px;align-items:center;margin-bottom:6px;color:color-mix(in srgb,var(--k2) 80%,var(--ink))}
+.pmcol h4 .ico{color:var(--k2)}
+.pmcol .item .bul{background:var(--k2);box-shadow:0 0 0 4px color-mix(in srgb,var(--k2) 18%,transparent)}
+.pmcol.life{--k2:var(--c8);background:color-mix(in srgb,var(--c8) 7%,var(--card))}
+.pmcol.trap{--k2:#C2410C;background:color-mix(in srgb,#C2410C 6%,var(--card))}
+.pmcol .item:first-of-type{border-top:0}
+#pmbody.recall .pmi .x{filter:blur(6px);opacity:.55;transition:filter .3s,opacity .3s;cursor:pointer}
+#pmbody.recall .pmi.shown .x{filter:none;opacity:1}
+.pmhandle{padding:16px 18px;margin-top:16px;background:color-mix(in srgb,var(--c3) 8%,var(--card))}
+.pmhandle h4{font-size:20px;display:flex;gap:9px;align-items:center;margin-bottom:8px}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 18px;font-size:15.5px}
+.pmartwrap{padding:20px 22px;margin-top:22px}
+.pmartwrap h3{font-size:24px}
+.artgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.art{border-radius:14px;padding:14px 16px;background:color-mix(in srgb,#C2410C 7%,var(--card));border:1px dashed color-mix(in srgb,#C2410C 40%,var(--line))}
+.art h4{font-size:18px;margin-bottom:4px}
+.art p{margin:0 0 6px;font-size:15px}
+@media (max-width:900px){.pmgrid{grid-template-columns:1fr}}
+@media (max-width:700px){.pmsteps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}.pmtrack{display:none}}
+
+
+/* ---------- thermal additions ---------- */
+.hero .embers span{background:radial-gradient(circle at 40% 40%,#FFE08A,#FF8A3D 45%,rgba(214,52,47,.2) 75%);border:0;box-shadow:0 0 10px rgba(255,140,60,.7)}
+.hero{background:
+   radial-gradient(60% 80% at 10% 10%,rgba(47,107,242,.55),transparent 60%),
+   radial-gradient(50% 70% at 90% 15%,rgba(214,52,47,.65),transparent 60%),
+   radial-gradient(60% 70% at 75% 100%,rgba(224,138,0,.6),transparent 60%),
+   radial-gradient(50% 60% at 15% 100%,rgba(12,157,174,.45),transparent 60%),
+   var(--night)}
+#ladder .tick{opacity:0;transform:translateY(6px);transition:opacity .4s ease,transform .4s ease}
+#ladder.play .tick{opacity:1;transform:none}
+#ladder .lt{font-family:var(--sans);font-size:11.5px;fill:#fff}
+#ladder .lv{font-family:var(--serif);font-weight:700;font-size:15px;fill:#fff}
+#ladder .mer{transition:width 3.2s cubic-bezier(.4,.1,.2,1)}
+.labblock{padding:20px 22px;margin-bottom:22px}
+.labhead{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start;margin-bottom:10px}
+.labhead h3{font-size:26px}
+.labhead p{margin:4px 0 0;color:var(--ink2)}
+.nines{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:start}
+.nines > *{min-width:0}
+.bodies{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bodies figure{margin:0;text-align:center}
+.bodies figcaption{font-family:var(--mono);font-size:12px;color:var(--muted)}
+svg.body{width:100%;max-width:220px;height:auto}
+svg.body .rg{fill:color-mix(in srgb,var(--c3) 10%,var(--card));stroke:var(--ink2);stroke-width:1.5;cursor:pointer;transition:fill .25s}
+svg.body .rg:hover{fill:color-mix(in srgb,var(--c3) 30%,var(--card))}
+svg.body .rg.on{fill:var(--c4)}
+svg.body .rg:focus-visible{outline:none;stroke:var(--c1);stroke-width:3}
+.bigpct{font-family:var(--serif);font-weight:700;font-size:72px;line-height:1;color:var(--c4)}
+.bigpct small{font-size:32px}
+.gauge{position:relative;height:14px;border-radius:14px;background:var(--soft);overflow:hidden;margin-top:12px}
+.gauge i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--c3),var(--c4));border-radius:14px;transition:width .5s ease}
+.gauge span{position:absolute;top:0;bottom:0;width:2px;background:var(--ink)}
+.gauge .t15{left:15%}.gauge .t50{left:50%}
+.gaugelbl{position:relative;height:16px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.gaugelbl span{position:absolute;transform:translateX(-50%)}
+.gaugelbl span:nth-child(1){left:0;transform:none}.gaugelbl span:nth-child(2){left:15%}.gaugelbl span:nth-child(3){left:50%}.gaugelbl span:nth-child(4){right:0;left:auto;transform:none}
+.ninesbtns{display:flex;gap:8px;flex-wrap:wrap}
+.nineslist{margin-top:10px;font-size:14.5px;color:var(--ink2)}
+.depth{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;align-items:center}
+.depth > *{min-width:0}
+#skinsec{width:100%;height:auto;border-radius:14px;background:var(--soft)}
+#skinsec .lay{transition:fill .5s ease,opacity .5s ease}
+#skinsec .dead{fill:#3A2A22}
+#skinsec .lname{font-family:var(--sans);font-size:12px;fill:var(--ink);font-weight:700}
+#skinsec .band{transition:height .7s cubic-bezier(.3,.7,.3,1)}
+#depthtext h4{font-size:21px;margin:10px 0 4px}
+#depthtext p{margin:0 0 8px}
+.sortcard .row button[data-v="A"]{background:var(--c8)}
+.sortcard .row button[data-v="D"]{background:var(--c4)}
+.sortcard .row button[data-v="N"]{background:#6B7288}
+@media (max-width:900px){.nines,.depth{grid-template-columns:1fr}}
+
+
+/* ---------- infanticide additions ---------- */
+.hero .motes span{background:radial-gradient(circle at 40% 40%,#fff,rgba(255,220,240,.6) 45%,rgba(255,255,255,0) 75%);border:0;box-shadow:0 0 8px rgba(255,210,235,.6)}
+.hero{background:
+   radial-gradient(60% 80% at 10% 10%,rgba(168,85,247,.6),transparent 60%),
+   radial-gradient(50% 70% at 90% 15%,rgba(224,69,123,.55),transparent 60%),
+   radial-gradient(60% 70% at 75% 100%,rgba(12,157,174,.5),transparent 60%),
+   radial-gradient(50% 60% at 15% 100%,rgba(47,107,242,.5),transparent 60%),
+   var(--night)}
+.hydro{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;align-items:start;margin-top:12px}
+.hydro > *{min-width:0}
+#beaker{width:100%;height:auto;border-radius:14px;background:var(--soft)}
+#beaker .pc{transition:transform 1.1s cubic-bezier(.3,.7,.3,1)}
+#beaker .lbl{font-family:var(--sans);font-size:12px;fill:var(--ink);font-weight:700}
+.hysteps{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.hysteps span{font-family:var(--mono);font-size:12px;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--muted)}
+.hysteps span.on{background:var(--c1);color:#fff}
+.hysteps span.done{background:color-mix(in srgb,var(--c1) 18%,var(--card));color:var(--ink2)}
+#hytext h4{font-size:20px;margin:4px 0}
+#hytext p{margin:0 0 8px}
+.haase{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
+.haase > *{min-width:0}
+#baby{width:100%;height:auto;border-radius:14px;background:var(--soft)}
+#hlen{width:100%;accent-color:var(--c1)}
+.hout{display:flex;align-items:baseline;gap:14px;margin:8px 0}
+.hout .bigpct{color:var(--c1);font-size:60px}
+.harrow{font-size:28px;color:var(--muted)}
+.sortcard .row button[data-v="A"]{background:var(--c8)}
+.sortcard .row button[data-v="D"]{background:#64748B}
+.sortcard .row button[data-v="N"]{background:var(--c5)}
+@media (max-width:900px){.hydro,.haase{grid-template-columns:1fr}}
+
+
+/* ---------- starvation additions ---------- */
+.hero{background:
+   radial-gradient(60% 80% at 10% 10%,rgba(224,138,0,.55),transparent 60%),
+   radial-gradient(50% 70% at 90% 15%,rgba(214,52,47,.5),transparent 60%),
+   radial-gradient(60% 70% at 75% 100%,rgba(123,74,226,.45),transparent 60%),
+   radial-gradient(50% 60% at 15% 100%,rgba(12,157,174,.4),transparent 60%),
+   var(--night)}
+#w0,#w1{width:100%;accent-color:var(--c4);margin:4px 0 12px}
+.gauge .t40{position:absolute;top:0;bottom:0;width:2px;background:var(--ink)}
+.fpbar{position:relative;height:22px;border-radius:22px;background:var(--soft);overflow:hidden;margin:14px 0 4px}
+.fpbar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:22px;background:linear-gradient(90deg,var(--c3),var(--c4));transition:width 1.6s cubic-bezier(.3,.7,.3,1)}
+.fpbar b{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,rgba(0,0,0,.18) 0 6px,transparent 6px 12px)}
+.fpscale{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.sortcard .row button[data-v="S"]{background:var(--c4)}
+.sortcard .row button[data-v="D"]{background:var(--c1)}
+.sortcard .row button[data-v="N"]{background:#6B7288}
+
+
+/* ---------- anaesthetic additions ---------- */
+@media (max-width:760px){.brand{white-space:normal;font-size:16px;line-height:1.15;min-width:0}.mastin{gap:8px}}
+.hero{background:
+   radial-gradient(60% 80% at 10% 10%,rgba(12,157,174,.6),transparent 60%),
+   radial-gradient(50% 70% at 90% 15%,rgba(47,107,242,.55),transparent 60%),
+   radial-gradient(60% 70% at 75% 100%,rgba(19,163,110,.45),transparent 60%),
+   radial-gradient(50% 60% at 15% 100%,rgba(123,74,226,.4),transparent 60%),
+   var(--night)}
+#donut{width:100%;max-width:260px;height:auto;margin:0 auto;display:block}
+#donut circle.seg{fill:none;stroke-width:28;transition:stroke-dasharray 1s ease}
+#guess{width:100%;accent-color:var(--c1)}
+.dlegend{margin-top:12px;display:grid;gap:6px;font-size:15px}
+.dlegend div{display:flex;gap:8px;align-items:center}
+.dlegend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.asagrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.asacard{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;transition:all .2s}
+.asacard:hover{border-color:var(--c6)}
+.asacard b.g{display:none;font-family:var(--serif);font-size:26px;color:var(--c6)}
+.asacard .d{display:none;font-size:14px;color:var(--ink2);margin-top:4px}
+.asacard.open{background:color-mix(in srgb,var(--c6) 10%,var(--card));border-color:var(--c6)}
+.asacard.open b.g,.asacard.open .d{display:block}
+.sortcard .row button[data-v="D"]{background:var(--c6)}
+.sortcard .row button[data-v="S"]{background:var(--c4)}
+.sortcard .row button[data-v="A"]{background:var(--c1)}
+
+/* ---------- footer ---------- */
+footer{position:relative;z-index:1;margin-top:30px;background:var(--night);color:rgba(255,255,255,.82)}
+footer:before{content:"";display:block;height:5px;background:linear-gradient(90deg,var(--c1),var(--c5),var(--c2),var(--c3),var(--c6))}
+.footin{max-width:1200px;margin:0 auto;padding:26px 20px 40px;display:grid;grid-template-columns:1.2fr 1fr;gap:26px;font-size:14.5px}
+.footin h4{font-size:18px;color:#fff;margin-bottom:6px}
+.footin .iconbtn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff}
+.footin a{color:#B9C6FF}
+
+@media (max-width:980px){
+  .route,.stat{grid-column:span 6}
+}
+@media (max-width:900px){
+  .herogrid{grid-template-columns:1fr}
+  .learnwrap{grid-template-columns:1fr}
+  .toc{position:static;flex-direction:row;overflow-x:auto}
+  .toc button{white-space:nowrap}
+  .lab{grid-template-columns:1fr}
+  .footin{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .map{grid-template-columns:1fr;gap:14px}
+  .map svg.wires{display:none}
+  .mcenter{aspect-ratio:auto;border-radius:18px;order:-1;animation:none}
+  .meter{display:none}
+  .brand small{display:none}
+  body{font-size:16.5px}
+  .hero{padding:30px 22px 26px;border-radius:22px}
+  nav.tabs{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  .chhead .big{font-size:110px}
+}
+@media (max-width:520px){
+  .route,.stat{grid-column:span 12}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important}
+  .wavebox.play path.trace{stroke-dashoffset:0}
+  .map svg.wires path{stroke-dashoffset:0}
+  .map .mnode{opacity:1;transform:none}
+  .hero .bubbles{display:none}
+}
+@media print{
+  header.mast,nav.tabs,.wm,.hero .bubbles{display:none}
+  section.tab{display:block!important}
+}
+
+/* clinic lab */
+.whorow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+#whosvg .wl{font-family:var(--mono);font-size:10.5px;fill:var(--ink2)}
+#whosvg .wpulse{transform-box:fill-box;transform-origin:center}
+#whosvg .wpulse.go{animation:wpop .5s ease both;animation-delay:var(--d)}
+@keyframes wpop{0%{transform:scale(.6);opacity:.2}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+.asacard b.g{font-size:21px}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+header.mast{top:env(safe-area-inset-top,0px)}
+@media (prefers-reduced-motion: reduce){#whosvg .wpulse.go{animation:none}}
+</style>
+<style>body{line-height:1.74;font-size:16.5px;text-rendering:optimizeLegibility}h1,h2{line-height:1.3}.chip,.btn{line-height:1.55}p,.lede,.ety{letter-spacing:.004em}</style><title>Forensic Psychiatry हिन्दी में: Forensic Medicine Notes for MBBS</title>
+<meta name="description" content="Forensic Psychiatry हिन्दी में, MBBS के लिए: study notes, flashcards, quiz और case files. Medical और legal शब्द English में, BNS, BNSS और BSA की धाराओं के साथ.">
+<meta name="author" content="Dr Harvinder Singh Chhabra">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://forensicworkbench.com/notes/forensic-psychiatry/hi/">
+<link rel="alternate" hreflang="en" href="https://forensicworkbench.com/notes/forensic-psychiatry/">
+<link rel="alternate" hreflang="hi" href="https://forensicworkbench.com/notes/forensic-psychiatry/hi/">
+<link rel="alternate" hreflang="x-default" href="https://forensicworkbench.com/notes/forensic-psychiatry/">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
+<link rel="icon" href="/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Forensic Medicine Workbench">
+<meta property="og:title" content="Forensic Psychiatry: अध्ययन साथी (हिन्दी)">
+<meta property="og:description" content="Forensic Psychiatry हिन्दी में, MBBS के लिए: study notes, flashcards, quiz और case files. Medical और legal शब्द English में, BNS, BNSS और BSA की धाराओं के साथ.">
+<meta property="og:url" content="https://forensicworkbench.com/notes/forensic-psychiatry/hi/">
+<meta property="og:image" content="https://forensicworkbench.com/seal-card.jpg">
+<meta property="og:image:alt" content="Forensic Medicine Workbench">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "Forensic Psychiatry: अध्ययन साथी (हिन्दी)",
+ "alternateName": "FMT-09",
+ "description": "Forensic Psychiatry हिन्दी में, MBBS के लिए: study notes, flashcards, quiz और case files. Medical और legal शब्द English में, BNS, BNSS और BSA की धाराओं के साथ.",
+ "url": "https://forensicworkbench.com/notes/forensic-psychiatry/hi/",
+ "inLanguage": "hi",
+ "learningResourceType": [
+  "Study notes",
+  "Flashcards",
+  "Quiz"
+ ],
+ "isAccessibleForFree": true,
+ "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+ "dateModified": "2026-12-27",
+ "author": {
+  "@type": "Person",
+  "name": "Dr Harvinder Singh Chhabra"
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "name": "Forensic Medicine Workbench",
+  "url": "https://forensicworkbench.com/"
+ }
+}
+</script>
+</head>
+<body>
+<style>.fw-top{display:flex;gap:8px 16px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:9px 16px;font:500 13px/1.4 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;background:#fff;color:#1b2333;border-bottom:1px solid #d9dde6;position:relative;z-index:3}.fw-top a{color:inherit;text-decoration:none}.fw-top a:hover,.fw-top a:focus-visible{text-decoration:underline}@media print{.fw-top{display:none}}body.playing .fw-top{display:none}</style>
+<nav class="fw-top" aria-label="Forensic Workbench"><a href="/">&larr; Forensic Workbench</a><span><a href="/notes/">All chapters</a> &nbsp; <a href="/notes/forensic-psychiatry/" hreflang="en">Read in English</a></span></nav>
+
+<div class="wm" aria-hidden="true">Dr H S Chhabra</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="wg" x1="0" x2="1"><stop offset="0" stop-color="#8FB3FF"/><stop offset=".45" stop-color="#B9A6FF"/><stop offset=".7" stop-color="#FF8FB7"/><stop offset="1" stop-color="#FF5A5A"/></linearGradient>
+    <linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#2F6BF2"/><stop offset=".5" stop-color="#7B4AE2"/><stop offset="1" stop-color="#E0457B"/></linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBE3D3"/><stop offset="1" stop-color="#F1C7AE"/></linearGradient>
+  </defs>
+</svg>
+
+<header class="mast">
+  <div class="mastin">
+    <div class="logo" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20l6-6M10 14l8-8a2 2 0 013 3l-8 8M14 6l4 4"/></svg></div>
+    <div class="brand">Forensic Psychiatry <small>MBBS के लिए अध्ययन साथी</small></div>
+    <div class="mastright">
+      <span class="meter" id="meter"></span>
+      <button class="iconbtn" id="themeBtn" aria-label="Switch light or dark"><svg class="ico" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg><span>रंग-रूप</span></button>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Sections" id="tabs"></nav>
+</header>
+
+<main id="main">
+
+<!-- START -->
+<section class="tab" id="t-start" role="tabpanel">
+  <div class="hero" id="hero">
+    <div class="bubbles motes" id="bubbles" aria-hidden="true"></div>
+    <div class="herogrid">
+      <div>
+        <h1>Forensic<br><em>Psychiatry</em></h1>
+        <p class="ety">कानून यह नहीं पूछता कि व्यक्ति को कौन सी बीमारी है। वह पूछता है <b>कि वह क्या समझ सकता था, और कब</b>: at the crime, at the trial, at the signing of a will.</p>
+      </div>
+      <div class="wavebox" id="wave">
+        <div class="micro" style="color:rgba(255,255,255,.75);margin-bottom:6px">कानून मन के बारे में कहाँ पूछता है</div>
+        <svg viewBox="0 0 520 196" role="img" aria-label="The places the law asks about a person’s mind: crime, trial, sentence, will, contract, marriage and treatment" id="ladder"></svg>
+        <div class="wavecap">
+          <span class="micro">क्षमता हमेशा किसी एक काम की होती है</span>
+          <button class="iconbtn" id="replay"><svg class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 109-9 9 9 0 00-6.4 2.6L3 8M3 3v5h5"/></svg>दोबारा</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bento" id="bento"></div>
+
+  <div class="card carry">
+    <h3>इस अध्याय से साथ ले जाने योग्य पाँच बातें</h3>
+    <div class="carrylist">
+      <div style="--k:var(--c6)">India follows McNaughten (BNS S 22): not responsible only if unsound mind left him unable to know the nature of the act or that it was wrong.</div>
+      <div style="--k:var(--c2)">निदान बचाव नहीं है। कानूनी insanity चिकित्सकीय बीमारी से कहीं सँकरी है।</div>
+      <div style="--k:var(--c3)">Never certify on one interview. Examine repeatedly, observe unobserved, and watch for the signs of feigned illness.</div>
+      <div style="--k:var(--c5)">Capacity is decision-specific: to contract, marry, testify or make a will, each judged on its own test.</div>
+      <div style="--k:var(--c4)">The Mental Healthcare Act 2017 replaced the 1987 Act: capacity, advance directives, supported admission, and no punishment for attempted suicide.</div>
+    </div>
+  </div>
+</section>
+
+<!-- MAPS -->
+<section class="tab" id="t-maps" role="tabpanel">
+  <div class="pagehero" style="--k:var(--c5)"><h2 data-ico="maps">माइंड मैप</h2><p>पहले पूरी बनावट देखें, फिर उसे भरें। हर शाखा नोट्स का संबंधित हिस्सा खोलती है।</p></div>
+  <div class="mapsw" id="mapsw"></div>
+  <div class="mapstage"><div class="map" id="map"><svg class="wires" id="wires" aria-hidden="true"></svg></div></div>
+</section>
+
+<!-- LEARN -->
+<section class="tab" id="t-learn" role="tabpanel">
+  <div class="pagehero" style="--k:var(--c6)"><h2 data-ico="learn">अध्ययन नोट्स</h2><p>Each point gives the term first, then one plain sentence on what it means. The source sits beside it so you can go back to the book.</p></div>
+  <div class="learnwrap">
+    <div class="toc" id="toc"></div>
+    <div id="chapters"></div>
+  </div>
+</section>
+
+<!-- POST-MORTEM -->
+<section class="tab" id="t-pm" role="tabpanel">
+  <div class="pagehero" style="--k:#8A3B12"><h2 data-ico="pm">जाँच</h2><p>The practical core of the chapter. Six steps to a psychiatric opinion for the court, then what to look for in each kind of question.</p></div>
+  <div class="card pmorder">
+    <h3>क्रम से जाँचें</h3>
+    <div class="pmsteps" id="pmsteps"></div>
+    <div class="pmstepbody" id="pmstepbody"></div>
+  </div>
+  <div class="pmbar"><div class="mapsw" id="pmchips" style="margin:0"></div><button class="btn ghost" id="pmrecall" style="--k:#8A3B12" aria-pressed="false">विवरण छिपाकर खुद को परखें</button></div>
+  <div id="pmbody"></div>
+  <div class="card pmartwrap">
+    <h3>जो भ्रमित करती हैं</h3>
+    <p style="margin:4px 0 12px;color:var(--ink2)">चार बातें, जिन पर सही जाँच के बाद भी राय गलत हो सकती है।</p>
+    <div class="artgrid" id="pmart"></div>
+  </div>
+</section>
+
+<!-- MIND LAB -->
+<section class="tab" id="t-lab" role="tabpanel">
+  <div class="pagehero" style="--k:var(--c1)"><h2 data-ico="lab">Mind लैब</h2><p>Weigh the signs of feigned illness, find the right admission route under the MHCA, then decide 14 cases under BNS S 22.</p></div>
+
+  <div class="card labblock">
+    <div class="labhead"><div><h3>सच्ची या बहाने की?</h3><p>हर जोड़ी में चुनें कि आप क्या देखते हैं।</p></div></div>
+    <div id="fgrows"></div>
+    <div id="fgout"></div>
+    <p class="src">लक्षण Reddy के अनुसार। यह तर्क करने की राह है, अंक देने की प्रणाली नहीं।</p>
+  </div>
+
+  <div class="card labblock">
+    <div class="labhead"><div><h3>MHCA के तहत कौन सा रास्ता?</h3><p>स्थिति चुनें।</p></div></div>
+    <div class="whorow" id="routerows"></div>
+    <div id="routeout"></div>
+    <p class="src">Mental Healthcare Act 2017. Check the Act and rules before acting.</p>
+  </div>
+
+  <div class="sorter">
+    <div class="sorthead">
+      <div>
+        <h3>क्षम्य या उत्तरदायी?</h3>
+        <p style="margin:6px 0 0;color:var(--ink2);max-width:62ch">Each card is an accused and his state of mind. Does BNS S 22, S 23 or S 24 excuse him?</p>
+      </div>
+      <div class="ring"><svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="26"/><circle class="fg" id="sortring" cx="32" cy="32" r="26"/></svg><div><b id="sortnum">0/14</b><div class="micro" id="sortscore"></div></div></div>
+    </div>
+    <div style="margin-top:10px"><button class="btn ghost" id="sortreset" style="--k:var(--c1)">मिलाकर फिर शुरू करें</button></div>
+    <div class="sortgrid" id="sortgrid"></div>
+  </div>
+</section>
+
+<!-- TRICKS -->
+<section class="tab" id="t-tricks" role="tabpanel">
+  <div class="pagehero" style="--k:var(--c2)"><h2 data-ico="tricks">याद रखने की तरकीबें</h2><p>These are याद रखने का तरीकाs made for this page, not statements from the books. Each one carries the fact it helps you hold, with its source.</p></div>
+  <div class="trickgrid" id="trickgrid"></div>
+</section>
+
+<!-- CARDS -->
+<section class="tab" id="t-cards" role="tabpanel">
+  <div class="pagehero" style="--k:var(--c8)"><h2 data-ico="cards">फ्लैशकार्ड</h2><p>कार्ड पलटने से पहले उत्तर बोलकर कहें। जो छूट जाएँ उन पर तारा लगाएँ, फिर केवल तारांकित ढेर पढ़ें।</p></div>
+  <div class="fcbar" id="fcbar"></div>
+  <div class="deck">
+    <div class="flip" id="flip" tabindex="0" aria-live="polite">
+      <div class="flipin">
+        <div class="face front"><div class="ftop"><span class="micro" id="fcTopic"></span><span class="micro" id="fcCount"></span></div><div class="q" id="fcQ"></div><div class="fsrc">पलटने के लिए दबाएँ या space</div></div>
+        <div class="face back"><div class="big" id="fcA"></div><div class="line" id="fcL"></div><div class="fsrc" id="fcS"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="fcnav">
+    <button class="btn ghost" id="fcPrev"><svg class="ico" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>पिछला</button>
+    <button class="star" id="fcStar" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></svg><span>तारा लगाएँ</span></button>
+    <button class="btn" id="fcNext">आगे<svg class="ico" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="tab" id="t-quiz" role="tabpanel">
+  <div class="pagehero" style="--k:var(--c4)"><h2 data-ico="quiz">खुद को परखें</h2><p>Pick an answer and read the reason, whether you were right or not. The reason is where the learning sits. Keys 1 to 4 work too.</p></div>
+  <div class="card quizbox" id="quiz"></div>
+</section>
+
+<!-- CASES -->
+<section class="tab" id="t-cases" role="tabpanel">
+  <div class="pagehero" style="--k:#B7791F"><h2 data-ico="cases">केस फाइलें</h2><p>Short scenes, the kind you’ll meet in a viva or in your first year of medicolegal work. Read the findings, then decide.</p></div>
+  <div class="casegrid" id="casegrid"></div>
+</section>
+
+<!-- HISTORY -->
+<section class="tab" id="t-history" role="tabpanel">
+  <div class="pagehero" style="--k:var(--c7)"><h2 data-ico="history">लोग और रोचक तथ्य</h2><p>The insanity defence was shaped by one trial in 1843. Knowing it, and what came after, makes the rules stick.</p></div>
+  <div class="card factbox">
+    <div class="qm" aria-hidden="true">“</div>
+    <div class="micro">क्या आप जानते हैं?</div>
+    <div class="fact" id="fact"></div>
+    <div class="src" id="factsrc"></div>
+    <div style="margin-top:16px"><button class="btn" id="factNext">एक और</button></div>
+  </div>
+  <h3 style="font-size:28px;margin:34px 0 6px">नामों की समयरेखा</h3>
+  <div class="timeline" id="timeline"></div>
+</section>
+
+<!-- WATCH -->
+<section class="tab" id="t-watch" role="tabpanel">
+  <div class="pagehero" style="--k:#C026D3"><h2 data-ico="watch">देखें और पढ़ें</h2><p>Links open in a new tab. These videos are by other people, chosen as starting points and not checked line by line. Where one disagrees with your textbook, go with the textbook and bring the question to class.</p></div>
+  <div class="vidgrid" id="vidgrid"></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footin">
+    <div>
+      <h4>कृपया पढ़ें</h4>
+      <p>This page guides your study. It doesn’t replace your textbook, your teachers or your own judgement, and any opinion you give in a report or in court is yours alone. The legal sections follow the BNS, BNSS and BSA of 2023, the Hindu Marriage Act 1955, the Indian Contract Act 1872, the Indian Succession Act 1925 and the Mental Healthcare Act 2017; check them against the bare Acts and current rules before you rely on them. For guidance, write to Dr Harvinder Singh Chhabra at <a href="mailto:dr.fmt.hsc@gmail.com">dr.fmt.hsc@gmail.com</a>.</p>
+      <p>Sources: Reddy KSN, The Essentials of Forensic Medicine and Toxicology; Vij K, Textbook of Forensic Medicine and Toxicology, 5th ed. Facts are restated in our own words; no text or figure is reproduced.</p>
+    </div>
+    <div>
+      <h4>श्रेय और लाइसेंस</h4>
+      <p>Prepared by Dr Harvinder Singh Chhabra.</p>
+      <p>Licensed CC BY-NC-ND 4.0. You may copy and share it for teaching, with credit, unchanged and not for sale.</p>
+      <button class="iconbtn" id="resetAll">इस डिवाइस से मेरी प्रगति हटाएँ</button>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ================= DATA (HINDI): FORENSIC PSYCHIATRY ================= */
+const TABS=[
+ ["start","शुरुआत"],["maps","माइंड मैप"],["learn","अध्ययन नोट्स"],["pm","जाँच"],["lab","Mind लैब"],["tricks","याद रखने की तरकीबें"],
+ ["cards","फ्लैशकार्ड"],["quiz","प्रश्नोत्तरी"],["cases","केस फाइलें"],["history","लोग और तथ्य"],["watch","देखें और पढ़ें"]
+];
+
+const CH=[
+ {id:"c1",title:"मन की भाषा",lede:"अदालतें निदान नहीं माँगतीं; वे पूछती हैं कि व्यक्ति क्या समझ सकता था और किस पर उसका नियंत्रण था। नीचे के लक्षण उसी के साक्ष्य हैं।",
+  groups:[
+   {h:"Forensic psychiatry",items:[
+    ["यह क्या है","कानून पर लागू की गई psychiatry: आपराधिक उत्तरदायित्व, मुक़दमे का सामना करने की योग्यता, सहमति देने, अनुबंध करने, विवाह करने या वसीयत बनाने की क्षमता, गवाह के रूप में योग्यता, और बीमारी का बहाना।","Reddy"],
+    ["Unsoundness of mind","यह कानूनी शब्द है, चिकित्सकीय नहीं। कानून ने इसे परिभाषित नहीं किया; अलग-अलग कानूनी सवालों के लिए अलग-अलग तरह और मात्रा की क्षति चाहिए।","Reddy"],
+    ["वे शब्द जो बदल चुके हैं","‘Lunatic’, ‘insane’ और ‘mentally retarded’ अब न कानून में चलते हैं, न चिकित्सा में। आज के शब्द हैं ‘person with mental illness’ और ‘intellectual disability’।","Reddy; Statute"]]},
+   {h:"बोध (perception) के विकार",items:[
+    ["Hallucination","बिना किसी बाहरी उद्दीपन के बोध: जब कोई बोल ही न रहा हो तब आवाज़ें सुनना। दृश्य hallucination किसी organic कारण की ओर इशारा करते हैं; श्रवण वाले schizophrenia जैसे functional psychosis की ओर।","Reddy"],
+    ["Command hallucinations","ऐसी आवाज़ें जो व्यक्ति को कुछ करने का आदेश देती हैं, कभी स्वयं को या दूसरों को हानि पहुँचाने का। अदालत में ये सबसे अधिक मायने रखती हैं।","Reddy"],
+    ["Tactile hallucinations","त्वचा पर या उसके नीचे कीड़े रेंगने का अहसास, जो cocaine के सेवन और शराब छूटने पर विशिष्ट है।","Reddy"],
+    ["Illusion","किसी वास्तविक उद्दीपन की ग़लत व्याख्या: रस्सी को साँप समझ लेना। स्वस्थ व्यक्ति इसे सुधार लेता है; psychosis वाला शायद न सुधार पाए।","Reddy"]]},
+   {h:"विचार के विकार",items:[
+    ["Delusion","ऐसा दृढ़ झूठा विश्वास जो व्यक्ति की पृष्ठभूमि से मेल नहीं खाता और साफ़ प्रमाण के बावजूद बना रहता है। यह रोग का लक्षण है, कोई अकेली सनक नहीं।","Reddy"],
+    ["सामान्य प्रकार","उत्पीड़न (ज़हर दिए जाने या पीछा किए जाने का), भव्यता, संदर्भ (अजनबी उसी के बारे में बात कर रहे हैं), प्रभाव (विचार बाहर से नियंत्रित हो रहे हैं), बेवफ़ाई, अपराधबोध, nihilistic और hypochondriacal।","Reddy"],
+    ["Morbid jealousy","बेवफ़ाई का delusion, अक्सर शराब की लत के साथ, जीवनसाथी की हत्या का एक मान्य कारण है।","Reddy"],
+    ["Erotomania","यह विश्वास कि कोई, अक्सर ऊँचे दर्जे का व्यक्ति, उससे चुपके से प्रेम करता है। इससे पीछा करना शुरू हो जाता है।","Reddy"],
+    ["Obsession","बार-बार लौटता ऐसा विचार जिसे व्यक्ति अतार्किक मानता है पर हटा नहीं पाता; और compulsion वे दोहराए जाने वाले कृत्य हैं जो उससे राहत देते हैं। यहाँ insight बना रहता है।","Reddy"]]},
+   {h:"कर्म और चेतना के विकार",items:[
+    ["Impulse","बिना सोचे कुछ कर बैठने की अचानक उठी इच्छा। Kleptomania (कम मूल्य की चीज़ें चुराना), pyromania (आग लगाना) और dipsomania (शराब के दौरे)।","Reddy"],
+    ["Phobia","किसी वस्तु या स्थिति का अतार्किक, अत्यधिक डर: ऊँचाई, खुली जगह, बंद जगह।","Reddy"],
+    ["Delirium","धुँधली चेतना, दिशाबोध का लोप, और अक्सर hallucination, जो बुख़ार, दवाओं या नशा छूटने से होते हैं। Delirium में किए कृत्य दंडनीय नहीं हैं।","Reddy"],
+    ["Fugue","स्मृति के आंशिक या पूर्ण लोप के साथ कहीं भटक जाना।","Reddy"],
+    ["Twilight state","चेतना का थोड़ी देर के लिए सिमट जाना, जिसमें कृत्य स्वतः होते हैं और बाद में याद कुछ नहीं रहता; आम तौर पर मिर्गी में।","Reddy"],
+    ["Lucid interval","वह अवधि जिसमें लक्षण पूरी तरह साफ़ हो जाते हैं और व्यक्ति कानूनी रूप से उत्तरदायी होता है। इसकी शुरुआत और अंत तय करना कठिन है, और यही अदालत में मायने रखता है।","Reddy"]]}
+  ],
+  tables:["psyneu"]},
+ {id:"c2",title:"वे विकार जिनसे कानून का सामना होता है",lede:"अकेला निदान कानून में कुछ तय नहीं करता। पर यह जानना कि हर विकार समझ और नियंत्रण को कैसे प्रभावित करता है, बता देता है कि क्या देखना है।",
+  groups:[
+   {h:"वर्गीकरण",items:[
+    ["ICD","WHO का International Classification of Diseases। Reddy ICD-10 का अनुसरण करते हैं; अब ICD-11 लागू है।","Reddy; सामान्य व्यवहार"],
+    ["Psychosis और neurosis","Psychosis में वास्तविकता से संपर्क और insight, दोनों चले जाते हैं; neurosis में दोनों बने रहते हैं।","Reddy"]]},
+   {h:"Intellectual disability",items:[
+    ["यह क्या है","औसत से काफ़ी नीचे की बौद्धिक क्षमता, साथ में कमज़ोर अनुकूलन कौशल, जो 18 वर्ष से पहले शुरू हो। IQ 70 से नीचे।","Reddy"],
+    ["श्रेणियाँ","Mild (IQ लगभग 50 से 69), moderate (35 से 49), severe (20 से 34), profound (20 से नीचे)। पुराने शब्द moron, imbecile और idiot अब चलन से बाहर हैं।","Reddy; सामान्य व्यवहार"],
+    ["कानून में","Mental Healthcare Act 2017 intellectual disability को ‘mental illness’ से बाहर रखता है; इसे Rights of Persons with Disabilities Act 2016 कवर करता है।","Statute"]]},
+   {h:"Organic विकार",items:[
+    ["Dementia","पूर्ण विकास के बाद स्मृति, बुद्धि और निर्णय शक्ति का लोप: Alzheimer’s, vascular, frontotemporal (Pick’s), Huntington’s।","Reddy"],
+    ["मिर्गी","हिंसा दौरे से पहले हो सकती है, दौरे के बाद की उलझन में (post-ictal automatism), या temporal lobe के दौरों में। ऐसे कृत्य बिना योजना के होते हैं, अक्सर अभ्यस्त होते हैं, और उस समय छिपाए नहीं जाते।","Reddy"],
+    ["अन्य","मस्तिष्क की रसौली और चोट, दवाओं से हुआ psychosis, भारी धातुएँ, विटामिन B12 और niacin की कमी, कम रक्त शर्करा, neurosyphilis (general paralysis of the insane)।","Reddy"],
+    ["शराब","Blackout, delirium tremens, alcoholic hallucinosis, Korsakoff’s psychosis, और delusional jealousy।","Reddy"]]},
+   {h:"Functional psychoses",items:[
+    ["Schizophrenia","सोच का विकार: बिखरी बातचीत, delusion (उत्पीड़न, प्रभाव), मुख्यतः श्रवण hallucination, भावनाओं का सपाट या अनुपयुक्त होना, और समाज से कटना।","Reddy"],
+    ["Schizophrenia और हत्या","अजनबियों की हत्या के पीछे सबसे आम psychosis। ऐसे कृत्य से पहले अक्सर शिकायतें और delusion से चलती योजना होती है।","Reddy"],
+    ["Paranoid प्रकार","तीस या चालीस के दशक में शक, दृढ़ उत्पीड़न के delusion और hallucination के साथ शुरू होता है; स्मृति और दिशाबोध बने रहते हैं, इसलिए व्यक्ति स्वस्थ लग सकता है।","Reddy"],
+    ["Bipolar disorder","Mania: उल्लास या चिड़चिड़ापन, दौड़ते विचार, अति-सक्रियता; hypomania में धोखाधड़ी और अश्लीलता। Depression: अपराधबोध, निराशा, और आत्महत्या का ऊँचा जोखिम।","Reddy"],
+    ["Depression और हत्या","अवसादग्रस्त माता या पिता बच्चों को मारकर फिर आत्महत्या की कोशिश कर सकते हैं, यह मानते हुए कि वे उन्हें कष्ट से बचा रहे हैं।","Reddy"]]},
+   {h:"Neuroses और व्यक्तित्व",items:[
+    ["Neuroses","Anxiety, obsessive-compulsive disorder, phobia, dissociative (conversion) disorder, depressive neurosis। Insight बना रहता है; ये बचाव कम ही बनते हैं।","Reddy"],
+    ["Antisocial personality (psychopathy)","न ज़मीर, न पछतावा, उथली भावनाएँ, आवेगी असामाजिक कृत्य, दंड से न सीखना, और साथ में सामान्य बुद्धि तथा कोई psychosis नहीं। यह insanity के बचाव का आधार नहीं है।","Reddy"]]}
+  ]},
+ {id:"c3",title:"जाँच और प्रमाणन, और बहाने की बीमारी",lede:"एक ही बातचीत दोनों तरफ़ भ्रमित कर सकती है। राय इतिहास, बार-बार की जाँच और समय के साथ किए गए अवलोकन पर टिकती है।",
+  groups:[
+   {h:"जाँच",items:[
+    ["शुरुआत","नाम, आयु, पहचान; जाँच किसने और क्यों माँगी; और हर सत्र के शुरू तथा समाप्त होने का समय।","Reddy"],
+    ["इतिहास","परिवार में मानसिक बीमारी या मिर्गी; व्यक्तिगत इतिहास; सिर की चोट, दौरे, बुख़ार; शराब और दवाएँ; तनाव।","Reddy"],
+    ["शारीरिक जाँच","Organic कारण बाहर करने के लिए: नाड़ी, तापमान, तंत्रिका संबंधी लक्षण, नशे के लक्षण।","Reddy"],
+    ["मानसिक स्थिति","रूप और व्यवहार; बोली; मनोदशा; विचार का रूप और विषय (delusion); बोध (hallucination); दिशाबोध, स्मृति और ध्यान; और insight तथा निर्णय शक्ति।","Reddy"],
+    ["जाँचें","जहाँ संकेत हो वहाँ रक्त, मूत्र, CSF, imaging और EEG।","Reddy"]]},
+   {h:"अवलोकन और प्रमाणन",items:[
+    ["देखें","अलग-अलग समय पर, अकेले और लोगों के बीच, काम करते, खाते और लिखते हुए, और तब भी जब व्यक्ति को पता न हो कि उसे देखा जा रहा है।","Reddy"],
+    ["एक ही जाँच पर कभी नहीं","दवाएँ, बुख़ार या delirium एक सत्र को बिगाड़ सकते हैं। कम से कम तीन बार, अलग-अलग दिनों और अलग-अलग समय पर जाँचें।","Reddy"],
+    ["प्रमाणपत्र","निदान के कारणों के साथ नैदानिक वर्णन, केवल एक लेबल नहीं।","Reddy"]]},
+   {h:"बहाने की बीमारी (malingering)",items:[
+    ["बहाना कौन करता है","मृत्युदंड या लंबी सज़ा का सामना करता अभियुक्त; छुट्टी चाहता सैनिक या पुलिसकर्मी; अनुबंध से बचता व्यापारी।","Reddy"],
+    ["शुरुआत और मक़सद","सच्ची बीमारी आम तौर पर धीरे-धीरे शुरू होती है, बिना किसी साफ़ लाभ के; बहाने की बीमारी अचानक शुरू होती है, और उसके पीछे साफ़ मक़सद रहता है, जैसे आने वाला मुक़दमा।","Reddy"],
+    ["लक्षण","सच्चे लक्षण एक जैसे रहते हैं, चाहे कोई देख रहा हो या नहीं, और किसी मान्य विकार से मेल खाते हैं। बहाने के लक्षण देखे जाने पर उभरते हैं, बढ़ा-चढ़ाकर और बदलते रहते हैं, और किसी ज्ञात pattern से मेल नहीं खाते।","Reddy"],
+    ["सहनशक्ति","सच्ची बीमारी वाला व्यक्ति दिनों तक बिना नींद या भोजन रह सकता है; बहाना करने वाला यह निभा नहीं पाता और जल्दी ही गहरी नींद सो जाता है।","Reddy"],
+    ["रवैया","बहाना करने वाला बार-बार की जाँच से चिढ़ता है, इस डर से कि पकड़ा न जाए।","Reddy"]]}
+  ],
+  tables:["feign"]},
+ {id:"c4",title:"Mental Healthcare Act 2017",lede:"Reddy Mental Health Act 1987 का वर्णन करते हैं, जिसमें magistrate के reception order थे। 2017 के अधिनियम ने उसकी जगह क्षमता और सहमति पर टिका अधिकार-आधारित कानून ला दिया।",
+  groups:[
+   {h:"सिद्धांत",items:[
+    ["Mental illness, MHCA S 2(s)","सोच, मनोदशा, बोध, दिशाबोध या स्मृति का ऐसा गंभीर विकार जो निर्णय शक्ति, व्यवहार, वास्तविकता पहचानने की क्षमता या जीवन की सामान्य माँगें पूरी करने की क्षमता को बुरी तरह प्रभावित करे। इसमें intellectual disability शामिल नहीं है।","Statute"],
+    ["क्षमता","हर व्यक्ति को इलाज के बारे में निर्णय लेने में सक्षम माना जाता है। क्षमता किसी एक निर्णय की, किसी एक समय पर होती है: जानकारी समझना, परिणामों को आँकना, और अपना चुनाव बता पाना।","Statute"],
+    ["Advance directive, MHCA S 5","वयस्क पहले से बता सकता है कि वह किस तरह इलाज चाहता है या नहीं चाहता, और अपना nominated representative नामित कर सकता है।","Statute"],
+    ["अधिकार","समुदाय में रहना, क्रूर व्यवहार से सुरक्षा, गोपनीयता, अपने रिकॉर्ड तक पहुँच, कानूनी सहायता, और शारीरिक बीमारी के बराबर इलाज।","Statute"]]},
+   {h:"भर्ती",items:[
+    ["Independent admission, MHCA S 85 और 86","क्षमता वाला वयस्क जो स्वयं भर्ती चाहता है। कहने पर छुट्टी, और यदि अब उसमें क्षमता न हो तो एक छोटी समीक्षा के बाद।","Statute"],
+    ["अवयस्क की भर्ती, MHCA S 87","Nominated representative के आवेदन पर, दो मनोचिकित्सकों के आकलन के बाद।","Statute"],
+    ["Supported admission, 30 दिन तक, MHCA S 89","ऐसे व्यक्ति के लिए जिसे अधिक सहारे की ज़रूरत हो, जिसमें क्षमता न हो और जो स्वयं को या दूसरों को ख़तरा हो; nominated representative के आवेदन और दो पेशेवरों के आकलन पर। इसकी सूचना Mental Health Review Board को दी जाती है।","Statute"],
+    ["30 दिन से आगे, MHCA S 90","इसके लिए Mental Health Review Board की अनुमति चाहिए, 90, फिर 120, फिर 180 दिन तक की अवधियों के लिए।","Statute"],
+    ["आपात इलाज, MHCA S 94","मृत्यु या गंभीर हानि रोकने के लिए, registered medical practitioner द्वारा 72 घंटे तक।","Statute"]]},
+   {h:"सुरक्षा उपाय",items:[
+    ["निषिद्ध, MHCA S 95","Anaesthesia और muscle relaxant के बिना electroconvulsive therapy; अवयस्कों में ECT; इलाज के रूप में नसबंदी; और ज़ंजीर से बाँधना।","Statute"],
+    ["भटकते व्यक्ति, MHCA S 100","जो व्यक्ति स्पष्ट रूप से मानसिक बीमारी से ग्रस्त हो और अपनी देखभाल न कर सके, उसे पुलिस सार्वजनिक mental health establishment ले जाएगी।","Statute"],
+    ["आत्महत्या का प्रयास, MHCA S 115","आत्महत्या का प्रयास करने वाले को गंभीर तनाव में माना जाता है, और उस पर न मुक़दमा चलता है, न दंड; सरकार को उसकी देखभाल करनी होगी। BNS में आत्महत्या के प्रयास का कोई सामान्य अपराध नहीं है।","Statute"],
+    ["निगरानी","केंद्रीय और राज्य Mental Health Authority संस्थान पंजीकृत करते हैं; और Mental Health Review Board भर्ती तथा इलाज के विरुद्ध अपीलें सुनते हैं।","Statute"]]}
+  ],
+  notes:[["उद्धृत करने से पहले जाँच लें","यह हिस्सा Mental Healthcare Act 2017 से आया है, पाठ्यपुस्तक से नहीं। धाराएँ और समय-सीमाएँ बेयर एक्ट तथा उसके नियमों से मिला लें।","warn"]]},
+ {id:"c5",title:"सिविल क्षमता",lede:"क्षमता हमेशा किसी एक काम की क्षमता होती है। जो व्यक्ति अपनी संपत्ति सँभालने लायक नहीं, वह विवाह करने, गवाही देने या वसीयत बनाने में सक्षम हो सकता है।",
+  groups:[
+   {h:"संपत्ति और अनुबंध",items:[
+    ["संपत्ति सँभालना","जब रिश्तेदार कहें कि व्यक्ति अपने मामले नहीं सँभाल पा रहा, तो अदालत जाँच करती है और उसकी संपत्ति के लिए manager या अभिभावक नियुक्त कर सकती है। साक्ष्य संदिग्ध हो तो डॉक्टर क्षमता के पक्ष में झुकता है।","Reddy"],
+    ["अनुबंध, Indian Contract Act S 11 और 12","अनुबंध के लिए स्वस्थ चित्त व्यक्ति चाहिए: जो उसे समझ सके और अपने हितों पर उसके असर को आँक सके। जो व्यक्ति आम तौर पर अस्वस्थ चित्त हो पर कभी-कभी स्वस्थ, वह स्वस्थ अवस्था में अनुबंध कर सकता है, और इसका उल्टा भी।","Statute; Reddy"],
+    ["आवश्यक वस्तुएँ","क्षमता न रखने वाले व्यक्ति को भी उसे दिए गए भोजन, कपड़े, आश्रय और चिकित्सा का उचित मूल्य चुकाना होगा।","Reddy"],
+    ["अनुबंध के बाद बीमारी","इससे अनुबंध रद्द नहीं होता, जब तक उसका निभाया जाना असंभव न हो जाए।","Reddy"]]},
+   {h:"विवाह",items:[
+    ["शर्तें, Hindu Marriage Act S 5(ii)","कोई भी पक्ष अस्वस्थ चित्त के कारण वैध सहमति देने में असमर्थ न हो, या ऐसे मानसिक विकार से ग्रस्त न हो जो उसे विवाह और संतानोत्पत्ति के अयोग्य बना दे, या उसे बार-बार पागलपन के दौरे न पड़ते हों।","Statute; Reddy"],
+    ["परिणाम","ऐसा विवाह voidable है (HMA S 12(1)(b)); और असाध्य अस्वस्थ चित्तता या लगातार मानसिक विकार तलाक का आधार है (HMA S 13(1)(iii))।","Statute"]]},
+   {h:"गवाह और सहमति",items:[
+    ["गवाह के रूप में योग्यता, BSA S 124 (Evidence Act S 118)","अस्वस्थ चित्त व्यक्ति गवाही दे सकता है, जब तक बीमारी उसे प्रश्न समझने और तर्कसंगत उत्तर देने से न रोके। वह lucid interval में गवाही दे सकता है।","Statute; Reddy"],
+    ["सहमति, BNS S 28 (IPC S 90)","ऐसे व्यक्ति की दी सहमति, जो अस्वस्थ चित्त होने के कारण उसकी प्रकृति और परिणाम समझ ही न सके, वैध सहमति नहीं है।","Statute; Reddy"]]},
+   {h:"वसीयत बनाना (testamentary capacity)",items:[
+    ["वसीयत कौन बना सकता है, Indian Succession Act S 59","स्वस्थ चित्त वयस्क। वसीयत लिखित, हस्ताक्षरित और गवाहों के सामने होनी चाहिए, और बल या अनुचित प्रभाव के बिना बनाई गई हो।","Statute; Reddy"],
+    ["Sound disposing mind","वह समझता है कि वह वसीयत बना रहा है; अपनी संपत्ति की प्रकृति और सीमा जानता है; उन लोगों को याद रखता है जिनका उस पर दावा बनता है; और किसी ऐसे delusion से नहीं चल रहा जो दी जा रही चीज़ों को प्रभावित करे।","Reddy"],
+    ["इसे परखना","उससे उसके परिवार और संपत्ति के बारे में पूछें, दिशाबोध और एकाग्रता जाँचें, पूछें कि वह संपत्ति कैसे और क्यों बाँटना चाहता है, और किसी दबाव के बारे में उससे अकेले में बात करें।","Reddy"],
+    ["इनके बावजूद वैध","ऐसा delusion जिसका संपत्ति या वारिसों से कोई संबंध न हो; lucid interval; कमज़ोर स्मृति वाला बुढ़ापा, यदि समझ बनी हो; aphasia, बहरापन या अंधापन, यदि वह संवाद कर सके; सनक; और उसके तुरंत बाद आत्महत्या।","Reddy"],
+    ["संदिग्ध या अवैध","मृत्यु की कगार पर (in extremis) बनाई गई; delirium में बनाई गई; या इतने नशे में कि तर्क शक्ति ही न रहे। क्षमता न होने का सबसे आम लक्षण स्मृति का लोप है।","Reddy"],
+    ["नापसंदगी delusion नहीं है","रिश्तेदारों के प्रति अकारण नापसंदगी अपने आप में अक्षमता का प्रमाण नहीं है।","Reddy"]]}
+  ]},
+ {id:"c6",title:"आपराधिक उत्तरदायित्व",lede:"कानून मानकर चलता है कि व्यक्ति स्वस्थ चित्त है। दायित्व से बचने के लिए अभियुक्त को दिखाना होगा कि कृत्य के समय तर्क के दोष ने उसे यह जानने के अयोग्य कर दिया था कि वह क्या कर रहा है या कि वह ग़लत है।",
+  groups:[
+   {h:"आधार",items:[
+    ["Actus reus और mens rea","अपराध के लिए दोषी कृत्य और दोषी मन, दोनों चाहिए। अस्वस्थ चित्तता दोषी मन को हटा देती है।","Reddy"],
+    ["स्वस्थ चित्तता की उपधारणा","हर व्यक्ति स्वस्थ चित्त माना जाता है। अभियुक्त को अस्वस्थ चित्तता सिद्ध करनी होती है, संभावनाओं के संतुलन पर (BSA S 108, Evidence Act S 105)।","Reddy; Statute"],
+    ["कृत्य के समय","केवल अपराध के समय की मानसिक स्थिति मायने रखती है, उससे पहले या बाद की नहीं।","Reddy"]]},
+   {h:"McNaughten का नियम",items:[
+    ["मामला (1843)","उत्पीड़न के delusion से ग्रस्त Daniel McNaughten ने Edward Drummond को प्रधानमंत्री Robert Peel समझकर गोली मार दी। उसे insane मानकर बरी किया गया, और जनाक्रोश के बाद House of Lords ने न्यायाधीशों के सामने प्रश्न रखे।","Reddy"],
+    ["नियम","अभियुक्त उत्तरदायी नहीं है यदि मन के रोग से उपजे तर्क के दोष के कारण वह अपने कृत्य की प्रकृति और स्वरूप नहीं जानता था, या यह नहीं जानता था कि वह ग़लत है।","Reddy"],
+    ["अस्वस्थ चित्त व्यक्ति का कृत्य, BNS S 22 (IPC S 84)","ऐसे व्यक्ति द्वारा किया कुछ भी अपराध नहीं है जो उस समय, अस्वस्थ चित्तता के कारण, कृत्य की प्रकृति जानने में, या यह जानने में कि वह ग़लत है अथवा कानून के विरुद्ध है, असमर्थ हो।","Statute; Reddy"],
+    ["Delusion","Delusion पर काम करने वाले व्यक्ति को ऐसे आँका जाता है मानो delusion सच हो। जिस व्यक्ति पर हमला होते देखा गया, उसे मार देना क्षम्य है; पर जिसने उसकी संपत्ति बर्बाद की, उसे मार देना नहीं, क्योंकि बदला वैध नहीं है।","Reddy"],
+    ["इसकी कमज़ोरी","यह केवल ज्ञान (cognition) को देखता है, भावना या व्यवहार पर नियंत्रण की क्षमता को नहीं।","Reddy"]]},
+   {h:"कानूनी और चिकित्सकीय insanity",items:[
+    ["हर मानसिक बीमारी क्षमा नहीं दिलाती","केवल कानूनी insanity, यानी वह अक्षमता जो S 22 बताती है, बचाव है (Surendra Mishra बनाम झारखंड राज्य, 2011)।","Case law"],
+    ["सच्ची बीमारी के संकेत","कोई मक़सद नहीं, कोई योजना नहीं, कोई साथी नहीं; शिकार अपने प्रियजन भी हो सकते हैं; साक्ष्य छिपाने या भागने की कोशिश नहीं; और कभी-कभी व्यक्ति स्वयं अपराध की सूचना देता है।","Reddy"],
+    ["राय एक अनुमान है","मनोचिकित्सक अभियुक्त को कृत्य के बाद देखता है; जितना अधिक अंतराल, उस समय के मन के बारे में राय उतनी ही कम भरोसेमंद। निर्णय अदालत करती है।","Reddy"]]},
+   {h:"विदेशों की अन्य कसौटियाँ",items:[
+    ["Irresistible impulse","जानता था कि कृत्य ग़लत है पर मानसिक रोग के कारण उसे रोक नहीं सका। भारत में यह स्वीकार्य नहीं है।","Reddy"],
+    ["Durham rule (1954)","उत्तरदायी नहीं, यदि कृत्य मानसिक रोग या दोष का परिणाम था। बहुत व्यापक निकला, और छोड़ दिया गया।","Reddy"],
+    ["Currens rule (1961)","मानसिक रोग के कारण अपने आचरण को कानून के अनुरूप रखने की क्षमता नहीं थी।","Reddy"],
+    ["ALI test","आचरण की आपराधिकता समझने की, या आचरण को कानून के अनुरूप रखने की, पर्याप्त क्षमता नहीं थी। इसमें केवल बार-बार के असामाजिक आचरण से दिखने वाले विकार शामिल नहीं हैं।","Reddy"],
+    ["Diminished responsibility","अंग्रेज़ी कानून में यह हत्या को manslaughter में बदल देता है। भारतीय कानून में ऐसा कोई बचाव नहीं है; कम गंभीर विकार केवल सज़ा तय करने में गिना जा सकता है।","Reddy; सामान्य व्यवहार"]]},
+   {h:"विशेष अवस्थाएँ",items:[
+    ["Automatism","बिना सचेत नियंत्रण के किए गए जटिल कृत्य, जिनकी याद नहीं रहती: मिर्गी, concussion, कम रक्त शर्करा, नींद में चलना। भारतीय कानून में इसका अलग प्रावधान नहीं है; इसे BNS S 22 के तहत आँका जाता है।","Reddy"],
+    ["Somnambulism और sleep drunkenness","नींद में चलते हुए किए गए कृत्य, या गहरी नींद से अचानक जागने पर उलझन में किए गए कृत्य, स्वेच्छा से किए गए नहीं माने जाते।","Reddy"],
+    ["Hypnosis","Hypnotise किए गए व्यक्ति से आम तौर पर कोई अनैतिक या आपराधिक काम नहीं कराया जा सकता।","Reddy"],
+    ["अनैच्छिक नशा, BNS S 23 (IPC S 85)","यदि नशीला पदार्थ उसकी जानकारी के बिना या उसकी इच्छा के विरुद्ध दिया गया और वह कृत्य की प्रकृति जान ही न सका, तो यह अपराध नहीं है।","Statute; Reddy"],
+    ["स्वैच्छिक नशा, BNS S 24 (IPC S 86)","उसे ऐसा माना जाता है मानो उसे वही ज्ञान था जो होश में होता। यदि वह इतना नशे में था कि कोई विशिष्ट इरादा बना ही न सके, तो अपराध की श्रेणी घट सकती है।","Statute; Reddy"],
+    ["शराब से हुआ रोग","Delirium tremens और alcoholic psychosis बीमारियाँ हैं, और ये क्षमा दिला सकती हैं।","Reddy"]]},
+   {h:"मुक़दमे से पहले और बाद",items:[
+    ["मुक़दमे का सामना करने की योग्यता, BNSS S 367 से 378 (CrPC S 328 से 339)","जो अभियुक्त कार्यवाही समझ न सके, वकील को निर्देश न दे सके या साक्ष्य का अनुसरण न कर सके, उस पर तब तक मुक़दमा नहीं चलता जब तक वह योग्य न हो जाए; उसका इलाज होता है और ठीक होने पर मामला फिर शुरू होता है।","Statute; Reddy"],
+    ["अस्वस्थ चित्तता के आधार पर बरी","अदालत सुरक्षित अभिरक्षा या देखभाल का आदेश देती है।","Statute; Reddy"],
+    ["मृत्युदंड के बाद मानसिक बीमारी","यह दंड को कम करने का आधार है (Shatrughan Chauhan बनाम भारत संघ, 2014)।","Case law"]]}
+  ],
+  notes:[["उद्धृत करने से पहले जाँच लें","BNS, BNSS, BSA और मामलों के उद्धरण विधियों तथा निर्णयों से आए हैं, पाठ्यपुस्तक से नहीं। उद्धृत करने से पहले इन्हें मिला लें।","warn"]]}
+];
+
+const TABLES={
+ psyneu:{title:"Psychosis और neurosis",head:["विशेषता","Psychosis","Neurosis"],rows:[
+  ["गंभीरता","बड़ी","छोटी"],
+  ["वास्तविकता से संपर्क","चला जाता है","बना रहता है"],
+  ["Insight","अनुपस्थित","मौजूद"],
+  ["Delusion और hallucination","आम","अनुपस्थित"],
+  ["कानूनी बचाव","संभव","कम ही"]],
+  note:"Reddy के अनुसार।"},
+ feign:{title:"सच्ची या बहाने की मानसिक बीमारी",head:["विशेषता","सच्ची","बहाने की"],rows:[
+  ["शुरुआत","धीरे-धीरे","अचानक"],
+  ["मक़सद","कोई स्पष्ट नहीं","मौजूद, जैसे आने वाला मुक़दमा"],
+  ["पूर्वप्रवृत्ति के कारक","अक्सर मौजूद","अनुपस्थित"],
+  ["लक्षण","एक जैसे, चाहे देखे जाएँ या नहीं; किसी विकार से मेल खाते हैं","केवल देखे जाने पर; बढ़ा-चढ़ाकर; किसी विकार से मेल नहीं"],
+  ["नींद","अनिद्रा बनी रहती है","एक-दो दिन में गहरी नींद"],
+  ["सहनशक्ति","दिनों तक बिना भोजन या नींद रह सकता है","जल्दी टूट जाता है"],
+  ["आदतें","अक्सर उपेक्षित","साफ़-सुथरी"],
+  ["बार-बार जाँच","बुरा नहीं मानता","चिढ़ता है"]],
+  note:"Reddy से फिर से लिखा गया।"}
+};
+
+const SORT=[
+ ["यह मानते हुए कि वह उसे मारने वाला है, वह उसे ‘आत्मरक्षा’ में मार देता है","A","Delusion को सच मानकर आँका जाता है: आत्मरक्षा।"],
+ ["यह मानते हुए कि पड़ोसी जंगली जानवर है, वह उसे मार देता है","A","वह कृत्य की प्रकृति ही नहीं जानता।"],
+ ["यह मानते हुए कि वह राज्य का जल्लाद है, वह एक अजनबी को फाँसी दे देता है","A","Delusion के अनुसार कृत्य वैध था।"],
+ ["उसके पेय में नशा मिला दिया गया; वह बिना जाने किसी को चाकू मार देता है","A","अनैच्छिक नशा, BNS S 23।"],
+ ["मिर्गी के दौरे के बाद की उलझन में वह हाथ में पकड़े चाकू से हमला कर देता है","A","मन के रोग से उपजा automatism।"],
+ ["Delirium tremens में वह उस व्यक्ति को मार देता है जो उसे राक्षस दिख रहा था","A","शराब से हुआ रोग क्षमा दिला सकता है।"],
+ ["गंभीर intellectual disability वाला व्यक्ति आग को समझे बिना घर में आग लगा देता है","A","कृत्य की प्रकृति जानने में असमर्थ।"],
+ ["यह मानते हुए कि उसने उसकी संपत्ति बर्बाद की, वह बदले में उसे मार देता है","B","यह सच भी होता तो बदला वैध नहीं है।"],
+ ["वह जानता था कि यह ग़लत है, पर कहता है कि वह रोक नहीं सका","B","भारत में irresistible impulse बचाव नहीं है।"],
+ ["वह नशे में होकर झगड़े में दोस्त को चाकू मार देता है","B","स्वैच्छिक नशा, BNS S 24।"],
+ ["Schizophrenia वाला व्यक्ति संपत्ति के लिए हत्या की योजना बनाता है और शव छिपाता है","B","चिकित्सकीय बीमारी कानूनी insanity नहीं है (Surendra Mishra, 2011)।"],
+ ["Antisocial personality वाला व्यक्ति प्रतिद्वंद्वी को मारकर भाग जाता है","B","व्यक्तित्व विकार अस्वस्थ चित्तता नहीं है।"],
+ ["अपमान के बाद अचानक क्रोध में वह हत्या कर देता है","B","रोग के बिना आवेग; उकसावा अपराध की श्रेणी घटा सकता है।"],
+ ["उसे आवाज़ें सुनाई देती हैं, पर वह जानता था कि यह अपराध है और पकड़े जाने से बचने की योजना बनाई","B","ग़लत होने का ज्ञान बचाव को विफल कर देता है।"]
+];
+
+const TRICKS=[
+ {t:"Hallucination और illusion",col:"var(--c1)",hook:"Hallucination: वहाँ कुछ है ही नहीं। Illusion: कुछ है, पर ग़लत पढ़ा गया।",p:"",src:"Reddy"},
+ {t:"कौन सा hallucination?",col:"var(--c1)",hook:"देखना organic, सुनना functional, रेंगना cocaine।",p:"Organic विकारों में दृश्य, schizophrenia में श्रवण, और cocaine के सेवन तथा नशा छूटने पर tactile।",src:"Reddy"},
+ {t:"Delusion",col:"var(--c1)",hook:"दृढ़, झूठा, और प्रमाण से भी नहीं हिलता।",p:"",src:"Reddy"},
+ {t:"Psychosis और neurosis",col:"var(--c2)",hook:"Psychosis वास्तविकता खो देता है; neurosis insight बचा लेता है।",p:"",src:"Reddy"},
+ {t:"McNaughten",col:"var(--c6)",hook:"क्या कर रहा है, यह नहीं जानता था; या ग़लत है, यह नहीं जानता था।",p:"BNS S 22 के दो अंग: कृत्य की प्रकृति, या यह कि वह ग़लत अथवा कानून के विरुद्ध है।",src:"Reddy; Statute"},
+ {t:"अदालत में delusion",col:"var(--c6)",hook:"Delusion को सच मान लें, फिर पूछें कि कृत्य वैध होता या नहीं।",p:"कल्पित हमलावर से आत्मरक्षा क्षम्य है; कल्पित नुक़सान का बदला नहीं।",src:"Reddy"},
+ {t:"नशा",col:"var(--c6)",hook:"मिलाया गया क्षमा दिलाता है; चुना हुआ नहीं।",p:"BNS S 23 और S 24।",src:"Statute"},
+ {t:"पागलपन में हुआ अपराध",col:"var(--c6)",hook:"न मक़सद, न योजना, न साथी, न छिपाना।",p:"ये संकेत हैं, प्रमाण नहीं।",src:"Reddy"},
+ {t:"प्रमाणन",col:"var(--c3)",hook:"तीन बार, अलग दिन, अलग समय।",p:"एक ही जाँच पर कभी प्रमाणित न करें।",src:"Reddy"},
+ {t:"Malingering",col:"var(--c3)",hook:"अचानक, मक़सद वाला, देखे जाने पर, बढ़ा-चढ़ाकर।",p:"और एक-दो दिन में वह अच्छी नींद सो जाता है।",src:"Reddy"},
+ {t:"MHCA की भर्तियाँ",col:"var(--c4)",hook:"Independent, supported 30, आगे Board, आपात 72।",letters:[["S 85","independent"],["S 89","supported, 30 दिन"],["S 90","30 से आगे, Board के साथ"],["S 94","आपात, 72 घंटे"]],p:"",src:"Statute"},
+ {t:"Sound disposing mind",col:"var(--c5)",hook:"कृत्य, संपत्ति, वारिस, कोई delusion नहीं।",p:"जानता है कि वसीयत बना रहा है, क्या उसका है, किसका दावा बनता है, और कोई delusion उसे चला नहीं रहा।",src:"Reddy"}
+];
+
+const CARDS=[
+ ["शब्द","Hallucination","बिना उद्दीपन के बोध","","Reddy"],
+ ["शब्द","Illusion","वास्तविक उद्दीपन की ग़लत व्याख्या","","Reddy"],
+ ["शब्द","Delusion","प्रमाण के बावजूद दृढ़ झूठा विश्वास","","Reddy"],
+ ["शब्द","दृश्य hallucination किसका संकेत","Organic विकार","","Reddy"],
+ ["शब्द","श्रवण hallucination किसका संकेत","Functional psychosis","","Reddy"],
+ ["शब्द","Formication","Tactile: cocaine, शराब छूटना","","Reddy"],
+ ["शब्द","Kleptomania","कम मूल्य की चीज़ें चुराने का आवेग","","Reddy"],
+ ["शब्द","Lucid interval","लक्षण साफ़; कानूनी रूप से उत्तरदायी","","Reddy"],
+ ["शब्द","Erotomania","किसी के प्रेम में होने का delusion","","Reddy"],
+ ["विकार","Intellectual disability का IQ","70 से नीचे","","Reddy"],
+ ["विकार","अजनबी की हत्या में सबसे आम psychosis","Schizophrenia","","Reddy"],
+ ["विकार","Morbid jealousy अक्सर किससे जुड़ी","शराब की लत","","Reddy"],
+ ["विकार","Antisocial personality","Insanity के बचाव का आधार नहीं","","Reddy"],
+ ["विकार","Post-ictal automatism","बिना योजना, अभ्यस्त, छिपाया नहीं जाता","","Reddy"],
+ ["जाँच","प्रमाणन से पहले कितनी जाँचें","कम से कम तीन, अलग-अलग दिनों में","","Reddy"],
+ ["जाँच","बहाने की बीमारी की शुरुआत","अचानक, मक़सद के साथ","","Reddy"],
+ ["MHCA","Mental Health Act 1987 की जगह लेने वाला अधिनियम","Mental Healthcare Act 2017","","Statute"],
+ ["MHCA","Advance directive","S 5","","Statute"],
+ ["MHCA","Supported admission","S 89, 30 दिन तक","","Statute"],
+ ["MHCA","आपात इलाज","S 94, 72 घंटे तक","","Statute"],
+ ["MHCA","आत्महत्या के प्रयास में उपधारणा","गंभीर तनाव, S 115","","Statute"],
+ ["MHCA","प्रतिबंधित इलाज","बिना anaesthesia ECT, अवयस्कों में ECT, ज़ंजीर, नसबंदी","S 95","Statute"],
+ ["सिविल","अनुबंध के लिए स्वस्थ चित्त","Contract Act S 12","","Statute"],
+ ["सिविल","गवाह के रूप में योग्यता","BSA S 124","Evidence Act S 118","Statute"],
+ ["सिविल","विवाह के समय मानसिक विकार","HMA S 5(ii): voidable","","Statute"],
+ ["सिविल","Testamentary अक्षमता का सबसे आम लक्षण","स्मृति का लोप","","Reddy"],
+ ["आपराधिक","McNaughten का नियम","1843","","Reddy"],
+ ["आपराधिक","अस्वस्थ चित्त व्यक्ति का कृत्य","BNS S 22","IPC S 84","Statute"],
+ ["आपराधिक","अनैच्छिक नशा","BNS S 23","IPC S 85","Statute"],
+ ["आपराधिक","स्वैच्छिक नशा","BNS S 24","IPC S 86","Statute"],
+ ["आपराधिक","भारत में irresistible impulse","बचाव नहीं","","Reddy"],
+ ["आपराधिक","कानूनी बनाम चिकित्सकीय insanity","Surendra Mishra, 2011","","Case law"],
+ ["आपराधिक","मुक़दमे का सामना करने की योग्यता","BNSS S 367–378","CrPC S 328–339","Statute"],
+ ["आपराधिक","मृत्युदंड के बाद मानसिक बीमारी","दंड कम करने का आधार: Shatrughan Chauhan, 2014","","Case law"]
+];
+
+const QUIZ=[
+ {q:"जब कोई बोल ही नहीं रहा, तब एक व्यक्ति को अपनी मृत माँ की आवाज़ सुनाई देती है। यह है:",o:["Illusion","Hallucination","Delusion","Obsession"],a:1,e:"बिना किसी बाहरी उद्दीपन के बोध।",s:"Reddy"},
+ {q:"धुँधली रोशनी में रस्सी को साँप समझने वाले व्यक्ति को है:",o:["Hallucination","Illusion","Delusion","Phobia"],a:1,e:"वास्तविक उद्दीपन की ग़लत व्याख्या।",s:"Reddy"},
+ {q:"भारत में आपराधिक उत्तरदायित्व की कानूनी कसौटी किससे आई है?",o:["Durham rule से","McNaughten rule से","Irresistible impulse test से","ALI test से"],a:1,e:"यह BNS S 22 (IPC S 84) में समाया हुआ है।",s:"Reddy"},
+ {q:"BNS S 22 के तहत व्यक्ति उत्तरदायी नहीं है यदि अस्वस्थ चित्तता के कारण वह यह जानने में असमर्थ था:",o:["दंड क्या होगा","कृत्य की प्रकृति, या यह कि वह ग़लत अथवा कानून के विरुद्ध है","पीड़ित की पहचान","दिन का समय"],a:1,e:"",s:"Statute"},
+ {q:"एक व्यक्ति इस delusion में दूसरे को मार देता है कि उसने उसका व्यापार बर्बाद किया। वह:",o:["क्षम्य है","उत्तरदायी है, क्योंकि बदला वैध नहीं है, भले delusion सच होता","यदि मनोचिकित्सक सहमत हो तो क्षम्य है","मुक़दमे के योग्य नहीं है"],a:1,e:"कृत्य को ऐसे आँका जाता है मानो delusion सच हो।",s:"Reddy"},
+ {q:"BNS S 24 के तहत स्वैच्छिक नशे का अर्थ है कि अभियुक्त:",o:["हमेशा क्षम्य है","उसे ऐसा माना जाता है मानो उसे वही ज्ञान था जो होश में होता","यदि उसे याद न हो तो क्षम्य है","किशोर की तरह मुक़दमा झेलता है"],a:1,e:"अनैच्छिक नशा (S 23) क्षमा दिला सकता है।",s:"Statute"},
+ {q:"इनमें से क्या सच्ची नहीं, बहाने की मानसिक बीमारी का संकेत है?",o:["धीरे-धीरे शुरुआत","लक्षण केवल तब जब कोई देख रहा हो","लगातार अनिद्रा","पारिवारिक इतिहास"],a:1,e:"साथ ही अचानक शुरुआत और साफ़ मक़सद।",s:"Reddy"},
+ {q:"किसी को मानसिक रूप से बीमार प्रमाणित करने से पहले डॉक्टर को उसकी जाँच करनी चाहिए:",o:["एक बार, अच्छी तरह","कम से कम तीन बार, अलग-अलग दिनों में","केवल नींद की दवा देकर","केवल पुलिस की उपस्थिति में"],a:1,e:"दवाएँ या बुख़ार एक ही सत्र को बिगाड़ सकते हैं।",s:"Reddy"},
+ {q:"Mental Healthcare Act 2017 के तहत बिना सहमति आपात इलाज कितने समय तक हो सकता है?",o:["24 घंटे","72 घंटे","7 दिन","30 दिन"],a:1,e:"MHCA S 94।",s:"Statute"},
+ {q:"MHCA S 115 के तहत आत्महत्या का प्रयास करने वाले व्यक्ति को:",o:["मुक़दमे का सामना करना पड़ता है","गंभीर तनाव में माना जाता है और दंड नहीं मिलता","30 दिन के लिए भर्ती किया जाता है","जुर्माना लगता है"],a:1,e:"सरकार को देखभाल और पुनर्वास देना होगा।",s:"Statute"},
+ {q:"MHCA S 95 किसे प्रतिबंधित करती है?",o:["Antidepressants","वयस्कों में anaesthesia के साथ ECT","अवयस्कों में ECT","Psychotherapy"],a:2,e:"साथ ही बिना anaesthesia ECT, इलाज के रूप में नसबंदी और ज़ंजीर से बाँधना।",s:"Statute"},
+ {q:"पड़ोसियों के बारे में उत्पीड़न के delusion वाला व्यक्ति संपत्ति अपने बच्चों में बराबर बाँटती वसीयत बनाता है। वह वसीयत:",o:["अवैध है, क्योंकि उसे delusion हैं","वैध है, यदि delusion दी जा रही चीज़ों को प्रभावित नहीं करता","केवल तब वैध है जब कोई मनोचिकित्सक गवाह हो","पंजीकरण के बिना अवैध है"],a:1,e:"",s:"Reddy"},
+ {q:"अस्वस्थ चित्त व्यक्ति BSA S 124 के तहत गवाही दे सकता है यदि:",o:["कभी नहीं","वह प्रश्न समझे और तर्कसंगत उत्तर दे","केवल मनोचिकित्सक द्वारा प्रमाणित lucid interval में","केवल सिविल मामलों में"],a:1,e:"पहले Evidence Act S 118।",s:"Statute; Reddy"},
+ {q:"Antisocial personality disorder:",o:["पूर्ण बचाव है","अपने आप में BNS S 22 को पूरा नहीं करता","एक psychosis है","इसमें हमेशा delusion होते हैं"],a:1,e:"बुद्धि और समझ अक्षत रहते हैं।",s:"Reddy"},
+ {q:"भारत में irresistible impulse की कसौटी:",o:["BNS S 22 का हिस्सा है","बचाव के रूप में स्वीकार्य नहीं है","केवल बच्चों पर लागू है","2023 में McNaughten की जगह ले चुकी है"],a:1,e:"भारतीय कानून ज्ञान देखता है, नियंत्रण नहीं।",s:"Reddy"},
+ {q:"Surendra Mishra बनाम झारखंड राज्य (2011) में Supreme Court ने कहा कि:",o:["कोई भी मानसिक बीमारी क्षमा दिलाती है","केवल कानूनी insanity क्षमा दिलाती है, हर चिकित्सकीय बीमारी नहीं","नशा हमेशा क्षमा दिलाता है","दोष मनोचिकित्सक तय करते हैं"],a:1,e:"",s:"Case law"}
+];
+
+const CASES=[
+ {t:"आवाज़ें",f:["28 वर्ष का एक व्यक्ति कुल्हाड़ी से अपने पड़ोसी की हत्या कर देता है","महीनों से वह कहता रहा कि पड़ोसी उसके पानी में ज़हर मिला रहा है","उसने छिपने की कोई कोशिश नहीं की और पुलिस का इंतज़ार किया","मनोचिकित्सकों को command hallucination के साथ paranoid schizophrenia मिलता है"],
+  q:"उत्तरदायित्व कैसे आँका जाएगा?",o:["वह दोषी है: वह जानता था कि यह कुल्हाड़ी है","क्षम्य, यदि अदालत यह माने कि अपने delusion में वह यह नहीं जान सका कि कृत्य ग़लत है, या वह कल्पित आत्मरक्षा में था","क्षम्य, क्योंकि उसे schizophrenia है","उस पर मुक़दमा चल ही नहीं सकता"],a:1,
+  e:"अकेला निदान काफ़ी नहीं (Surendra Mishra)। Delusion को सच मानें: ज़हर देने वाले से अपनी रक्षा करना BNS S 22 के तहत क्षम्य हो सकता है।"},
+ {t:"अचानक आया पागलपन",f:["हत्या के आरोपी का व्यवहार मुक़दमे से एक रात पहले अजीब हो जाता है","वह केवल डॉक्टर के सामने बेतुका बोलता है","हर रात गहरी नींद सोता है","बार-बार की जाँच पर आपत्ति करता है"],
+  q:"सबसे संभावित क्या है?",o:["Schizophrenia","Malingering","Delirium","Dementia"],a:1,
+  e:"मक़सद के साथ अचानक शुरुआत, केवल देखे जाने पर लक्षण, अच्छी नींद, और जाँच से चिढ़।"},
+ {t:"वसीयत",f:["90 वर्ष की एक विधवा अपनी सारी संपत्ति देखभाल करने वाली को दे देती है","वह कमज़ोर है और हाल की बातें भूल जाती है","वह अपने बच्चों को जानती है, जानती है कि उसके पास क्या है, और कहती है कि उन्होंने उसकी उपेक्षा की","वह डॉक्टर से अकेले में कहती है कि देखभाल करने वाली ने कोई दबाव नहीं डाला"],
+  q:"उसकी क्षमता के बारे में संभावित राय क्या होगी?",o:["क्षमता नहीं: वह 90 की है और भुलक्कड़","संभवतः सक्षम: वह वसीयत, अपनी संपत्ति और अपने वारिसों को समझती है","अवैध, क्योंकि वह बच्चों को बेदख़ल कर रही है","अवैध, जब तक कोई मनोचिकित्सक हस्ताक्षर न करे"],a:1,
+  e:"बुढ़ापा और कमज़ोर स्मृति क्षमता नहीं छीनते, यदि समझ बनी हो। अन्यायपूर्ण होना और अक्षम होना एक बात नहीं है।"},
+ {t:"मिलाया गया पेय",f:["किसी पार्टी में एक छात्र के पेय में चुपके से नींद की दवा मिला दी जाती है","उलझन की अवस्था में वह एक कार का शीशा तोड़ देता है और मालिक को चोट पहुँचा देता है","उसे कुछ याद नहीं","Toxicology benzodiazepine की पुष्टि करती है"],
+  q:"क्या वह उत्तरदायी है?",o:["हाँ, नशा कोई बहाना नहीं","नहीं, यदि वह कृत्य की प्रकृति जानने में असमर्थ था, BNS S 23 के तहत","हाँ, पर केवल नुक़सान के लिए","केवल तब जब वह माफ़ी माँग ले"],a:1,
+  e:"अनैच्छिक नशे को अस्वस्थ चित्तता की तरह देखा जाता है। स्वैच्छिक नशा S 24 के तहत आता।"}
+];
+
+const PEOPLE=[
+ {y:"1843",n:"Daniel McNaughten",p:"Edward Drummond को Robert Peel समझकर गोली मारी; उसके बरी होने के बाद न्यायाधीशों के उत्तर McNaughten rules बन गए।",s:"Reddy"},
+ {y:"1860",n:"Indian Penal Code S 84",p:"McNaughten की कसौटी अपनाई, जो अब BNS S 22 में चली आई है।",s:"Reddy; Statute"},
+ {y:"1899",n:"Emil Kraepelin",p:"Dementia praecox को manic-depressive illness से अलग किया।",s:"सामान्य इतिहास"},
+ {y:"1911",n:"Eugen Bleuler",p:"‘Schizophrenia’ शब्द गढ़ा।",s:"सामान्य इतिहास"},
+ {y:"1954",n:"Durham बनाम United States",p:"‘मानसिक रोग का परिणाम’ वाली व्यापक कसौटी आज़माई, जो बाद में छोड़ दी गई।",s:"Reddy"},
+ {y:"1962",n:"American Law Institute",p:"Substantial-capacity test प्रस्तावित किया, जिसे अमेरिकी अदालतों ने 1972 में अपनाया।",s:"Reddy; सामान्य इतिहास"},
+ {y:"2011",n:"Surendra Mishra बनाम झारखंड राज्य",p:"Supreme Court ने कानूनी insanity को चिकित्सकीय insanity से अलग किया।",s:"Case law"},
+ {y:"2014",n:"Shatrughan Chauhan बनाम भारत संघ",p:"सज़ा के बाद हुई मानसिक बीमारी मृत्युदंड कम करने का आधार बनी।",s:"Case law"},
+ {y:"2017",n:"Mental Healthcare Act",p:"1987 के अधिनियम की जगह अधिकार-आधारित कानून लाया, और व्यवहार में आत्महत्या के प्रयास को अपराध की श्रेणी से बाहर किया।",s:"Statute"}
+];
+
+const FACTS=[
+ ["McNaughten को दस चिकित्सकों ने insane पाया, नौ बचाव पक्ष के और एक अभियोजन का।","Reddy"],
+ ["रानी विक्टोरिया, जिन पर स्वयं गोली चलाई जा चुकी थी, ने इस फ़ैसले के बाद कानून स्पष्ट करने पर ज़ोर दिया।","Reddy; सामान्य इतिहास"],
+ ["Post-epileptic automatism में अपराध करने वाला उस समय उसे कभी नहीं छिपाता, पर होश आने पर छिपा सकता है।","Reddy"],
+ ["वसीयत तब भी वैध हो सकती है जब बनाने वाले ने उसके तुरंत बाद आत्महत्या कर ली हो।","Reddy"],
+ ["Hypnotise किए गए लोगों से आम तौर पर वह काम नहीं कराया जा सकता जिसे वे अनैतिक मानते हैं।","Reddy"],
+ ["किसी की वर्तमान मानसिक स्थिति के बारे में राय सबसे भरोसेमंद होती है; अतीत के बारे में कम; और भविष्य के बारे में सबसे कम।","Reddy"],
+ ["अन्यायपूर्ण होना और अक्षम होना एक बात नहीं: वसीयत बच्चों को बेदख़ल करके भी वैध हो सकती है।","Reddy"],
+ ["नशे पर निर्भर लगभग 10% लोगों में antisocial personality disorder होता है।","Reddy"]
+];
+
+const VIDEOS=[
+ {t:"Dr J. Magendran के forensic medicine व्याख्यान",w:"FMT व्याख्यानों का YouTube चैनल। इसमें forensic psychiatry या McNaughten खोजें।",u:"https://www.youtube.com/channel/UC6GUO9kblfbGmihYJKfad8Q",k:"Channel"}
+];
+
+const MAPS={
+ whole:{label:"पूरा अध्याय",center:["Forensic psychiatry","वह क्या समझ सकता था?"],
+  L:[{h:"भाषा",b:["Delusion, hallucination","Lucid interval"],go:"c1"},{h:"विकार",b:["Organic, schizophrenia","व्यक्तित्व"],go:"c2"},{h:"जाँच",b:["तीन सत्र","बहाने की बीमारी"],go:"c3"}],
+  R:[{h:"MHCA 2017",b:["क्षमता, advance directive","S 89, 94, 115"],go:"c4"},{h:"सिविल क्षमता",b:["अनुबंध, विवाह","गवाह, वसीयत"],go:"c5"},{h:"आपराधिक उत्तरदायित्व",b:["McNaughten, BNS S 22","नशा, योग्यता"],go:"c6"}]},
+ pm:{label:"जाँच, एक नज़र में",center:["जाँच","इतिहास, स्थिति, समय"],
+  L:[{h:"आपराधिक उत्तरदायित्व",b:["उस समय का मन","मक़सद, योजना"],go:"pm:resp"},{h:"मुक़दमे की योग्यता",b:["समझता है, निर्देश देता है","अभी, तब नहीं"],go:"pm:trial"},{h:"संदिग्ध malingering",b:["बिना बताए देखें","एकरूपता"],go:"pm:feign"}],
+  R:[{h:"Testamentary capacity",b:["कृत्य, संपत्ति, वारिस","अकेले में, बिना दबाव"],go:"pm:will"},{h:"MHCA के तहत भर्ती",b:["पहले क्षमता","सबसे कम बंधन वाला रास्ता"],go:"pm:adm"}]}
+};
+
+/* ================= THE EXAMINATION TAB (HINDI) ================= */
+const PM_STEPS=[
+ ["सवाल","साफ़ करें कि पूछा क्या गया है: उस समय का उत्तरदायित्व, अभी की योग्यता, वसीयत की क्षमता, या भर्ती की ज़रूरत।","Reddy"],
+ ["सहमति और चेतावनी","बताएँ कि किसने कहा है, कि रिपोर्ट गोपनीय नहीं रहेगी, और समय दर्ज करें।","सामान्य व्यवहार"],
+ ["इतिहास","व्यक्ति, रिश्तेदारों, रिकॉर्ड और पुलिस के कागज़ों से: बीमारी, दौरे, चोट, दवाएँ, शराब, तनाव, और घटना।","Reddy"],
+ ["शारीरिक जाँच","Organic कारण बाहर करें: तंत्रिका संबंधी लक्षण, नशा, संक्रमण।","Reddy"],
+ ["मानसिक स्थिति और अवलोकन","रूप, बोली, मनोदशा, विचार, बोध, संज्ञान, insight; कम से कम तीन अवसरों पर, और बिना बताए भी।","Reddy"],
+ ["राय","जो कानूनी सवाल पूछा गया उसी का उत्तर दें, कारण बताएँ, और अनुमान की सीमाएँ भी।","Reddy"]
+];
+
+const PM=[
+ {id:"resp",name:"आपराधिक उत्तरदायित्व",col:"var(--c6)",glance:["कृत्य के समय का मन","क्या कर रहा था, या यह कि ग़लत है, जानता था?","अनुमान, निश्चितता नहीं"],
+  out:[
+   ["कृत्य से पहले","पहले की बीमारी और इलाज, व्यवहार में हाल के बदलाव, शिकायतें, धमकियाँ, delusion वाली बातें।","Reddy"],
+   ["कृत्य","मक़सद, योजना, साथी, शिकार का चुनाव, हथियार।","Reddy"],
+   ["कृत्य के बाद","छिपाना, भागना, या शांति से आत्मसमर्पण और स्वयं सूचना देना।","Reddy"]],
+  inn:[
+   ["वर्तमान मानसिक स्थिति","Delusion, hallucination, ख़ासकर command hallucination; संज्ञान; insight।","Reddy"],
+   ["Organic कारण","मिर्गी, सिर की चोट, नशा, delirium।","Reddy"]],
+  life:[
+   ["जाँचें","जहाँ प्रासंगिक हो EEG, imaging, toxicology; और रिश्तेदारों तथा रिकॉर्ड से पूरक जानकारी।","Reddy"]],
+  traps:[
+   ["निदान उत्तर नहीं है","Schizophrenia अपने आप BNS S 22 को पूरा नहीं करता।","Case law"],
+   ["समय का अंतराल","कृत्य के जितना बाद, राय उतनी ही कमज़ोर।","Reddy"]]},
+ {id:"trial",name:"मुक़दमे का सामना करने की योग्यता",col:"var(--c2)",glance:["अभी, तब नहीं","समझता है, निर्देश देता है, अनुसरण करता है","इलाज करें और फिर देखें"],
+  out:[
+   ["पृष्ठभूमि","वर्तमान इलाज और बीमारी का हाल का क्रम।","सामान्य व्यवहार"]],
+  inn:[
+   ["समझ","आरोप, दोषी या निर्दोष होने की दलील, और न्यायाधीश, अभियोजक तथा बचाव पक्ष की भूमिकाएँ।","Reddy"],
+   ["भागीदारी","वकील को निर्देश दे सकता है, साक्ष्य का अनुसरण कर सकता है, और गवाह को चुनौती दे सकता है।","Reddy"]],
+  life:[
+   ["पुनरीक्षण","अयोग्य हो तो इलाज करें और फिर आकलन करें; ठीक होने पर मुक़दमा फिर शुरू होता है।","Statute; Reddy"]],
+  traps:[
+   ["यह अलग सवाल है","कोई व्यक्ति मुक़दमे के योग्य हो सकता है और फिर भी कृत्य के समय अस्वस्थ चित्त रहा हो, और इसका उल्टा भी।","Reddy"]]},
+ {id:"feign",name:"संदिग्ध malingering",col:"var(--c3)",glance:["अचानक शुरुआत, साफ़ मक़सद","बिना बताए देखें","किसी विकार से मेल नहीं"],
+  out:[
+   ["समय","गिरफ़्तारी के ठीक बाद या मुक़दमे से पहले शुरुआत।","Reddy"],
+   ["पूर्वप्रवृत्ति","पारिवारिक और पिछला इतिहास आम तौर पर नहीं होता।","Reddy"]],
+  inn:[
+   ["एकरूपता","लक्षण केवल तब जब कोई देख रहा हो, बढ़ा-चढ़ाकर और बदलते हुए।","Reddy"],
+   ["सहनशक्ति","एक-दो दिन में सामान्य नींद और भोजन।","Reddy"]],
+  life:[
+   ["अवलोकन","अस्पताल में कई दिनों तक, कई कर्मचारियों द्वारा, अलग-अलग समय पर।","Reddy"]],
+  traps:[
+   ["सच्ची बीमारी साथ भी हो सकती है","कुछ लोग असली बीमारी को बढ़ा-चढ़ाकर दिखाते हैं।","सामान्य व्यवहार"]]},
+ {id:"will",name:"Testamentary capacity",col:"var(--c5)",glance:["कृत्य, संपत्ति, वारिस","दी जा रही चीज़ों को प्रभावित करता कोई delusion नहीं","उससे अकेले में बात करें"],
+  out:[
+   ["स्वास्थ्य","बीमारी, दवाएँ, शराब, दर्द, और सोच पर उनका असर।","Reddy"]],
+  inn:[
+   ["समझ","जानता है कि वह वसीयत बना रहा है और वह क्या करती है।","Reddy"],
+   ["संपत्ति और परिवार","जानता है कि उसके पास क्या है और किसे लाभ की उम्मीद हो सकती है।","Reddy"],
+   ["स्वतंत्रता","दबाव या प्रभाव के बारे में उससे अकेले में पूछा जाए।","Reddy"]],
+  life:[
+   ["परीक्षण","दिशाबोध, स्मृति, सरल गणित; और मुख्य प्रावधान उससे दोहरवाएँ।","Reddy"]],
+  traps:[
+   ["अन्यायपूर्ण होना अक्षमता नहीं","रिश्तेदारों के प्रति नापसंदगी delusion नहीं है।","Reddy"],
+   ["In extremis","मृत्यु की कगार पर बनाई वसीयतें संदेह की माँग करती हैं।","Reddy"]]},
+ {id:"adm",name:"MHCA के तहत भर्ती",col:"var(--c4)",glance:["पहले क्षमता","सबसे कम बंधन वाला विकल्प","Board की निगरानी"],
+  out:[
+   ["Advance directive","देखें कि उसकी कोई advance directive है या नहीं, और उसका nominated representative कौन है।","Statute"]],
+  inn:[
+   ["क्षमता","क्या वह भर्ती के बारे में जानकारी समझ, तौल और अपना निर्णय बता सकता है?","Statute"],
+   ["जोखिम","स्वयं को या दूसरों को हानि की हाल की धमकी या कोशिश; या स्वयं की देखभाल न कर पाना।","Statute"]],
+  life:[
+   ["रास्ता","क्षमता हो तो independent; न हो तो supported (S 89); और आपात इलाज (S 94) 72 घंटे तक।","Statute"]],
+  traps:[
+   ["प्रतिबंधित इलाज","न बिना anaesthesia ECT, न ज़ंजीर, न अवयस्कों में ECT।","Statute"]]}
+];
+
+const PM_ART=[
+ ["लेबल","अकेला निदान किसी कानूनी सवाल का उत्तर नहीं देता।","Case law; Reddy"],
+ ["एक ही बातचीत","दवाएँ, बुख़ार या डर भ्रमित कर सकते हैं; बार-बार जाँचें।","Reddy"],
+ ["समय का अंतराल","मुक़दमे के समय का मन कृत्य के समय का मन नहीं है।","Reddy"],
+ ["Lucid interval","इसकी सीमाएँ निश्चित रूप से तय नहीं की जा सकतीं।","Reddy"]
+];
+
+let pmSel="resp",pmRecall=false,pmStep=0;
+function buildPM(){
+  const st=$("#pmsteps");
+  st.innerHTML='<div class="pmtrack"><i id="pmfill"></i></div>'+PM_STEPS.map((s,i)=>'<button class="pmstep" data-i="'+i+'"><span class="dotn">'+(i+1)+'</span><span class="lab">'+esc(s[0])+'</span></button>').join("");
+  st.querySelectorAll(".pmstep").forEach(b=>b.addEventListener("click",()=>setStep(+b.dataset.i)));
+  setStep(0);
+  const ch=$("#pmchips");
+  PM.forEach(p=>{const b=el("button",{class:"chip","data-k":p.id,"aria-pressed":"false",style:"--k:"+p.col},'<i></i>'+esc(p.name));b.addEventListener("click",()=>{pmSel=p.id;drawPM()});ch.appendChild(b)});
+  $("#pmrecall").addEventListener("click",()=>{pmRecall=!pmRecall;drawPM()});
+  $("#pmart").innerHTML=PM_ART.map(([t,x,s])=>'<div class="art"><h4>'+esc(t)+'</h4><p>'+esc(x)+'</p><span class="s">'+esc(s)+'</span></div>').join("");
+  drawPM();
+}
+function setStep(i){
+  pmStep=i;
+  document.querySelectorAll("#pmsteps .pmstep").forEach((b,j)=>{b.classList.toggle("on",j===i);b.classList.toggle("past",j<i)});
+  $("#pmfill").style.width=(i/(PM_STEPS.length-1)*100)+"%";
+  const s=PM_STEPS[i];
+  $("#pmstepbody").innerHTML='<span class="micro">चरण '+(i+1)+' / '+PM_STEPS.length+'</span><h4>'+esc(s[0])+'</h4><p>'+esc(s[1])+'</p><span class="s">'+esc(s[2])+'</span>';
+}
+function pmList(arr){return arr.map(([t,x,s])=>'<div class="item pmi" tabindex="0"><span class="bul"></span><div><span class="t">'+esc(t)+'.</span> <span class="x">'+esc(x)+'</span>'+(s?'<span class="s">'+esc(s)+'</span>':'')+'</div></div>').join("")}
+function drawPM(){
+  const p=PM.find(x=>x.id===pmSel);
+  document.querySelectorAll("#pmchips .chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.k===pmSel?"true":"false"));
+  const b=$("#pmrecall");b.setAttribute("aria-pressed",pmRecall?"true":"false");b.textContent=pmRecall?"सब दिखाएँ":"विवरण छिपाकर खुद को परखें";
+  const box=$("#pmbody");
+  box.style.setProperty("--k",p.col);
+  box.classList.toggle("recall",pmRecall);
+  let h='<div class="pmhead"><div><span class="micro">क्या देखना है</span><h3>'+esc(p.name)+'</h3></div><div class="glance">'+p.glance.map(g=>'<span>'+esc(g)+'</span>').join("")+'</div></div>';
+  h+='<div class="pmgrid">';
+  h+='<div class="card pmcol"><h4>'+ico("learn")+'History</h4>'+pmList(p.out)+'</div>';
+  h+='<div class="card pmcol"><h4>'+ico("lab")+'Examination</h4>'+pmList(p.inn)+'</div>';
+  h+='<div class="card pmcol life"><h4>'+ico("quiz")+'Tests</h4>'+pmList(p.life)+'</div>';
+  h+='<div class="card pmcol trap"><h4>'+ico("warn")+'Traps</h4>'+pmList(p.traps)+'</div>';
+  h+='</div>';
+  h+='<p class="src">Mainly Reddy and Vij; lines marked General practice describe standard practice not set out in these books. Restated and arranged for this page.</p>';
+  box.innerHTML=h;
+  box.querySelectorAll(".pmi").forEach(it=>{const f=()=>{if(box.classList.contains("recall"))it.classList.toggle("shown")};it.addEventListener("click",f);it.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f()}})});
+}
+
+/* ================= LOOK: icons and colours ================= */
+const IC={
+ start:"M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z",
+ maps:"M9 12a3 3 0 106 0 3 3 0 10-6 0M3 5a2 2 0 104 0 2 2 0 10-4 0M17 5a2 2 0 104 0 2 2 0 10-4 0M3 19a2 2 0 104 0 2 2 0 10-4 0M17 19a2 2 0 104 0 2 2 0 10-4 0M6.5 6.5l3.2 3.2M17.5 6.5l-3.2 3.2M6.5 17.5l3.2-3.2M17.5 17.5l-3.2-3.2",
+ learn:"M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5zM4 20.5V5.5M8 7h8M8 11h6",
+ lab:"M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3M7.5 14h9",
+ tricks:"M9 18h6M10 21h4M12 3a6 6 0 00-3.8 10.6c.6.5.8 1.2.8 1.9V16h6v-.5c0-.7.2-1.4.8-1.9A6 6 0 0012 3z",
+ cards:"M4 7h12a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V9a2 2 0 012-2zM7 3h13a2 2 0 012 2v11",
+ quiz:"M3 12a9 9 0 1018 0 9 9 0 10-18 0M8 12l3 3 5-6",
+ cases:"M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z",
+ history:"M3 12a9 9 0 1018 0 9 9 0 10-18 0M12 7v5l3 3",
+ watch:"M3 12a9 9 0 1018 0 9 9 0 10-18 0M10 8.5l5 3.5-5 3.5z",
+ c1:"M12 3a7 7 0 00-4 12.7V19h8v-3.3A7 7 0 0012 3zM10 22h4",
+ c2:"M4 6h16M4 12h16M4 18h10",
+ c3:"M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5",
+ c4:"M3 21h18M5 21V10l7-5 7 5v11M10 21v-6h4v6",
+ c5:"M6 3h9l4 4v14H6zM9 12h7M9 16h5",
+ c6:"M12 3v18M5 7h14M7 7l-3 7a3 3 0 006 0zM17 7l-3 7a3 3 0 006 0zM8 21h8",
+ warn:"M12 3l10 18H2zM12 10v5M12 18v.01",
+ play:"M8 5l12 7-12 7z",
+ pm:"M9 3h6v3H9zM7 4.5H5V21h14V4.5h-2M8 11h8M8 15h5"
+};
+const ico=(k,cls="ico")=>'<svg class="'+cls+'" viewBox="0 0 24 24" aria-hidden="true"><path d="'+IC[k]+'"/></svg>';
+const TABCOL={start:"var(--c6)",maps:"var(--c5)",learn:"var(--c6)",pm:"#8A3B12",lab:"var(--c1)",tricks:"var(--c2)",cards:"var(--c8)",quiz:"var(--c4)",cases:"#B7791F",history:"var(--c7)",watch:"#C026D3"};
+const CHCOL={c1:"var(--c1)",c2:"var(--c2)",c3:"var(--c3)",c4:"var(--c4)",c5:"var(--c5)",c6:"var(--c6)"};
+const TOPICCOL={Terms:"var(--c1)",Disorders:"var(--c2)",Examination:"var(--c3)",MHCA:"var(--c4)",Civil:"var(--c5)",Criminal:"var(--c6)",All:"var(--c1)",Starred:"#E0A800"};
+const TRICKCOL=["var(--c1)","var(--c6)","var(--c2)","var(--c3)","var(--c4)","var(--c5)","var(--c7)"];
+const CASECOL=["var(--c3)","var(--c2)","var(--c4)","var(--c5)"];
+const PEOPLECOL=["var(--c5)","var(--c2)","var(--c3)","var(--c4)","var(--c1)","var(--c6)","var(--c5)","var(--c7)","var(--c8)"];
+const VIDCOL={Lecture:"var(--c1)",Short:"var(--c3)",Channel:"var(--c4)",Explainer:"var(--c6)",History:"var(--c5)",Reading:"var(--c7)"};
+
+/* ================= STATE ================= */
+const KEY="psychiatry.hi.study.v1";
+let S={seen:[],read:[],stars:[],quizBest:null,sortBest:null};
+function load(){try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);S=Object.assign(S,o)}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function meter(){
+  const q=S.quizBest==null?"–":S.quizBest+"/"+QUIZ.length;
+  $("#meter").innerHTML='<span>read '+S.read.length+'/'+CH.length+'</span><span>quiz '+q+'</span><span>★ '+S.stars.length+'</span>';
+}
+const $=s=>document.querySelector(s);
+const el=(t,a={},h="")=>{const e=document.createElement(t);for(const k in a){if(k==="class")e.className=a[k];else if(k==="style")e.style.cssText=a[k];else e.setAttribute(k,a[k])}if(h)e.innerHTML=h;return e};
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const reduced=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ================= TABS ================= */
+let current="start";
+function buildTabs(){
+  const nav=$("#tabs");
+  TABS.forEach(([id,label])=>{
+    const b=el("button",{role:"tab","aria-selected":"false","aria-controls":"t-"+id,id:"tb-"+id,style:"--k:"+TABCOL[id]},ico(id)+"<span>"+esc(label)+'</span><span class="dot"></span>');
+    if(!S.seen.includes(id)&&id!=="start")b.classList.add("fresh");
+    b.addEventListener("click",()=>show(id));
+    nav.appendChild(b);
+  });
+  document.querySelectorAll(".pagehero h2[data-ico]").forEach(h=>h.insertAdjacentHTML("afterbegin",ico(h.dataset.ico)));
+}
+function show(id,opts={}){
+  current=id;
+  document.querySelectorAll("section.tab").forEach(s=>s.classList.toggle("on",s.id==="t-"+id));
+  document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-selected",b.id==="tb-"+id?"true":"false"));
+  const tb=$("#tb-"+id);tb.classList.remove("fresh");
+  tb.scrollIntoView({block:"nearest",inline:"nearest"});
+  if(!S.seen.includes(id)){S.seen.push(id);save()}
+  if(id==="maps")drawMap();
+  if(id==="start")playWave();
+  if(!opts.keepScroll)window.scrollTo(0,0);
+  try{history.replaceState(null,"","#"+id)}catch(e){}
+}
+
+/* ================= START ================= */
+const LADDER=[["अपराध","BNS S 22","a"],["मुक़दमा","fit to plead?","b1"],["सज़ा","commute?","a"],["वसीयत","disposing mind","b1"],["अनुबंध","Contract Act S 12","a"],["विवाह","HMA S 5(ii)","b1"],["इलाज","MHCA 2017","a"]];
+function tx(i){return 55+i*68}
+function buildLadder(){
+  const s=$("#ladder");
+  let h='<defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#C4B5FD"/><stop offset=".5" stop-color="#93C5FD"/><stop offset="1" stop-color="#5EEAD4"/></linearGradient></defs>';
+  h+='<rect x="20" y="95" width="480" height="16" rx="8" fill="url(#lg)" opacity=".95"/>';
+  h+='<rect class="mer" id="mer" x="20" y="99" width="0" height="8" rx="4" fill="rgba(0,0,0,.3)"/>';
+  LADDER.forEach(([t,l,row],i)=>{
+    const x=tx(i).toFixed(1),d=(0.25+i*0.35).toFixed(2);
+    let g='<g class="tick" style="transition-delay:'+d+'s">';
+    if(row==="a"){g+='<line x1="'+x+'" y1="72" x2="'+x+'" y2="95" stroke="rgba(255,255,255,.7)"/><text class="lv" x="'+x+'" y="48" text-anchor="middle">'+t+'</text><text class="lt" x="'+x+'" y="64" text-anchor="middle">'+l+'</text>';}
+    else {g+='<line x1="'+x+'" y1="111" x2="'+x+'" y2="124" stroke="rgba(255,255,255,.7)"/><text class="lv" x="'+x+'" y="140" text-anchor="middle">'+t+'</text><text class="lt" x="'+x+'" y="155" text-anchor="middle">'+l+'</text>';}
+    g+='</g>';h+=g;
+  });
+  s.innerHTML=h;
+}
+function playWave(){
+  const s=$("#ladder"),m=$("#mer");
+  s.classList.remove("play");m.style.transition="none";m.setAttribute("width","0");void s.getBoundingClientRect();
+  m.style.transition="";
+  requestAnimationFrame(()=>{s.classList.add("play");m.setAttribute("width","480")});
+}
+function buildBubbles(){
+  const b=$("#bubbles");let h="";
+  for(let i=0;i<18;i++){
+    const sz=3+Math.random()*6,left=Math.random()*100,dur=8+Math.random()*7,del=-Math.random()*dur;
+    h+='<span style="left:'+left.toFixed(1)+'%;width:'+sz.toFixed(0)+'px;height:'+sz.toFixed(0)+'px;animation-duration:'+dur.toFixed(1)+'s;animation-delay:'+del.toFixed(1)+'s"></span>';
+  }
+  b.innerHTML=h;
+}
+function buildStart(){
+  buildBubbles();buildLadder();
+  const stats=[
+   ["1843","McNaughten: वही कसौटी जो भारत आज भी इस्तेमाल करता है","Reddy","var(--c6)"],
+   ["3","examinations, on different days, before certifying","Reddy","var(--c3)"],
+   ["72 h","emergency treatment limit under the MHCA","Statute","var(--c4)"],
+   ["30 d","supported admission before the Board must approve","Statute","var(--c2)"]
+  ];
+  const routes=[
+   ["maps","अध्याय नया है?","पहले पूरे अध्याय का map देखें, फिर एक-एक हिस्सा पढ़ें।"],
+   ["lab","क्षम्य या उत्तरदायी?","Weigh signs of feigned illness, find the right admission route, then judge 14 cases under BNS S 22."],
+   ["pm","आपसे राय माँगी गई है?","छह चरण, और उत्तरदायित्व, योग्यता, malingering, वसीयत तथा भर्ती में क्या देखना है।"],
+   ["cases","Viva सामने है?","केस फाइलें हल करें और अपना तर्क बोलकर दोहराएँ।"]
+  ];
+  const g=$("#bento");
+  stats.forEach(([n,l,s,k])=>g.appendChild(el("div",{class:"stat",style:"--k:"+k},'<div class="n">'+esc(n)+'</div><div class="l">'+esc(l)+'</div><div class="s">'+esc(s)+'</div>')));
+  routes.forEach(([id,h,p])=>{const b=el("button",{class:"route",style:"--k:"+TABCOL[id]},'<span class="badge">'+ico(id)+'</span><span class="micro">'+esc(TABS.find(t=>t[0]===id)[1])+'</span><h3>'+esc(h)+'</h3><p>'+esc(p)+'</p>');b.addEventListener("click",()=>show(id));g.appendChild(b)});
+  $("#replay").addEventListener("click",playWave);
+}
+
+/* ================= MIND LAB ================= */
+const FG=[
+ ["धीरे-धीरे शुरुआत","अचानक शुरुआत"],
+ ["कोई स्पष्ट लाभ नहीं","साफ़ मक़सद, जैसे आने वाला मुक़दमा"],
+ ["देखे जाएँ या नहीं, एक जैसे","केवल तब जब कोई देख रहा हो"],
+ ["किसी ज्ञात विकार से मेल खाते हैं","किसी मान्य pattern से मेल नहीं"],
+ ["अनिद्रा बनी रहती है","एक-दो दिन में गहरी नींद"],
+ ["बार-बार जाँच का बुरा नहीं मानता","बार-बार जाँच से चिढ़ता है"]
+];
+let fg=FG.map(()=>null);
+function buildFG(){
+  const box=$("#fgrows");
+  FG.forEach(([a,b],i)=>{
+    const r=el("div",{class:"whorow"});
+    [[0,a],[1,b]].forEach(([v,l],k)=>{const c=el("button",{class:"chip","aria-pressed":"false",style:"--k:"+(v?"var(--c4)":"var(--c6)")},'<i></i>'+esc(l));
+      c.addEventListener("click",()=>{fg[i]=fg[i]===v?null:v;r.querySelectorAll(".chip").forEach((x,kk)=>x.setAttribute("aria-pressed",fg[i]!==null&&fg[i]===kk?"true":"false"));drawFG()});r.appendChild(c)});
+    box.appendChild(r);
+  });
+  drawFG();
+}
+function drawFG(){
+  const f=fg.filter(v=>v===1).length,r=fg.filter(v=>v===0).length;
+  let cls="",h,b;
+  if(!f&&!r){h="जो आप देखते हैं वह चुनें";b="हर जोड़ी पर निशान लगाएँ। अकेले किसी लक्षण से अधिक pattern मायने रखता है।";}
+  else if(f>=3&&f>r){cls="warn";h="बहाने की बीमारी का संकेत";b=f+" features point to malingering. Observe longer, in hospital, by several staff, before concluding.";}
+  else if(r>=3&&r>f){cls="ok";h="सच्ची बीमारी का संकेत";b="लक्षण सच्चे विकार से मेल खाते हैं। निदान और पूछे गए कानूनी सवाल पर आगे बढ़ें।";}
+  else{cls="warn";h="मिली-जुली तस्वीर";b="कुछ लोग असली बीमारी को बढ़ा-चढ़ाकर दिखाते हैं। देखते रहें और पूरक इतिहास जुटाएँ।";}
+  $("#fgout").innerHTML='<div class="note '+cls+'"><h4>'+h+'</h4><div>'+b+'</div></div>';
+}
+const ROUTES=[
+ ["क्षमता वाला वयस्क जो भर्ती चाहता है","Independent admission, MHCA S 85","Admitted on his own request; he can ask to leave."],
+ ["ऐसा अवयस्क जिसे भर्ती करके इलाज चाहिए","Admission of a minor, MHCA S 87","On the nominated representative’s application, after two psychiatrists’ assessment; kept with a parent or guardian where possible."],
+ ["क्षमता के बिना वयस्क, जो स्वयं को या दूसरों को ख़तरा है","Supported admission, MHCA S 89","Up to 30 days, on the nominated representative’s application with two assessments; reported to the Review Board."],
+ ["Still needs admission after 30 days","MHCA S 90","Needs the Mental Health Review Board’s permission, for up to 90, then 120, then 180 days."],
+ ["अभी तत्काल ख़तरा","Emergency treatment, MHCA S 94","By a registered medical practitioner, for up to 72 hours, to prevent death or serious harm."],
+ ["भटकता मिला, अपनी देखभाल करने में असमर्थ","Police duty, MHCA S 100","पुलिस उसे आकलन के लिए सार्वजनिक mental health establishment ले जाती है।"],
+ ["अभी-अभी आत्महत्या का प्रयास किया है","MHCA S 115","Presumed to be under severe stress; not prosecuted; offered care."]
+];
+function buildRoutes(){
+  const r=$("#routerows");
+  ROUTES.forEach(([s],i)=>{const b=el("button",{class:"chip","aria-pressed":i===0?"true":"false",style:"--k:var(--c4)"},'<i></i>'+esc(s));
+    b.addEventListener("click",()=>{r.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");drawRoute(i)});r.appendChild(b)});
+  drawRoute(0);
+}
+function drawRoute(i){const [,h,b]=ROUTES[i];$("#routeout").innerHTML='<div class="note ok"><h4>'+esc(h)+'</h4><div>'+esc(b)+'</div></div>'}
+function buildLab(){buildFG();buildRoutes();buildSort();$("#sortreset").addEventListener("click",buildSort)}
+const SORTLBL={A:"क्षम्य",B:"उत्तरदायी"};
+let sortDone=0,sortRight=0;
+function buildSort(){
+  const g=$("#sortgrid");g.innerHTML="";sortDone=0;sortRight=0;
+  shuffle(SORT).forEach(([f,ans,why])=>{
+    const c=el("div",{class:"sortcard"},'<p>'+esc(f)+'</p><div class="row">'+Object.keys(SORTLBL).map(v=>'<button data-v="'+v+'">'+esc(SORTLBL[v])+'</button>').join("")+'</div><div class="why"></div>');
+    c.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+      if(c.dataset.done)return;c.dataset.done=1;sortDone++;
+      const ok=b.dataset.v===ans;if(ok){sortRight++;burst(b)}
+      c.classList.add(ok?"right":"wrong");
+      c.querySelector(".why").textContent=(ok?"सही। ":"बेहतर: "+SORTLBL[ans].toLowerCase()+". ")+why;
+      c.querySelectorAll("button").forEach(x=>{if(x.dataset.v!==ans)x.disabled=true;else x.style.pointerEvents="none"});
+      sortScore();
+    }));
+    g.appendChild(c);
+  });
+  sortScore();
+}
+function sortScore(){
+  const C=2*Math.PI*26,r=$("#sortring");
+  r.style.strokeDasharray=C;r.style.strokeDashoffset=C*(1-(sortDone?sortRight/SORT.length:0));
+  $("#sortnum").textContent=sortRight+"/"+SORT.length;
+  let t=(SORT.length-sortDone)+" left to sort";
+  if(sortDone===SORT.length){if(S.sortBest==null||sortRight>S.sortBest){S.sortBest=sortRight;save()}t="best so far "+S.sortBest+"/"+SORT.length}
+  $("#sortscore").textContent=t;
+}
+
+/* ================= MAPS ================= */
+let mapKey="whole";
+function buildMapSwitch(){
+  const sw=$("#mapsw");
+  Object.entries(MAPS).forEach(([k,m])=>{
+    const b=el("button",{class:"chip","aria-pressed":k===mapKey?"true":"false",style:"--k:var(--c5)"},'<i></i>'+esc(m.label));
+    b.addEventListener("click",()=>{mapKey=k;sw.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");drawMap()});
+    sw.appendChild(b);
+  });
+}
+function nodeEl(n,i){
+  const isPM=n.go.startsWith("pm");
+  const pmType=isPM&&n.go.includes(":")?n.go.split(":")[1]:null;
+  const k=isPM?(pmType?PM.find(x=>x.id===pmType).col:"#8A3B12"):CHCOL[n.go];
+  const icon=isPM?"pm":mapKey==="whole"?n.go:"c1";
+  const b=el("button",{class:"mnode",style:"--k:"+(mapKey==="whole"||mapKey==="pm"?k:["var(--c4)","var(--c3)","var(--c5)","var(--c6)","var(--c2)","var(--c1)","var(--c7)"][i%7])},
+   '<div class="mh"><span class="b">'+ico(icon)+'</span><h4>'+esc(n.h)+'</h4><span class="go">नोट्स खोलें</span></div><ul>'+n.b.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>");
+  b.addEventListener("click",()=>{if(isPM)openPM(pmType);else{show("learn");openChapter(n.go)}});
+  return b;
+}
+function drawMap(){
+  const m=MAPS[mapKey],map=$("#map");
+  map.classList.remove("drawn");
+  map.querySelectorAll(".mcol,.mcenter").forEach(e=>e.remove());
+  const L=el("div",{class:"mcol"}),R=el("div",{class:"mcol"});
+  const C=el("div",{class:"mcenter"},ico(mapKey==="pm"?"pm":"c1")+"<h3>"+esc(m.center[0])+"</h3><span>"+esc(m.center[1])+"</span>");
+  let i=0;m.L.forEach(n=>L.appendChild(nodeEl(n,i++)));m.R.forEach(n=>R.appendChild(nodeEl(n,i++)));
+  map.append(L,C,R);
+  map.querySelectorAll(".mnode").forEach((n,j)=>n.style.transitionDelay=(0.2+j*0.08)+"s");
+  requestAnimationFrame(()=>{wire();requestAnimationFrame(()=>map.classList.add("drawn"))});
+}
+function wire(){
+  const map=$("#map"),svg=$("#wires");
+  if(!map.offsetParent)return;
+  const mr=map.getBoundingClientRect(),c=map.querySelector(".mcenter");if(!c)return;
+  const cr=c.getBoundingClientRect(),cx=cr.left+cr.width/2-mr.left,cy=cr.top+cr.height/2-mr.top,rad=cr.width/2;
+  svg.setAttribute("viewBox","0 0 "+mr.width+" "+mr.height);
+  let html="";
+  map.querySelectorAll(".mcol").forEach((col,ci)=>{
+    col.querySelectorAll(".mnode").forEach(n=>{
+      const r=n.getBoundingClientRect(),left=ci===0;
+      const nx=left?r.right-mr.left:r.left-mr.left,ny=r.top+r.height/2-mr.top;
+      const ang=Math.atan2(ny-cy,nx-cx),sx=cx+Math.cos(ang)*rad,sy=cy+Math.sin(ang)*rad,dx=(nx-sx)*.5;
+      const k=getComputedStyle(n).getPropertyValue("--k").trim();
+      html+='<path style="stroke:'+k+'" d="M'+sx.toFixed(1)+' '+sy.toFixed(1)+' C'+(sx+dx).toFixed(1)+' '+sy.toFixed(1)+' '+(nx-dx).toFixed(1)+' '+ny.toFixed(1)+' '+nx.toFixed(1)+' '+ny.toFixed(1)+'"/>';
+    });
+  });
+  svg.innerHTML=html;
+  svg.querySelectorAll("path").forEach(p=>p.style.setProperty("--l",p.getTotalLength()));
+}
+window.addEventListener("resize",()=>{if(current==="maps")wire()});
+
+/* ================= LEARN ================= */
+function buildLearn(){
+  const toc=$("#toc"),box=$("#chapters");
+  CH.forEach((c,i)=>{
+    const k=CHCOL[c.id];
+    const tb=el("button",{"data-go":c.id,style:"--k:"+k},'<span class="n">'+(i+1)+'</span><span>'+esc(c.title)+'</span>');
+    tb.addEventListener("click",()=>openChapter(c.id));
+    toc.appendChild(tb);
+    const art=el("article",{class:"card chapter",id:c.id,style:"--k:"+k});
+    let h='<div class="chhead"><span class="big" aria-hidden="true">'+(i+1)+'</span>'+ico(c.id)+'<span class="micro">Part '+(i+1)+' of '+CH.length+'</span><h3>'+esc(c.title)+'</h3><p>'+esc(c.lede)+'</p></div><div class="chbody">';
+    c.groups.forEach(g=>{
+      if(g.pointer){h+='<div class="group"><h4>'+esc(g.h)+'</h4><div class="note pointer"><div>'+esc(g.text)+'</div><button class="btn" style="--k:#8A3B12;margin-top:10px" data-pm="'+g.pointer+'">'+ico("pm")+'Open the examination guide</button></div></div>';return}
+      h+='<div class="group"><h4>'+esc(g.h)+'</h4>';
+      g.items.forEach(([t,x,s])=>{h+='<div class="item"><span class="bul"></span><div><span class="t">'+esc(t)+'.</span> <span class="x">'+esc(x)+'</span>'+(s?'<span class="s">'+esc(s)+'</span>':'')+'</div></div>'});
+      h+='</div>';
+    });
+    (c.tables||[]).forEach(tk=>{const T=TABLES[tk];const n=T.head.length;
+      h+='<div class="group"><h4>'+esc(T.title)+'</h4><div class="tablewrap"><table class="cmp"><thead><tr>'+T.head.map((x,j)=>'<th'+(j===1?' class="h"':j===2?' class="s"':'')+'>'+esc(x)+'</th>').join("")+'</tr></thead><tbody>';
+      T.rows.forEach(r=>{h+=r[1]===null?'<tr class="grp"><td colspan="'+n+'">'+esc(r[0])+'</td></tr>':'<tr>'+r.map((x,j)=>'<td'+(j===1?' class="h"':j===2?' class="s"':'')+'>'+esc(x)+'</td>').join("")+'</tr>'});
+      h+='</tbody></table></div><p class="src">'+esc(T.note)+'</p></div>';});
+    (c.notes||[]).forEach(([t,x,kk])=>{h+='<div class="note '+(kk||"")+'"><h4>'+esc(t)+'</h4><div>'+esc(x)+'</div></div>'});
+    h+='<div class="gotit"><button class="btn ghost" style="--k:'+k+'" data-read="'+c.id+'">पढ़ लिया</button>'+(i<CH.length-1?'<button class="btn ghost" style="--k:'+CHCOL[CH[i+1].id]+'" data-next="'+CH[i+1].id+'">Next: '+esc(CH[i+1].title)+'</button>':'<button class="btn" style="--k:var(--c4)" data-quiz="1">प्रश्नोत्तरी पर जाएँ</button>')+'</div></div>';
+    art.innerHTML=h;box.appendChild(art);
+  });
+  box.addEventListener("click",e=>{
+    const r=e.target.closest("[data-read]");if(r){toggleRead(r.dataset.read);return}
+    const n=e.target.closest("[data-next]");if(n){openChapter(n.dataset.next);return}
+    const pm=e.target.closest("[data-pm]");if(pm){openPM(pm.dataset.pm);return}
+    if(e.target.closest("[data-quiz]"))show("quiz");
+  });
+  paintRead();
+  const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)toc.querySelectorAll("button").forEach(b=>b.setAttribute("aria-current",b.dataset.go===en.target.id?"true":"false"))})},{rootMargin:"-40% 0px -55% 0px"});
+  CH.forEach(c=>io.observe(document.getElementById(c.id)));
+}
+function openPM(t){show("pm");if(t){pmSel=t;drawPM();setTimeout(()=>{const b=document.getElementById("pmbody");if(b)b.scrollIntoView({behavior:reduced()?"auto":"smooth",block:"start"})},60)}}
+function openChapter(id){const t=document.getElementById(id);if(t)setTimeout(()=>t.scrollIntoView({behavior:reduced()?"auto":"smooth",block:"start"}),40)}
+function toggleRead(id){const i=S.read.indexOf(id);if(i<0)S.read.push(id);else S.read.splice(i,1);save();paintRead();meter()}
+function paintRead(){
+  document.querySelectorAll("[data-read]").forEach(b=>{const on=S.read.includes(b.dataset.read);b.classList.toggle("done",on);b.classList.toggle("ghost",!on);b.textContent=on?"✓ Read":"पढ़ लिया"});
+  document.querySelectorAll("#toc button").forEach(b=>b.classList.toggle("isread",S.read.includes(b.dataset.go)));
+}
+
+/* ================= CELEBRATION ================= */
+function burst(from){
+  if(reduced())return;
+  const r=from.getBoundingClientRect(),cols=["#2F6BF2","#E0457B","#E08A00","#7B4AE2","#0C9DAE","#13A36E","#FFC53D"];
+  for(let i=0;i<16;i++){
+    const s=el("span",{class:"spark"});const a=Math.random()*Math.PI*2,d=40+Math.random()*60;
+    s.style.left=(r.left+r.width/2)+"px";s.style.top=(r.top+r.height/2)+"px";s.style.background=cols[i%cols.length];
+    s.style.setProperty("--dx",(Math.cos(a)*d).toFixed(0)+"px");s.style.setProperty("--dy",(Math.sin(a)*d-20).toFixed(0)+"px");
+    document.body.appendChild(s);setTimeout(()=>s.remove(),850);
+  }
+}
+
+/* ================= TRICKS ================= */
+function buildTricks(){
+  const g=$("#trickgrid");
+  TRICKS.forEach((k,i)=>{
+    let h='<div class="th"><span class="micro tag">याद रखने का तरीका</span><h3>'+esc(k.t)+'</h3><div class="hook">'+esc(k.hook)+'</div></div><div class="tb">';
+    if(k.letters)h+='<div class="letters">'+k.letters.map(([a,b])=>'<span><b>'+esc(a)+'</b>'+esc(b)+'</span>').join("")+'</div>';
+    if(k.p)h+='<p>'+esc(k.p)+'</p>';
+    h+='<div class="src">Fact from: '+esc(k.src)+'</div></div>';
+    g.appendChild(el("div",{class:"card trick",style:"--k:"+(k.col||TRICKCOL[i%TRICKCOL.length])},h));
+  });
+}
+
+/* ================= FLASHCARDS ================= */
+let fcTopic="सभी",fcList=[],fcI=0;
+function fcTopics(){return ["सभी","तारांकित"].concat([...new Set(CARDS.map(c=>c[0]))])}
+function buildCards(){
+  const bar=$("#fcbar");
+  fcTopics().forEach(t=>{const b=el("button",{class:"chip","aria-pressed":t===fcTopic?"true":"false","data-t":t,style:"--k:"+(TOPICCOL[t]||TOPICCOL[{"सभी":"All","तारांकित":"Starred"}[t]]||"var(--c1)")},'<i></i>'+esc(t));b.addEventListener("click",()=>{fcTopic=t;bar.querySelectorAll(".chip[data-t]").forEach(c=>c.setAttribute("aria-pressed",c.dataset.t===t?"true":"false"));fcFilter()});bar.appendChild(b)});
+  const sh=el("button",{class:"btn ghost",style:"--k:var(--c8)"},"मिलाएँ");sh.addEventListener("click",()=>{fcList=shuffle(fcList);fcI=0;fcShow()});bar.appendChild(sh);
+  const flip=$("#flip");
+  flip.addEventListener("click",()=>flip.classList.toggle("turned"));
+  flip.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();flip.classList.toggle("turned")}else if(e.key==="ArrowRight")fcMove(1);else if(e.key==="ArrowLeft")fcMove(-1)});
+  $("#fcNext").addEventListener("click",()=>fcMove(1));$("#fcPrev").addEventListener("click",()=>fcMove(-1));
+  $("#fcStar").addEventListener("click",e=>{if(!fcList.length)return;const id=fcList[fcI];const i=S.stars.indexOf(id);if(i<0){S.stars.push(id);burst(e.currentTarget)}else S.stars.splice(i,1);save();meter();fcShow()});
+  fcFilter();
+}
+function fcFilter(){fcList=CARDS.map((c,i)=>i).filter(i=>fcTopic==="सभी"||(fcTopic==="तारांकित"?S.stars.includes(i):CARDS[i][0]===fcTopic));fcI=0;fcShow()}
+function fcMove(d){if(!fcList.length)return;fcI=(fcI+d+fcList.length)%fcList.length;$("#flip").classList.remove("turned");setTimeout(fcShow,180)}
+function fcShow(){
+  const st=$("#fcStar"),flip=$("#flip");
+  if(!fcList.length){flip.style.setProperty("--k","#E0A800");$("#fcQ").textContent=fcTopic==="तारांकित"?"अभी कोई तारांकित कार्ड नहीं। जो कार्ड कठिन लगे उस पर तारा लगाएँ, वह यहाँ मिल जाएगा।":"कोई कार्ड नहीं।";["#fcA","#fcL","#fcS","#fcCount"].forEach(s=>$(s).textContent="");$("#fcTopic").textContent=fcTopic;st.setAttribute("aria-pressed","false");return}
+  const i=fcList[fcI],c=CARDS[i];
+  flip.style.setProperty("--k",TOPICCOL[c[0]]||"var(--c1)");
+  flip.querySelectorAll(".face").forEach(f=>f.style.setProperty("--k",TOPICCOL[c[0]]||"var(--c1)"));
+  $("#fcTopic").textContent=c[0];$("#fcCount").textContent=(fcI+1)+" of "+fcList.length;
+  $("#fcQ").textContent=c[1];$("#fcA").textContent=c[2];$("#fcL").textContent=c[3];$("#fcS").textContent=c[4];
+  const on=S.stars.includes(i);st.setAttribute("aria-pressed",on?"true":"false");st.querySelector("span").textContent=on?"Starred":"Star";
+}
+
+/* ================= QUIZ ================= */
+let qOrder=[],qI=0,qScore=0,qWrong=[],qLocked=false;
+function quizStart(){qOrder=shuffle(QUIZ.map((_,i)=>i));qI=0;qScore=0;qWrong=[];quizShow()}
+function quizShow(){
+  const box=$("#quiz");qLocked=false;
+  if(qI>=qOrder.length){
+    if(S.quizBest==null||qScore>S.quizBest){S.quizBest=qScore;save()}meter();
+    const pct=qScore/QUIZ.length,C=2*Math.PI*70;
+    const msg=pct>=.8?"बढ़िया। अब केस फाइलें देखें।":pct>=.6?"आधार अच्छा है। नीचे वाली बातें दोबारा देखें, फिर कोशिश करें।":"पहले नोट्स एक बार और पढ़ लें, फिर लौटें।";
+    box.innerHTML='<div class="final"><div class="micro">आपका स्कोर</div><div class="ringbig"><svg viewBox="0 0 170 170"><circle class="bg" cx="85" cy="85" r="70"/><circle class="fg" id="qring" cx="85" cy="85" r="70" style="stroke-dasharray:'+C+';stroke-dashoffset:'+C+'"/></svg><b>'+qScore+'/'+QUIZ.length+'</b></div><p>'+esc(msg)+'</p><button class="btn" id="qAgain" style="--k:var(--c4)">फिर से</button></div>'+(qWrong.length?'<div class="reviewlist"><h4 style="font-size:20px">इन्हें दोबारा देखें</h4>'+qWrong.map(i=>'<div><b>'+esc(QUIZ[i].q)+'</b><br>'+esc(QUIZ[i].o[QUIZ[i].a])+'. '+esc(QUIZ[i].e)+'</div>').join("")+'</div>':'');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{$("#qring").style.strokeDashoffset=C*(1-pct)}));
+    $("#qAgain").addEventListener("click",quizStart);return;
+  }
+  const Q=QUIZ[qOrder[qI]],order=shuffle(Q.o.map((_,i)=>i));
+  box.innerHTML='<div class="qhead"><span class="micro">Question '+(qI+1)+' of '+QUIZ.length+'</span><span class="micro">Score '+qScore+'</span></div><div class="qprog"><i style="width:'+(qI/QUIZ.length*100)+'%"></i></div><div class="qtext">'+esc(Q.q)+'</div><div class="opts">'+order.map((i,j)=>'<button class="opt" data-i="'+i+'"><span class="L">'+"ABCD"[j]+'</span>'+esc(Q.o[i])+'</button>').join("")+'</div><div class="expl note"></div><div class="qfoot"><span class="src">स्रोत: '+esc(Q.s)+'</span><button class="btn" id="qNext" style="--k:var(--c4);visibility:hidden">अगला प्रश्न</button></div>';
+  box.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>answer(b,Q)));
+  $("#qNext").addEventListener("click",()=>{qI++;quizShow()});
+}
+function answer(b,Q){
+  if(qLocked)return;qLocked=true;
+  const box=$("#quiz"),ok=+b.dataset.i===Q.a;
+  box.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.i===Q.a)x.classList.add("right")});
+  if(ok){qScore++;burst(b)}else{b.classList.add("wrong");qWrong.push(qOrder[qI])}
+  const ex=box.querySelector(".expl");ex.classList.add("on",ok?"ok":"bad");ex.innerHTML='<h4>'+(ok?"सही।":"बिलकुल नहीं।")+'</h4><div>'+esc(Q.e)+'</div>';
+  const n=$("#qNext");n.style.visibility="visible";n.focus();
+}
+document.addEventListener("keydown",e=>{
+  if(current!=="quiz"||e.target.closest("input,textarea"))return;
+  const n="1234".indexOf(e.key);if(n<0)return;
+  const b=document.querySelectorAll("#quiz .opt")[n];if(b&&!b.disabled)b.click();
+});
+
+/* ================= CASES ================= */
+function buildCases(){
+  const g=$("#casegrid");
+  CASES.forEach((c,ci)=>{
+    const d=el("div",{class:"case",style:"--k:"+CASECOL[ci%CASECOL.length]});
+    d.innerHTML='<span class="ftab">CASE FILE '+(ci+1)+'</span><h3>'+esc(c.t)+'</h3><ul class="find">'+c.f.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul><p><b>'+esc(c.q)+'</b></p><div class="opts">'+c.o.map((o,i)=>'<button class="opt" data-i="'+i+'">'+esc(o)+'</button>').join("")+'</div><div class="expl note"></div>';
+    d.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{
+      if(d.dataset.done)return;d.dataset.done=1;
+      const ok=+b.dataset.i===c.a;
+      d.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.i===c.a)x.classList.add("right")});
+      if(ok)burst(b);else b.classList.add("wrong");
+      const ex=d.querySelector(".expl");ex.classList.add("on",ok?"ok":"bad");ex.innerHTML='<h4>'+(ok?"सही।":"फिर सोचें।")+'</h4><div>'+esc(c.e)+'</div>';
+    }));
+    g.appendChild(d);
+  });
+}
+
+/* ================= HISTORY ================= */
+let factOrder=[],factI=0;
+function nextFact(){
+  const f=$("#fact");f.classList.add("fade");
+  setTimeout(()=>{if(factI>=factOrder.length){factOrder=shuffle(FACTS.map((_,i)=>i));factI=0}const x=FACTS[factOrder[factI++]];f.textContent=x[0];$("#factsrc").textContent="स्रोत: "+x[1];f.classList.remove("fade")},260);
+}
+function initials(n){return n.split(/\s+/).filter(w=>/^[A-Z]/.test(w)&&w!=="and").slice(0,2).map(w=>w[0]).join("")}
+function buildHistory(){
+  const tl=$("#timeline");
+  PEOPLE.forEach((p,i)=>tl.appendChild(el("div",{class:"card tl",style:"--k:"+PEOPLECOL[i%PEOPLECOL.length]},'<div class="av" aria-hidden="true">'+esc(initials(p.n))+'</div><div><div class="yr">'+esc(p.y)+'</div><h3>'+esc(p.n)+'</h3><p>'+esc(p.p)+'</p><div class="src">'+esc(p.s)+'</div></div>')));
+  factOrder=shuffle(FACTS.map((_,i)=>i));nextFact();
+  $("#factNext").addEventListener("click",nextFact);
+}
+
+/* ================= WATCH ================= */
+function buildWatch(){
+  const g=$("#vidgrid");
+  VIDEOS.forEach(v=>{
+    const read=v.k==="Reading";
+    g.appendChild(el("div",{class:"card vid",style:"--k:"+(VIDCOL[v.k]||"var(--c4)")},'<div class="thumb"><span class="kind">'+esc(v.k)+'</span><span class="play">'+(read?ico("learn"):'<svg class="ico" viewBox="0 0 24 24"><path d="'+IC.play+'"/></svg>')+'</span></div><div class="vb"><h3>'+esc(v.t)+'</h3><p>'+esc(v.w)+'</p><a class="btn" style="--k:'+(VIDCOL[v.k]||"var(--c4)")+'" href="'+esc(v.u)+'" target="_blank" rel="noopener noreferrer">'+(read?"पृष्ठ खोलें":"YouTube पर देखें")+'</a></div>'));
+  });
+}
+
+/* ================= THEME, RESET ================= */
+function buildTheme(){
+  let t=null;try{t=localStorage.getItem(KEY+".theme")}catch(e){}
+  if(t)document.documentElement.setAttribute("data-theme",t);
+  $("#themeBtn").addEventListener("click",()=>{
+    const cur=document.documentElement.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+    const nx=cur==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",nx);
+    try{localStorage.setItem(KEY+".theme",nx)}catch(e){}
+    if(current==="maps")setTimeout(wire,50);
+  });
+  $("#resetAll").addEventListener("click",()=>{if(!confirm("इस डिवाइस से पढ़े हुए निशान, तारे और सर्वोत्तम स्कोर हटा दें?"))return;S={seen:[],read:[],stars:[],quizBest:null,sortBest:null};save();paintRead();fcFilter();meter()});
+}
+
+/* ================= BOOT (kept last so every declaration above exists) ================= */
+load();
+buildTabs();buildStart();buildMapSwitch();buildLearn();buildPM();buildLab();buildTricks();buildCards();quizStart();buildCases();buildHistory();buildWatch();buildTheme();meter();
+const start=(location.hash||"").slice(1);
+show(TABS.some(t=>t[0]===start)?start:"start");
+</script>
+<div id="fw-visits" class="fw-visits" hidden aria-hidden="true">
+  <div class="fw-dial"><span class="fw-lab">This page</span><span class="fw-reels" id="fw-page"></span></div>
+  <span class="fw-sep"></span>
+  <div class="fw-dial"><span class="fw-lab">The Workbench</span><span class="fw-reels" id="fw-site"></span></div>
+</div>
+<style>
+.fw-visits{
+  display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;
+  margin:0;padding:22px 20px 30px;
+  font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+.fw-dial{display:flex;align-items:center;gap:9px}
+.fw-lab{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.55}
+.fw-reels{display:inline-flex;gap:2px}
+.fw-reel{
+  position:relative;overflow:hidden;width:1.05em;height:1.55em;border-radius:3px;
+  font-size:16px;line-height:1.55em;text-align:center;
+}
+.fw-reel::before{content:"";position:absolute;inset:0;background:currentColor;opacity:.07;border-radius:3px}
+.fw-reel .fw-strip{position:absolute;left:0;right:0;top:0;z-index:1;transition:transform 1.05s cubic-bezier(.16,.84,.26,1)}
+.fw-reel .fw-strip i{display:block;height:1.55em;font-style:normal;opacity:.85}
+.fw-reel:nth-child(2) .fw-strip{transition-duration:1.18s}
+.fw-reel:nth-child(3) .fw-strip{transition-duration:1.31s}
+.fw-reel:nth-child(4) .fw-strip{transition-duration:1.44s}
+.fw-reel:nth-child(5) .fw-strip{transition-duration:1.57s}
+.fw-reel:nth-child(6) .fw-strip{transition-duration:1.7s}
+.fw-sep{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.3}
+@media (max-width:480px){ .fw-visits{gap:14px} .fw-reel{font-size:15px} .fw-lab{font-size:9.5px} }
+@media (prefers-reduced-motion: reduce){ .fw-reel .fw-strip{transition:none} }
+@media print{ .fw-visits{display:none} }
+</style>
+<script>
+(function(){
+  var PROJECT="ospe-runner", KEY="AIzaSyAy_9SKkCaNTR1rYFZYF_6JLYtmwnk0MfM";
+  var base="https://firestore.googleapis.com/v1/projects/"+PROJECT+"/databases/(default)/documents";
+  var page=(location.pathname.replace(/^\/|\/$|index\.html$/g,"")||"home").replace(/[^A-Za-z0-9_-]+/g,"-").slice(0,80);
+  var box=document.getElementById("fw-visits");
+  var got={};
+
+  function docPath(k){ return "projects/"+PROJECT+"/databases/(default)/documents/counters/"+k; }
+  function post(body){
+    return fetch(base+":commit?key="+KEY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})
+      .then(function(r){ return r.ok?r.json():Promise.reject(r.status); });
+  }
+  function bump(k){
+    return post({writes:[{transform:{document:docPath(k),fieldTransforms:[{fieldPath:"hits",increment:{integerValue:"1"}}]},currentDocument:{exists:true}}]})
+      .then(function(o){ var t=o.writeResults&&o.writeResults[0]&&o.writeResults[0].transformResults; return t&&t[0]?Number(t[0].integerValue):0; })
+      .catch(function(){
+        return post({writes:[{update:{name:docPath(k),fields:{hits:{integerValue:"1"}}},currentDocument:{exists:false}}]}).then(function(){ return 1; });
+      });
+  }
+  function read(k){
+    return fetch(base+"/counters/"+k+"?key="+KEY).then(function(r){ return r.ok?r.json():null; })
+      .then(function(o){ return o&&o.fields&&o.fields.hits?Number(o.fields.hits.integerValue):0; });
+  }
+  function seen(){ try{ return sessionStorage.getItem("fw-counted:"+page)==="1"; }catch(e){ return false; } }
+  function mark(){ try{ sessionStorage.setItem("fw-counted:"+page,"1"); }catch(e){} }
+
+  // Each digit is a reel of 0 to 9 that rolls to its place.
+  function roll(el,n){
+    var s=String(Math.max(0,Math.round(n)));
+    el.innerHTML=s.split("").map(function(){
+      return '<span class="fw-reel"><span class="fw-strip">'+
+        "0123456789".split("").map(function(d){ return "<i>"+d+"</i>"; }).join("")+"</span></span>";
+    }).join("");
+    var strips=el.querySelectorAll(".fw-strip");
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        s.split("").forEach(function(d,i){ strips[i].style.transform="translateY(-"+(Number(d)*1.55)+"em)"; });
+      });
+    });
+  }
+  function show(k,n){
+    got[k]=n;
+    if(got.page>0||got.site>0) box.hidden=false;
+    if(k==="page") roll(document.getElementById("fw-page"),n);
+    if(k==="site") roll(document.getElementById("fw-site"),n);
+  }
+  function fail(){ if(!(got.page>0||got.site>0)) box.hidden=true; }
+
+  if(seen()){
+    read(page).then(function(n){ show("page",n); }).catch(fail);
+    read("_site").then(function(n){ show("site",n); }).catch(fail);
+    return;
+  }
+  bump(page).then(function(n){ mark(); show("page",n); }).catch(fail);
+  bump("_site").then(function(n){ show("site",n); }).catch(fail);
+})();
+</script>
+</body>
+</html>

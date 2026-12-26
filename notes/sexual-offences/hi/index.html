@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Noto+Sans+Devanagari:wght@400;500;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* one colour per part of the chapter */
+  --c1:#2F6BF2;  /* basics: oxygen blue */
+  --c2:#E0457B;  /* signs: petechial pink */
+  --c3:#E08A00;  /* hanging: rope amber */
+  --c4:#D6342F;  /* strangulation: crimson */
+  --c5:#7B4AE2;  /* suffocation: violet */
+  --c6:#0C9DAE;  /* drowning: aqua */
+  --c7:#3341A8;  /* law: indigo */
+  --c8:#13A36E;  /* success: oxygenated green */
+  --paper:#F5F6FB; --card:#FFFFFF; --ink:#161A2E; --ink2:#454B66; --muted:#6E7490;
+  --line:#E1E4F0; --soft:#EEF0F8;
+  --night:#0F1230; --night2:#1B1F4B;
+  --shadow:0 1px 2px rgba(22,26,46,.05),0 8px 24px rgba(22,26,46,.07);
+  --lift:0 2px 4px rgba(22,26,46,.06),0 16px 36px rgba(22,26,46,.12);
+  --serif:"Newsreader","Tiro Devanagari Hindi","Iowan Old Style",Georgia,serif;
+  --sans:"Atkinson Hyperlegible","Noto Sans Devanagari","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:"IBM Plex Mono","Noto Sans Devanagari",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --c1:#6E9BFF;--c2:#FF6FA0;--c3:#FFB23E;--c4:#FF6A63;--c5:#A98BFF;--c6:#3FD3E0;--c7:#8C98FF;--c8:#3DDC9C;
+    --paper:#0D0F22; --card:#161936; --ink:#ECEEFA; --ink2:#BCC1DC; --muted:#8C92B3; --line:#262A52; --soft:#1C2044;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3); --lift:0 16px 36px rgba(0,0,0,.45);
+  }
+}
+:root[data-theme="dark"]{
+  --c1:#6E9BFF;--c2:#FF6FA0;--c3:#FFB23E;--c4:#FF6A63;--c5:#A98BFF;--c6:#3FD3E0;--c7:#8C98FF;--c8:#3DDC9C;
+  --paper:#0D0F22; --card:#161936; --ink:#ECEEFA; --ink2:#BCC1DC; --muted:#8C92B3; --line:#262A52; --soft:#1C2044;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3); --lift:0 16px 36px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.58;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+svg{max-width:100%}
+a{color:var(--c1)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--c1);outline-offset:2px;border-radius:8px}
+.wm{position:fixed;inset:0;pointer-events:none;z-index:0;display:flex;align-items:center;justify-content:center;opacity:.03;font-family:var(--serif);font-size:7vw;transform:rotate(-24deg);white-space:nowrap;color:var(--ink)}
+.ico{width:1.1em;height:1.1em;vertical-align:-.18em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.tint{background:color-mix(in srgb,var(--k) 12%,var(--card))}
+
+/* ---------- masthead ---------- */
+header.mast{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.mastin{max-width:1200px;margin:0 auto;padding:10px 20px 0;display:flex;align-items:center;gap:12px}
+.logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;background:conic-gradient(from 200deg,var(--c1),var(--c6),var(--c3),var(--c4),var(--c2),var(--c1))}
+.brand{font-family:var(--serif);font-weight:700;font-size:20px;white-space:nowrap}
+.brand small{font-family:var(--sans);font-weight:400;color:var(--muted);font-size:13px;margin-left:8px}
+.mastright{margin-left:auto;display:flex;gap:10px;align-items:center}
+.meter{display:flex;gap:6px}
+.meter span{font-family:var(--mono);font-size:12px;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--ink2);white-space:nowrap}
+.iconbtn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;font-size:13px;display:inline-flex;gap:6px;align-items:center}
+nav.tabs{max-width:1200px;margin:0 auto;padding:10px 14px 12px;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{--k:var(--c1);flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px 6px 10px;font-size:14.5px;color:var(--ink2);transition:background .25s,color .25s,border-color .25s,transform .15s}
+nav.tabs button .ico{color:var(--k)}
+nav.tabs button:hover{transform:translateY(-1px);border-color:var(--k)}
+nav.tabs button[aria-selected="true"]{background:var(--k);border-color:var(--k);color:#fff;box-shadow:0 6px 16px color-mix(in srgb,var(--k) 40%,transparent)}
+nav.tabs button[aria-selected="true"] .ico{color:#fff}
+nav.tabs button .dot{width:7px;height:7px;border-radius:50%;background:var(--c2);display:none}
+nav.tabs button.fresh .dot{display:inline-block}
+
+main{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:28px 20px 60px}
+section.tab{display:none}
+section.tab.on{display:block;animation:tabin .4s ease}
+@keyframes tabin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.18;margin:0}
+.pagehero{--k:var(--c1);position:relative;border-radius:24px;padding:26px 28px 24px;margin-bottom:24px;overflow:hidden;color:#fff;background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--k) 100%,#fff 0%) 0%,color-mix(in srgb,var(--k) 70%,#101333) 60%,#101333 100%)}
+.pagehero:after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),rgba(255,255,255,0) 70%)}
+.pagehero h2{font-size:clamp(30px,3.6vw,42px);display:flex;align-items:center;gap:12px}
+.pagehero h2 .ico{width:.9em;height:.9em;opacity:.9}
+.pagehero p{margin:8px 0 0;max-width:66ch;color:rgba(255,255,255,.88)}
+.micro{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.2px}
+.src{font-size:13.5px;color:var(--muted);margin-top:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.note{border-radius:14px;padding:14px 16px;margin:14px 0;background:var(--soft);border:1px solid var(--line)}
+.note h4{font-size:17px;margin-bottom:4px;display:flex;gap:8px;align-items:center}
+.note.warn{background:color-mix(in srgb,var(--c3) 13%,var(--card));border-color:color-mix(in srgb,var(--c3) 40%,var(--line))}
+.note.warn h4{color:color-mix(in srgb,var(--c3) 70%,var(--ink))}
+.note.ok{background:color-mix(in srgb,var(--c8) 12%,var(--card));border-color:color-mix(in srgb,var(--c8) 40%,var(--line))}
+.note.ok h4{color:color-mix(in srgb,var(--c8) 70%,var(--ink))}
+.note.bad{background:color-mix(in srgb,var(--c4) 11%,var(--card));border-color:color-mix(in srgb,var(--c4) 40%,var(--line))}
+.btn{--k:var(--c1);border:1px solid var(--k);background:var(--k);color:#fff;border-radius:999px;padding:8px 18px;font-size:15px;display:inline-flex;gap:8px;align-items:center;transition:transform .15s,box-shadow .2s;text-decoration:none}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px color-mix(in srgb,var(--k) 35%,transparent)}
+.btn.ghost{background:var(--card);color:var(--k)}
+.btn.done{--k:var(--c8);background:var(--k);color:#fff}
+.chip{--k:var(--c1);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--ink2);display:inline-flex;gap:7px;align-items:center;transition:all .2s}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--k)}
+.chip[aria-pressed="true"]{background:var(--k);border-color:var(--k);color:#fff}
+.chip[aria-pressed="true"] i{background:#fff}
+
+/* ---------- start ---------- */
+.hero{position:relative;border-radius:28px;overflow:hidden;color:#fff;padding:44px 40px 36px;margin-bottom:22px;
+  background:
+   radial-gradient(60% 80% at 10% 10%,rgba(123,74,226,.75),transparent 60%),
+   radial-gradient(50% 70% at 90% 20%,rgba(12,157,174,.6),transparent 60%),
+   radial-gradient(60% 70% at 70% 100%,rgba(224,69,123,.55),transparent 60%),
+   radial-gradient(50% 60% at 20% 100%,rgba(47,107,242,.55),transparent 60%),
+   var(--night)}
+.hero .bubbles{position:absolute;inset:0;pointer-events:none;transition:opacity 1.6s ease}
+.hero .bubbles span{position:absolute;bottom:-30px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.9),rgba(255,255,255,.25) 45%,rgba(255,255,255,.05) 70%);border:1px solid rgba(255,255,255,.35);animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0) translateX(0);opacity:0}10%{opacity:.9}100%{transform:translateY(-520px) translateX(24px);opacity:0}}
+.hero.still .bubbles{opacity:0}
+.herogrid{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:center}
+.hero h1{font-size:clamp(46px,7vw,92px);letter-spacing:-1px;line-height:.98;font-weight:700}
+.hero h1 em{font-style:italic;font-weight:500;background:linear-gradient(90deg,#FFD28A,#FF8FB7,#B9A6FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .ety{margin:18px 0 0;font-size:18px;color:rgba(255,255,255,.88);max-width:46ch}
+.hero .ety b{font-family:var(--serif);font-weight:700;color:#fff;font-size:20px}
+.wavebox{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:18px 18px 10px;backdrop-filter:blur(6px)}
+.wavebox svg:not(.ico){display:block;width:100%;height:auto;overflow:visible}
+.wavebox path.trace{fill:none;stroke:url(#wg);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(255,160,200,.55))}
+.wavebox.play path.trace{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 4.2s ease-in-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.wavecap{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 2px 4px}
+.wavecap .micro{color:rgba(255,255,255,.7)}
+.wavecap .iconbtn{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-bottom:22px}
+.stat{--k:var(--c1);grid-column:span 3;border-radius:20px;padding:18px 18px 16px;color:#fff;background:linear-gradient(145deg,var(--k),color-mix(in srgb,var(--k) 55%,#101333));box-shadow:0 10px 24px color-mix(in srgb,var(--k) 25%,transparent);position:relative;overflow:hidden}
+.stat:after{content:"";position:absolute;right:-30px;bottom:-30px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.12)}
+.stat .n{font-family:var(--serif);font-size:44px;font-weight:700;line-height:1}
+.stat .l{font-size:14.5px;margin-top:8px;color:rgba(255,255,255,.9)}
+.stat .s{font-size:12px;margin-top:6px;color:rgba(255,255,255,.7)}
+.route{--k:var(--c1);grid-column:span 3;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px;transition:transform .2s,box-shadow .2s,border-color .2s}
+.route:hover{transform:translateY(-3px);box-shadow:var(--lift);border-color:var(--k)}
+.route .badge{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--k),color-mix(in srgb,var(--k) 60%,#101333));margin-bottom:4px}
+.route .badge .ico{width:22px;height:22px}
+.route h3{font-size:20px}
+.route p{margin:0;color:var(--ink2);font-size:15px}
+.carry{padding:22px 24px}
+.carry h3{font-size:24px;margin-bottom:12px}
+.carrylist{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;counter-reset:c}
+.carrylist div{--k:var(--c1);border-radius:14px;padding:12px 14px 12px 52px;position:relative;background:color-mix(in srgb,var(--k) 9%,var(--card));font-size:15.5px}
+.carrylist div:before{counter-increment:c;content:counter(c);position:absolute;left:12px;top:12px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--k);color:#fff;font-family:var(--serif);font-weight:700}
+.care{margin-top:16px;font-size:14.5px;color:var(--ink2)}
+
+/* ---------- mind maps ---------- */
+.mapsw{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.mapstage{border-radius:24px;padding:10px;background:radial-gradient(80% 90% at 50% 45%,color-mix(in srgb,var(--c5) 10%,var(--card)),var(--card) 70%);border:1px solid var(--line)}
+.map{position:relative;display:grid;grid-template-columns:1fr minmax(190px,240px) 1fr;gap:26px 76px;align-items:center;padding:22px 14px}
+.map svg.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.map svg.wires path{fill:none;stroke-width:3;stroke-linecap:round;opacity:.8;stroke-dasharray:var(--l);stroke-dashoffset:var(--l);transition:stroke-dashoffset 1s ease}
+.map.drawn svg.wires path{stroke-dashoffset:0}
+.mcol{display:flex;flex-direction:column;gap:16px}
+.mcenter{position:relative;z-index:1;border-radius:50%;aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;color:#fff;background:radial-gradient(circle at 32% 28%,#8E7BFF,var(--c5) 45%,#2A1C6E);box-shadow:0 0 0 10px color-mix(in srgb,var(--c5) 14%,transparent),0 18px 40px color-mix(in srgb,var(--c5) 40%,transparent);animation:pulse 3.2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 18px color-mix(in srgb,var(--c5) 8%,transparent),0 18px 40px color-mix(in srgb,var(--c5) 40%,transparent)}}
+.mcenter .ico{width:34px;height:34px;margin-bottom:6px}
+.mcenter h3{font-size:25px}
+.mcenter span{font-size:13.5px;opacity:.9;margin-top:4px}
+.mnode{--k:var(--c1);position:relative;z-index:1;text-align:left;background:var(--card);border:1px solid color-mix(in srgb,var(--k) 30%,var(--line));border-radius:16px;padding:0;box-shadow:var(--shadow);overflow:hidden;transition:transform .2s,box-shadow .2s}
+.mnode:hover{transform:translateY(-2px);box-shadow:var(--lift)}
+.mnode .mh{display:flex;align-items:center;gap:10px;padding:10px 14px;background:color-mix(in srgb,var(--k) 14%,var(--card))}
+.mnode .mh .b{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--k);color:#fff}
+.mnode h4{font-size:17.5px;flex:1}
+.mnode .go{font-size:12.5px;color:var(--k);white-space:nowrap}
+.mnode ul{margin:0;padding:8px 14px 12px 32px;font-size:14.5px;color:var(--ink2)}
+.map .mnode{opacity:0;transform:translateY(8px) scale(.98);transition:opacity .45s ease,transform .45s ease,box-shadow .2s}
+.map.drawn .mnode{opacity:1;transform:none}
+
+/* ---------- learn ---------- */
+.learnwrap{display:grid;grid-template-columns:240px 1fr;gap:26px;align-items:start}
+.learnwrap > *{min-width:0}
+.toc{position:sticky;top:128px;display:flex;flex-direction:column;gap:6px}
+.toc button{--k:var(--c1);display:flex;align-items:center;gap:10px;text-align:left;border:1px solid transparent;background:none;padding:8px 10px;border-radius:12px;color:var(--ink2);font-size:15px;transition:background .2s}
+.toc button .n{width:26px;height:26px;flex:0 0 26px;border-radius:8px;display:grid;place-items:center;background:color-mix(in srgb,var(--k) 16%,var(--card));color:var(--k);font-family:var(--serif);font-weight:700}
+.toc button[aria-current="true"]{background:color-mix(in srgb,var(--k) 12%,var(--card));color:var(--ink);border-color:color-mix(in srgb,var(--k) 30%,var(--line))}
+.toc button.isread .n{background:var(--c8);color:#fff}
+.chapter{--k:var(--c1);margin-bottom:24px;scroll-margin-top:136px;overflow:hidden}
+.chhead{position:relative;padding:22px 24px 20px;color:#fff;background:linear-gradient(120deg,var(--k),color-mix(in srgb,var(--k) 55%,#101333));overflow:hidden}
+.chhead .big{position:absolute;right:18px;top:-14px;font-family:var(--serif);font-weight:700;font-size:150px;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.28)}
+.chhead .ico{position:absolute;right:120px;bottom:16px;width:54px;height:54px;opacity:.25}
+.chhead .micro{color:rgba(255,255,255,.75)}
+.chhead h3{font-size:clamp(25px,2.8vw,32px);margin:2px 0 6px;max-width:80%}
+.chhead p{margin:0;max-width:66ch;color:rgba(255,255,255,.9);position:relative}
+.chbody{padding:6px 24px 22px}
+.group{margin-top:18px}
+.group > h4{font-size:19.5px;margin-bottom:8px;color:color-mix(in srgb,var(--k) 75%,var(--ink));display:flex;align-items:center;gap:10px}
+.group > h4:before{content:"";width:22px;height:4px;border-radius:4px;background:var(--k)}
+.item{display:grid;grid-template-columns:16px 1fr;gap:8px;padding:9px 0;border-top:1px dashed var(--line)}
+.group h4 + .item{border-top:0}
+.item .bul{width:9px;height:9px;border-radius:50%;background:var(--k);margin-top:8px;box-shadow:0 0 0 4px color-mix(in srgb,var(--k) 18%,transparent)}
+.item .t{font-weight:700}
+.item .s{font-size:12.5px;color:var(--k);margin-left:6px;white-space:nowrap;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--k) 11%,var(--card))}
+.gotit{margin-top:18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tablewrap{overflow-x:auto;margin-top:10px;border-radius:14px;border:1px solid var(--line)}
+table.cmp{border-collapse:collapse;width:100%;min-width:620px;font-size:15.5px}
+table.cmp th,table.cmp td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+table.cmp thead th{font-family:var(--mono);font-size:12px;font-weight:500;color:#fff;background:var(--night2)}
+table.cmp thead th.h{background:var(--c3)} table.cmp thead th.s{background:var(--c4)}
+table.cmp tr.grp td{font-family:var(--serif);font-weight:600;font-size:16.5px;background:var(--soft)}
+table.cmp td:first-child{font-weight:700;width:28%}
+table.cmp td.h{background:color-mix(in srgb,var(--c3) 6%,var(--card))} table.cmp td.s{background:color-mix(in srgb,var(--c4) 5%,var(--card))}
+
+/* ---------- neck lab ---------- */
+.lab{display:grid;grid-template-columns:minmax(270px,430px) 1fr;gap:26px;align-items:start}
+.lab > *{min-width:0}
+.neckcard{padding:16px;background:linear-gradient(160deg,color-mix(in srgb,var(--c3) 10%,var(--card)),var(--card) 55%,color-mix(in srgb,var(--c4) 8%,var(--card)))}
+.neckcard svg:not(.ico){display:block;width:100%;height:auto}
+.neck .skin{fill:url(#skin);stroke:var(--ink2);stroke-width:2}
+.neck .feat{fill:none;stroke:var(--ink2);stroke-width:2;stroke-linecap:round}
+.neck .ear{fill:color-mix(in srgb,var(--c2) 18%,var(--card));stroke:var(--ink2);stroke-width:2}
+.neck .rope{stroke:#A0702C;stroke-width:6;fill:none;stroke-linecap:round;stroke-dasharray:2 7}
+.neck .rope2{stroke:#C98E3C;stroke-width:6;fill:none;stroke-linecap:round}
+.neck .mark{fill:none;stroke-width:8;stroke-linecap:round;filter:drop-shadow(0 0 5px rgba(214,52,47,.45))}
+.neck #m-hang .mark{stroke:var(--c3)} .neck #m-strang .mark{stroke:var(--c4)}
+.neck .knot{fill:#8A5A1F}
+.neck .lbl{font-family:var(--sans);font-size:12.5px;fill:var(--ink);font-weight:700}
+.neck .lblline{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+.neck g.mode{opacity:0;transition:opacity .4s ease}
+.neck g.mode.on{opacity:1}
+.neck g.mode.on .mark{stroke-dasharray:260;stroke-dashoffset:260;animation:draw 1.1s .15s ease forwards}
+.labtoggle{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.labinfo{padding:22px 24px}
+.labinfo h3{font-size:26px;margin-bottom:8px;color:var(--k)}
+.sorter{margin-top:30px}
+.sorthead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.sorthead h3{font-size:28px}
+.ring{display:flex;align-items:center;gap:12px}
+.ring svg:not(.ico){width:64px;height:64px}
+.ring circle{fill:none;stroke-width:8}
+.ring .bg{stroke:var(--soft)} .ring .fg{stroke:var(--c8);stroke-linecap:round;transition:stroke-dashoffset .6s ease;transform:rotate(-90deg);transform-origin:50% 50%}
+.ring b{font-family:var(--serif);font-size:22px}
+.sortgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin-top:14px}
+.sortcard{padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);transition:transform .25s,background .3s,border-color .3s}
+.sortcard p{margin:0 0 12px;font-weight:700}
+.sortcard .row{display:flex;gap:8px}
+.sortcard .row button{flex:1;border:0;border-radius:999px;padding:7px 8px;font-size:14px;color:#fff;background:var(--c3);transition:transform .15s,opacity .2s}
+.sortcard .row button[data-v="S"]{background:var(--c4)}
+.sortcard .row button:hover:not([disabled]){transform:translateY(-1px)}
+.sortcard .row button[disabled]{opacity:.35}
+.sortcard.right{border-color:var(--c8);background:color-mix(in srgb,var(--c8) 10%,var(--card));animation:pop .35s}
+.sortcard.wrong{border-color:var(--c4);background:color-mix(in srgb,var(--c4) 9%,var(--card));animation:shake .35s}
+@keyframes pop{50%{transform:scale(1.03)}}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.sortcard .why{font-size:14px;color:var(--ink2);margin-top:10px;display:none}
+.sortcard.right .why,.sortcard.wrong .why{display:block}
+
+/* ---------- tricks ---------- */
+.trickgrid{columns:3 300px;column-gap:16px}
+.trick{--k:var(--c1);break-inside:avoid;margin-bottom:16px;overflow:hidden}
+.trick .th{padding:16px 18px 14px;background:linear-gradient(135deg,color-mix(in srgb,var(--k) 16%,var(--card)),var(--card));position:relative}
+.trick .tag{position:absolute;top:14px;right:14px;color:var(--k)}
+.trick h3{font-size:20px;margin:0 90px 8px 0}
+.trick .hook{font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.3;color:color-mix(in srgb,var(--k) 80%,var(--ink))}
+.trick .tb{padding:4px 18px 16px}
+.letters{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 10px}
+.letters span{display:inline-flex;flex-direction:column;align-items:center;min-width:48px;padding:6px 7px 5px;border-radius:12px;background:var(--k);color:rgba(255,255,255,.92);font-size:11.5px;line-height:1.2;text-align:center;box-shadow:0 4px 10px color-mix(in srgb,var(--k) 30%,transparent);transition:transform .2s}
+.letters span:hover{transform:translateY(-3px) rotate(-3deg)}
+.letters span b{font-family:var(--serif);font-size:23px;color:#fff;font-weight:700}
+.trick p{margin:8px 0 4px;font-size:15.5px}
+
+/* ---------- flashcards ---------- */
+.fcbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.deck{position:relative;max-width:640px;margin:0 auto}
+.deck:before,.deck:after{content:"";position:absolute;left:14px;right:14px;height:100%;border-radius:22px;background:var(--card);border:1px solid var(--line);z-index:0}
+.deck:before{top:10px;transform:rotate(-2deg);opacity:.7}
+.deck:after{top:18px;left:28px;right:28px;transform:rotate(1.5deg);opacity:.45}
+.flip{position:relative;z-index:1;perspective:1400px}
+.flipin{position:relative;height:320px;transition:transform .7s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d;cursor:pointer}
+.flip.turned .flipin{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px}
+.face.front{--k:var(--c1);color:#fff;background:radial-gradient(90% 90% at 20% 10%,color-mix(in srgb,var(--k) 80%,#fff 20%),var(--k) 45%,color-mix(in srgb,var(--k) 50%,#101333));box-shadow:0 20px 40px color-mix(in srgb,var(--k) 30%,transparent)}
+.face.back{transform:rotateY(180deg);background:var(--card);border:2px solid var(--k,var(--c1));box-shadow:var(--lift)}
+.face .q{font-family:var(--serif);font-size:clamp(23px,3vw,30px);line-height:1.25}
+.face .big{font-family:var(--serif);font-size:clamp(26px,3.4vw,38px);line-height:1.18;font-weight:700;color:var(--k,var(--c1))}
+.face .line{margin-top:10px;color:var(--ink2);font-size:16.5px}
+.face .fsrc{position:absolute;bottom:16px;left:0;right:0;font-size:13px}
+.face.front .fsrc{color:rgba(255,255,255,.75)}
+.face.back .fsrc{color:var(--muted)}
+.face .ftop{position:absolute;top:16px;left:20px;right:20px;display:flex;justify-content:space-between}
+.face.front .micro{color:rgba(255,255,255,.8)}
+.fcnav{display:flex;justify-content:center;gap:10px;margin-top:30px;align-items:center;flex-wrap:wrap}
+.star{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;display:inline-flex;gap:6px;align-items:center}
+.star[aria-pressed="true"]{background:#FFC53D;border-color:#FFC53D;color:#3A2A00}
+
+/* ---------- quiz ---------- */
+.quizbox{max-width:780px;padding:24px 26px;position:relative;overflow:visible}
+.qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.qprog{height:10px;border-radius:10px;background:var(--soft);overflow:hidden;margin-bottom:18px}
+.qprog i{display:block;height:100%;background:linear-gradient(90deg,var(--c1),var(--c5),var(--c2));width:0;transition:width .5s;border-radius:10px}
+.qtext{font-family:var(--serif);font-size:clamp(22px,2.5vw,26px);line-height:1.3;margin-bottom:16px}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{position:relative;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:11px 14px 11px 52px;transition:background .2s,border-color .2s,transform .15s}
+.opt .L{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-family:var(--serif);font-weight:700;background:var(--soft);color:var(--ink2);transition:all .2s}
+.opt:hover:not([disabled]){border-color:var(--c1);transform:translateX(3px)}
+.opt:hover:not([disabled]) .L{background:var(--c1);color:#fff}
+.opt.right{background:color-mix(in srgb,var(--c8) 13%,var(--card));border-color:var(--c8)}
+.opt.right .L{background:var(--c8);color:#fff}
+.opt.wrong{background:color-mix(in srgb,var(--c4) 11%,var(--card));border-color:var(--c4);animation:shake .35s}
+.opt.wrong .L{background:var(--c4);color:#fff}
+.expl{display:none}
+.expl.on{display:block;animation:tabin .3s}
+.qfoot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px;flex-wrap:wrap}
+.final{text-align:center;padding:10px 0}
+.final .ringbig{width:170px;height:170px;margin:6px auto 4px;position:relative}
+.final .ringbig svg{width:100%;height:100%}
+.final .ringbig circle{fill:none;stroke-width:14}
+.final .ringbig .bg{stroke:var(--soft)}
+.final .ringbig .fg{stroke:url(#rg);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset 1.2s ease}
+.final .ringbig b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:40px}
+.reviewlist{text-align:left;margin-top:18px}
+.reviewlist div{padding:10px 0;border-top:1px dashed var(--line);font-size:15px}
+.spark{position:fixed;width:9px;height:9px;border-radius:50%;pointer-events:none;z-index:50;animation:spark .8s ease-out forwards}
+@keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
+
+/* ---------- cases ---------- */
+.casegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:30px 20px;padding-top:18px}
+.case{--k:var(--c3);position:relative;padding:22px 22px 20px;border-radius:4px 18px 18px 18px;background:color-mix(in srgb,var(--k) 8%,var(--card));border:1px solid color-mix(in srgb,var(--k) 30%,var(--line))}
+.case .ftab{position:absolute;top:-17px;left:-1px;padding:3px 16px 2px;border-radius:10px 12px 0 0;background:var(--k);color:#fff;font-family:var(--mono);font-size:12px}
+.case h3{font-size:22px;margin:0 0 8px}
+.case ul.find{margin:6px 0 14px;padding:10px 14px 10px 30px;background:var(--card);border-radius:12px;border:1px dashed color-mix(in srgb,var(--k) 40%,var(--line))}
+.case ul.find li{margin:3px 0}
+.case .opt{padding-left:14px;font-size:15.5px}
+
+/* ---------- history ---------- */
+.factbox{position:relative;padding:34px 28px 28px;text-align:center;max-width:780px;margin:0 auto 10px;color:#fff;border:0;overflow:hidden;background:
+  radial-gradient(60% 90% at 0% 0%,rgba(224,69,123,.85),transparent 60%),
+  radial-gradient(60% 90% at 100% 100%,rgba(12,157,174,.8),transparent 60%),
+  linear-gradient(135deg,#3B2A9E,#1B1F4B)}
+.factbox .qm{position:absolute;left:18px;top:-24px;font-family:var(--serif);font-size:150px;opacity:.18;line-height:1}
+.factbox .micro{color:rgba(255,255,255,.8)}
+.factbox .fact{font-family:var(--serif);font-size:clamp(21px,2.6vw,28px);line-height:1.35;min-height:3.4em;margin-top:8px;transition:opacity .3s,transform .3s}
+.factbox .fact.fade{opacity:0;transform:translateY(8px)}
+.factbox .src{color:rgba(255,255,255,.75)}
+.factbox .btn{--k:#fff;color:#1B1F4B;background:#fff;border-color:#fff}
+.timeline{position:relative;margin:14px 0 30px;padding-left:34px}
+.timeline:before{content:"";position:absolute;left:21px;top:10px;bottom:10px;width:3px;border-radius:3px;background:linear-gradient(var(--c5),var(--c2),var(--c3),var(--c6))}
+.tl{--k:var(--c5);position:relative;display:grid;grid-template-columns:54px 1fr;gap:14px;padding:14px 16px;margin-bottom:14px;margin-left:10px;transition:transform .2s}
+.tl:hover{transform:translateX(4px)}
+.tl .av{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:var(--serif);font-weight:700;font-size:19px;background:linear-gradient(135deg,var(--k),color-mix(in srgb,var(--k) 50%,#101333));box-shadow:0 0 0 4px var(--paper)}
+.tl .yr{font-family:var(--mono);font-size:12.5px;color:var(--k)}
+.tl h3{font-size:20px;margin:2px 0 4px}
+.tl p{margin:0;font-size:15.5px}
+
+/* ---------- watch ---------- */
+.vidgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.vid{--k:var(--c4);display:flex;flex-direction:column;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.vid:hover{transform:translateY(-3px);box-shadow:var(--lift)}
+.vid .thumb{position:relative;height:140px;display:grid;place-items:center;color:#fff;background:
+  radial-gradient(70% 90% at 20% 20%,color-mix(in srgb,var(--k) 70%,#fff 30%),transparent 60%),
+  linear-gradient(135deg,var(--k),color-mix(in srgb,var(--k) 45%,#101333))}
+.vid .thumb .play{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.7);backdrop-filter:blur(4px);transition:transform .2s}
+.vid:hover .thumb .play{transform:scale(1.1)}
+.vid .thumb .play .ico{width:26px;height:26px;fill:#fff;stroke:none}
+.vid .thumb .kind{position:absolute;left:14px;top:12px;font-family:var(--mono);font-size:12px;padding:2px 9px;border-radius:999px;background:rgba(0,0,0,.25)}
+.vid .vb{padding:14px 18px 18px;display:flex;flex-direction:column;flex:1}
+.vid h3{font-size:19px;margin:0 0 6px}
+.vid p{margin:0 0 12px;font-size:15px;color:var(--ink2);flex:1}
+.vid .btn{align-self:flex-start}
+
+
+/* ---------- post-mortem ---------- */
+.pmorder{padding:22px 24px;margin-bottom:20px}
+.pmorder h3{font-size:24px;margin-bottom:14px}
+.pmsteps{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:14px}
+.pmtrack{position:absolute;left:8%;right:8%;top:19px;height:4px;border-radius:4px;background:var(--soft);z-index:0}
+.pmtrack i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#8A3B12,var(--c4),var(--c2));width:0;transition:width .5s ease}
+.pmstep{position:relative;z-index:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:0 2px}
+.pmstep .dotn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:18px;background:var(--card);border:2px solid var(--line);color:var(--ink2);transition:all .3s}
+.pmstep .lab{font-size:13.5px;color:var(--ink2);line-height:1.25}
+.pmstep.past .dotn{border-color:#8A3B12;color:#8A3B12}
+.pmstep.on .dotn{background:#8A3B12;border-color:#8A3B12;color:#fff;transform:scale(1.12);box-shadow:0 6px 16px rgba(138,59,18,.35)}
+.pmstep.on .lab{color:var(--ink);font-weight:700}
+.pmstepbody{border-radius:14px;padding:14px 16px;background:color-mix(in srgb,#8A3B12 8%,var(--card));border:1px solid color-mix(in srgb,#8A3B12 25%,var(--line));animation:tabin .3s}
+.pmstepbody h4{font-size:19px;margin:2px 0 4px}
+.pmstepbody p{margin:0}
+.pmstepbody .s,.art .s{font-size:12.5px;color:var(--muted)}
+.pmbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+#pmbody{--k:var(--c3);scroll-margin-top:136px}
+.note.pointer{background:color-mix(in srgb,#8A3B12 8%,var(--card));border-color:color-mix(in srgb,#8A3B12 30%,var(--line))}
+.pmhead{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-radius:20px;padding:18px 22px;margin-bottom:14px;color:#fff;background:linear-gradient(120deg,var(--k),color-mix(in srgb,var(--k) 50%,#101333))}
+.pmhead h3{font-size:clamp(26px,3vw,34px)}
+.pmhead .micro{color:rgba(255,255,255,.75)}
+.glance{display:flex;gap:8px;flex-wrap:wrap}
+.glance span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 12px;font-size:14px}
+.pmgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pmcol{padding:16px 18px;--k2:var(--k)}
+.pmcol h4{font-size:20px;display:flex;gap:9px;align-items:center;margin-bottom:6px;color:color-mix(in srgb,var(--k2) 80%,var(--ink))}
+.pmcol h4 .ico{color:var(--k2)}
+.pmcol .item .bul{background:var(--k2);box-shadow:0 0 0 4px color-mix(in srgb,var(--k2) 18%,transparent)}
+.pmcol.life{--k2:var(--c8);background:color-mix(in srgb,var(--c8) 7%,var(--card))}
+.pmcol.trap{--k2:#C2410C;background:color-mix(in srgb,#C2410C 6%,var(--card))}
+.pmcol .item:first-of-type{border-top:0}
+#pmbody.recall .pmi .x{filter:blur(6px);opacity:.55;transition:filter .3s,opacity .3s;cursor:pointer}
+#pmbody.recall .pmi.shown .x{filter:none;opacity:1}
+.pmhandle{padding:16px 18px;margin-top:16px;background:color-mix(in srgb,var(--c3) 8%,var(--card))}
+.pmhandle h4{font-size:20px;display:flex;gap:9px;align-items:center;margin-bottom:8px}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 18px;font-size:15.5px}
+.pmartwrap{padding:20px 22px;margin-top:22px}
+.pmartwrap h3{font-size:24px}
+.artgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.art{border-radius:14px;padding:14px 16px;background:color-mix(in srgb,#C2410C 7%,var(--card));border:1px dashed color-mix(in srgb,#C2410C 40%,var(--line))}
+.art h4{font-size:18px;margin-bottom:4px}
+.art p{margin:0 0 6px;font-size:15px}
+@media (max-width:900px){.pmgrid{grid-template-columns:1fr}}
+@media (max-width:700px){.pmsteps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}.pmtrack{display:none}}
+
+
+/* ---------- thermal additions ---------- */
+.hero .embers span{background:radial-gradient(circle at 40% 40%,#FFE08A,#FF8A3D 45%,rgba(214,52,47,.2) 75%);border:0;box-shadow:0 0 10px rgba(255,140,60,.7)}
+.hero{background:
+   radial-gradient(60% 80% at 10% 10%,rgba(47,107,242,.55),transparent 60%),
+   radial-gradient(50% 70% at 90% 15%,rgba(214,52,47,.65),transparent 60%),
+   radial-gradient(60% 70% at 75% 100%,rgba(224,138,0,.6),transparent 60%),
+   radial-gradient(50% 60% at 15% 100%,rgba(12,157,174,.45),transparent 60%),
+   var(--night)}
+#ladder .tick{opacity:0;transform:translateY(6px);transition:opacity .4s ease,transform .4s ease}
+#ladder.play .tick{opacity:1;transform:none}
+#ladder .lt{font-family:var(--sans);font-size:11.5px;fill:#fff}
+#ladder .lv{font-family:var(--serif);font-weight:700;font-size:15px;fill:#fff}
+#ladder .mer{transition:width 3.2s cubic-bezier(.4,.1,.2,1)}
+.labblock{padding:20px 22px;margin-bottom:22px}
+.labhead{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start;margin-bottom:10px}
+.labhead h3{font-size:26px}
+.labhead p{margin:4px 0 0;color:var(--ink2)}
+.nines{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:start}
+.nines > *{min-width:0}
+.bodies{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bodies figure{margin:0;text-align:center}
+.bodies figcaption{font-family:var(--mono);font-size:12px;color:var(--muted)}
+svg.body{width:100%;max-width:220px;height:auto}
+svg.body .rg{fill:color-mix(in srgb,var(--c3) 10%,var(--card));stroke:var(--ink2);stroke-width:1.5;cursor:pointer;transition:fill .25s}
+svg.body .rg:hover{fill:color-mix(in srgb,var(--c3) 30%,var(--card))}
+svg.body .rg.on{fill:var(--c4)}
+svg.body .rg:focus-visible{outline:none;stroke:var(--c1);stroke-width:3}
+.bigpct{font-family:var(--serif);font-weight:700;font-size:72px;line-height:1;color:var(--c4)}
+.bigpct small{font-size:32px}
+.gauge{position:relative;height:14px;border-radius:14px;background:var(--soft);overflow:hidden;margin-top:12px}
+.gauge i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--c3),var(--c4));border-radius:14px;transition:width .5s ease}
+.gauge span{position:absolute;top:0;bottom:0;width:2px;background:var(--ink)}
+.gauge .t15{left:15%}.gauge .t50{left:50%}
+.gaugelbl{position:relative;height:16px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.gaugelbl span{position:absolute;transform:translateX(-50%)}
+.gaugelbl span:nth-child(1){left:0;transform:none}.gaugelbl span:nth-child(2){left:15%}.gaugelbl span:nth-child(3){left:50%}.gaugelbl span:nth-child(4){right:0;left:auto;transform:none}
+.ninesbtns{display:flex;gap:8px;flex-wrap:wrap}
+.nineslist{margin-top:10px;font-size:14.5px;color:var(--ink2)}
+.depth{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;align-items:center}
+.depth > *{min-width:0}
+#skinsec{width:100%;height:auto;border-radius:14px;background:var(--soft)}
+#skinsec .lay{transition:fill .5s ease,opacity .5s ease}
+#skinsec .dead{fill:#3A2A22}
+#skinsec .lname{font-family:var(--sans);font-size:12px;fill:var(--ink);font-weight:700}
+#skinsec .band{transition:height .7s cubic-bezier(.3,.7,.3,1)}
+#depthtext h4{font-size:21px;margin:10px 0 4px}
+#depthtext p{margin:0 0 8px}
+.sortcard .row button[data-v="A"]{background:var(--c8)}
+.sortcard .row button[data-v="D"]{background:var(--c4)}
+.sortcard .row button[data-v="N"]{background:#6B7288}
+@media (max-width:900px){.nines,.depth{grid-template-columns:1fr}}
+
+
+/* ---------- infanticide additions ---------- */
+.hero .motes span{background:radial-gradient(circle at 40% 40%,#fff,rgba(255,220,240,.6) 45%,rgba(255,255,255,0) 75%);border:0;box-shadow:0 0 8px rgba(255,210,235,.6)}
+.hero{background:
+   radial-gradient(60% 80% at 10% 10%,rgba(168,85,247,.6),transparent 60%),
+   radial-gradient(50% 70% at 90% 15%,rgba(224,69,123,.55),transparent 60%),
+   radial-gradient(60% 70% at 75% 100%,rgba(12,157,174,.5),transparent 60%),
+   radial-gradient(50% 60% at 15% 100%,rgba(47,107,242,.5),transparent 60%),
+   var(--night)}
+.hydro{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;align-items:start;margin-top:12px}
+.hydro > *{min-width:0}
+#beaker{width:100%;height:auto;border-radius:14px;background:var(--soft)}
+#beaker .pc{transition:transform 1.1s cubic-bezier(.3,.7,.3,1)}
+#beaker .lbl{font-family:var(--sans);font-size:12px;fill:var(--ink);font-weight:700}
+.hysteps{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.hysteps span{font-family:var(--mono);font-size:12px;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--muted)}
+.hysteps span.on{background:var(--c1);color:#fff}
+.hysteps span.done{background:color-mix(in srgb,var(--c1) 18%,var(--card));color:var(--ink2)}
+#hytext h4{font-size:20px;margin:4px 0}
+#hytext p{margin:0 0 8px}
+.haase{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
+.haase > *{min-width:0}
+#baby{width:100%;height:auto;border-radius:14px;background:var(--soft)}
+#hlen{width:100%;accent-color:var(--c1)}
+.hout{display:flex;align-items:baseline;gap:14px;margin:8px 0}
+.hout .bigpct{color:var(--c1);font-size:60px}
+.harrow{font-size:28px;color:var(--muted)}
+.sortcard .row button[data-v="A"]{background:var(--c8)}
+.sortcard .row button[data-v="D"]{background:#64748B}
+.sortcard .row button[data-v="N"]{background:var(--c5)}
+@media (max-width:900px){.hydro,.haase{grid-template-columns:1fr}}
+
+
+/* ---------- starvation additions ---------- */
+.hero{background:
+   radial-gradient(60% 80% at 10% 10%,rgba(224,138,0,.55),transparent 60%),
+   radial-gradient(50% 70% at 90% 15%,rgba(214,52,47,.5),transparent 60%),
+   radial-gradient(60% 70% at 75% 100%,rgba(123,74,226,.45),transparent 60%),
+   radial-gradient(50% 60% at 15% 100%,rgba(12,157,174,.4),transparent 60%),
+   var(--night)}
+#w0,#w1{width:100%;accent-color:var(--c4);margin:4px 0 12px}
+.gauge .t40{position:absolute;top:0;bottom:0;width:2px;background:var(--ink)}
+.fpbar{position:relative;height:22px;border-radius:22px;background:var(--soft);overflow:hidden;margin:14px 0 4px}
+.fpbar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:22px;background:linear-gradient(90deg,var(--c3),var(--c4));transition:width 1.6s cubic-bezier(.3,.7,.3,1)}
+.fpbar b{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,rgba(0,0,0,.18) 0 6px,transparent 6px 12px)}
+.fpscale{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.sortcard .row button[data-v="S"]{background:var(--c4)}
+.sortcard .row button[data-v="D"]{background:var(--c1)}
+.sortcard .row button[data-v="N"]{background:#6B7288}
+
+
+/* ---------- anaesthetic additions ---------- */
+@media (max-width:760px){.brand{white-space:normal;font-size:16px;line-height:1.15;min-width:0}.mastin{gap:8px}}
+.hero{background:
+   radial-gradient(60% 80% at 10% 10%,rgba(12,157,174,.6),transparent 60%),
+   radial-gradient(50% 70% at 90% 15%,rgba(47,107,242,.55),transparent 60%),
+   radial-gradient(60% 70% at 75% 100%,rgba(19,163,110,.45),transparent 60%),
+   radial-gradient(50% 60% at 15% 100%,rgba(123,74,226,.4),transparent 60%),
+   var(--night)}
+#donut{width:100%;max-width:260px;height:auto;margin:0 auto;display:block}
+#donut circle.seg{fill:none;stroke-width:28;transition:stroke-dasharray 1s ease}
+#guess{width:100%;accent-color:var(--c1)}
+.dlegend{margin-top:12px;display:grid;gap:6px;font-size:15px}
+.dlegend div{display:flex;gap:8px;align-items:center}
+.dlegend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.asagrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.asacard{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;transition:all .2s}
+.asacard:hover{border-color:var(--c6)}
+.asacard b.g{display:none;font-family:var(--serif);font-size:26px;color:var(--c6)}
+.asacard .d{display:none;font-size:14px;color:var(--ink2);margin-top:4px}
+.asacard.open{background:color-mix(in srgb,var(--c6) 10%,var(--card));border-color:var(--c6)}
+.asacard.open b.g,.asacard.open .d{display:block}
+.sortcard .row button[data-v="D"]{background:var(--c6)}
+.sortcard .row button[data-v="S"]{background:var(--c4)}
+.sortcard .row button[data-v="A"]{background:var(--c1)}
+
+/* ---------- footer ---------- */
+footer{position:relative;z-index:1;margin-top:30px;background:var(--night);color:rgba(255,255,255,.82)}
+footer:before{content:"";display:block;height:5px;background:linear-gradient(90deg,var(--c1),var(--c5),var(--c2),var(--c3),var(--c6))}
+.footin{max-width:1200px;margin:0 auto;padding:26px 20px 40px;display:grid;grid-template-columns:1.2fr 1fr;gap:26px;font-size:14.5px}
+.footin h4{font-size:18px;color:#fff;margin-bottom:6px}
+.footin .iconbtn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff}
+.footin a{color:#B9C6FF}
+
+@media (max-width:980px){
+  .route,.stat{grid-column:span 6}
+}
+@media (max-width:900px){
+  .herogrid{grid-template-columns:1fr}
+  .learnwrap{grid-template-columns:1fr}
+  .toc{position:static;flex-direction:row;overflow-x:auto}
+  .toc button{white-space:nowrap}
+  .lab{grid-template-columns:1fr}
+  .footin{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .map{grid-template-columns:1fr;gap:14px}
+  .map svg.wires{display:none}
+  .mcenter{aspect-ratio:auto;border-radius:18px;order:-1;animation:none}
+  .meter{display:none}
+  .brand small{display:none}
+  body{font-size:16.5px}
+  .hero{padding:30px 22px 26px;border-radius:22px}
+  nav.tabs{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  .chhead .big{font-size:110px}
+}
+@media (max-width:520px){
+  .route,.stat{grid-column:span 12}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important}
+  .wavebox.play path.trace{stroke-dashoffset:0}
+  .map svg.wires path{stroke-dashoffset:0}
+  .map .mnode{opacity:1;transform:none}
+  .hero .bubbles{display:none}
+}
+@media print{
+  header.mast,nav.tabs,.wm,.hero .bubbles{display:none}
+  section.tab{display:block!important}
+}
+
+/* clinic lab */
+.whorow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+#whosvg .wl,#evsvg .wl{font-family:var(--mono);font-size:10.5px;fill:var(--ink2)}
+#whosvg .wpulse{transform-box:fill-box;transform-origin:center}
+#whosvg .wpulse.go{animation:wpop .5s ease both;animation-delay:var(--d)}
+@keyframes wpop{0%{transform:scale(.6);opacity:.2}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+.asacard b.g{font-size:21px}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+header.mast{top:env(safe-area-inset-top,0px)}
+@media (prefers-reduced-motion: reduce){#whosvg .wpulse.go{animation:none}}
+</style>
+<style>body{line-height:1.74;font-size:16.5px;text-rendering:optimizeLegibility}h1,h2{line-height:1.3}.chip,.btn{line-height:1.55}p,.lede,.ety{letter-spacing:.004em}</style><title>Sexual Offences हिन्दी में: Forensic Medicine Notes for MBBS</title>
+<meta name="description" content="Sexual Offences हिन्दी में, MBBS के लिए: study notes, flashcards, quiz और case files. Medical और legal शब्द English में, BNS, BNSS और BSA की धाराओं के साथ.">
+<meta name="author" content="Dr Harvinder Singh Chhabra">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://forensicworkbench.com/notes/sexual-offences/hi/">
+<link rel="alternate" hreflang="en" href="https://forensicworkbench.com/notes/sexual-offences/">
+<link rel="alternate" hreflang="hi" href="https://forensicworkbench.com/notes/sexual-offences/hi/">
+<link rel="alternate" hreflang="x-default" href="https://forensicworkbench.com/notes/sexual-offences/">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
+<link rel="icon" href="/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Forensic Medicine Workbench">
+<meta property="og:title" content="Sexual Offences: अध्ययन साथी (हिन्दी)">
+<meta property="og:description" content="Sexual Offences हिन्दी में, MBBS के लिए: study notes, flashcards, quiz और case files. Medical और legal शब्द English में, BNS, BNSS और BSA की धाराओं के साथ.">
+<meta property="og:url" content="https://forensicworkbench.com/notes/sexual-offences/hi/">
+<meta property="og:image" content="https://forensicworkbench.com/seal-card.jpg">
+<meta property="og:image:alt" content="Forensic Medicine Workbench">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "Sexual Offences: अध्ययन साथी (हिन्दी)",
+ "alternateName": "FMT-09",
+ "description": "Sexual Offences हिन्दी में, MBBS के लिए: study notes, flashcards, quiz और case files. Medical और legal शब्द English में, BNS, BNSS और BSA की धाराओं के साथ.",
+ "url": "https://forensicworkbench.com/notes/sexual-offences/hi/",
+ "inLanguage": "hi",
+ "learningResourceType": [
+  "Study notes",
+  "Flashcards",
+  "Quiz"
+ ],
+ "isAccessibleForFree": true,
+ "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+ "dateModified": "2026-12-27",
+ "author": {
+  "@type": "Person",
+  "name": "Dr Harvinder Singh Chhabra"
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "name": "Forensic Medicine Workbench",
+  "url": "https://forensicworkbench.com/"
+ }
+}
+</script>
+</head>
+<body>
+<style>.fw-top{display:flex;gap:8px 16px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:9px 16px;font:500 13px/1.4 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;background:#fff;color:#1b2333;border-bottom:1px solid #d9dde6;position:relative;z-index:3}.fw-top a{color:inherit;text-decoration:none}.fw-top a:hover,.fw-top a:focus-visible{text-decoration:underline}@media print{.fw-top{display:none}}body.playing .fw-top{display:none}</style>
+<nav class="fw-top" aria-label="Forensic Workbench"><a href="/">&larr; Forensic Workbench</a><span><a href="/notes/">All chapters</a> &nbsp; <a href="/notes/sexual-offences/" hreflang="en">Read in English</a></span></nav>
+
+<div class="wm" aria-hidden="true">Dr H S Chhabra</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="wg" x1="0" x2="1"><stop offset="0" stop-color="#8FB3FF"/><stop offset=".45" stop-color="#B9A6FF"/><stop offset=".7" stop-color="#FF8FB7"/><stop offset="1" stop-color="#FF5A5A"/></linearGradient>
+    <linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#2F6BF2"/><stop offset=".5" stop-color="#7B4AE2"/><stop offset="1" stop-color="#E0457B"/></linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBE3D3"/><stop offset="1" stop-color="#F1C7AE"/></linearGradient>
+  </defs>
+</svg>
+
+<header class="mast">
+  <div class="mastin">
+    <div class="logo" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20l6-6M10 14l8-8a2 2 0 013 3l-8 8M14 6l4 4"/></svg></div>
+    <div class="brand">Sexual Offences <small>MBBS के लिए अध्ययन साथी</small></div>
+    <div class="mastright">
+      <span class="meter" id="meter"></span>
+      <button class="iconbtn" id="themeBtn" aria-label="Switch light or dark"><svg class="ico" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg><span>रंग-रूप</span></button>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Sections" id="tabs"></nav>
+</header>
+
+<main id="main">
+
+<!-- START -->
+<section class="tab" id="t-start" role="tabpanel">
+  <div class="hero" id="hero">
+    <div class="bubbles motes" id="bubbles" aria-hidden="true"></div>
+    <div class="herogrid">
+      <div>
+        <h1>Sexual<br><em>अपराध</em></h1>
+        <p class="ety">Rape is a word for the court. The doctor’s part is to examine with consent, treat, collect evidence before it fades, and report <b>निष्कर्ष, निर्णय नहीं</b>.</p>
+      </div>
+      <div class="wavebox" id="wave">
+        <div class="micro" style="color:rgba(255,255,255,.75);margin-bottom:6px">साक्ष्य की घड़ी</div>
+        <svg viewBox="0 0 520 196" role="img" aria-label="How long each kind of evidence lasts after a sexual assault, from motile sperm at six hours to sperm heads at nine to twelve days" id="ladder"></svg>
+        <div class="wavecap">
+          <span class="micro">यह कितनी देर टिकता है</span>
+          <button class="iconbtn" id="replay"><svg class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 109-9 9 9 0 00-6.4 2.6L3 8M3 3v5h5"/></svg>दोबारा</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bento" id="bento"></div>
+
+  <div class="card carry">
+    <h3>इस अध्याय से साथ ले जाने योग्य पाँच बातें</h3>
+    <div class="carrylist">
+      <div style="--k:var(--c7)">Rape is a legal conclusion. The report states findings and whether they fit her account; it never says rape did or didn’t happen.</div>
+      <div style="--k:var(--c2)">Most survivors have no genital injury. Absence of injury isn’t evidence of consent, and not resisting isn’t consent.</div>
+      <div style="--k:var(--c6)">हर चरण उसकी सहमति से चलता है। इलाज पहले आता है और पुलिस का इंतज़ार नहीं करता।</div>
+      <div style="--k:var(--c3)">Evidence decays by the hour. Swab from the outside in, before any internal examination, within 96 hours if you can.</div>
+      <div style="--k:var(--c1)">No two-finger test, no remarks on past sexual life, and every suspicion of child abuse reported under POCSO.</div>
+    </div>
+  </div>
+</section>
+
+<!-- MAPS -->
+<section class="tab" id="t-maps" role="tabpanel">
+  <div class="pagehero" style="--k:var(--c5)"><h2 data-ico="maps">माइंड मैप</h2><p>See the whole shape first, then fill it in. Each branch opens the matching part of the notes.</p></div>
+  <div class="mapsw" id="mapsw"></div>
+  <div class="mapstage"><div class="map" id="map"><svg class="wires" id="wires" aria-hidden="true"></svg></div></div>
+</section>
+
+<!-- LEARN -->
+<section class="tab" id="t-learn" role="tabpanel">
+  <div class="pagehero" style="--k:var(--c6)"><h2 data-ico="learn">अध्ययन नोट्स</h2><p>Each point gives the term first, then one plain sentence on what it means. The source sits beside it so you can go back to the book.</p></div>
+  <div class="learnwrap">
+    <div class="toc" id="toc"></div>
+    <div id="chapters"></div>
+  </div>
+</section>
+
+<!-- POST-MORTEM -->
+<section class="tab" id="t-pm" role="tabpanel">
+  <div class="pagehero" style="--k:#8A3B12"><h2 data-ico="pm">जाँच</h2><p>The practical core of the chapter. The six steps of examining after a sexual offence, then what to ask, look for and sample in a survivor, a child, the accused, anal assault and sexual homicide.</p></div>
+  <div class="card pmorder">
+    <h3>क्रम से जाँचें</h3>
+    <div class="pmsteps" id="pmsteps"></div>
+    <div class="pmstepbody" id="pmstepbody"></div>
+  </div>
+  <div class="pmbar"><div class="mapsw" id="pmchips" style="margin:0"></div><button class="btn ghost" id="pmrecall" style="--k:#8A3B12" aria-pressed="false">विवरण छिपाकर खुद को परखें</button></div>
+  <div id="pmbody"></div>
+  <div class="card pmartwrap">
+    <h3>जो भ्रमित करती हैं</h3>
+    <p style="margin:4px 0 12px;color:var(--ink2)">चार बातें, जिन पर सही जाँच के बाद भी राय गलत हो सकती है।</p>
+    <div class="artgrid" id="pmart"></div>
+  </div>
+</section>
+
+<!-- CLINIC LAB -->
+<section class="tab" id="t-lab" role="tabpanel">
+  <div class="pagehero" style="--k:var(--c1)"><h2 data-ico="lab">क्लिनिक लैब</h2><p>Run the clock after an assault and watch the evidence fade, match situations to the law, then sort findings by what they can and can’t prove.</p></div>
+
+  <div class="card labblock">
+    <div class="labhead"><div><h3>अब भी क्या बचा है?</h3><p>Drag the time since the assault. Each bar shows how long that evidence, or that treatment window, usually lasts.</p></div></div>
+    <label class="micro" for="evh">हमले के बाद बीता समय: <b id="evv">0 h</b></label>
+    <input type="range" id="evh" min="0" max="288" value="10" style="width:100%">
+    <div style="overflow-x:auto"><svg viewBox="0 0 640 312" id="evsvg" role="img" aria-label="Bars showing how long each kind of evidence lasts, with a cursor at the chosen time" style="min-width:520px;width:100%"></svg></div>
+    <div id="evout"></div>
+    <p class="src">Times from Reddy; treatment and sampling windows from the Health Ministry’s 2014 guidelines. The time scale is compressed so the early hours show clearly.</p>
+  </div>
+
+  <div class="card labblock">
+    <div class="labhead"><div><h3>कौन सा कानून?</h3><p>स्थिति पढ़ें और कानून बताएँ, फिर जाँचने के लिए कार्ड दबाएँ।</p></div></div>
+    <div class="asagrid" id="asagrid"></div>
+    <p class="src">धाराएँ वैसी ही जैसी नोट्स में हैं। इन्हें बेयर एक्ट से मिला लें।</p>
+  </div>
+
+  <div class="sorter">
+    <div class="sorthead">
+      <div>
+        <h3>संपर्क, बल, या कोई नहीं?</h3>
+        <p style="margin:6px 0 0;color:var(--ink2);max-width:62ch">हर कार्ड एक निष्कर्ष है। अकेला वह क्या दिखा सकता है?</p>
+      </div>
+      <div class="ring"><svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="26"/><circle class="fg" id="sortring" cx="32" cy="32" r="26"/></svg><div><b id="sortnum">0/14</b><div class="micro" id="sortscore"></div></div></div>
+    </div>
+    <div style="margin-top:10px"><button class="btn ghost" id="sortreset" style="--k:var(--c1)">मिलाकर फिर शुरू करें</button></div>
+    <div class="sortgrid" id="sortgrid"></div>
+  </div>
+</section>
+
+<!-- TRICKS -->
+<section class="tab" id="t-tricks" role="tabpanel">
+  <div class="pagehero" style="--k:var(--c2)"><h2 data-ico="tricks">याद रखने की तरकीबें</h2><p>These are याद रखने का तरीकाs made for this page, not statements from the books. Each one carries the fact it helps you hold, with its source.</p></div>
+  <div class="trickgrid" id="trickgrid"></div>
+</section>
+
+<!-- CARDS -->
+<section class="tab" id="t-cards" role="tabpanel">
+  <div class="pagehero" style="--k:var(--c8)"><h2 data-ico="cards">फ्लैशकार्ड</h2><p>Say the answer out loud before you turn the card. Star the ones that slip away, then study only the starred pile.</p></div>
+  <div class="fcbar" id="fcbar"></div>
+  <div class="deck">
+    <div class="flip" id="flip" tabindex="0" aria-live="polite">
+      <div class="flipin">
+        <div class="face front"><div class="ftop"><span class="micro" id="fcTopic"></span><span class="micro" id="fcCount"></span></div><div class="q" id="fcQ"></div><div class="fsrc">पलटने के लिए दबाएँ या space</div></div>
+        <div class="face back"><div class="big" id="fcA"></div><div class="line" id="fcL"></div><div class="fsrc" id="fcS"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="fcnav">
+    <button class="btn ghost" id="fcPrev"><svg class="ico" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>पिछला</button>
+    <button class="star" id="fcStar" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></svg><span>तारा लगाएँ</span></button>
+    <button class="btn" id="fcNext">आगे<svg class="ico" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="tab" id="t-quiz" role="tabpanel">
+  <div class="pagehero" style="--k:var(--c4)"><h2 data-ico="quiz">खुद को परखें</h2><p>Pick an answer and read the reason, whether you were right or not. The reason is where the learning sits. Keys 1 to 4 work too.</p></div>
+  <div class="card quizbox" id="quiz"></div>
+</section>
+
+<!-- CASES -->
+<section class="tab" id="t-cases" role="tabpanel">
+  <div class="pagehero" style="--k:#B7791F"><h2 data-ico="cases">केस फाइलें</h2><p>Short scenes, the kind you’ll meet in a viva or in your first year of medicolegal work. Read the findings, then decide.</p></div>
+  <div class="casegrid" id="casegrid"></div>
+</section>
+
+<!-- HISTORY -->
+<section class="tab" id="t-history" role="tabpanel">
+  <div class="pagehero" style="--k:var(--c7)"><h2 data-ico="history">लोग और रोचक तथ्य</h2><p>Most of this chapter was reshaped between 2012 and 2018. Knowing the milestones makes the rules stick.</p></div>
+  <div class="card factbox">
+    <div class="qm" aria-hidden="true">“</div>
+    <div class="micro">क्या आप जानते हैं?</div>
+    <div class="fact" id="fact"></div>
+    <div class="src" id="factsrc"></div>
+    <div style="margin-top:16px"><button class="btn" id="factNext">एक और</button></div>
+  </div>
+  <h3 style="font-size:28px;margin:34px 0 6px">नामों की समयरेखा</h3>
+  <div class="timeline" id="timeline"></div>
+</section>
+
+<!-- WATCH -->
+<section class="tab" id="t-watch" role="tabpanel">
+  <div class="pagehero" style="--k:#C026D3"><h2 data-ico="watch">देखें और पढ़ें</h2><p>Links open in a new tab. These videos are by other people, chosen as starting points and not checked line by line. Where one disagrees with your textbook, go with the textbook and bring the question to class.</p></div>
+  <div class="vidgrid" id="vidgrid"></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footin">
+    <div>
+      <h4>कृपया पढ़ें</h4>
+      <p>This page guides your study. It doesn’t replace your textbook, your teachers or your own judgement, and any opinion you give in a report or in court is yours alone. The legal sections follow the BNS, BNSS and BSA of 2023, the POCSO Act 2012 and the Transgender Persons Act 2019, with the Health Ministry’s 2014 guidelines; check them against the bare Acts and current rules before you rely on them. For guidance, write to Dr Harvinder Singh Chhabra at <a href="mailto:dr.fmt.hsc@gmail.com">dr.fmt.hsc@gmail.com</a>.</p>
+      <p>Sources: Reddy KSN, The Essentials of Forensic Medicine and Toxicology; Vij K, Textbook of Forensic Medicine and Toxicology, 5th ed. Facts are restated in our own words; no text or figure is reproduced.</p>
+    </div>
+    <div>
+      <h4>श्रेय और लाइसेंस</h4>
+      <p>Prepared by Dr Harvinder Singh Chhabra.</p>
+      <p>Licensed CC BY-NC-ND 4.0. You may copy and share it for teaching, with credit, unchanged and not for sale.</p>
+      <button class="iconbtn" id="resetAll">इस डिवाइस से मेरी प्रगति हटाएँ</button>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ================= DATA (HINDI): SEXUAL OFFENCES ================= */
+const TABS=[
+ ["start","शुरुआत"],["maps","माइंड मैप"],["learn","अध्ययन नोट्स"],["pm","जाँच"],["lab","क्लिनिक लैब"],["tricks","याद रखने की तरकीबें"],
+ ["cards","फ्लैशकार्ड"],["quiz","प्रश्नोत्तरी"],["cases","केस फाइलें"],["history","लोग और तथ्य"],["watch","देखें और पढ़ें"]
+];
+
+const CH=[
+ {id:"c1",title:"अपराध और कानून",lede:"Rape एक कानूनी निष्कर्ष है, चिकित्सकीय निदान नहीं। ठीक-ठीक जानें कि कानून क्या पूछता है, ताकि जाँच उसी का उत्तर दे और उससे आगे कुछ न कहे।",
+  groups:[
+   {h:"Rape, BNS S 63 (IPC S 375)",items:[
+    ["कृत्य","पुरुष rape करता है यदि वह: (क) किसी स्त्री की योनि, मुँह, मूत्रमार्ग या गुदा में अपने लिंग से किसी भी सीमा तक प्रवेश करे; (ख) कोई वस्तु या अपने शरीर का कोई अन्य भाग डाले; (ग) उसके शरीर को इस तरह हिलाए-डुलाए कि प्रवेश हो; या (घ) अपना मुँह उसकी योनि, गुदा या मूत्रमार्ग पर लगाए। उससे यही सब अपने साथ या किसी अन्य के साथ करवाना भी इसमें आता है।","Statute; Reddy"],
+    ["परिस्थितियाँ","उसकी इच्छा के विरुद्ध; उसकी सहमति के बिना; मृत्यु या चोट के डर से ली गई सहमति के साथ; ऐसी सहमति के साथ जो इस विश्वास पर दी गई हो कि वह उसका पति है; ऐसी सहमति के साथ जो विकृतचित्त, नशे में या दवा के असर में दी गई हो; 18 वर्ष से कम आयु में, सहमति के साथ या बिना; या जब वह सहमति बता ही न सके।","Statute; Reddy"],
+    ["सहमति","किसी विशिष्ट कृत्य के लिए स्पष्ट, स्वैच्छिक सहमति, चाहे शब्दों से, संकेतों से या किसी और तरह से बताई गई हो। शारीरिक रूप से विरोध न करने का अर्थ सहमति नहीं है।","Statute; Reddy"],
+    ["योनि","इसमें labia majora भी शामिल हैं। Labia के बीच ज़रा सा प्रवेश भी काफ़ी है; स्खलन और फटा hymen ज़रूरी नहीं।","Statute; Reddy"],
+    ["अपवाद","चिकित्सा प्रक्रिया rape नहीं है। BNS के तहत पुरुष का अपनी 18 वर्ष या उससे अधिक आयु की पत्नी के साथ संभोग rape नहीं है (IPC में 15 लिखा था, जिसे Supreme Court ने Independent Thought, 2017 में 18 पढ़ा)।","Statute; Case law"],
+    ["इच्छा और सहमति","जो कुछ उसकी इच्छा के विरुद्ध है वह सब सहमति के बिना है, पर सहमति के बिना किया गया सब कुछ इच्छा के विरुद्ध नहीं होता। बेहोश स्त्री के साथ संभोग सहमति के बिना है, हालाँकि इच्छा के विरुद्ध नहीं।","Reddy"],
+    ["यह कौन कर सकता है","केवल पुरुष, किसी भी आयु का; लड़का सक्षम था या नहीं, यह अदालत साक्ष्य पर तय करती है। शिशु से लेकर बुढ़ापे तक, हर आयु की स्त्रियाँ पीड़ित रही हैं।","Reddy"]]},
+   {h:"दंड",items:[
+    ["Rape, BNS S 64","कम से कम 10 वर्ष का कठोर कारावास। गंभीर रूप, जैसे पुलिस अधिकारी, लोक सेवक, रिश्तेदार, डॉक्टर या शिक्षक द्वारा, या गर्भवती अथवा दिव्यांग स्त्री पर rape, कम से कम 10 वर्ष से लेकर शेष प्राकृतिक जीवन तक के कारावास तक।","Statute"],
+    ["16 से कम और 12 से कम, BNS S 65","कम से कम 20 वर्ष; 12 वर्ष से कम आयु की बच्ची के लिए शेष प्राकृतिक जीवन तक कारावास, या मृत्युदंड।","Statute"],
+    ["मृत्यु या persistent vegetative state, BNS S 66","कम से कम 20 वर्ष, शेष प्राकृतिक जीवन तक कारावास, या मृत्युदंड।","Statute; Reddy"],
+    ["सामूहिक rape, BNS S 70","हर पुरुष को rape करने वाला माना जाता है: कम से कम 20 वर्ष; वह 18 से कम की हो तो आजीवन या मृत्युदंड।","Statute; Reddy"],
+    ["अलग रह रही पत्नी के साथ पति, BNS S 67","अलग रह रही पत्नी के साथ सहमति के बिना संभोग: 2 से 7 वर्ष।","Statute; Reddy"],
+    ["अधिकार वाले व्यक्ति द्वारा, BNS S 68","विश्वास या अभिरक्षा की स्थिति का दुरुपयोग करके ऐसा संभोग कराना जो rape की श्रेणी में न आए: 5 से 10 वर्ष।","Statute; Reddy"],
+    ["छलपूर्ण साधनों से, BNS S 69","विवाह, नौकरी या पदोन्नति के झूठे वादे पर संभोग, जो rape की श्रेणी में न आए: 10 वर्ष तक। BNS में नया।","Statute"],
+    ["बार-बार अपराध करने वाले, BNS S 71","शेष प्राकृतिक जीवन तक कारावास, या मृत्युदंड।","Statute; Reddy"]]},
+   {h:"संबंधित अपराध",items:[
+    ["लज्जाभंग, BNS S 74 (IPC S 354)","किसी स्त्री पर ऐसा हमला या आपराधिक बल जिसका इरादा या संभावना उसकी लज्जा भंग करने की हो।","Statute; Reddy"],
+    ["यौन उत्पीड़न, BNS S 75 (IPC S 354A)","अवांछित शारीरिक चेष्टाएँ, यौन अनुग्रह की माँग, यौन रंग वाली टिप्पणियाँ, अश्लील सामग्री दिखाना।","Statute; Reddy"],
+    ["कपड़े उतारना, ताक-झाँक और पीछा करना, BNS S 76 से 78","स्त्री को निर्वस्त्र होने को विवश करना; उसे निजी कृत्य में देखना या रिकॉर्ड करना; साफ़ मना करने के बाद भी पीछा करना या निगरानी रखना।","Statute; Reddy"],
+    ["शब्द या इशारे, BNS S 79 (IPC S 509)","शब्द, ध्वनि, इशारे या किसी वस्तु से स्त्री की लज्जा का अपमान, या उसकी निजता में दख़ल।","Statute; Reddy"],
+    ["मानव तस्करी, BNS S 143 (IPC S 370)","शोषण के लिए, जिसमें यौन शोषण भी शामिल है, किसी व्यक्ति की भर्ती, आवाजाही या उसे रोके रखना। उसकी सहमति अप्रासंगिक है।","Statute; Reddy"],
+    ["व्यभिचार","अब अपराध नहीं (Joseph Shine बनाम भारत संघ, 2018)।","Case law"]]}
+  ]},
+ {id:"c2",title:"पीड़िता की जाँच",lede:"जाँच के तीन उद्देश्य हैं: ऐसा साक्ष्य ढूँढ़ना जो उसकी बात की पुष्टि करे, नष्ट होने से पहले trace evidence इकट्ठा करना, और उसका इलाज करना। तीनों उसकी सहमति से चलते हैं।",
+  groups:[
+   {h:"शुरू करने से पहले",items:[
+    ["सहमति","लिखित, सूचित और गवाहों के सामने: जाँच, नमूनों, तस्वीरों, इलाज और रिपोर्ट जारी करने, हर एक के लिए। 12 वर्ष या उससे ऊपर की पीड़िता स्वयं सहमति दे सकती है; 12 से कम में माता-पिता या अभिभावक। वह किसी भी हिस्से से मना कर सकती है, और इनकार दर्ज किया जाता है।","Reddy; MoHFW 2014"],
+    ["पुलिस requisition ज़रूरी नहीं","सीधे आने वाली पीड़िता की जाँच और इलाज किया जाता है; पुलिस को सूचित कर दिया जाता है। न पुलिस उसे जाँच के लिए विवश कर सकती है, न अदालत।","Reddy; MoHFW 2014"],
+    ["पीड़िता की जाँच, BNSS S 184 (CrPC S 164A)","Registered medical practitioner द्वारा, उसकी सहमति से, बिना देरी। रिपोर्ट में हर निष्कर्ष के कारण और जाँच के शुरू तथा समाप्त होने का समय दर्ज होता है।","Statute; Reddy"],
+    ["निःशुल्क इलाज, BNSS S 397 (CrPC S 357C)","हर अस्पताल, सरकारी हो या निजी, प्राथमिक उपचार और इलाज निःशुल्क देगा और पुलिस को सूचित करेगा। इनकार BNS S 200 (IPC S 166B) के तहत अपराध है।","Statute; Reddy"],
+    ["परिचारिका","पूरे समय एक महिला परिचारिका मौजूद रहे; उसका नाम दर्ज करें। महिला डॉक्टर बेहतर है, पर उसके लिए इलाज रोका नहीं जाता।","Reddy; MoHFW 2014"],
+    ["बिना देरी","छोटी चोटें घंटों में मिट जाती हैं और शुक्राणु समय के साथ नष्ट हो जाते हैं।","Reddy"]]},
+   {h:"इतिहास",items:[
+    ["घटना","तिथि, समय और स्थान; हमलावरों की संख्या; धमकी, हथियार और बाँधना; शराब या दवाएँ; बेहोशी; कृत्य, जिनमें मौखिक, गुदा, उँगली या वस्तु से प्रवेश शामिल है; स्खलन; condom का प्रयोग।","Reddy"],
+    ["घटना के बाद","क्या उसने स्नान किया, douche किया, मूत्र त्यागा, कपड़े बदले या दाँत साफ़ किए? उसने सबसे पहले किसे बताया?","Reddy"],
+    ["केवल प्रासंगिक पृष्ठभूमि","अंतिम माहवारी, गर्भनिरोधक, और हाल का कोई सहमति वाला संभोग, जो शुक्राणु या DNA समझा सकता है। उसका पिछला यौन इतिहास सहमति के बारे में साक्ष्य के रूप में दर्ज नहीं किया जाता (BSA S 48)।","Reddy; Statute"]]},
+   {h:"सामान्य जाँच",items:[
+    ["कपड़े","वह साफ़ कागज़ की शीट पर खड़ी होकर कपड़े उतारती है। हर कपड़ा फटन, टूटे बटन, रक्त, वीर्य, मिट्टी या घास के लिए देखा जाता है, सुखाया जाता है और अलग कागज़ की थैली में रखा जाता है।","Reddy"],
+    ["हाव-भाव","जो दिखे वही दर्ज करें: रोती हुई, शांत, सुन्न, सिमटी हुई। शांत होने का अर्थ झूठ बोलना नहीं है।","Reddy"],
+    ["चोट की जगहें","मुँह और गले के आसपास, उसे चुप कराने से; कलाइयों और बाँहों पर, पकड़े जाने से; पीठ और नितंबों पर, ज़मीन से; जाँघों के भीतरी हिस्से पर, उन्हें ज़बरदस्ती अलग करने से; और स्तनों पर, पकड़ने से।","Reddy"],
+    ["दाँत और चूसने के निशान","Petechiae और दाँतों के निशान वाले अंडाकार नील, अक्सर स्तनों और गर्दन पर। साफ़ करने से पहले लार के लिए swab लें।","Reddy"],
+    ["चेहरे और आँखों के petechiae","ये बताते हैं कि उसे चुप या क़ाबू करने के लिए गर्दन दबाई गई।","Reddy"],
+    ["चोटें कितनी बार मिलती हैं","सामान्य चोटें लगभग एक तिहाई में; जननांगों की चोटें लगभग पाँचवें हिस्से में।","Reddy"],
+    ["ये क्यों अनुपस्थित हो सकती हैं","उसने डर से हार मान ली; बहुत कम बल की ज़रूरत पड़ी; नील दिखने में 48 घंटे तक लग सकते हैं; उसने देर से सूचना दी।","Reddy"]]},
+   {h:"जननांगों की जाँच",items:[
+    ["पहले देखें","Labia, fourchette, fossa navicularis, hymen और perineum, अच्छी रोशनी में, तस्वीरों या body chart के साथ।","Reddy"],
+    ["Hymen की फटन","आम तौर पर पीछे, 5 और 7 बजे के बीच, जड़ तक पहुँचती हुई। ताज़े किनारे लाल रहते हैं और उनसे रक्त निकलता है; 3 या 4 दिन में सूजन आ जाती है और लगभग एक सप्ताह में बिना जुड़े भर जाती है। V आकार की फटन महीनों में U आकार की हो जाती है।","Reddy"],
+    ["अन्य चोटें","Labia का नील; fourchette और fossa navicularis की छोटी फटन; योनि की दीवार का नील, जो दिखने में एक दिन ले सकता है; और posterior fornix की फटन, जो किसी उपकरण की ओर इशारा करती है।","Reddy"],
+    ["Two-finger test नहीं","Supreme Court ने इसे असंवैधानिक माना (Lillu, 2013) और कदाचार भी (Shailendra Kumar Rai, 2022)। ढीलापन आँकने के लिए कोई उँगली नहीं डाली जाती, और रिपोर्ट न छिद्र के आकार पर टिप्पणी करती है, न पिछले संभोग पर।","Case law; MoHFW 2014"],
+    ["वृद्ध स्त्रियाँ","Atrophic ऊतक अधिक आसानी से फटता है और उस पर नील भी जल्दी पड़ता है।","Reddy"],
+    ["कोई भी चोट बल का प्रमाण नहीं","जननांगों के नील और फटन ज़ोरदार सहमति वाले संभोग के बाद भी हो सकते हैं।","Reddy"]]}
+  ]},
+ {id:"c3",title:"नमूने और वीर्य का साक्ष्य",lede:"साक्ष्य घंटे-दर-घंटे क्षीण होता है। सही नमूना, सही जगह से, सही क्रम में लें, और हर एक को सील करें।",
+  groups:[
+   {h:"नमूने लेने का क्रम",items:[
+    ["बाहर से भीतर","पहले introitus और perineum का swab, फिर low vaginal swab, फिर speculum से high vaginal और cervical swab। ये सब किसी भी अन्य भीतरी जाँच से पहले।","Reddy"],
+    ["दो या अधिक swab","एक slide पर लगाकर हवा में सुखाया जाए, शुक्राणु के लिए; एक saline में, गतिशील शुक्राणु के लिए; और एक सुखाकर, acid phosphatase, PSA तथा DNA के लिए।","Reddy"],
+    ["48 घंटे के बाद","Cervical swab से सबसे अच्छा परिणाम मिलता है।","Reddy"],
+    ["शरीर की सतह","जिस भी जगह को चूमा, चाटा, चूसा या काटा गया हो, और जाँघों अथवा पेट पर सूखे किसी भी दाग़ का swab लें। UV रोशनी वीर्य ढूँढ़ने में मदद करती है।","Reddy"],
+    ["बाल","जघन के बालों में कंघी करके बाहरी बाल ढूँढ़ें; चिपके बाल काट लें। संदर्भ बाल जीवित में काटे जाते हैं और मृत में उखाड़े जाते हैं।","Reddy"],
+    ["नाखून","कतरन या खुरचन, दाएँ और बाएँ अलग-अलग, हमलावर की त्वचा, रक्त या रेशों के लिए।","Reddy"],
+    ["रक्त और मूत्र","DNA, grouping, शराब और दवाओं के लिए। रक्त फ्रिज में रखा जाता है, जमाया कभी नहीं जाता।","Reddy"],
+    ["अन्य वस्तुएँ","Condom, tampon और sanitary pad; और वे कृत्य बताए गए हों तो मुँह तथा गुदा के swab।","Reddy"]]},
+   {h:"वीर्य",items:[
+    ["मात्रा और संख्या","हर स्खलन में 2 से 5 मिली, और 60 से 150 लाख शुक्राणु प्रति मिली; शुक्राणु कुल आयतन का केवल 10 से 20% होते हैं।","Reddy"],
+    ["सूखा दाग़","धूसर-सफ़ेद या पीलापन लिए, माँड़ की तरह कड़ा, और नक्शे जैसे किनारे वाला। UV रोशनी में नीलापन लिए सफ़ेद चमकता है, जैसे प्रोटीन के अन्य दाग़ भी।","Reddy"],
+    ["Vasectomy के बाद","रासायनिक और enzyme परीक्षण positive रहते हैं, हालाँकि कोई शुक्राणु नहीं दिखता।","Reddy"]]},
+   {h:"वीर्य के परीक्षण",items:[
+    ["Florence test","Choline iodide के भूरे crystal। नकारात्मक परीक्षण वीर्य को बाहर कर देता है; positive परीक्षण उसे सिद्ध नहीं करता।","Reddy"],
+    ["Barberio’s test","Picric acid के साथ spermine picrate के पीले सुई जैसे crystal।","Reddy"],
+    ["Acid phosphatase","Prostate से आता है, और अन्य द्रवों की तुलना में सैकड़ों गुना अधिक रहता है। ऊँचा स्तर 12 घंटे के भीतर स्खलन बताता है; लगभग 36 घंटे तक positive रहता है, और 72 तक ख़त्म।","Reddy"],
+    ["Prostate-specific antigen (PSA, p30)","वीर्य में मिलता है, शुक्राणु हों या न हों, और स्त्री के ऊतकों में नहीं होता। योनि में लगभग 27 घंटे तक, कभी 47 तक पकड़ में आता है। इसने acid phosphatase की जगह काफ़ी हद तक ले ली है।","Reddy"],
+    ["सूक्ष्मदर्शी","वीर्य का एकमात्र पक्का प्रमाण शुक्राणु है। Eosin से सिर का पिछला हिस्सा गुलाबी रँगता है; पूँछ जाने के बाद भी सिर बचे रहते हैं।","Reddy"],
+    ["DNA","Y-chromosome STR profiling मिले-जुले नमूने में पुरुष योगदानकर्ताओं की पहचान कर देती है, स्खलन न होने पर भी।","Reddy"]]},
+   {h:"शुक्राणु कितनी देर रहते हैं",items:[
+    ["योनि में","गतिशील लगभग 6 घंटे तक, कभी-कभार 12; पूरे शुक्राणु लगभग 26 घंटे, कभी 2 से 3 दिन; सिर लगभग 9 दिन तक।","Reddy"],
+    ["अन्य जगह","Cervix में लगभग 12 दिन तक; गर्भाशय में लगभग दो सप्ताह; गुदा में लगभग 2 दिन; मुँह में लगभग 9 घंटे।","Reddy"],
+    ["कपड़े पर","साफ़ सूती कपड़े पर वर्षों बाद भी साबुत शुक्राणु मिले हैं।","Reddy"],
+    ["साक्ष्य की खिड़की","स्वास्थ्य मंत्रालय के 2014 के दिशानिर्देश हमले के 96 घंटे बाद तक forensic नमूने लेने की सलाह देते हैं।","MoHFW 2014"]]}
+  ],
+  tables:["persist"]},
+ {id:"c4",title:"अभियुक्त की जाँच",lede:"अभियुक्त की जाँच उन्हीं कड़ियों के लिए होती है, दूसरी ओर से: उसने जो चोटें पहुँचाईं, उसके निशान जो उस पर बचे, और उसकी क्षमता।",
+  groups:[
+   {h:"कानून",items:[
+    ["अभियुक्त की जाँच, BNSS S 52 (CrPC S 53A)","Sub-inspector से नीचे के न हों, ऐसे पुलिस अधिकारी के अनुरोध पर registered medical practitioner rape में गिरफ़्तार पुरुष की जाँच करता है, और ज़रूरत हो तो उचित बल का प्रयोग भी। रिपोर्ट बिना देरी जाँच अधिकारी को जाती है।","Statute; Reddy"],
+    ["उसकी सहमति","समझाएँ कि रिपोर्ट पुलिस और अदालत को जाएगी और उसके विरुद्ध इस्तेमाल हो सकती है; वह जिस-जिस के लिए सहमत हो, वह दर्ज करें।","Reddy"]]},
+   {h:"जाँच",items:[
+    ["बेहतर हो कि वही डॉक्टर","दोनों पक्षों की जाँच से चोटें, दाँतों के निशान और शारीरिक गठन मिलाए जा सकते हैं।","Reddy"],
+    ["इतिहास","बीमारियाँ, ऑपरेशन, दवाएँ और शराब; आख़िरी स्नान और कपड़े बदलना; पिछले 24 घंटे में कोई सहमति वाला संभोग। घटना के बारे में उसका बयान नहीं।","Reddy"],
+    ["कपड़े","फटन, उसके बाल और रेशे, lipstick, रक्त और वीर्य के दाग़; घुटनों पर घास या मिट्टी; zip में फँसे बाल।","Reddy"],
+    ["चोटें","चेहरे, गर्दन, हाथों, छाती और जननांगों पर खरोंचें, दाँत के निशान और नील, उनकी आयु के साथ।","Reddy"],
+    ["Potency","जननांगों का विकास और क्षमता से जुड़ा कोई रोग। Impotent लिंग rape के बाकी रूपों का उत्तर नहीं है।","Reddy; Statute"],
+    ["लिंग","Frenulum की फटन या glans की खरोंचें, ख़ासकर बच्चे पर हमले के बाद; लिंग पर उसका रक्त; और चमड़ी में स्त्री के जघन बाल।","Reddy"]]},
+   {h:"लिंग पर निशान",items:[
+    ["Penile swab","Coronal sulcus, चमड़ी, दंड और मूत्रमार्ग का मुँह, उसके DNA, रक्त और संक्रमण के लिए।","Reddy"],
+    ["Smegma","इसे जमा होने में लगभग 24 घंटे लगते हैं। इसका होना पिछले एक दिन में पूर्ण प्रवेश के विरुद्ध तर्क देता है; इसका न होना कुछ सिद्ध नहीं करता, क्योंकि धोने से यह हट जाता है।","Reddy"],
+    ["Lugol’s iodine test","Glans पर पोंछा गया filter paper iodine की वाष्प में रखने पर glycogen से भरपूर योनि कोशिकाओं के कारण भूरा हो जाता है, लगभग चार दिन तक।","Reddy"],
+    ["DNA","उसने स्नान न किया हो तो penile swab से उसका DNA लगभग 24 घंटे तक मिल सकता है।","Reddy"]]}
+  ]},
+ {id:"c5",title:"बच्चे और POCSO Act",lede:"बच्चा सहमति नहीं दे सकता, और अक्सर न विरोध कर पाता है, न यह बता पाता है कि हुआ क्या। कानून यहाँ अधिक सख़्त है, और रिपोर्ट करने का कर्तव्य भी।",
+  groups:[
+   {h:"POCSO Act 2012",items:[
+    ["बच्चा","18 वर्ष से कम कोई भी। यह अधिनियम पीड़ित और अपराधी, दोनों के लिए लिंग-निरपेक्ष है।","Statute"],
+    ["Penetrative sexual assault, S 3 और 4","लिंग, वस्तु या शरीर के किसी भाग से योनि, मुँह, मूत्रमार्ग या गुदा में प्रवेश, या बच्चे से यह करवाना: कम से कम 10 वर्ष; बच्चा 16 से कम हो तो कम से कम 20।","Statute"],
+    ["Aggravated penetrative sexual assault, S 5 और 6","पुलिस अधिकारी, रिश्तेदार, शिक्षक, डॉक्टर या विश्वास वाले व्यक्ति द्वारा, गिरोह द्वारा, चोट या गर्भ कारित करने पर, या 12 वर्ष से कम के बच्चे पर, और भी कई स्थितियों में: कम से कम 20 वर्ष, शेष प्राकृतिक जीवन तक कारावास, या मृत्युदंड।","Statute"],
+    ["Sexual assault, S 7 से 10","बिना प्रवेश के यौन इरादे से छूना: 3 से 5 वर्ष; aggravated में 5 से 7।","Statute"],
+    ["अनिवार्य रिपोर्टिंग, S 19 और 21","कोई भी, जिसमें डॉक्टर भी शामिल हैं, जिसे अपराध का पता हो या संदेह हो, उसे पुलिस या Special Juvenile Police Unit को सूचित करना होगा। रिपोर्ट न करना दंडनीय है।","Statute"],
+    ["चिकित्सा जाँच, S 27","लड़की की जाँच महिला डॉक्टर करती है, और माता-पिता या ऐसे किसी व्यक्ति की उपस्थिति में जिस पर बच्चा भरोसा करता हो।","Statute"],
+    ["उपधारणा, S 29","मूल तथ्य सिद्ध हो जाने पर अदालत मान लेती है कि अभियुक्त ने अपराध किया, जब तक वह इसके विपरीत सिद्ध न करे।","Statute"]]},
+   {h:"बच्चों में निष्कर्ष",items:[
+    ["अक्सर कम हिंसा","छोटा बच्चा शायद समझ ही न पाए कि क्या हो रहा है और विरोध न कर सके, इसलिए शरीर पर चोटें कम रहती हैं।","Reddy"],
+    ["Vulval intercourse","वयस्क लिंग आम तौर पर छोटी योनि में जा नहीं पाता, इसलिए उसे vulva पर या जाँघों के बीच रखा जाता है। Hymen अक्षत रह सकता है, और केवल लाली तथा छूने पर दर्द मिलता है।","Reddy"],
+    ["पूर्ण प्रवेश","Hymen से fourchette होते हुए perineum तक फटन, कभी मलाशय या मूत्राशय तक; रक्तस्राव; चलने पर दर्द।","Reddy"],
+    ["उँगली से प्रवेश","Labia, hymen और fourchette पर खरोंचें तथा नील; पीछे की ओर सीधी फटन; मलाशय कम ही प्रभावित होता है।","Reddy"],
+    ["Speculum नहीं","यौवन से पहले की बच्ची में speculum इस्तेमाल नहीं होता; गंभीर चोट में anaesthesia की ज़रूरत पड़ सकती है।","Reddy"],
+    ["संक्रमण","छोटे बच्चे में gonorrhoea या syphilis यौन संपर्क की ओर मज़बूती से इशारा करते हैं।","Reddy"]]}
+  ]},
+ {id:"c6",title:"अन्य यौन कृत्य, और आज का कानून",lede:"पाठ्यपुस्तकें जिन्हें unnatural offences कहती हैं, उनमें से अधिकांश सहमति वाले वयस्कों के बीच अब अपराध नहीं हैं। जाँच बल, सहमति और आयु के लिए करें, कृत्य के प्रकार के लिए नहीं।",
+  groups:[
+   {h:"कानून कहाँ खड़ा है",items:[
+    ["IPC S 377","सहमति वाले वयस्कों के लिए इसे सीमित कर दिया गया (Navtej Singh Johar बनाम भारत संघ, 2018)। BNS में इसके बराबर कोई धारा नहीं है।","Case law; Statute"],
+    ["पुरुष और transgender व्यक्ति पीड़ित के रूप में","BNS S 63 केवल स्त्रियों की रक्षा करती है। लड़के POCSO से सुरक्षित हैं; transgender व्यक्ति के यौन शोषण पर Transgender Persons Act 2019 की S 18 के तहत दंड है।","Statute"],
+    ["यौन अभिविन्यास","न कोई विकार है, न अपराध। जाँच के निष्कर्ष हाल के प्रवेश और बल के बारे में बोलते हैं, अभिविन्यास या आदत के बारे में कभी नहीं।","Case law; सामान्य व्यवहार"]]},
+   {h:"गुदा प्रवेश (sodomy)",items:[
+    ["यह क्या है","गुदा संभोग, चाहे विषमलैंगिक हो या समलैंगिक। गुदा के किनारे तक कोई भी प्रवेश काफ़ी है; स्खलन ज़रूरी नहीं।","Reddy"],
+    ["जाँच","बाईं करवट या घुटने-कोहनी की मुद्रा में, परिचारिका के साथ। पहले गुदा के किनारे और perineum का swab, फिर छोटे proctoscope से गुदा नली और निचले मलाशय का।","Reddy"],
+    ["हाल के लक्षण","छूने पर दर्द; गुदा के किनारे से निकलती सीधी खरोंचें या दरारें, अक्सर पीछे की ओर; सूजन या perianal haematoma; रक्तस्राव; मल या lubricant के निशान। खरोंचें एक-दो दिन में मिट जाती हैं, haematoma 7 से 10 दिन में।","Reddy"],
+    ["बच्चों में","अधिक गंभीर चोट, कभी sphincter का फट जाना।","Reddy"],
+    ["इसकी सीमाएँ","धीमा, सावधान प्रवेश कोई चोट न भी छोड़े। एकमात्र प्रमाण गुदा या मलाशय में वीर्य है; केवल इतना कहें कि निष्कर्ष प्रवेश से मेल खाते हैं।","Reddy"],
+    ["तथाकथित ‘आदत’ के लक्षण","ढीलापन, चिकनी त्वचा और funnel जैसा आकार अविश्वसनीय और कलंक लगाने वाले हैं। ये व्यक्ति के इतिहास के बारे में कुछ भी स्थापित नहीं करते।","Reddy; सामान्य व्यवहार"],
+    ["सक्रिय पक्ष","Coronal sulcus में मल के निशान, lubricant या रक्त; glans या frenulum की खरोंचें; और गुदा के swab से मेल खाते जीवाणु।","Reddy"]]},
+   {h:"अन्य कृत्य",items:[
+    ["मौखिक प्रवेश (fellatio)","कोमल तालु पर petechiae या नील, फटे frenula, नील पड़े होंठ। मुँह का swab और कुल्ला लें: उसने दाँत साफ़ न किए हों और कुछ गर्म न पिया हो तो शुक्राणु लगभग 9 घंटे रहते हैं।","Reddy"],
+    ["पशुगमन (bestiality)","अभियुक्त और पशु, दोनों की जाँच करें, और पशु की जाँच पशु चिकित्सक से कराएँ। पशु में मानव शुक्राणु प्रमाण है। BNS में अब यह शामिल नहीं है।","Reddy; Statute"],
+    ["Incest","निकट रक्त संबंधियों के बीच संभोग। भारत में यह अलग अपराध नहीं है, पर रिश्तेदार द्वारा किए गए rape या POCSO अपराध aggravated माने जाते हैं।","Reddy; Statute"],
+    ["Female genital mutilation","Clitoral hood, clitoris या labia को हटाना, या द्वार को सँकरा करना। भारत में यह अलग नाम से अपराध नहीं है; BNS के hurt वाले प्रावधान लागू होते हैं।","Reddy; सामान्य व्यवहार"]]},
+   {h:"Paraphilias (यौन विकृतियाँ)",items:[
+    ["इसे विकार क्या बनाता है","ऐसी बार-बार लौटती यौन रुचि जो छह महीने या उससे अधिक चले और कष्ट अथवा हानि पहुँचाए, या ऐसे लोगों को शामिल करे जिन्होंने सहमति नहीं दी।","Reddy"],
+    ["Sadism और masochism","दर्द देने से सुख, या दर्द पाने से। अत्यधिक sadism lust murder तक पहुँच सकता है, जिसमें स्तनों और जननांगों का विकृतीकरण होता है।","Reddy"],
+    ["Necrophilia","मृत शरीर के साथ संभोग। यह BNS S 301 (IPC S 297), यानी कब्रिस्तान में अतिचार, के दायरे में आता है।","Reddy; Statute"],
+    ["Fetishism","किसी वस्तु से उत्तेजना, जैसे अंतर्वस्त्र; इससे चोरी तक हो सकती है।","Reddy"],
+    ["Exhibitionism","अनजान अजनबी के सामने जननांग दिखाना। यह अश्लील कृत्य है, BNS S 296 (IPC S 294)।","Reddy; Statute"],
+    ["Voyeurism","किसी अनजान व्यक्ति को कपड़े उतारते या यौन कृत्य में देखना। BNS S 77 के तहत अपराध।","Reddy; Statute"],
+    ["Frotteurism","भीड़ में स्त्री से रगड़ना। लज्जाभंग या यौन उत्पीड़न, BNS S 74 या 75।","Reddy; Statute"],
+    ["मानसिक स्थिति","ऐसे मामलों में अभियुक्त का आकलन मनोचिकित्सक करता है।","Reddy"]]}
+  ],
+  notes:[["पाठ्यपुस्तकों पर एक टिप्पणी","पुराने ग्रंथ समलैंगिक लोगों और transgender समुदायों का वर्णन ऐसी भाषा में करते हैं जो आज के कानून या चिकित्सा से मेल नहीं खाती। यह पृष्ठ Navtej Singh Johar (2018), NALSA बनाम भारत संघ (2014) और Transgender Persons Act 2019 का अनुसरण करता है।","warn"]]},
+ {id:"c7",title:"राय, संदिग्ध मामले और आगे की देखभाल",lede:"डॉक्टर की रिपोर्ट निष्कर्ष बताती है और यह कि वे बयान से मेल खाते हैं या नहीं। वह यह कभी नहीं कहती कि rape हुआ या नहीं हुआ।",
+  groups:[
+   {h:"राय लिखना",items:[
+    ["Rape कानूनी शब्द है","संभोग का चिकित्सकीय प्रमाण rape का कानूनी प्रमाण नहीं है। बताएँ कि हाल के यौन संपर्क, बल या नशे के लक्षण हैं या नहीं, और वे उसके बयान से मेल खाते हैं या नहीं।","Reddy"],
+    ["नकारात्मक निष्कर्ष","इन्हें दर्ज करें, पर यह निष्कर्ष न निकालें कि rape हुआ ही नहीं। Rape के बाद चोट का न होना आम है।","Reddy; MoHFW 2014"],
+    ["परिणाम बाकी हों","अभी अस्थायी राय दी जाती है, और प्रयोगशाला रिपोर्ट आने के बाद अंतिम।","MoHFW 2014"],
+    ["सहमति न होने की उपधारणा, BSA S 120 (Evidence Act S 114A)","Aggravated rape में, संभोग सिद्ध हो जाने और उसके अदालत में यह कहने पर कि उसने सहमति नहीं दी, अदालत मान लेती है कि सहमति नहीं थी।","Statute; Reddy"],
+    ["पिछला यौन अनुभव, BSA S 48","सहमति के लिए प्रासंगिक नहीं।","Statute"],
+    ["निजता","उसकी पहचान प्रकाशित करना अपराध है (BNS S 72); मुक़दमे बंद कमरे में चलते हैं (BNSS S 366)।","Statute; Reddy"]]},
+   {h:"विशेष परिस्थितियाँ",items:[
+    ["दवा से कराया गया हमला","शराब, flunitrazepam और अन्य benzodiazepines, GHB, ketamine। ये स्मृति मिटा देते हैं, इसलिए वह इस अहसास के साथ जाग सकती है कि कुछ हुआ, पर याद कुछ न हो। रक्त और मूत्र जल्दी लें।","Reddy"],
+    ["पति बनकर धोखा","वह सो रही हो या अँधेरा हो तो यह संभव है; यह rape की परिभाषा में आता है।","Reddy; Statute"],
+    ["छल","Reddy एक गायन शिक्षक का मामला दर्ज करते हैं जिसने आवाज़ के इलाज के बहाने अपनी शिष्या के साथ संभोग किया और सात वर्ष की सज़ा पाई।","Reddy"],
+    ["स्वाभाविक नींद या anaesthesia के दौरान","स्वाभाविक नींद में बिना जागे पूर्ण संभोग बहुत असंभव है। हल्की anaesthesia से जागते रोगियों को ऐसे जीवंत कामुक स्वप्न आ सकते हैं जिन्हें वे सच मान लेते हैं, इसलिए परिचारिका रोगी और डॉक्टर, दोनों की रक्षा करती है।","Reddy"]]},
+   {h:"जब बयान पर संदेह हो",items:[
+    ["व्यक्ति को नहीं, साक्ष्य को देखें","Reddy गढ़े गए आरोपों में दिखने वाली बातें गिनाते हैं: ऐसी जगहों पर चोटें जहाँ स्वयं पहुँचा जा सके और जो संवेदनशील न हों, समानांतर सतही कट, उसके अपने नाखूनों के नीचे उसकी अपनी त्वचा, और कपड़े वहाँ फटे जहाँ उसे चोट नहीं। ये सवाल खड़े करती हैं; मामला तय नहीं करतीं।","Reddy"],
+    ["केवल देरी","सच्चे हमले के बाद भी सूचना देने में देरी आम है, डर, शर्म या निर्भरता के कारण।","सामान्य व्यवहार"]]},
+   {h:"आगे की देखभाल",items:[
+    ["आपातकालीन गर्भनिरोध","जितनी जल्दी हो सके, 72 घंटे के भीतर, और कुछ तरीकों से 120 घंटे तक।","MoHFW 2014"],
+    ["STI और HIV","यौन संचारित संक्रमणों की रोकथाम; HIV post-exposure prophylaxis 72 घंटे के भीतर शुरू; और शुरुआती तथा बाद की जाँचें।","MoHFW 2014; Reddy"],
+    ["Rape trauma syndrome","पहले बिखराव, डर, अपराधबोध और अपमान का तीव्र चरण, फिर दुःस्वप्न और भय वाला लंबा पुनर्गठन का चरण। यह post-traumatic stress का एक रूप है।","Reddy"],
+    ["मृत्यु","Shock से, जननांगों या perineum की फटन से रक्तस्राव से, या उसे चुप कराने के लिए मुँह दबाने और गला घोंटने से।","Reddy"]]}
+  ],
+  notes:[["उद्धृत करने से पहले जाँच लें","BNS, BNSS, BSA और POCSO की धाराएँ अधिनियमों से आई हैं, और आगे की देखभाल के बिंदु स्वास्थ्य मंत्रालय के 2014 के दिशानिर्देशों से, पाठ्यपुस्तकों से नहीं। इन्हें वर्तमान संस्करणों से मिला लें।","warn"]]}
+];
+
+const TABLES={
+ persist:{title:"साक्ष्य कितनी देर टिकता है",head:["साक्ष्य","कहाँ","लगभग कितनी देर"],rows:[
+  ["गतिशील शुक्राणु","योनि","6 घंटे, कभी-कभार 12"],
+  ["पूरे शुक्राणु","योनि","26 घंटे, कभी 2 से 3 दिन"],
+  ["शुक्राणु के सिर","योनि","9 दिन तक"],
+  ["शुक्राणु के सिर","Cervix","12 दिन तक"],
+  ["शुक्राणु","गुदा","2 दिन"],
+  ["शुक्राणु","मुँह","9 घंटे"],
+  ["ऊँचा acid phosphatase","योनि","12 घंटे; positive 36 तक"],
+  ["PSA (p30)","योनि","27 घंटे, कभी 47"],
+  ["योनि कोशिकाएँ (Lugol’s test)","लिंग","लगभग 4 दिन"],
+  ["उसका DNA","लिंग","बिना धोए 24 घंटे"]],
+  note:"आँकड़े Reddy से। हर मामला अलग होता है; चाहे जो हो, 96 घंटे तक नमूने लें।"}
+};
+
+const SORT=[
+ ["High vaginal swab में शुक्राणु","A","यौन संपर्क का प्रमाण, rape का नहीं।"],
+ ["योनि के swab में PSA, पर कोई शुक्राणु नहीं दिखा","A","ऐसे पुरुष का वीर्य जिसमें शुक्राणु न हों, या जिसकी vasectomy हुई हो।"],
+ ["बिना स्खलन के योनि के swab में पुरुष Y-STR profile","A","DNA वीर्य के बिना भी संपर्क दिखा देता है।"],
+ ["नया हुआ gonorrhoea, जो अभियुक्त के संक्रमण से मेल खाता है","A","संभोग की मज़बूत पुष्टि।"],
+ ["जाँघों के भीतरी हिस्से पर उँगलियों के नील","B","जाँघें ज़बरदस्ती अलग की गईं।"],
+ ["उसके नाखूनों के नीचे अभियुक्त की त्वचा","B","उसने उसे खरोंचा।"],
+ ["चेहरे और आँखों के petechiae","B","उसे क़ाबू करने के लिए गर्दन पर दबाव।"],
+ ["अभियुक्त के चेहरे और गर्दन पर खरोंचें","B","उसके विरोध से मेल खाती हैं।"],
+ ["उसके स्तनों पर दाँतों के निशान","B","इनका swab लें, उसकी लार के लिए।"],
+ ["अक्षत लचीला hymen","C","यह बिना फटे प्रवेश होने दे सकता है।"],
+ ["विवाहित स्त्री में जननांगों की कोई चोट नहीं","C","Rape के बाद चोट का न होना आम है।"],
+ ["योनि की दीवार का नील","C","यह ज़ोरदार सहमति वाले संभोग के बाद भी दिखता है।"],
+ ["अभियुक्त पर smegma नहीं","C","धोने से यह हट जाता है।"],
+ ["सँभलकर चलना और चलने पर दर्द","C","मेल खाता है, पर विशिष्ट नहीं।"]
+];
+
+const TRICKS=[
+ {t:"Rape कानूनी है, चिकित्सकीय नहीं",col:"var(--c7)",hook:"लक्षण बताएँ; अपराध का नाम अदालत रखेगी।",p:"हाल के यौन संपर्क, बल और नशे के लक्षण, और यह कि वे उसके बयान से मेल खाते हैं या नहीं।",src:"Reddy"},
+ {t:"BNS S 63 के चार कृत्य",col:"var(--c7)",hook:"लिंग, वस्तु, हेरफेर, मुँह।",p:"इनमें से कोई एक, किसी भी सीमा तक, सात परिस्थितियों में से किसी में।",src:"Statute"},
+ {t:"नमूनों का क्रम",col:"var(--c3)",hook:"बाहर से भीतर, किसी उँगली या speculum से पहले।",p:"Introitus और perineum, low vaginal, फिर high vaginal और cervical।",src:"Reddy"},
+ {t:"शुक्राणु कितने टिकते हैं",col:"var(--c3)",hook:"छह घंटे चलते, एक दिन साबुत, नौ दिन बिना पूँछ।",p:"योनि में गतिशील लगभग 6 घंटे, पूरे लगभग 26 घंटे, सिर लगभग 9 दिन; cervix में 12।",src:"Reddy"},
+ {t:"मुँह और गुदा",col:"var(--c3)",hook:"मुँह नौ घंटे, गुदा दो दिन।",p:"",src:"Reddy"},
+ {t:"Hymen की फटन",col:"var(--c2)",hook:"पाँच से सात, और V बन जाता है U।",p:"पीछे की फटन, ताज़े किनारे लाल; एक सप्ताह में बिना जुड़े भरती है; समय के साथ गोल हो जाती है।",src:"Reddy"},
+ {t:"चोटें कितनी बार मिलती हैं",col:"var(--c2)",hook:"एक तिहाई शरीर, पाँचवाँ हिस्सा जननांग।",p:"इसलिए चोट का न होना कुछ सिद्ध नहीं करता।",src:"Reddy"},
+ {t:"Smegma",col:"var(--c5)",hook:"होना बाहर करता है, न होना कुछ नहीं करता।",p:"इसे जमा होने में लगभग 24 घंटे लगते हैं और संभोग में यह रगड़कर हट जाता है।",src:"Reddy"},
+ {t:"वीर्य के परीक्षण",col:"var(--c5)",hook:"Florence बरी कर सकता है, दोषी केवल शुक्राणु ठहराता है।",p:"नकारात्मक Florence वीर्य को बाहर करता है; केवल शुक्राणु उसे सिद्ध करता है; PSA शुक्राणु के बिना भी काम करता है।",src:"Reddy"},
+ {t:"आगे की देखभाल",col:"var(--c6)",hook:"72, 72, 96।",letters:[["72 घंटे","आपातकालीन गर्भनिरोध"],["72 घंटे","HIV prophylaxis"],["96 घंटे","साक्ष्य संग्रह"]],p:"",src:"MoHFW 2014"},
+ {t:"POCSO",col:"var(--c1)",hook:"18 से कम, दोनों लिंग, रिपोर्ट हमेशा।",p:"S 19 रिपोर्ट करना अनिवार्य बनाती है; S 27, लड़की के लिए महिला डॉक्टर।",src:"Statute"},
+ {t:"दवा से कराया गया हमला",col:"var(--c4)",hook:"GHB, ketamine, ‘roofie’: जागो, पर याद कुछ नहीं।",p:"रक्त और मूत्र जल्दी लें।",src:"Reddy"}
+];
+
+const CARDS=[
+ ["कानून","Rape की परिभाषा","BNS S 63","IPC S 375","Statute"],
+ ["कानून","वैवाहिक अपवाद की आयु","पत्नी 18 या उससे अधिक","Independent Thought, 2017","Statute"],
+ ["कानून","सामूहिक rape का न्यूनतम दंड","20 वर्ष","BNS S 70","Statute"],
+ ["कानून","विवाह का झूठा वादा","BNS S 69","BNS में नया","Statute"],
+ ["कानून","पीड़िता की पहचान बताना","BNS S 72","IPC S 228A","Statute"],
+ ["कानून","पिछला यौन अनुभव अप्रासंगिक","BSA S 48","Evidence Act S 53A","Statute"],
+ ["कानून","सहमति न होने की उपधारणा","BSA S 120","Evidence Act S 114A","Statute"],
+ ["पीड़िता","पीड़िता की जाँच","BNSS S 184","CrPC S 164A","Statute"],
+ ["पीड़िता","निःशुल्क इलाज और पुलिस सूचना","BNSS S 397","CrPC S 357C","Statute"],
+ ["पीड़िता","स्वयं जाँच की सहमति की आयु","12 वर्ष","MoHFW 2014","Reddy"],
+ ["पीड़िता","Two-finger test असंवैधानिक","Lillu बनाम हरियाणा, 2013","","Case law"],
+ ["पीड़िता","Hymen की फटन आम तौर पर","5 से 7 बजे","","Reddy"],
+ ["पीड़िता","Hymen की फटन कब भरती है","लगभग एक सप्ताह में, बिना जुड़े","","Reddy"],
+ ["पीड़िता","सामान्य चोटें कितनों में","लगभग एक तिहाई","","Reddy"],
+ ["पीड़िता","जननांगों की चोटें कितनों में","लगभग पाँचवें हिस्से में","","Reddy"],
+ ["नमूने","48 घंटे बाद सबसे अच्छा swab","Cervical","","Reddy"],
+ ["नमूने","योनि में गतिशील शुक्राणु","लगभग 6 घंटे तक","कभी-कभार 12","Reddy"],
+ ["नमूने","Cervix में शुक्राणु के सिर","लगभग 12 दिन तक","","Reddy"],
+ ["नमूने","मुँह में शुक्राणु","लगभग 9 घंटे","","Reddy"],
+ ["नमूने","PSA का दूसरा नाम","p30","","Reddy"],
+ ["नमूने","Florence test के crystal","Choline iodide","","Reddy"],
+ ["नमूने","Barberio’s test के crystal","Spermine picrate","","Reddy"],
+ ["नमूने","रक्त के नमूने","फ्रिज में, जमाए नहीं","","Reddy"],
+ ["अभियुक्त","अभियुक्त की जाँच","BNSS S 52","CrPC S 53A","Statute"],
+ ["अभियुक्त","Smegma जमा होने में","लगभग 24 घंटे","","Reddy"],
+ ["अभियुक्त","Glans पर Lugol’s test","भूरा: योनि कोशिकाएँ","लगभग 4 दिन तक","Reddy"],
+ ["बच्चे","POCSO में बच्चा","18 से कम","","Statute"],
+ ["बच्चे","अनिवार्य रिपोर्टिंग","POCSO S 19","","Statute"],
+ ["बच्चे","Aggravated penetrative sexual assault का न्यूनतम","20 वर्ष","POCSO S 6","Statute"],
+ ["बच्चे","यौवन से पहले की बच्ची में speculum","इस्तेमाल नहीं होता","","Reddy"],
+ ["अन्य","IPC S 377 सीमित किया गया","Navtej Singh Johar, 2018","","Case law"],
+ ["अन्य","Exhibitionism","BNS S 296","अश्लील कृत्य","Statute"],
+ ["अन्य","Paraphilia की अवधि","छह महीने या अधिक","","Reddy"],
+ ["अन्य","Voyeurism","BNS S 77","IPC S 354C","Statute"]
+];
+
+const QUIZ=[
+ {q:"BNS S 63 के तहत rape के लिए चाहिए:",o:["स्खलन के साथ पूर्ण लैंगिक प्रवेश","फटा hymen","किसी भी सीमा तक प्रवेश, या सूचीबद्ध अन्य कृत्यों में से एक, किसी सूचीबद्ध परिस्थिति में","जननांगों पर चोटें"],a:2,e:"Labia के बीच ज़रा सा प्रवेश काफ़ी है; स्खलन और चोट ज़रूरी नहीं।",s:"Statute; Reddy"},
+ {q:"पीड़िता की जाँच के बाद डॉक्टर की राय में होना चाहिए:",o:["यह कि उसके साथ rape हुआ","यह कि चोट न होने पर rape नहीं हुआ","निष्कर्ष, और यह कि वे उसके बयान से मेल खाते हैं या नहीं","यह कि वह संभोग की अभ्यस्त है या नहीं"],a:2,e:"Rape कानूनी निष्कर्ष है। पिछला यौन अनुभव अप्रासंगिक है (BSA S 48)।",s:"Reddy; Statute"},
+ {q:"वीर्य के लिए swab लिए जाने चाहिए:",o:["उँगली से जाँच के बाद","पहले introitus और perineum से, फिर योनि और cervix से, किसी भी भीतरी जाँच से पहले","केवल cervix से","केवल पुलिस के आने के बाद"],a:1,e:"वीर्य बाहर बहता है, और उँगली या speculum उसे भीतर ले जा सकते हैं या पोंछ सकते हैं।",s:"Reddy"},
+ {q:"योनि में गतिशील शुक्राणु आम तौर पर कितनी देर तक मिलते हैं?",o:["30 मिनट","6 घंटे","3 दिन","9 दिन"],a:1,e:"कभी-कभार 12 घंटे; पूरे शुक्राणु लगभग 26 घंटे; सिर लगभग 9 दिन तक।",s:"Reddy"},
+ {q:"योनि का swab PSA के लिए positive है पर उसमें कोई शुक्राणु नहीं दिखता। इसका अर्थ है:",o:["संभोग नहीं हुआ","ऐसे पुरुष का वीर्य जिसमें शुक्राणु न हों, जैसे vasectomy के बाद","संदूषण","केवल स्त्री का स्राव"],a:1,e:"PSA prostate से आता है और स्त्री के ऊतकों में नहीं होता।",s:"Reddy"},
+ {q:"POCSO S 19 के तहत, जिस डॉक्टर को किसी बच्चे के यौन शोषण का संदेह हो, उसे चाहिए:",o:["माता-पिता के तय करने का इंतज़ार करना","पुलिस या Special Juvenile Police Unit को सूचित करना","केवल तब सूचित करना जब बच्चा सहमत हो","केवल penetrative assault की सूचना देना"],a:1,e:"रिपोर्ट न करना S 21 के तहत दंडनीय है।",s:"Statute"},
+ {q:"अभियुक्त के glans पर smegma का न होना:",o:["प्रवेश सिद्ध करता है","प्रवेश को बाहर कर देता है","कुछ सिद्ध नहीं करता, क्योंकि धोने से वह हट जाता है","सिद्ध करता है कि उसका ख़तना हुआ है"],a:2,e:"Smegma का होना पिछले 24 घंटे में पूर्ण प्रवेश के विरुद्ध तर्क देता है।",s:"Reddy"},
+ {q:"Rape से बची स्त्री में two-finger test:",o:["प्रवेश सिद्ध करने के लिए ज़रूरी है","निजता और गरिमा का उल्लंघन माना गया, और इसे करना कदाचार है","वैकल्पिक है","विवाहित स्त्रियों में आवश्यक है"],a:1,e:"Lillu (2013) और Shailendra Kumar Rai (2022)।",s:"Case law"},
+ {q:"लिंग के प्रवेश से hymen की फटन आम तौर पर कहाँ होती है?",o:["12 बजे","5 और 7 बजे के बीच","केवल किनारों पर","कहीं भी, बिना किसी क्रम के"],a:1,e:"जघन की चाप लिंग को पीछे की ओर धकेलती है, और hymen को पीछे सबसे कम सहारा मिलता है।",s:"Reddy"},
+ {q:"वयस्क पीड़िताओं में जननांगों की चोट लगभग कितने हिस्से में मिलती है?",o:["लगभग सभी में","पाँचवें हिस्से में","आधे में","किसी में नहीं"],a:1,e:"सामान्य चोटें लगभग एक तिहाई में। चोट का न होना rape को बाहर नहीं करता।",s:"Reddy"},
+ {q:"दवा से कराए गए यौन हमले में कौन सी दवा विशिष्ट है?",o:["Paracetamol","Flunitrazepam","Aspirin","Metformin"],a:1,e:"साथ ही GHB और ketamine। ये anterograde amnesia करती हैं।",s:"Reddy"},
+ {q:"यौवन से पहले की बच्ची में योनि का speculum:",o:["नियमित रूप से इस्तेमाल होता है","इस्तेमाल नहीं होता","केवल पुरुष द्वारा इस्तेमाल होता है","Swab की जगह ले लेता है"],a:1,e:"गंभीर चोट हो तो anaesthesia में जाँच करें।",s:"Reddy"},
+ {q:"वयस्क पुरुषों के बीच सहमति वाला यौन संबंध:",o:["BNS S 63 के तहत अपराध है","Navtej Singh Johar (2018) के बाद अपराध नहीं है","POCSO के तहत अपराध है","BNS S 77 के तहत दंडनीय है"],a:1,e:"BNS में IPC S 377 के बराबर कोई धारा नहीं है।",s:"Case law"},
+ {q:"यौन हमले के बाद HIV post-exposure prophylaxis शुरू होनी चाहिए:",o:["6 घंटे के भीतर","72 घंटे के भीतर","2 सप्ताह के भीतर","1 महीने के भीतर"],a:1,e:"और बेहतर हो कि आपातकालीन गर्भनिरोध भी इसी अवधि में।",s:"MoHFW 2014"},
+ {q:"Rape में गिरफ़्तार पुरुष की पुलिस के अनुरोध पर जाँच किस धारा में आती है?",o:["BNSS S 52","BNSS S 184","BNS S 69","BSA S 48"],a:0,e:"पहले CrPC S 53A; ज़रूरत हो तो उचित बल का प्रयोग किया जा सकता है।",s:"Statute"},
+ {q:"मौखिक प्रवेश के बाद मुँह में शुक्राणु लगभग कितनी देर तक मिल सकते हैं?",o:["30 मिनट","9 घंटे","3 दिन","2 सप्ताह"],a:1,e:"बशर्ते उसने दाँत साफ़ न किए हों और कुछ गर्म न पिया हो।",s:"Reddy"}
+];
+
+const CASES=[
+ {t:"कोई चोट नहीं",f:["26 वर्ष की स्त्री 10 घंटे पहले किसी परिचित द्वारा rape की सूचना देती है","वह जड़ हो गई और उसने विरोध नहीं किया","शरीर या जननांगों पर कोई चोट नहीं","बाद में high vaginal swab में शुक्राणु मिलते हैं; DNA अभियुक्त से मेल खाता है"],
+  q:"चिकित्सकीय राय क्या होगी?",o:["Rape नहीं, क्योंकि कोई चोट नहीं","हाल के संभोग का साक्ष्य; चोट का न होना यौन हमले को बाहर नहीं करता","उसने सहमति दी, क्योंकि उसने विरोध नहीं किया","Rape सिद्ध"],a:1,
+  e:"विरोध न करना सहमति नहीं है (BNS S 63)। डॉक्टर निष्कर्ष बताता है; सहमति पर निर्णय अदालत करती है।"},
+ {t:"वह पार्टी",f:["एक छात्रा अनजान फ़्लैट में जागती है और उसे रात की कोई याद नहीं","उसने केवल एक drink लिया था","वह सुस्त है और उसकी चाल लड़खड़ाती है","कपड़े अस्त-व्यस्त; vulva पर लाली"],
+  q:"सामान्य जाँच के अलावा सबसे पहले क्या करना चाहिए?",o:["उसकी याद लौटने का इंतज़ार करें","शराब और नींद की दवाओं के लिए अभी रक्त और मूत्र लें","Two-finger test करें","उसे छुट्टी दे दें"],a:1,
+  e:"GHB और flunitrazepam जैसी दवाएँ जल्दी निकल जाती हैं और स्मृति मिटा देती हैं। नमूने जल्दी लें।"},
+ {t:"आठ साल की बच्ची",f:["रिश्तेदार के यहाँ रहकर लौटी बच्ची को माँ vulva में दर्द के साथ लाती है","Vulva पर लाली और छूने पर दर्द; hymen अक्षत","Posterior fourchette पर छोटी खरोंच","योनि से स्राव"],
+  q:"कौन से कदम ज़रूरी हैं?",o:["Speculum से जाँच और two-finger test","माँ की उपस्थिति में महिला डॉक्टर द्वारा बाहरी जाँच, swab, और POCSO रिपोर्ट","जाँच से पहले पुलिस requisition का इंतज़ार","माँ से कहें कि मामला परिवार में सुलझा लें"],a:1,
+  e:"Vulval intercourse में hymen अक्षत रह सकता है। POCSO S 27 और S 19 लागू होती हैं; रिश्तेदार होने से अपराध aggravated हो जाता है।"},
+ {t:"Smegma",f:["कथित rape के 6 घंटे बाद एक पुरुष गिरफ़्तार होता है","उसका ख़तना नहीं हुआ है","Coronal sulcus में smegma मौजूद है","वह कहता है कि उसने स्नान नहीं किया"],
+  q:"Smegma किस ओर इशारा करता है?",o:["कुछ नहीं","कि पिछले एक दिन में पूर्ण लैंगिक प्रवेश की संभावना कम है","कि वह impotent है","कि उसने rape किया"],a:1,
+  e:"संभोग में smegma रगड़कर हट जाता है। यह BNS S 63 के rape के अन्य रूपों को बाहर नहीं करता।"}
+];
+
+const PEOPLE=[
+ {y:"1895",n:"Florence, फिर Barberio",p:"Florence के choline iodide crystal (1895) और Barberio के spermine picrate crystal (1905) वीर्य के दाग़ों के पहले रासायनिक परीक्षण थे, PSA और DNA से बहुत पहले।",s:"Reddy; सामान्य इतिहास"},
+ {y:"1974",n:"Burgess और Holmstrom",p:"Rape trauma syndrome का वर्णन किया: बिखराव का एक तीव्र चरण और पुनर्गठन का एक लंबा चरण।",s:"Reddy; सामान्य इतिहास"},
+ {y:"1978",n:"Prostate-specific antigen (p30)",p:"वीर्य में पहचाना गया; यह बिना शुक्राणु वाले वीर्य के लिए पसंदीदा परीक्षण बन गया।",s:"Reddy; सामान्य इतिहास"},
+ {y:"2012",n:"POCSO Act",p:"बच्चों के विरुद्ध यौन अपराधों के लिए एक ही लिंग-निरपेक्ष कानून, जिसमें रिपोर्ट करना अनिवार्य है।",s:"Statute"},
+ {y:"2013",n:"Criminal Law (Amendment) Act",p:"दिल्ली सामूहिक बलात्कार के बाद rape की परिभाषा में गैर-लैंगिक कृत्य भी जोड़े, और voyeurism, stalking तथा acid attack जोड़े।",s:"Statute; Reddy"},
+ {y:"2013",n:"Lillu बनाम हरियाणा राज्य",p:"Supreme Court ने कहा कि two-finger test निजता और गरिमा का उल्लंघन करता है।",s:"Case law"},
+ {y:"2014",n:"स्वास्थ्य मंत्रालय के दिशानिर्देश",p:"यौन हिंसा से बचे लोगों की medico-legal देखभाल के राष्ट्रीय protocol।",s:"MoHFW 2014"},
+ {y:"2017",n:"Independent Thought बनाम भारत संघ",p:"18 वर्ष से कम आयु की पत्नी के साथ संभोग rape है।",s:"Case law"},
+ {y:"2018",n:"Navtej Singh Johar बनाम भारत संघ",p:"समान लिंग के वयस्कों के बीच सहमति वाले यौन संबंध को अपराध की श्रेणी से बाहर किया।",s:"Case law"}
+];
+
+const FACTS=[
+ ["Prostatic acid phosphatase वीर्य में किसी भी अन्य शारीरिक द्रव की तुलना में 500 से 1000 गुना अधिक होता है।","Reddy"],
+ ["फूलगोभी के रस और बड़े वानरों के वीर्य में acid phosphatase का स्तर मानव वीर्य जैसा ही होता है।","Reddy"],
+ ["साफ़ सूती कपड़े पर दाग़ लगने के पाँच वर्ष बाद भी साबुत शुक्राणु मिले हैं।","Reddy"],
+ ["टूटे नाखून को उसकी निचली सतह की रेखाओं से उसी उँगली से मिलाया जा सकता है।","Reddy"],
+ ["हमले के बाद नील दिखने में 48 घंटे तक लग सकते हैं, इसलिए दोबारा देखना अक्सर सार्थक रहता है।","Reddy"],
+ ["कोई भी दवा केवल नाक के नीचे रखकर किसी को बेहोश नहीं कर सकती।","Reddy"],
+ ["वीर्य UV रोशनी में नीलापन लिए सफ़ेद चमकता है, अपने choline के कारण।","Reddy"],
+ ["एक ही swab के Y-STR profile से सामूहिक हमले में पुरुषों की संख्या का अनुमान लगाया जा सकता है।","Reddy"]
+];
+
+const VIDEOS=[
+ {t:"Dr J. Magendran के forensic medicine व्याख्यान",w:"FMT व्याख्यानों का YouTube चैनल। इसमें sexual offences या seminal stains खोजें।",u:"https://www.youtube.com/channel/UC6GUO9kblfbGmihYJKfad8Q",k:"Channel"}
+];
+
+const MAPS={
+ whole:{label:"पूरा अध्याय",center:["यौन अपराध","निष्कर्ष, निर्णय नहीं"],
+  L:[{h:"कानून",b:["BNS S 63, चार कृत्य","S 64 से 79"],go:"c1"},{h:"पीड़िता",b:["सहमति, परिचारिका","Two-finger test नहीं"],go:"c2"},{h:"नमूने और वीर्य",b:["बाहर से भीतर","PSA, शुक्राणु, DNA"],go:"c3"},{h:"अभियुक्त",b:["BNSS S 52","Smegma, penile swab"],go:"c4"}],
+  R:[{h:"बच्चे, POCSO",b:["18 से कम, रिपोर्ट","महिला डॉक्टर"],go:"c5"},{h:"अन्य कृत्य",b:["S 377 सीमित","गुदा, मौखिक, paraphilias"],go:"c6"},{h:"राय और देखभाल",b:["‘मेल खाते हैं’","72 घंटे EC, PEP"],go:"c7"}]},
+ pm:{label:"जाँच, एक नज़र में",center:["जाँच","पहले सहमति"],
+  L:[{h:"वयस्क पीड़िता",b:["Body map, swab","इलाज और रिपोर्ट"],go:"pm:vic"},{h:"बच्चा",b:["POCSO S 27","Speculum नहीं"],go:"pm:child"},{h:"गुदा प्रवेश",b:["Proctoscope से swab","‘मेल खाते हैं’"],go:"pm:anal"}],
+  R:[{h:"अभियुक्त",b:["उसकी ओर से लगी चोटें","Penile swab"],go:"pm:acc"},{h:"यौन हत्या",b:["Pelvic block","धोने से पहले swab"],go:"pm:dead"}]}
+};
+
+/* ================= THE EXAMINATION TAB (HINDI) ================= */
+const PM_STEPS=[
+ ["सहमति और व्यवस्था","हर हिस्से के लिए लिखित सूचित सहमति, एक निजी कमरा, और पूरे समय मौजूद महिला परिचारिका। इलाज पुलिस का इंतज़ार नहीं करता।","Reddy; MoHFW 2014"],
+ ["इतिहास","क्या हुआ, कब हुआ, और उसके बाद उसने क्या किया: स्नान, मूत्र, कपड़े बदलना। यह सब उसके अपने शब्दों में दर्ज करें।","Reddy"],
+ ["कपड़े और सामान्य जाँच","कागज़ पर खड़े होकर कपड़े उतारें; हर कपड़ा अलग थैली में। सिर से पैर तक चोटों, दाँत के निशानों और दाग़ों का body map, तस्वीरों के साथ।","Reddy"],
+ ["जननांग और गुदा की जाँच","अच्छी रोशनी में देखकर। Two-finger test नहीं, और छिद्र के आकार पर कोई टिप्पणी नहीं।","Reddy; Case law"],
+ ["नमूने","बाहर से भीतर, किसी भी भीतरी जाँच से पहले; सील किए, लेबल लगे, और chain of custody में रखे। रक्त फ्रिज में, जमाया नहीं।","Reddy"],
+ ["इलाज और राय","आपातकालीन गर्भनिरोध, STI और HIV की रोकथाम, परामर्श। अभी अस्थायी राय, और प्रयोगशाला रिपोर्ट के बाद अंतिम।","MoHFW 2014; Reddy"]
+];
+
+const PM=[
+ {id:"vic",name:"वयस्क पीड़िता",col:"var(--c2)",glance:["हर चरण के लिए सहमति","चोट अक्सर नहीं मिलती","निष्कर्ष, निर्णय नहीं"],
+  out:[
+   ["हमला","समय, स्थान, हमलावर, कृत्य, स्खलन, condom, दवाएँ या शराब, बेहोशी।","Reddy"],
+   ["उसके बाद","स्नान, douche, मूत्र, कपड़े बदलना, दाँत साफ़ करना; और सबसे पहले किसे बताया।","Reddy"],
+   ["प्रासंगिक पृष्ठभूमि","माहवारी, गर्भनिरोधक, और हाल का सहमति वाला संभोग।","Reddy"]],
+  inn:[
+   ["हाव-भाव और नशा","जो दिखे वह दर्ज करें, और शराब या दवाओं का कोई लक्षण भी।","Reddy"],
+   ["शरीर","मुँह और गर्दन, कलाइयाँ और बाँहें, पीठ, नितंब, जाँघों के भीतरी हिस्से, स्तन; दाँत और चूसने के निशान; चेहरे के petechiae।","Reddy"],
+   ["जननांग","Labia, fourchette, fossa navicularis, hymen (फटन 5 से 7 बजे), perineum; योनि की दीवारें speculum से केवल तभी, जब चोट देखने या swab लेने के लिए ज़रूरी हो।","Reddy"]],
+  life:[
+   ["Swab","Introitus और perineum, low vaginal, high vaginal, cervical; कृत्य बताए गए हों तो मुँह और गुदा के; और जहाँ चाटा या काटा गया हो वहाँ की त्वचा के।","Reddy"],
+   ["अन्य नमूने","जघन बालों की कंघी, नाखूनों की खुरचन, DNA तथा शराब और दवाओं के लिए रक्त; मूत्र।","Reddy"],
+   ["प्रयोगशाला के परीक्षण","शुक्राणु, PSA, acid phosphatase, और Y-STR के साथ DNA।","Reddy"]],
+  traps:[
+   ["कोई चोट नहीं","Rape के बाद यह आम है; इसका अर्थ सहमति नहीं है।","Reddy; MoHFW 2014"],
+   ["माहवारी","रक्त वीर्य को बहा ले जा सकता है; ज़रूरत हो तो माहवारी के बाद फिर जाँच करें।","Reddy"],
+   ["देर से आने वाले नील","नील दिखने में 48 घंटे लग सकते हैं; दोबारा देखने का प्रस्ताव दें।","Reddy"]]},
+ {id:"child",name:"बच्चा",col:"var(--c1)",glance:["POCSO: रिपोर्ट करें","लड़की के लिए महिला डॉक्टर","Speculum नहीं"],
+  out:[
+   ["कौन बोलता है","बच्चे को उसके अपने शब्दों में बोलने दें; और दर्ज करें कि इतिहास और किसने बताया।","सामान्य व्यवहार"],
+   ["व्यवहार","डर, सिमटना, मूत्र या मल त्याग में दर्द।","Reddy"]],
+  inn:[
+   ["शरीर","छोटे बच्चे में चोटें कम; बड़े बच्चों में पकड़ के निशान और प्रहार।","Reddy"],
+   ["Vulval संपर्क","लाली और छूने पर दर्द, hymen अक्षत के साथ।","Reddy"],
+   ["प्रवेश","Hymen, fourchette और perineum की फटन; शिशुओं में vestibule की गोलाकार फटन।","Reddy"]],
+  life:[
+   ["Swab","केवल बाहरी और low vaginal; गंभीर चोट के लिए anaesthesia।","Reddy"],
+   ["संक्रमण","छोटे बच्चे में gonorrhoea या syphilis यौन संपर्क की ओर मज़बूती से इशारा करते हैं।","Reddy"]],
+  traps:[
+   ["सामान्य निष्कर्ष","सामान्य जाँच आम है और यह शोषण को बाहर नहीं करती।","सामान्य व्यवहार"],
+   ["रिपोर्ट का कर्तव्य","POCSO S 19 तब भी लागू है जब परिवार आपत्ति करे।","Statute"]]},
+ {id:"acc",name:"अभियुक्त",col:"var(--c5)",glance:["BNSS S 52","उस पर उसके निशान","लिंग पर निशान"],
+  out:[
+   ["स्वास्थ्य","बीमारियाँ, दवाएँ, शराब; आख़िरी स्नान और कपड़े बदलना।","Reddy"],
+   ["हाल का संभोग","पिछले 24 घंटे में कोई सहमति वाला संभोग।","Reddy"]],
+  inn:[
+   ["गठन और जननांग","शारीरिक शक्ति और जननांगों का विकास; संभोग की क्षमता।","Reddy"],
+   ["चोटें","उसके विरोध से आई खरोंचें, दाँत के निशान और नील, उनकी आयु के साथ।","Reddy"],
+   ["लिंग","Frenulum की फटन, glans की खरोंचें, रक्त, चमड़ी में उसके बाल, और smegma।","Reddy"]],
+  life:[
+   ["Swab","Coronal sulcus, चमड़ी, दंड, मूत्रमार्ग का मुँह।","Reddy"],
+   ["Lugol’s test","Glycogen से भरपूर योनि कोशिकाएँ filter paper को भूरा कर देती हैं।","Reddy"],
+   ["संदर्भ नमूने","DNA के लिए रक्त, सिर तथा जघन के बाल, और नाखूनों की खुरचन।","Reddy"]],
+  traps:[
+   ["Smegma न होना","कुछ सिद्ध नहीं करता; धोने से वह हट जाता है।","Reddy"],
+   ["Impotence","Rape के गैर-लैंगिक रूपों का उत्तर नहीं है।","Statute"]]},
+ {id:"anal",name:"गुदा प्रवेश",col:"var(--c6)",glance:["Proctoscope से swab","लक्षण दिनों में मिट जाते हैं","केवल ‘मेल खाते हैं’ कहें"],
+  out:[
+   ["घटना","मुद्रा, lubricant, स्खलन, दर्द, रक्तस्राव, और उसके बाद मल त्याग।","Reddy"],
+   ["आँत का इतिहास","क़ब्ज़, बवासीर, दरारें, ऑपरेशन।","Reddy"]],
+  inn:[
+   ["मुद्रा","बाईं करवट या घुटने-कोहनी, परिचारिका के साथ।","Reddy"],
+   ["गुदा का किनारा","खरोंचें, दरारें (अक्सर पीछे), सूजन, haematoma, रक्तस्राव, lubricant या मल।","Reddy"],
+   ["बच्चों में","अधिक गंभीर चोट; sphincter फट सकता है।","Reddy"]],
+  life:[
+   ["Swab","गुदा का किनारा और perineum, फिर छोटे proctoscope से गुदा नली और निचला मलाशय; और rectal washing।","Reddy"]],
+  traps:[
+   ["कोई चोट नहीं","धीमा प्रवेश कोई चोट न भी छोड़े।","Reddy"],
+   ["‘आदत’ के लक्षण","ढीलापन और चिकनी त्वचा अविश्वसनीय हैं; इतिहास या अभिविन्यास पर कोई टिप्पणी न करें।","सामान्य व्यवहार"]]},
+ {id:"dead",name:"यौन हत्या",col:"var(--c4)",glance:["धोने से पहले swab","Pelvic block","Asphyxia देखें"],
+  out:[
+   ["घटनास्थल","कपड़े, मुद्रा, ligature, वस्तुएँ, दाँत के निशान।","Reddy"],
+   ["शरीर की सतह","शव धोए जाने से पहले दाँत के निशानों और दाग़ों का swab लें; जघन बालों में कंघी करें और कुछ उखाड़ें।","Reddy"]],
+  inn:[
+   ["गर्दन और चेहरा","उसे चुप कराने के लिए throttling या गला दबाना।","Reddy"],
+   ["Pelvic block","Perineum और pelvis के अंग एक साथ निकालें; योनि सावधानी से खोलें ताकि posterior fornix बचा रहे।","Reddy"],
+   ["चोटें","लाली से लेकर पूरी तरह बिखराव तक; उपकरण से हुई फटन पेट तक जा सकती है; और बाहरी वस्तुएँ।","Reddy"]],
+  life:[
+   ["मृत शरीर में शुक्राणु","इन्हें सड़न नष्ट करती है, बहाव नहीं, इसलिए ये जीवित की तुलना में अधिक समय भी टिक सकते हैं।","Reddy"],
+   ["Toxicology","शराब और नींद की दवाएँ।","Reddy"]],
+  traps:[
+   ["मृत्यु के बाद फैलाव","मृत्यु के बाद गुदा का ढीला पड़ना प्रवेश का साक्ष्य नहीं है।","सामान्य व्यवहार"],
+   ["Lust murder","स्तनों और जननांगों का विकृतीकरण; अभियुक्त का मनोरोग आकलन कराएँ।","Reddy"]]}
+];
+
+const PM_ART=[
+ ["कोई चोट नहीं","अधिकांश पीड़िताओं में कोई चोट नहीं होती। चोट का न होना सहमति का साक्ष्य नहीं है।","Reddy; MoHFW 2014"],
+ ["अक्षत hymen","लचीला hymen बिना फटे प्रवेश होने दे सकता है।","Reddy"],
+ ["सहमति वाला संभोग","जननांगों का नील और छोटी फटन ज़ोरदार सहमति वाले संभोग के बाद भी होती है।","Reddy"],
+ ["इलाज के निशान","उपकरण और इलाज निशान छोड़ सकते हैं; आपकी जाँच से पहले क्या किया गया, वह दर्ज करें।","सामान्य व्यवहार"]
+];
+
+let pmSel="vic",pmRecall=false,pmStep=0;
+function buildPM(){
+  const st=$("#pmsteps");
+  st.innerHTML='<div class="pmtrack"><i id="pmfill"></i></div>'+PM_STEPS.map((s,i)=>'<button class="pmstep" data-i="'+i+'"><span class="dotn">'+(i+1)+'</span><span class="lab">'+esc(s[0])+'</span></button>').join("");
+  st.querySelectorAll(".pmstep").forEach(b=>b.addEventListener("click",()=>setStep(+b.dataset.i)));
+  setStep(0);
+  const ch=$("#pmchips");
+  PM.forEach(p=>{const b=el("button",{class:"chip","data-k":p.id,"aria-pressed":"false",style:"--k:"+p.col},'<i></i>'+esc(p.name));b.addEventListener("click",()=>{pmSel=p.id;drawPM()});ch.appendChild(b)});
+  $("#pmrecall").addEventListener("click",()=>{pmRecall=!pmRecall;drawPM()});
+  $("#pmart").innerHTML=PM_ART.map(([t,x,s])=>'<div class="art"><h4>'+esc(t)+'</h4><p>'+esc(x)+'</p><span class="s">'+esc(s)+'</span></div>').join("");
+  drawPM();
+}
+function setStep(i){
+  pmStep=i;
+  document.querySelectorAll("#pmsteps .pmstep").forEach((b,j)=>{b.classList.toggle("on",j===i);b.classList.toggle("past",j<i)});
+  $("#pmfill").style.width=(i/(PM_STEPS.length-1)*100)+"%";
+  const s=PM_STEPS[i];
+  $("#pmstepbody").innerHTML='<span class="micro">चरण '+(i+1)+' / '+PM_STEPS.length+'</span><h4>'+esc(s[0])+'</h4><p>'+esc(s[1])+'</p><span class="s">'+esc(s[2])+'</span>';
+}
+function pmList(arr){return arr.map(([t,x,s])=>'<div class="item pmi" tabindex="0"><span class="bul"></span><div><span class="t">'+esc(t)+'.</span> <span class="x">'+esc(x)+'</span>'+(s?'<span class="s">'+esc(s)+'</span>':'')+'</div></div>').join("")}
+function drawPM(){
+  const p=PM.find(x=>x.id===pmSel);
+  document.querySelectorAll("#pmchips .chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.k===pmSel?"true":"false"));
+  const b=$("#pmrecall");b.setAttribute("aria-pressed",pmRecall?"true":"false");b.textContent=pmRecall?"सब दिखाएँ":"विवरण छिपाकर खुद को परखें";
+  const box=$("#pmbody");
+  box.style.setProperty("--k",p.col);
+  box.classList.toggle("recall",pmRecall);
+  let h='<div class="pmhead"><div><span class="micro">क्या देखना है</span><h3>'+esc(p.name)+'</h3></div><div class="glance">'+p.glance.map(g=>'<span>'+esc(g)+'</span>').join("")+'</div></div>';
+  h+='<div class="pmgrid">';
+  h+='<div class="card pmcol"><h4>'+ico("learn")+'History</h4>'+pmList(p.out)+'</div>';
+  h+='<div class="card pmcol"><h4>'+ico("lab")+'Examination</h4>'+pmList(p.inn)+'</div>';
+  h+='<div class="card pmcol life"><h4>'+ico("quiz")+'Tests</h4>'+pmList(p.life)+'</div>';
+  h+='<div class="card pmcol trap"><h4>'+ico("warn")+'Traps</h4>'+pmList(p.traps)+'</div>';
+  h+='</div>';
+  h+='<p class="src">Mainly Reddy and Vij; lines marked General practice describe standard practice not set out in these books. Restated and arranged for this page.</p>';
+  box.innerHTML=h;
+  box.querySelectorAll(".pmi").forEach(it=>{const f=()=>{if(box.classList.contains("recall"))it.classList.toggle("shown")};it.addEventListener("click",f);it.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f()}})});
+}
+
+/* ================= LOOK: icons and colours ================= */
+const IC={
+ start:"M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z",
+ maps:"M9 12a3 3 0 106 0 3 3 0 10-6 0M3 5a2 2 0 104 0 2 2 0 10-4 0M17 5a2 2 0 104 0 2 2 0 10-4 0M3 19a2 2 0 104 0 2 2 0 10-4 0M17 19a2 2 0 104 0 2 2 0 10-4 0M6.5 6.5l3.2 3.2M17.5 6.5l-3.2 3.2M6.5 17.5l3.2-3.2M17.5 17.5l-3.2-3.2",
+ learn:"M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5zM4 20.5V5.5M8 7h8M8 11h6",
+ lab:"M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3M7.5 14h9",
+ tricks:"M9 18h6M10 21h4M12 3a6 6 0 00-3.8 10.6c.6.5.8 1.2.8 1.9V16h6v-.5c0-.7.2-1.4.8-1.9A6 6 0 0012 3z",
+ cards:"M4 7h12a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V9a2 2 0 012-2zM7 3h13a2 2 0 012 2v11",
+ quiz:"M3 12a9 9 0 1018 0 9 9 0 10-18 0M8 12l3 3 5-6",
+ cases:"M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z",
+ history:"M3 12a9 9 0 1018 0 9 9 0 10-18 0M12 7v5l3 3",
+ watch:"M3 12a9 9 0 1018 0 9 9 0 10-18 0M10 8.5l5 3.5-5 3.5z",
+ c1:"M12 3v18M5 7h14M7 7l-3 7a3 3 0 006 0zM17 7l-3 7a3 3 0 006 0zM8 21h8",
+ c2:"M12 21s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.5-7 10-7 10z",
+ c3:"M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3",
+ c4:"M12 8a4 4 0 100-8 4 4 0 100 8zM4 21v-2a6 6 0 0112 0v2",
+ c5:"M9 7a3 3 0 100-6 3 3 0 100 6zM5 21v-5a4 4 0 018 0v5M17 11a2 2 0 100-4 2 2 0 100 4zM15 21v-3a2 2 0 014 0v3",
+ c6:"M4 12h16M12 4v16",
+ c7:"M4 4h16v12H8l-4 4zM8 9h8M8 12h5",
+ warn:"M12 3l10 18H2zM12 10v5M12 18v.01",
+ play:"M8 5l12 7-12 7z",
+ pm:"M9 3h6v3H9zM7 4.5H5V21h14V4.5h-2M8 11h8M8 15h5"
+};
+const ico=(k,cls="ico")=>'<svg class="'+cls+'" viewBox="0 0 24 24" aria-hidden="true"><path d="'+IC[k]+'"/></svg>';
+const TABCOL={start:"var(--c6)",maps:"var(--c5)",learn:"var(--c6)",pm:"#8A3B12",lab:"var(--c1)",tricks:"var(--c2)",cards:"var(--c8)",quiz:"var(--c4)",cases:"#B7791F",history:"var(--c7)",watch:"#C026D3"};
+const CHCOL={c1:"var(--c7)",c2:"var(--c2)",c3:"var(--c3)",c4:"var(--c5)",c5:"var(--c1)",c6:"var(--c6)",c7:"var(--c4)"};
+const TOPICCOL={Law:"var(--c7)",Survivor:"var(--c2)",Samples:"var(--c3)",Accused:"var(--c5)",Children:"var(--c1)",Other:"var(--c6)",All:"var(--c1)",Starred:"#E0A800"};
+const TRICKCOL=["var(--c1)","var(--c6)","var(--c2)","var(--c3)","var(--c4)","var(--c5)","var(--c7)"];
+const CASECOL=["var(--c3)","var(--c2)","var(--c4)","var(--c5)"];
+const PEOPLECOL=["var(--c5)","var(--c2)","var(--c3)","var(--c4)","var(--c1)","var(--c6)","var(--c5)","var(--c7)","var(--c8)"];
+const VIDCOL={Lecture:"var(--c1)",Short:"var(--c3)",Channel:"var(--c4)",Explainer:"var(--c6)",History:"var(--c5)",Reading:"var(--c7)"};
+
+/* ================= STATE ================= */
+const KEY="sexualoffences.hi.study.v1";
+let S={seen:[],read:[],stars:[],quizBest:null,sortBest:null};
+function load(){try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);S=Object.assign(S,o)}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function meter(){
+  const q=S.quizBest==null?"–":S.quizBest+"/"+QUIZ.length;
+  $("#meter").innerHTML='<span>read '+S.read.length+'/'+CH.length+'</span><span>quiz '+q+'</span><span>★ '+S.stars.length+'</span>';
+}
+const $=s=>document.querySelector(s);
+const el=(t,a={},h="")=>{const e=document.createElement(t);for(const k in a){if(k==="class")e.className=a[k];else if(k==="style")e.style.cssText=a[k];else e.setAttribute(k,a[k])}if(h)e.innerHTML=h;return e};
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const reduced=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ================= TABS ================= */
+let current="start";
+function buildTabs(){
+  const nav=$("#tabs");
+  TABS.forEach(([id,label])=>{
+    const b=el("button",{role:"tab","aria-selected":"false","aria-controls":"t-"+id,id:"tb-"+id,style:"--k:"+TABCOL[id]},ico(id)+"<span>"+esc(label)+'</span><span class="dot"></span>');
+    if(!S.seen.includes(id)&&id!=="start")b.classList.add("fresh");
+    b.addEventListener("click",()=>show(id));
+    nav.appendChild(b);
+  });
+  document.querySelectorAll(".pagehero h2[data-ico]").forEach(h=>h.insertAdjacentHTML("afterbegin",ico(h.dataset.ico)));
+}
+function show(id,opts={}){
+  current=id;
+  document.querySelectorAll("section.tab").forEach(s=>s.classList.toggle("on",s.id==="t-"+id));
+  document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-selected",b.id==="tb-"+id?"true":"false"));
+  const tb=$("#tb-"+id);tb.classList.remove("fresh");
+  tb.scrollIntoView({block:"nearest",inline:"nearest"});
+  if(!S.seen.includes(id)){S.seen.push(id);save()}
+  if(id==="maps")drawMap();
+  if(id==="start")playWave();
+  if(!opts.keepScroll)window.scrollTo(0,0);
+  try{history.replaceState(null,"","#"+id)}catch(e){}
+}
+
+/* ================= START ================= */
+const LADDER=[["6 h","motile sperm","a"],["12 h","acid phosphatase high","b1"],["24 h","लिंग पर DNA","a"],["27–47 h","योनि में PSA","b1"],["72 h","EC और HIV PEP","a"],["96 h","evidence window","b1"],["9–12 d","sperm heads","a"]];
+function tx(i){return 55+i*68}
+function buildLadder(){
+  const s=$("#ladder");
+  let h='<defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#FCA5A5"/><stop offset=".5" stop-color="#FCD34D"/><stop offset="1" stop-color="#93C5FD"/></linearGradient></defs>';
+  h+='<rect x="20" y="95" width="480" height="16" rx="8" fill="url(#lg)" opacity=".95"/>';
+  h+='<rect class="mer" id="mer" x="20" y="99" width="0" height="8" rx="4" fill="rgba(0,0,0,.3)"/>';
+  LADDER.forEach(([t,l,row],i)=>{
+    const x=tx(i).toFixed(1),d=(0.25+i*0.35).toFixed(2);
+    let g='<g class="tick" style="transition-delay:'+d+'s">';
+    if(row==="a"){g+='<line x1="'+x+'" y1="72" x2="'+x+'" y2="95" stroke="rgba(255,255,255,.7)"/><text class="lv" x="'+x+'" y="48" text-anchor="middle">'+t+'</text><text class="lt" x="'+x+'" y="64" text-anchor="middle">'+l+'</text>';}
+    else {g+='<line x1="'+x+'" y1="111" x2="'+x+'" y2="124" stroke="rgba(255,255,255,.7)"/><text class="lv" x="'+x+'" y="140" text-anchor="middle">'+t+'</text><text class="lt" x="'+x+'" y="155" text-anchor="middle">'+l+'</text>';}
+    g+='</g>';h+=g;
+  });
+  s.innerHTML=h;
+}
+function playWave(){
+  const s=$("#ladder"),m=$("#mer");
+  s.classList.remove("play");m.style.transition="none";m.setAttribute("width","0");void s.getBoundingClientRect();
+  m.style.transition="";
+  requestAnimationFrame(()=>{s.classList.add("play");m.setAttribute("width","480")});
+}
+function buildBubbles(){
+  const b=$("#bubbles");let h="";
+  for(let i=0;i<18;i++){
+    const sz=3+Math.random()*6,left=Math.random()*100,dur=8+Math.random()*7,del=-Math.random()*dur;
+    h+='<span style="left:'+left.toFixed(1)+'%;width:'+sz.toFixed(0)+'px;height:'+sz.toFixed(0)+'px;animation-duration:'+dur.toFixed(1)+'s;animation-delay:'+del.toFixed(1)+'s"></span>';
+  }
+  b.innerHTML=h;
+}
+function buildStart(){
+  buildBubbles();buildLadder();
+  const stats=[
+   ["1 in 3","survivors have injuries on the body","Reddy","var(--c2)"],
+   ["1 in 5","have injuries on the genitals","Reddy","var(--c4)"],
+   ["96 h","the window for forensic samples","MoHFW 2014","var(--c3)"],
+   ["18","the age below which consent is no defence","Statute","var(--c7)"]
+  ];
+  const routes=[
+   ["maps","अध्याय नया है?","पहले पूरे अध्याय का map देखें, फिर एक-एक हिस्सा पढ़ें।"],
+   ["lab","अब भी क्या बचा है?","Drag the clock after an assault and see which evidence survives; then match the law and sort the findings."],
+   ["pm","कोई मामला जाँच रहे हैं?","The six steps, and what to look for in a survivor, a child, the accused, anal assault and sexual homicide."],
+   ["cases","Viva सामने है?","केस फाइलें हल करें और अपना तर्क बोलकर दोहराएँ।"]
+  ];
+  const g=$("#bento");
+  stats.forEach(([n,l,s,k])=>g.appendChild(el("div",{class:"stat",style:"--k:"+k},'<div class="n">'+esc(n)+'</div><div class="l">'+esc(l)+'</div><div class="s">'+esc(s)+'</div>')));
+  routes.forEach(([id,h,p])=>{const b=el("button",{class:"route",style:"--k:"+TABCOL[id]},'<span class="badge">'+ico(id)+'</span><span class="micro">'+esc(TABS.find(t=>t[0]===id)[1])+'</span><h3>'+esc(h)+'</h3><p>'+esc(p)+'</p>');b.addEventListener("click",()=>show(id));g.appendChild(b)});
+  $("#replay").addEventListener("click",playWave);
+}
+
+/* ================= CLINIC LAB ================= */
+/* [label, where, usual hours, maximum hours, colour] */
+const EVW=[
+ ["गतिशील शुक्राणु","vagina",6,12,"var(--c2)"],
+ ["पूरे शुक्राणु","vagina",26,72,"var(--c2)"],
+ ["शुक्राणु के सिर","vagina",216,216,"var(--c2)"],
+ ["शुक्राणु के सिर","cervix",288,288,"var(--c2)"],
+ ["शुक्राणु","mouth",9,9,"var(--c6)"],
+ ["शुक्राणु","anus",48,48,"var(--c6)"],
+ ["ऊँचा acid phosphatase","vagina",12,36,"var(--c3)"],
+ ["PSA (p30)","vagina",27,47,"var(--c3)"],
+ ["उसका DNA","his penis",24,24,"var(--c5)"],
+ ["Vaginal cells (Lugol)","his penis",96,96,"var(--c5)"],
+ ["आपातकालीन गर्भनिरोध","treatment",72,120,"var(--c7)"],
+ ["HIV prophylaxis","treatment",72,72,"var(--c7)"],
+ ["Forensic नमूने","guideline",96,96,"var(--c7)"]
+];
+const HMAX=288;
+const hx=h=>250+Math.sqrt(h/HMAX)*370;
+function drawEv(){
+  const t=+$("#evh").value;
+  $("#evv").textContent=t<48?t+" h":(t/24).toFixed(1)+" days ("+t+" h)";
+  let h='';
+  [0,6,12,24,48,72,96,168,288].forEach(v=>{h+='<line x1="'+hx(v)+'" y1="14" x2="'+hx(v)+'" y2="'+(22+EVW.length*22)+'" stroke="var(--line)"/><text x="'+hx(v)+'" y="10" text-anchor="middle" class="wl">'+(v<48?v+"h":(v/24)+"d")+'</text>'});
+  EVW.forEach(([l,w,u,m,c],i)=>{
+    const y=22+i*22,live=t<=u,maybe=!live&&t<=m;
+    h+='<text x="4" y="'+(y+12)+'" class="wl" style="fill:var(--ink);font-weight:'+(live||maybe?600:400)+';opacity:'+(live?1:maybe?.8:.4)+'">'+esc(l)+' · '+esc(w)+'</text>';
+    h+='<rect x="'+hx(0)+'" y="'+(y+3)+'" width="'+(hx(u)-hx(0))+'" height="12" rx="4" fill="'+c+'" opacity="'+(live?.9:.3)+'"/>';
+    if(m>u)h+='<rect x="'+hx(u)+'" y="'+(y+3)+'" width="'+(hx(m)-hx(u))+'" height="12" rx="4" fill="'+c+'" opacity="'+(maybe?.5:.15)+'"/>';
+  });
+  h+='<line x1="'+hx(t)+'" y1="14" x2="'+hx(t)+'" y2="'+(22+EVW.length*22)+'" stroke="var(--ink)" stroke-width="2"/>';
+  $("#evsvg").innerHTML=h;
+  const on=EVW.filter(e=>t<=e[3]).length;
+  $("#evout").innerHTML='<div class="note'+(t>96?' warn':'')+'"><h4>'+on+' of '+EVW.length+' still possible</h4><div>'+(t>96?'Past the usual 96-hour window. Examine and sample anyway: cervical sperm heads, injuries and DNA may still be found.':'Take every sample now. Solid bars show the usual time; faded bars show the longest reported.')+'</div></div>';
+}
+const LAWCARDS=[
+ ["पुरुष स्त्री की इच्छा के विरुद्ध उसकी योनि में बोतल डालता है","BNS S 63","Rape: केवल लिंग नहीं, किसी भी वस्तु का डाला जाना भी गिना जाता है।"],
+ ["पुरुष विवाह का ऐसा वादा करके संभोग करता है जिसे निभाने का उसका इरादा ही नहीं था","BNS S 69","Sexual intercourse by deceitful means: up to 10 years."],
+ ["डॉक्टर बिना बताए कपड़े उतारती मरीज़ की तस्वीर लेता है","BNS S 77","Voyeurism (IPC S 354C)."],
+ ["अख़बार पीड़िता का नाम छाप देता है","BNS S 72","Disclosure of identity: up to 2 years (IPC S 228A)."],
+ ["निजी अस्पताल रक्तस्राव से जूझती पीड़िता को लौटा देता है","BNS S 200","Non-treatment of a victim (IPC S 166B); BNSS S 397 requires free treatment."],
+ ["A teacher sexually assaults a 13-year-old boy","POCSO S 5","Aggravated penetrative sexual assault: शिक्षक द्वारा, बच्चे पर।"],
+ ["डॉक्टर को बच्चे के शोषण का संदेह होता है पर वह किसी को नहीं बताता","POCSO S 21","Failure to report under S 19 is punishable."],
+ ["बचाव पक्ष पीड़िता के पिछले संबंधों के बारे में पूछता है","BSA S 48","Past sexual experience is irrelevant to consent (Evidence Act S 53A)."]
+];
+function buildLaw(){
+  const g=$("#asagrid");
+  LAWCARDS.forEach(([p,gr,d])=>{const b=el("button",{class:"asacard"},'<b class="g">'+esc(gr)+'</b><div>'+esc(p)+'</div><div class="d">'+esc(d)+'</div>');b.addEventListener("click",()=>b.classList.toggle("open"));g.appendChild(b)});
+}
+function buildLab(){$("#evh").addEventListener("input",drawEv);drawEv();buildLaw();buildSort();$("#sortreset").addEventListener("click",buildSort)}
+const SORTLBL={A:"यौन संपर्क",B:"बल या जकड़न",C:"अकेला कुछ तय नहीं करता"};
+let sortDone=0,sortRight=0;
+function buildSort(){
+  const g=$("#sortgrid");g.innerHTML="";sortDone=0;sortRight=0;
+  shuffle(SORT).forEach(([f,ans,why])=>{
+    const c=el("div",{class:"sortcard"},'<p>'+esc(f)+'</p><div class="row">'+["A","B","C"].map(v=>'<button data-v="'+v+'">'+esc(SORTLBL[v])+'</button>').join("")+'</div><div class="why"></div>');
+    c.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+      if(c.dataset.done)return;c.dataset.done=1;sortDone++;
+      const ok=b.dataset.v===ans;if(ok){sortRight++;burst(b)}
+      c.classList.add(ok?"right":"wrong");
+      c.querySelector(".why").textContent=(ok?"सही। ":"बेहतर: "+SORTLBL[ans].toLowerCase()+". ")+why;
+      c.querySelectorAll("button").forEach(x=>{if(x.dataset.v!==ans)x.disabled=true;else x.style.pointerEvents="none"});
+      sortScore();
+    }));
+    g.appendChild(c);
+  });
+  sortScore();
+}
+function sortScore(){
+  const C=2*Math.PI*26,r=$("#sortring");
+  r.style.strokeDasharray=C;r.style.strokeDashoffset=C*(1-(sortDone?sortRight/SORT.length:0));
+  $("#sortnum").textContent=sortRight+"/"+SORT.length;
+  let t=(SORT.length-sortDone)+" left to sort";
+  if(sortDone===SORT.length){if(S.sortBest==null||sortRight>S.sortBest){S.sortBest=sortRight;save()}t="best so far "+S.sortBest+"/"+SORT.length}
+  $("#sortscore").textContent=t;
+}
+
+/* ================= MAPS ================= */
+let mapKey="whole";
+function buildMapSwitch(){
+  const sw=$("#mapsw");
+  Object.entries(MAPS).forEach(([k,m])=>{
+    const b=el("button",{class:"chip","aria-pressed":k===mapKey?"true":"false",style:"--k:var(--c5)"},'<i></i>'+esc(m.label));
+    b.addEventListener("click",()=>{mapKey=k;sw.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");drawMap()});
+    sw.appendChild(b);
+  });
+}
+function nodeEl(n,i){
+  const isPM=n.go.startsWith("pm");
+  const pmType=isPM&&n.go.includes(":")?n.go.split(":")[1]:null;
+  const k=isPM?(pmType?PM.find(x=>x.id===pmType).col:"#8A3B12"):CHCOL[n.go];
+  const icon=isPM?"pm":mapKey==="whole"?n.go:"c1";
+  const b=el("button",{class:"mnode",style:"--k:"+(mapKey==="whole"||mapKey==="pm"?k:["var(--c4)","var(--c3)","var(--c5)","var(--c6)","var(--c2)","var(--c1)","var(--c7)"][i%7])},
+   '<div class="mh"><span class="b">'+ico(icon)+'</span><h4>'+esc(n.h)+'</h4><span class="go">नोट्स खोलें</span></div><ul>'+n.b.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>");
+  b.addEventListener("click",()=>{if(isPM)openPM(pmType);else{show("learn");openChapter(n.go)}});
+  return b;
+}
+function drawMap(){
+  const m=MAPS[mapKey],map=$("#map");
+  map.classList.remove("drawn");
+  map.querySelectorAll(".mcol,.mcenter").forEach(e=>e.remove());
+  const L=el("div",{class:"mcol"}),R=el("div",{class:"mcol"});
+  const C=el("div",{class:"mcenter"},ico(mapKey==="pm"?"pm":"c1")+"<h3>"+esc(m.center[0])+"</h3><span>"+esc(m.center[1])+"</span>");
+  let i=0;m.L.forEach(n=>L.appendChild(nodeEl(n,i++)));m.R.forEach(n=>R.appendChild(nodeEl(n,i++)));
+  map.append(L,C,R);
+  map.querySelectorAll(".mnode").forEach((n,j)=>n.style.transitionDelay=(0.2+j*0.08)+"s");
+  requestAnimationFrame(()=>{wire();requestAnimationFrame(()=>map.classList.add("drawn"))});
+}
+function wire(){
+  const map=$("#map"),svg=$("#wires");
+  if(!map.offsetParent)return;
+  const mr=map.getBoundingClientRect(),c=map.querySelector(".mcenter");if(!c)return;
+  const cr=c.getBoundingClientRect(),cx=cr.left+cr.width/2-mr.left,cy=cr.top+cr.height/2-mr.top,rad=cr.width/2;
+  svg.setAttribute("viewBox","0 0 "+mr.width+" "+mr.height);
+  let html="";
+  map.querySelectorAll(".mcol").forEach((col,ci)=>{
+    col.querySelectorAll(".mnode").forEach(n=>{
+      const r=n.getBoundingClientRect(),left=ci===0;
+      const nx=left?r.right-mr.left:r.left-mr.left,ny=r.top+r.height/2-mr.top;
+      const ang=Math.atan2(ny-cy,nx-cx),sx=cx+Math.cos(ang)*rad,sy=cy+Math.sin(ang)*rad,dx=(nx-sx)*.5;
+      const k=getComputedStyle(n).getPropertyValue("--k").trim();
+      html+='<path style="stroke:'+k+'" d="M'+sx.toFixed(1)+' '+sy.toFixed(1)+' C'+(sx+dx).toFixed(1)+' '+sy.toFixed(1)+' '+(nx-dx).toFixed(1)+' '+ny.toFixed(1)+' '+nx.toFixed(1)+' '+ny.toFixed(1)+'"/>';
+    });
+  });
+  svg.innerHTML=html;
+  svg.querySelectorAll("path").forEach(p=>p.style.setProperty("--l",p.getTotalLength()));
+}
+window.addEventListener("resize",()=>{if(current==="maps")wire()});
+
+/* ================= LEARN ================= */
+function buildLearn(){
+  const toc=$("#toc"),box=$("#chapters");
+  CH.forEach((c,i)=>{
+    const k=CHCOL[c.id];
+    const tb=el("button",{"data-go":c.id,style:"--k:"+k},'<span class="n">'+(i+1)+'</span><span>'+esc(c.title)+'</span>');
+    tb.addEventListener("click",()=>openChapter(c.id));
+    toc.appendChild(tb);
+    const art=el("article",{class:"card chapter",id:c.id,style:"--k:"+k});
+    let h='<div class="chhead"><span class="big" aria-hidden="true">'+(i+1)+'</span>'+ico(c.id)+'<span class="micro">Part '+(i+1)+' of '+CH.length+'</span><h3>'+esc(c.title)+'</h3><p>'+esc(c.lede)+'</p></div><div class="chbody">';
+    c.groups.forEach(g=>{
+      if(g.pointer){h+='<div class="group"><h4>'+esc(g.h)+'</h4><div class="note pointer"><div>'+esc(g.text)+'</div><button class="btn" style="--k:#8A3B12;margin-top:10px" data-pm="'+g.pointer+'">'+ico("pm")+'Open the examination guide</button></div></div>';return}
+      h+='<div class="group"><h4>'+esc(g.h)+'</h4>';
+      g.items.forEach(([t,x,s])=>{h+='<div class="item"><span class="bul"></span><div><span class="t">'+esc(t)+'.</span> <span class="x">'+esc(x)+'</span>'+(s?'<span class="s">'+esc(s)+'</span>':'')+'</div></div>'});
+      h+='</div>';
+    });
+    (c.tables||[]).forEach(tk=>{const T=TABLES[tk];const n=T.head.length;
+      h+='<div class="group"><h4>'+esc(T.title)+'</h4><div class="tablewrap"><table class="cmp"><thead><tr>'+T.head.map((x,j)=>'<th'+(j===1?' class="h"':j===2?' class="s"':'')+'>'+esc(x)+'</th>').join("")+'</tr></thead><tbody>';
+      T.rows.forEach(r=>{h+=r[1]===null?'<tr class="grp"><td colspan="'+n+'">'+esc(r[0])+'</td></tr>':'<tr>'+r.map((x,j)=>'<td'+(j===1?' class="h"':j===2?' class="s"':'')+'>'+esc(x)+'</td>').join("")+'</tr>'});
+      h+='</tbody></table></div><p class="src">'+esc(T.note)+'</p></div>';});
+    (c.notes||[]).forEach(([t,x,kk])=>{h+='<div class="note '+(kk||"")+'"><h4>'+esc(t)+'</h4><div>'+esc(x)+'</div></div>'});
+    h+='<div class="gotit"><button class="btn ghost" style="--k:'+k+'" data-read="'+c.id+'">पढ़ लिया</button>'+(i<CH.length-1?'<button class="btn ghost" style="--k:'+CHCOL[CH[i+1].id]+'" data-next="'+CH[i+1].id+'">Next: '+esc(CH[i+1].title)+'</button>':'<button class="btn" style="--k:var(--c4)" data-quiz="1">प्रश्नोत्तरी पर जाएँ</button>')+'</div></div>';
+    art.innerHTML=h;box.appendChild(art);
+  });
+  box.addEventListener("click",e=>{
+    const r=e.target.closest("[data-read]");if(r){toggleRead(r.dataset.read);return}
+    const n=e.target.closest("[data-next]");if(n){openChapter(n.dataset.next);return}
+    const pm=e.target.closest("[data-pm]");if(pm){openPM(pm.dataset.pm);return}
+    if(e.target.closest("[data-quiz]"))show("quiz");
+  });
+  paintRead();
+  const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)toc.querySelectorAll("button").forEach(b=>b.setAttribute("aria-current",b.dataset.go===en.target.id?"true":"false"))})},{rootMargin:"-40% 0px -55% 0px"});
+  CH.forEach(c=>io.observe(document.getElementById(c.id)));
+}
+function openPM(t){show("pm");if(t){pmSel=t;drawPM();setTimeout(()=>{const b=document.getElementById("pmbody");if(b)b.scrollIntoView({behavior:reduced()?"auto":"smooth",block:"start"})},60)}}
+function openChapter(id){const t=document.getElementById(id);if(t)setTimeout(()=>t.scrollIntoView({behavior:reduced()?"auto":"smooth",block:"start"}),40)}
+function toggleRead(id){const i=S.read.indexOf(id);if(i<0)S.read.push(id);else S.read.splice(i,1);save();paintRead();meter()}
+function paintRead(){
+  document.querySelectorAll("[data-read]").forEach(b=>{const on=S.read.includes(b.dataset.read);b.classList.toggle("done",on);b.classList.toggle("ghost",!on);b.textContent=on?"✓ Read":"पढ़ लिया"});
+  document.querySelectorAll("#toc button").forEach(b=>b.classList.toggle("isread",S.read.includes(b.dataset.go)));
+}
+
+/* ================= CELEBRATION ================= */
+function burst(from){
+  if(reduced())return;
+  const r=from.getBoundingClientRect(),cols=["#2F6BF2","#E0457B","#E08A00","#7B4AE2","#0C9DAE","#13A36E","#FFC53D"];
+  for(let i=0;i<16;i++){
+    const s=el("span",{class:"spark"});const a=Math.random()*Math.PI*2,d=40+Math.random()*60;
+    s.style.left=(r.left+r.width/2)+"px";s.style.top=(r.top+r.height/2)+"px";s.style.background=cols[i%cols.length];
+    s.style.setProperty("--dx",(Math.cos(a)*d).toFixed(0)+"px");s.style.setProperty("--dy",(Math.sin(a)*d-20).toFixed(0)+"px");
+    document.body.appendChild(s);setTimeout(()=>s.remove(),850);
+  }
+}
+
+/* ================= TRICKS ================= */
+function buildTricks(){
+  const g=$("#trickgrid");
+  TRICKS.forEach((k,i)=>{
+    let h='<div class="th"><span class="micro tag">याद रखने का तरीका</span><h3>'+esc(k.t)+'</h3><div class="hook">'+esc(k.hook)+'</div></div><div class="tb">';
+    if(k.letters)h+='<div class="letters">'+k.letters.map(([a,b])=>'<span><b>'+esc(a)+'</b>'+esc(b)+'</span>').join("")+'</div>';
+    if(k.p)h+='<p>'+esc(k.p)+'</p>';
+    h+='<div class="src">Fact from: '+esc(k.src)+'</div></div>';
+    g.appendChild(el("div",{class:"card trick",style:"--k:"+(k.col||TRICKCOL[i%TRICKCOL.length])},h));
+  });
+}
+
+/* ================= FLASHCARDS ================= */
+let fcTopic="सभी",fcList=[],fcI=0;
+function fcTopics(){return ["सभी","तारांकित"].concat([...new Set(CARDS.map(c=>c[0]))])}
+function buildCards(){
+  const bar=$("#fcbar");
+  fcTopics().forEach(t=>{const b=el("button",{class:"chip","aria-pressed":t===fcTopic?"true":"false","data-t":t,style:"--k:"+(TOPICCOL[t]||TOPICCOL[{"सभी":"All","तारांकित":"Starred"}[t]]||"var(--c1)")},'<i></i>'+esc(t));b.addEventListener("click",()=>{fcTopic=t;bar.querySelectorAll(".chip[data-t]").forEach(c=>c.setAttribute("aria-pressed",c.dataset.t===t?"true":"false"));fcFilter()});bar.appendChild(b)});
+  const sh=el("button",{class:"btn ghost",style:"--k:var(--c8)"},"मिलाएँ");sh.addEventListener("click",()=>{fcList=shuffle(fcList);fcI=0;fcShow()});bar.appendChild(sh);
+  const flip=$("#flip");
+  flip.addEventListener("click",()=>flip.classList.toggle("turned"));
+  flip.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();flip.classList.toggle("turned")}else if(e.key==="ArrowRight")fcMove(1);else if(e.key==="ArrowLeft")fcMove(-1)});
+  $("#fcNext").addEventListener("click",()=>fcMove(1));$("#fcPrev").addEventListener("click",()=>fcMove(-1));
+  $("#fcStar").addEventListener("click",e=>{if(!fcList.length)return;const id=fcList[fcI];const i=S.stars.indexOf(id);if(i<0){S.stars.push(id);burst(e.currentTarget)}else S.stars.splice(i,1);save();meter();fcShow()});
+  fcFilter();
+}
+function fcFilter(){fcList=CARDS.map((c,i)=>i).filter(i=>fcTopic==="सभी"||(fcTopic==="तारांकित"?S.stars.includes(i):CARDS[i][0]===fcTopic));fcI=0;fcShow()}
+function fcMove(d){if(!fcList.length)return;fcI=(fcI+d+fcList.length)%fcList.length;$("#flip").classList.remove("turned");setTimeout(fcShow,180)}
+function fcShow(){
+  const st=$("#fcStar"),flip=$("#flip");
+  if(!fcList.length){flip.style.setProperty("--k","#E0A800");$("#fcQ").textContent=fcTopic==="तारांकित"?"अभी कोई तारांकित कार्ड नहीं। जो कार्ड कठिन लगे उस पर तारा लगाएँ, वह यहाँ मिल जाएगा।":"कोई कार्ड नहीं।";["#fcA","#fcL","#fcS","#fcCount"].forEach(s=>$(s).textContent="");$("#fcTopic").textContent=fcTopic;st.setAttribute("aria-pressed","false");return}
+  const i=fcList[fcI],c=CARDS[i];
+  flip.style.setProperty("--k",TOPICCOL[c[0]]||"var(--c1)");
+  flip.querySelectorAll(".face").forEach(f=>f.style.setProperty("--k",TOPICCOL[c[0]]||"var(--c1)"));
+  $("#fcTopic").textContent=c[0];$("#fcCount").textContent=(fcI+1)+" of "+fcList.length;
+  $("#fcQ").textContent=c[1];$("#fcA").textContent=c[2];$("#fcL").textContent=c[3];$("#fcS").textContent=c[4];
+  const on=S.stars.includes(i);st.setAttribute("aria-pressed",on?"true":"false");st.querySelector("span").textContent=on?"Starred":"Star";
+}
+
+/* ================= QUIZ ================= */
+let qOrder=[],qI=0,qScore=0,qWrong=[],qLocked=false;
+function quizStart(){qOrder=shuffle(QUIZ.map((_,i)=>i));qI=0;qScore=0;qWrong=[];quizShow()}
+function quizShow(){
+  const box=$("#quiz");qLocked=false;
+  if(qI>=qOrder.length){
+    if(S.quizBest==null||qScore>S.quizBest){S.quizBest=qScore;save()}meter();
+    const pct=qScore/QUIZ.length,C=2*Math.PI*70;
+    const msg=pct>=.8?"बढ़िया। अब केस फाइलें देखें।":pct>=.6?"आधार अच्छा है। नीचे वाली बातें दोबारा देखें, फिर कोशिश करें।":"पहले नोट्स एक बार और पढ़ लें, फिर लौटें।";
+    box.innerHTML='<div class="final"><div class="micro">आपका स्कोर</div><div class="ringbig"><svg viewBox="0 0 170 170"><circle class="bg" cx="85" cy="85" r="70"/><circle class="fg" id="qring" cx="85" cy="85" r="70" style="stroke-dasharray:'+C+';stroke-dashoffset:'+C+'"/></svg><b>'+qScore+'/'+QUIZ.length+'</b></div><p>'+esc(msg)+'</p><button class="btn" id="qAgain" style="--k:var(--c4)">फिर से</button></div>'+(qWrong.length?'<div class="reviewlist"><h4 style="font-size:20px">इन्हें दोबारा देखें</h4>'+qWrong.map(i=>'<div><b>'+esc(QUIZ[i].q)+'</b><br>'+esc(QUIZ[i].o[QUIZ[i].a])+'. '+esc(QUIZ[i].e)+'</div>').join("")+'</div>':'');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{$("#qring").style.strokeDashoffset=C*(1-pct)}));
+    $("#qAgain").addEventListener("click",quizStart);return;
+  }
+  const Q=QUIZ[qOrder[qI]],order=shuffle(Q.o.map((_,i)=>i));
+  box.innerHTML='<div class="qhead"><span class="micro">Question '+(qI+1)+' of '+QUIZ.length+'</span><span class="micro">Score '+qScore+'</span></div><div class="qprog"><i style="width:'+(qI/QUIZ.length*100)+'%"></i></div><div class="qtext">'+esc(Q.q)+'</div><div class="opts">'+order.map((i,j)=>'<button class="opt" data-i="'+i+'"><span class="L">'+"ABCD"[j]+'</span>'+esc(Q.o[i])+'</button>').join("")+'</div><div class="expl note"></div><div class="qfoot"><span class="src">स्रोत: '+esc(Q.s)+'</span><button class="btn" id="qNext" style="--k:var(--c4);visibility:hidden">अगला प्रश्न</button></div>';
+  box.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>answer(b,Q)));
+  $("#qNext").addEventListener("click",()=>{qI++;quizShow()});
+}
+function answer(b,Q){
+  if(qLocked)return;qLocked=true;
+  const box=$("#quiz"),ok=+b.dataset.i===Q.a;
+  box.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.i===Q.a)x.classList.add("right")});
+  if(ok){qScore++;burst(b)}else{b.classList.add("wrong");qWrong.push(qOrder[qI])}
+  const ex=box.querySelector(".expl");ex.classList.add("on",ok?"ok":"bad");ex.innerHTML='<h4>'+(ok?"सही।":"बिलकुल नहीं।")+'</h4><div>'+esc(Q.e)+'</div>';
+  const n=$("#qNext");n.style.visibility="visible";n.focus();
+}
+document.addEventListener("keydown",e=>{
+  if(current!=="quiz"||e.target.closest("input,textarea"))return;
+  const n="1234".indexOf(e.key);if(n<0)return;
+  const b=document.querySelectorAll("#quiz .opt")[n];if(b&&!b.disabled)b.click();
+});
+
+/* ================= CASES ================= */
+function buildCases(){
+  const g=$("#casegrid");
+  CASES.forEach((c,ci)=>{
+    const d=el("div",{class:"case",style:"--k:"+CASECOL[ci%CASECOL.length]});
+    d.innerHTML='<span class="ftab">CASE FILE '+(ci+1)+'</span><h3>'+esc(c.t)+'</h3><ul class="find">'+c.f.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul><p><b>'+esc(c.q)+'</b></p><div class="opts">'+c.o.map((o,i)=>'<button class="opt" data-i="'+i+'">'+esc(o)+'</button>').join("")+'</div><div class="expl note"></div>';
+    d.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{
+      if(d.dataset.done)return;d.dataset.done=1;
+      const ok=+b.dataset.i===c.a;
+      d.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.i===c.a)x.classList.add("right")});
+      if(ok)burst(b);else b.classList.add("wrong");
+      const ex=d.querySelector(".expl");ex.classList.add("on",ok?"ok":"bad");ex.innerHTML='<h4>'+(ok?"सही।":"फिर सोचें।")+'</h4><div>'+esc(c.e)+'</div>';
+    }));
+    g.appendChild(d);
+  });
+}
+
+/* ================= HISTORY ================= */
+let factOrder=[],factI=0;
+function nextFact(){
+  const f=$("#fact");f.classList.add("fade");
+  setTimeout(()=>{if(factI>=factOrder.length){factOrder=shuffle(FACTS.map((_,i)=>i));factI=0}const x=FACTS[factOrder[factI++]];f.textContent=x[0];$("#factsrc").textContent="स्रोत: "+x[1];f.classList.remove("fade")},260);
+}
+function initials(n){return n.split(/\s+/).filter(w=>/^[A-Z]/.test(w)&&w!=="and").slice(0,2).map(w=>w[0]).join("")}
+function buildHistory(){
+  const tl=$("#timeline");
+  PEOPLE.forEach((p,i)=>tl.appendChild(el("div",{class:"card tl",style:"--k:"+PEOPLECOL[i%PEOPLECOL.length]},'<div class="av" aria-hidden="true">'+esc(initials(p.n))+'</div><div><div class="yr">'+esc(p.y)+'</div><h3>'+esc(p.n)+'</h3><p>'+esc(p.p)+'</p><div class="src">'+esc(p.s)+'</div></div>')));
+  factOrder=shuffle(FACTS.map((_,i)=>i));nextFact();
+  $("#factNext").addEventListener("click",nextFact);
+}
+
+/* ================= WATCH ================= */
+function buildWatch(){
+  const g=$("#vidgrid");
+  VIDEOS.forEach(v=>{
+    const read=v.k==="Reading";
+    g.appendChild(el("div",{class:"card vid",style:"--k:"+(VIDCOL[v.k]||"var(--c4)")},'<div class="thumb"><span class="kind">'+esc(v.k)+'</span><span class="play">'+(read?ico("learn"):'<svg class="ico" viewBox="0 0 24 24"><path d="'+IC.play+'"/></svg>')+'</span></div><div class="vb"><h3>'+esc(v.t)+'</h3><p>'+esc(v.w)+'</p><a class="btn" style="--k:'+(VIDCOL[v.k]||"var(--c4)")+'" href="'+esc(v.u)+'" target="_blank" rel="noopener noreferrer">'+(read?"पृष्ठ खोलें":"YouTube पर देखें")+'</a></div>'));
+  });
+}
+
+/* ================= THEME, RESET ================= */
+function buildTheme(){
+  let t=null;try{t=localStorage.getItem(KEY+".theme")}catch(e){}
+  if(t)document.documentElement.setAttribute("data-theme",t);
+  $("#themeBtn").addEventListener("click",()=>{
+    const cur=document.documentElement.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+    const nx=cur==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",nx);
+    try{localStorage.setItem(KEY+".theme",nx)}catch(e){}
+    if(current==="maps")setTimeout(wire,50);
+  });
+  $("#resetAll").addEventListener("click",()=>{if(!confirm("इस डिवाइस से पढ़े हुए निशान, तारे और सर्वोत्तम स्कोर हटा दें?"))return;S={seen:[],read:[],stars:[],quizBest:null,sortBest:null};save();paintRead();fcFilter();meter()});
+}
+
+/* ================= BOOT (kept last so every declaration above exists) ================= */
+load();
+buildTabs();buildStart();buildMapSwitch();buildLearn();buildPM();buildLab();buildTricks();buildCards();quizStart();buildCases();buildHistory();buildWatch();buildTheme();meter();
+const start=(location.hash||"").slice(1);
+show(TABS.some(t=>t[0]===start)?start:"start");
+</script>
+<div id="fw-visits" class="fw-visits" hidden aria-hidden="true">
+  <div class="fw-dial"><span class="fw-lab">This page</span><span class="fw-reels" id="fw-page"></span></div>
+  <span class="fw-sep"></span>
+  <div class="fw-dial"><span class="fw-lab">The Workbench</span><span class="fw-reels" id="fw-site"></span></div>
+</div>
+<style>
+.fw-visits{
+  display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;
+  margin:0;padding:22px 20px 30px;
+  font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+.fw-dial{display:flex;align-items:center;gap:9px}
+.fw-lab{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.55}
+.fw-reels{display:inline-flex;gap:2px}
+.fw-reel{
+  position:relative;overflow:hidden;width:1.05em;height:1.55em;border-radius:3px;
+  font-size:16px;line-height:1.55em;text-align:center;
+}
+.fw-reel::before{content:"";position:absolute;inset:0;background:currentColor;opacity:.07;border-radius:3px}
+.fw-reel .fw-strip{position:absolute;left:0;right:0;top:0;z-index:1;transition:transform 1.05s cubic-bezier(.16,.84,.26,1)}
+.fw-reel .fw-strip i{display:block;height:1.55em;font-style:normal;opacity:.85}
+.fw-reel:nth-child(2) .fw-strip{transition-duration:1.18s}
+.fw-reel:nth-child(3) .fw-strip{transition-duration:1.31s}
+.fw-reel:nth-child(4) .fw-strip{transition-duration:1.44s}
+.fw-reel:nth-child(5) .fw-strip{transition-duration:1.57s}
+.fw-reel:nth-child(6) .fw-strip{transition-duration:1.7s}
+.fw-sep{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.3}
+@media (max-width:480px){ .fw-visits{gap:14px} .fw-reel{font-size:15px} .fw-lab{font-size:9.5px} }
+@media (prefers-reduced-motion: reduce){ .fw-reel .fw-strip{transition:none} }
+@media print{ .fw-visits{display:none} }
+</style>
+<script>
+(function(){
+  var PROJECT="ospe-runner", KEY="AIzaSyAy_9SKkCaNTR1rYFZYF_6JLYtmwnk0MfM";
+  var base="https://firestore.googleapis.com/v1/projects/"+PROJECT+"/databases/(default)/documents";
+  var page=(location.pathname.replace(/^\/|\/$|index\.html$/g,"")||"home").replace(/[^A-Za-z0-9_-]+/g,"-").slice(0,80);
+  var box=document.getElementById("fw-visits");
+  var got={};
+
+  function docPath(k){ return "projects/"+PROJECT+"/databases/(default)/documents/counters/"+k; }
+  function post(body){
+    return fetch(base+":commit?key="+KEY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})
+      .then(function(r){ return r.ok?r.json():Promise.reject(r.status); });
+  }
+  function bump(k){
+    return post({writes:[{transform:{document:docPath(k),fieldTransforms:[{fieldPath:"hits",increment:{integerValue:"1"}}]},currentDocument:{exists:true}}]})
+      .then(function(o){ var t=o.writeResults&&o.writeResults[0]&&o.writeResults[0].transformResults; return t&&t[0]?Number(t[0].integerValue):0; })
+      .catch(function(){
+        return post({writes:[{update:{name:docPath(k),fields:{hits:{integerValue:"1"}}},currentDocument:{exists:false}}]}).then(function(){ return 1; });
+      });
+  }
+  function read(k){
+    return fetch(base+"/counters/"+k+"?key="+KEY).then(function(r){ return r.ok?r.json():null; })
+      .then(function(o){ return o&&o.fields&&o.fields.hits?Number(o.fields.hits.integerValue):0; });
+  }
+  function seen(){ try{ return sessionStorage.getItem("fw-counted:"+page)==="1"; }catch(e){ return false; } }
+  function mark(){ try{ sessionStorage.setItem("fw-counted:"+page,"1"); }catch(e){} }
+
+  // Each digit is a reel of 0 to 9 that rolls to its place.
+  function roll(el,n){
+    var s=String(Math.max(0,Math.round(n)));
+    el.innerHTML=s.split("").map(function(){
+      return '<span class="fw-reel"><span class="fw-strip">'+
+        "0123456789".split("").map(function(d){ return "<i>"+d+"</i>"; }).join("")+"</span></span>";
+    }).join("");
+    var strips=el.querySelectorAll(".fw-strip");
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        s.split("").forEach(function(d,i){ strips[i].style.transform="translateY(-"+(Number(d)*1.55)+"em)"; });
+      });
+    });
+  }
+  function show(k,n){
+    got[k]=n;
+    if(got.page>0||got.site>0) box.hidden=false;
+    if(k==="page") roll(document.getElementById("fw-page"),n);
+    if(k==="site") roll(document.getElementById("fw-site"),n);
+  }
+  function fail(){ if(!(got.page>0||got.site>0)) box.hidden=true; }
+
+  if(seen()){
+    read(page).then(function(n){ show("page",n); }).catch(fail);
+    read("_site").then(function(n){ show("site",n); }).catch(fail);
+    return;
+  }
+  bump(page).then(function(n){ mark(); show("page",n); }).catch(fail);
+  bump("_site").then(function(n){ show("site",n); }).catch(fail);
+})();
+</script>
+</body>
+</html>

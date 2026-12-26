@@ -1,0 +1,18 @@
+FMT-27 Layer-wise neck dissection, 3D viewer. Licences of the parts.
+
+1. Text, narration, skin and fat layers, design and code of the page
+   (c) 2026 Dr Harvinder Singh Chhabra. CC BY-NC-ND 4.0
+   https://creativecommons.org/licenses/by-nc-nd/4.0/
+
+2. 3D anatomy adapted from Z-Anatomy, itself derived from BodyParts3D
+   (c) The Database Center for Life Science. CC BY-SA 4.0
+   https://creativecommons.org/licenses/by-sa/4.0/
+
+3. Vertebrae C1 to C7, mandible, thyroid and submandibular glands
+   Built from CT data of the Virtual Skeleton Database (VSDFullBody;
+   Kistler et al., J Med Internet Res 2013;15(11):e245).
+   CC BY-NC-SA 3.0 CH. Not for commercial use.
+
+4. Voice: computer-generated with Kokoro text-to-speech (Apache License 2.0).
+
+5. three.js r160 (vendor/three/): the MIT License, see vendor/three/LICENSE.

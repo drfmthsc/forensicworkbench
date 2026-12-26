@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one scrolling column, six colour-coded syndromes, doses set like drug-chart lines */
+:root{--bg:#f3f6f5;--surface:#fff;--ink:#14211f;--muted:#55676a;--line:#d5dedc;--accent:#0b6e6e;
+--chol:#12805a;--anti:#c8431a;--symp:#c2255c;--opi:#2f55d4;--sed:#6b3fd6;--sero:#b26a00;
+--display:"Bricolage Grotesque","Trebuchet MS",sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1716;--surface:#16221f;--ink:#e8f0ee;--muted:#9db0ae;--line:#2a3a37;--accent:#4fd1c5;--chol:#3ecf8e;--anti:#ff8a5c;--symp:#ff7aa8;--opi:#7f9cff;--sed:#b197fc;--sero:#f5b041}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1716;--surface:#16221f;--ink:#e8f0ee;--muted:#9db0ae;--line:#2a3a37;--accent:#4fd1c5;--chol:#3ecf8e;--anti:#ff8a5c;--symp:#ff7aa8;--opi:#7f9cff;--sed:#b197fc;--sero:#f5b041}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body)}
+main{max-width:860px;margin:0 auto;padding:0 16px 64px;display:flex;flex-direction:column;gap:44px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+h2{font-size:1.65rem;font-weight:800}h3{font-size:1.2rem;font-weight:700}
+p{margin:0;max-width:65ch}section{display:flex;flex-direction:column;gap:16px;scroll-margin-top:64px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.lede{color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<title>Toxidromes for MBBS: Six Patterns, Signs and First-hour Treatment</title>
+<meta name="description" content="The six classic toxidromes for MBBS: cholinergic, anticholinergic, sympathomimetic, opioid, sedative-hypnotic and serotonin syndrome. Signs, treatment, cases, flashcards.">
+<meta name="author" content="Dr Harvinder Singh Chhabra">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://forensicworkbench.com/toxidromes/">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
+<link rel="icon" href="/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Forensic Medicine Workbench">
+<meta property="og:title" content="Toxidromes: Recognise the Pattern, Start the Treatment">
+<meta property="og:description" content="The six classic toxidromes for MBBS: cholinergic, anticholinergic, sympathomimetic, opioid, sedative-hypnotic and serotonin syndrome. Signs, treatment, cases, flashcards.">
+<meta property="og:url" content="https://forensicworkbench.com/toxidromes/">
+<meta property="og:image" content="https://forensicworkbench.com/seal-card.jpg">
+<meta property="og:image:alt" content="Forensic Medicine Workbench">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "Toxidromes: Recognise the Pattern, Start the Treatment",
+ "alternateName": "FMT-21",
+ "description": "The six classic toxidromes for MBBS: cholinergic, anticholinergic, sympathomimetic, opioid, sedative-hypnotic and serotonin syndrome. Signs, treatment, cases, flashcards.",
+ "url": "https://forensicworkbench.com/toxidromes/",
+ "inLanguage": "en-IN",
+ "learningResourceType": [
+  "Study notes",
+  "Flashcards",
+  "Case files"
+ ],
+ "isAccessibleForFree": true,
+ "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+ "dateModified": "2026-12-27",
+ "author": {
+  "@type": "Person",
+  "name": "Dr Harvinder Singh Chhabra"
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "name": "Forensic Medicine Workbench",
+  "url": "https://forensicworkbench.com/"
+ }
+}
+</script>
+</head>
+<body>
+<style>.fw-top{display:flex;gap:8px 16px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:9px 16px;font:500 13px/1.4 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;background:#fff;color:#1b2333;border-bottom:1px solid #d9dde6;position:relative;z-index:3}.fw-top a{color:inherit;text-decoration:none}.fw-top a:hover,.fw-top a:focus-visible{text-decoration:underline}@media print{.fw-top{display:none}}body.playing .fw-top{display:none}</style>
+<nav class="fw-top" aria-label="Forensic Workbench"><a href="/">&larr; Forensic Workbench</a></nav>
+
+
+<style>
+.hero{background:linear-gradient(135deg,var(--chol),var(--opi) 45%,var(--symp));color:#fff;padding:36px 16px 30px}
+.hero div{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.hero small{font:500 .8rem var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:.9}
+.hero h1{font-size:clamp(2.2rem,8vw,3.6rem);font-weight:800}
+.hero p{font-size:1.05rem;max-width:56ch}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-bottom:28px}
+nav div{max-width:860px;margin:0 auto;display:flex;gap:8px;overflow-x:auto;padding:10px 16px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--ink);font-weight:500;font-size:.9rem;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+</style>
+<header class="hero"><div>
+<small>Forensic Medicine and Toxicology · 3rd Prof MBBS</small>
+<h1>Toxidromes</h1>
+<p>Six patterns of poisoning you can recognise at the bedside in two minutes, and what to do in the first hour for each.</p>
+</div></header>
+<nav aria-label="Sections"><div>
+<a href="#idea">The idea</a><a href="#first-hour">First hour</a><a href="#compare">Compare</a><a href="#six">The six</a><a href="#lookalikes">Look-alikes</a><a href="#recogniser">Recogniser</a><a href="#cases">Cases</a><a href="#cards">Flashcards</a><a href="#memory">Memory aids</a>
+</div></nav>
+
+<main>
+
+<style>
+.exam{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.exam div{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:10px 12px}
+.exam b{display:block;font-family:var(--display)}.exam span{font-size:.9rem;color:var(--muted)}
+.quote{font:700 1.25rem/1.3 var(--display);color:var(--accent)}
+</style>
+<section id="idea">
+<h2>What is a toxidrome?</h2>
+<p>A toxidrome (toxic syndrome) is a group of signs that tend to appear together when a particular class of poison acts on the body. The patient often can't tell you what was taken, and the laboratory report arrives hours later. The body, though, shows you which receptor is being pushed or blocked. Read that pattern and you can start the right treatment before you know the name of the poison.</p>
+<p class="quote">Treat the patient, and let the pattern tell you the poison.</p>
+<p>The whole examination rests on six observations. Each one takes seconds.</p>
+<div class="exam">
+<div><b>Vital signs</b><span>Pulse, blood pressure, breathing rate, temperature</span></div>
+<div><b>Pupils</b><span>Miosis (pinpoint) or mydriasis (dilated)</span></div>
+<div><b>Skin</b><span>Dry, or diaphoresis (sweating). Feel the armpit.</span></div>
+<div><b>Gut and bladder</b><span>Bowel sounds, and a full bladder</span></div>
+<div><b>Mental state</b><span>Drowsy, comatose, agitated or delirious</span></div>
+<div><b>Nerves and muscles</b><span>Fasciculations (twitching), tremor, clonus, reflexes</span></div>
+</div>
+<p class="lede">A toxidrome is a guide, never a verdict. People often swallow more than one drug, so the picture can be mixed. When the pattern is unclear, good supportive care is still the treatment.</p>
+</section>
+
+<style>
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;counter-reset:s}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px 10px 48px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--bg);font:700 .9rem/26px var(--display);text-align:center}
+.steps b{font-family:var(--display)}
+</style>
+<section id="first-hour">
+<h2>The first hour, whatever the poison</h2>
+<p>Antidotes exist for only a few poisons. Most patients survive because someone kept the airway open, the brain supplied with oxygen and sugar, and the temperature under control. These steps come before any antidote.</p>
+<ol class="steps">
+<li><b>Protect yourself and decontaminate.</b> Pesticide on skin and clothes poisons the staff too. Gloves on, clothes off, wash the skin.</li>
+<li><b>Airway, breathing, circulation.</b> Give oxygen. A patient who isn't breathing needs a bag and mask before any drug.</li>
+<li><b>Bedside glucose.</b> Hypoglycaemia (low blood sugar) imitates almost every toxidrome and is corrected in a minute.</li>
+<li><b>Core temperature.</b> Hyperthermia (a dangerously high body temperature) kills faster than most poisons. Paracetamol doesn't work here because the heat comes from muscle, so cool the body physically.</li>
+<li><b>ECG.</b> Look at the QRS width and the QT interval. A wide QRS changes which antidotes are safe.</li>
+<li><b>Read the toxidrome.</b> Pupils, skin, bowel sounds, bladder, reflexes and clonus.</li>
+<li><b>Think about the gut.</b> Activated charcoal 50 g by mouth helps only if given within about one hour and the airway is safe.</li>
+<li><b>Antidote if the pattern is clear.</b> If it isn't, keep supporting the patient and reassess every few minutes.</li>
+</ol>
+</section>
+
+<style>
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;min-width:760px;width:100%;font-size:.88rem}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-family:var(--display);color:#fff}
+thead th:first-child{background:var(--ink);color:var(--bg)}
+tbody th{font-family:var(--display);white-space:nowrap}
+tbody tr:last-child>*{border-bottom:0}
+[data-t=chol]{--c:var(--chol)}[data-t=anti]{--c:var(--anti)}[data-t=symp]{--c:var(--symp)}[data-t=opi]{--c:var(--opi)}[data-t=sed]{--c:var(--sed)}[data-t=sero]{--c:var(--sero)}
+thead th[data-t]{background:var(--c);color:var(--bg)}
+td b{color:var(--ink)}
+</style>
+<section id="compare">
+<h2>The six at a glance</h2>
+<p class="lede">Bold cells are the findings that separate one toxidrome from its neighbours. Scroll sideways on a phone.</p>
+<div class="scroll"><table>
+<thead><tr><th>Finding</th><th data-t="chol">Cholinergic</th><th data-t="anti">Anticholinergic</th><th data-t="symp">Sympathomimetic</th><th data-t="opi">Opioid</th><th data-t="sed">Sedative-hypnotic</th><th data-t="sero">Serotonin</th></tr></thead>
+<tbody>
+<tr><th>Pupils</th><td><b>Pinpoint</b></td><td>Dilated</td><td>Dilated</td><td><b>Pinpoint</b></td><td>Normal</td><td>Dilated</td></tr>
+<tr><th>Skin</th><td><b>Drenched</b></td><td><b>Dry, flushed, hot</b></td><td>Sweaty</td><td>Normal or cool</td><td>Normal</td><td>Sweaty</td></tr>
+<tr><th>Pulse</th><td>Slow (sometimes fast)</td><td>Fast</td><td>Fast</td><td>Slow or normal</td><td>Normal</td><td>Fast</td></tr>
+<tr><th>Blood pressure</th><td>Variable</td><td>Mildly raised</td><td><b>High</b></td><td>Low or normal</td><td>Normal or low</td><td>High, swinging</td></tr>
+<tr><th>Breathing</th><td><b>Wet, wheezy chest</b></td><td>Normal</td><td>Fast</td><td><b>Slow and shallow</b></td><td>Normal or mildly slow</td><td>Fast</td></tr>
+<tr><th>Temperature</th><td>Normal</td><td>Raised</td><td>Raised</td><td>Normal or low</td><td>Normal or low</td><td>Raised</td></tr>
+<tr><th>Bowel sounds</th><td>Increased</td><td><b>Absent</b>, full bladder</td><td>Present</td><td>Reduced</td><td>Normal</td><td><b>Increased</b>, diarrhoea</td></tr>
+<tr><th>Mental state</th><td>Confused, coma</td><td><b>Mumbling delirium</b></td><td>Agitated, paranoid</td><td>Drowsy to coma</td><td><b>Coma with calm vitals</b></td><td>Agitated</td></tr>
+<tr><th>Nerves, muscles</th><td><b>Fasciculations</b>, weakness</td><td>Picking at the air</td><td>Tremor, seizures</td><td>Flaccid</td><td>Slurred speech, ataxia</td><td><b>Clonus</b>, brisk leg reflexes</td></tr>
+</tbody></table></div>
+</section>
+
+<style>
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{border:2px solid var(--c);background:var(--surface);border-radius:999px;padding:7px 14px;font-weight:600;font-size:.92rem}
+.pick button[aria-pressed=true]{background:var(--c);color:var(--bg)}
+.tox{background:var(--surface);border:1px solid var(--line);border-top:8px solid var(--c);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.tox+.tox{margin-top:8px}
+.tox h3{font-size:1.5rem;color:var(--c)}
+.tox h4{margin:0;font:700 .8rem var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.tox ul,.tox ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:5px;max-width:65ch}
+.tag{font-weight:500;color:var(--muted)}
+.rx{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.rx div{display:grid;grid-template-columns:minmax(96px,1fr) 3fr;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--c) 7%,var(--surface))}
+.rx div:last-child{border-bottom:0}
+.rx b{font-family:var(--display)}
+.rx code{font:500 .9rem/1.5 var(--mono);display:block;color:var(--ink)}
+.rx span{display:block;font-size:.88rem;color:var(--muted)}
+.care{border-left:5px solid var(--c);padding:8px 12px;background:color-mix(in srgb,var(--c) 10%,var(--surface));border-radius:0 10px 10px 0}
+.js .tox[hidden]{display:none}
+</style>
+<section id="six">
+<h2>The six toxidromes, one by one</h2>
+<p class="lede">Doses are for adults. Choose a toxidrome.</p>
+<div class="pick" id="pick" role="group" aria-label="Choose a toxidrome">
+<button data-t="chol" data-for="t-chol" aria-pressed="true">Cholinergic</button>
+<button data-t="anti" data-for="t-anti" aria-pressed="false">Anticholinergic</button>
+<button data-t="symp" data-for="t-symp" aria-pressed="false">Sympathomimetic</button>
+<button data-t="opi" data-for="t-opi" aria-pressed="false">Opioid</button>
+<button data-t="sed" data-for="t-sed" aria-pressed="false">Sedative-hypnotic</button>
+<button data-t="sero" data-for="t-sero" aria-pressed="false">Serotonin</button>
+</div>
+
+<article class="tox" id="t-chol" data-t="chol">
+<h3>Cholinergic <span class="tag">· the wet patient</span></h3>
+<p>The poison blocks acetylcholinesterase, the enzyme that clears acetylcholine. Acetylcholine piles up at every nerve ending that uses it, so every gland pours and every smooth muscle squeezes. The patient drowns in their own bronchial secretions. That flooded chest is what kills, and that is what treatment aims at.</p>
+<h4>Usual causes</h4>
+<p>Organophosphate and carbamate pesticides, which are the commonest serious poisoning in rural India. Nerve agents act the same way.</p>
+<h4>At the bedside</h4>
+<ul>
+<li>Muscarinic signs: miosis (pinpoint pupils), salivation, lacrimation (tears), sweating, vomiting, diarrhoea, urination, bradycardia (slow pulse), bronchorrhoea (watery fluid filling the airways) and wheeze.</li>
+<li>Nicotinic signs: fasciculations (fine muscle twitching), weakness, then paralysis of the breathing muscles. The pulse may be fast for this reason.</li>
+<li>Central signs: confusion, seizures, coma.</li>
+<li>A garlic or kerosene smell on the breath and clothes.</li>
+</ul>
+<h4>Treatment in order</h4>
+<ol>
+<li>Decontaminate and protect the staff. Give oxygen and suction the airway.</li>
+<li>Atropine straight away, doubled until the chest is dry.</li>
+<li>Pralidoxime early, before the enzyme "ages" and can no longer be rescued.</li>
+<li>Diazepam for seizures or severe twitching. Ventilate if the breathing muscles fail.</li>
+</ol>
+<div class="rx">
+<div><b>Atropine</b><p><code>1 to 3 mg IV bolus. Double the dose every 5 minutes.</code><span>Stop doubling when the patient is atropinised: chest clear on auscultation, pulse above 80, systolic pressure above 80, armpits dry. Then run an infusion of 10 to 20% of the total loading dose each hour.</span></p></div>
+<div><b>Pralidoxime (2-PAM)</b><p><code>30 mg/kg IV over 20 to 30 minutes, then 8 mg/kg per hour.</code><span>The WHO regimen. It reactivates the enzyme and helps the nicotinic weakness, which atropine can't touch. Trials disagree on how much it adds.</span></p></div>
+<div><b>Diazepam</b><p><code>5 to 10 mg IV, repeated as needed.</code><span>For seizures and agitation.</span></p></div>
+</div>
+<p class="care"><b>Where students slip.</b> The goal of atropine is a dry chest. Pupil size and a fast pulse are poor guides, and waiting for the pupils to dilate delays the drug that saves the lungs. Some patients need hundreds of milligrams. If atropine toxicity appears (delirium, fever, silent bowel), pause the infusion for 30 minutes and restart at a 20% lower rate. Carbamates don't age the enzyme, so oximes are rarely needed for them. Avoid suxamethonium, which the poisoned enzyme can't break down.</p>
+</article>
+
+<article class="tox" id="t-anti" data-t="anti">
+<h3>Anticholinergic <span class="tag">· the dry patient</span></h3>
+<p>This is the mirror image of the cholinergic picture. The poison blocks muscarinic receptors, so glands stop secreting and the gut and bladder stop moving. Without sweat the body can't lose heat. Inside the brain the same blockade produces a restless, mumbling delirium.</p>
+<h4>Usual causes</h4>
+<p>Datura (dhatura) seeds, atropine, antihistamines such as promethazine and diphenhydramine, tricyclic antidepressants, some antipsychotics.</p>
+<h4>At the bedside</h4>
+<ul>
+<li>Mydriasis (dilated pupils) with blurred vision.</li>
+<li>Anhidrosis (no sweat): dry armpits, dry mouth, hot flushed skin.</li>
+<li>Tachycardia (fast pulse) and a raised temperature.</li>
+<li>Silent abdomen and urinary retention. A full bladder alone can drive the agitation.</li>
+<li>Delirium with mumbling speech and carphologia (picking at the air or the bedclothes).</li>
+</ul>
+<h4>Treatment in order</h4>
+<ol>
+<li>Supportive care, a quiet room, and physical cooling if hot.</li>
+<li>Catheterise the bladder. The patient often settles once it is empty.</li>
+<li>Benzodiazepine for agitation and seizures.</li>
+<li>Record an ECG before anything else. A wide QRS suggests a tricyclic and calls for sodium bicarbonate.</li>
+<li>Physostigmine only for pure anticholinergic delirium with a normal ECG.</li>
+</ol>
+<div class="rx">
+<div><b>Diazepam or lorazepam</b><p><code>Diazepam 5 to 10 mg IV, or lorazepam 1 to 2 mg IV, every 10 to 15 minutes.</code><span>Titrate until the patient is calm but rousable.</span></p></div>
+<div><b>Physostigmine</b><p><code>0.5 to 1 mg IV slowly over 5 minutes. Repeat after 10 to 20 minutes. Maximum 2 mg in the first hour.</code><span>It crosses into the brain and lifts the delirium. Never faster than 1 mg per minute. Keep atropine and a cardiac monitor at the bedside. Many hospitals don't stock it.</span></p></div>
+<div><b>Sodium bicarbonate</b><p><code>1 to 2 mEq/kg IV bolus.</code><span>For a QRS wider than 100 ms in tricyclic poisoning.</span></p></div>
+</div>
+<p class="care"><b>Where students slip.</b> Physostigmine given to a tricyclic overdose with a wide QRS has caused asystole. It is also unsafe with bradycardia, heart block or bronchospasm, because too much of it produces a cholinergic crisis. Its action is shorter than the delirium, so the confusion may return after an hour or two.</p>
+</article>
+
+<article class="tox" id="t-symp" data-t="symp">
+<h3>Sympathomimetic <span class="tag">· the overdriven patient</span></h3>
+<p>These drugs flood the synapse with noradrenaline and dopamine. The result is a body stuck in "fight or flight": racing heart, high pressure, heat and agitation. Death comes from hyperthermia, stroke, heart attack or arrhythmia.</p>
+<h4>Usual causes</h4>
+<p>Cocaine, amphetamine, methamphetamine, MDMA (ecstasy), mephedrone and other cathinones, pseudoephedrine in excess, theophylline and caffeine.</p>
+<h4>At the bedside</h4>
+<ul>
+<li>Agitation, paranoia, sometimes frank psychosis.</li>
+<li>Tachycardia, hypertension, fast breathing.</li>
+<li>Mydriasis (dilated pupils) and diaphoresis (sweating). The wet skin separates it from the anticholinergic picture.</li>
+<li>Hyperthermia, tremor, seizures.</li>
+<li>Chest pain, which may be a true myocardial infarction even in a young person.</li>
+</ul>
+<h4>Treatment in order</h4>
+<ol>
+<li>Benzodiazepines, generously. They calm the brain, and the pulse, pressure and temperature follow.</li>
+<li>Cool hard if the temperature passes 39 to 40 °C: strip, spray with water and fan, ice packs, or ice-water immersion.</li>
+<li>IV fluids. Agitated muscle breaks down (rhabdomyolysis) and can block the kidneys.</li>
+<li>If pressure stays high after sedation, a titrated vasodilator such as nitroglycerin or phentolamine.</li>
+</ol>
+<div class="rx">
+<div><b>Diazepam</b><p><code>5 to 10 mg IV every 10 to 15 minutes.</code><span>There is no fixed ceiling. Titrate to a patient who is asleep but rouses to voice.</span></p></div>
+<div><b>Lorazepam</b><p><code>1 to 2 mg IV every 10 to 15 minutes.</code><span>An alternative to diazepam.</span></p></div>
+</div>
+<p class="care"><b>Where students slip.</b> There is no antidote, so sedation and cooling are the treatment. A beta-blocker on its own is avoided: it blocks the beta receptors that relax blood vessels and leaves alpha constriction unopposed, so the pressure and coronary spasm can worsen. Physical restraint without sedation makes the heat and muscle damage worse.</p>
+</article>
+
+<article class="tox" id="t-opi" data-t="opi">
+<h3>Opioid <span class="tag">· the patient who forgets to breathe</span></h3>
+<p>Opioids act on mu receptors in the brainstem and switch off the drive to breathe. Everything else follows from that. The patient dies of hypoxia, so the first treatment is air in the lungs, and naloxone comes second.</p>
+<h4>Usual causes</h4>
+<p>Heroin (smack), morphine, fentanyl, codeine, tramadol, tapentadol, dextropropoxyphene, methadone, buprenorphine.</p>
+<h4>At the bedside</h4>
+<ul>
+<li>The triad: reduced consciousness, miosis (pinpoint pupils), and bradypnoea (slow, shallow breathing).</li>
+<li>Cyanosis, a slow pulse, low blood pressure, low temperature.</li>
+<li>Reduced bowel sounds. Needle marks.</li>
+<li>Tramadol and pethidine can cause seizures, and pethidine may leave the pupils normal.</li>
+</ul>
+<h4>Treatment in order</h4>
+<ol>
+<li>Open the airway and ventilate with a bag and mask. Give oxygen.</li>
+<li>Naloxone, titrated to breathing. A rate above 10 to 12 a minute is the goal, and full wakefulness is not.</li>
+<li>Watch for hours. Start an infusion if the patient slips back.</li>
+</ol>
+<div class="rx">
+<div><b>Naloxone, not opioid dependent</b><p><code>0.4 to 2 mg IV. Repeat every 2 to 3 minutes.</code><span>If there is no response after a total of 10 mg, the diagnosis is probably wrong. IM or intranasal works when there is no vein.</span></p></div>
+<div><b>Naloxone, opioid dependent</b><p><code>0.04 to 0.1 mg IV, increased step by step.</code><span>A large dose throws a dependent person into violent withdrawal with vomiting and agitation.</span></p></div>
+<div><b>Naloxone infusion</b><p><code>Two-thirds of the dose that woke the patient, given each hour.</code><span>Naloxone wears off sooner than most opioids, so the patient can stop breathing again.</span></p></div>
+</div>
+<p class="care"><b>Where students slip.</b> The patient who wakes and wants to leave after one dose is the one who dies at home. Naloxone lasts roughly an hour, while methadone and sustained-release tablets last far longer. Observe after the last dose, and longer for long-acting opioids.</p>
+</article>
+
+<article class="tox" id="t-sed" data-t="sed">
+<h3>Sedative-hypnotic <span class="tag">· the sleepy patient with calm vitals</span></h3>
+<p>These drugs strengthen GABA, the main braking signal in the brain. The brain slows, yet the brainstem is largely spared when a benzodiazepine is taken alone by mouth. So you see deep sleep with nearly normal pulse, pressure and pupils. Alcohol, barbiturates or opioids taken along with it remove that safety margin.</p>
+<h4>Usual causes</h4>
+<p>Benzodiazepines (alprazolam, diazepam, clonazepam, lorazepam), zolpidem, barbiturates, alcohol.</p>
+<h4>At the bedside</h4>
+<ul>
+<li>Drowsiness, slurred speech, ataxia (unsteady walking), then coma.</li>
+<li>Normal pupils. This separates it from opioid poisoning.</li>
+<li>Vitals close to normal. Breathing slows mainly with barbiturates, alcohol or mixed overdose.</li>
+<li>Reduced reflexes, low temperature in deep coma.</li>
+</ul>
+<h4>Treatment in order</h4>
+<ol>
+<li>Supportive care is the treatment: airway, recovery position, oxygen, and ventilation if needed.</li>
+<li>Check glucose. In an alcohol drinker give thiamine with the glucose.</li>
+<li>Search for a second drug, since a pure benzodiazepine overdose rarely kills.</li>
+<li>Flumazenil only in selected patients.</li>
+</ol>
+<div class="rx">
+<div><b>Flumazenil</b><p><code>0.2 mg IV over 30 seconds. Then 0.3 mg. Then 0.5 mg every minute. Total up to 3 mg.</code><span>Wait 30 seconds after each of the first two doses. It wears off in about an hour, so sedation can return.</span></p></div>
+<div><b>Thiamine</b><p><code>100 mg IV.</code><span>For the alcohol-dependent or malnourished patient.</span></p></div>
+</div>
+<p class="care"><b>Where students slip.</b> Flumazenil looks like the obvious antidote and is seldom the right one. In someone who takes benzodiazepines daily it triggers withdrawal seizures. In a mixed overdose with a tricyclic it removes the benzodiazepine that was preventing seizures. It is reserved for a known, isolated benzodiazepine overdose in a person who doesn't use them regularly, with a normal ECG. It does nothing for alcohol or barbiturates.</p>
+</article>
+
+<article class="tox" id="t-sero" data-t="sero">
+<h3>Serotonin syndrome <span class="tag">· the twitchy, hot patient</span></h3>
+<p>Too much serotonin at brain and spinal cord receptors produces three things together: a changed mental state, an overactive autonomic system, and overactive nerves and muscles. It almost always follows a new serotonergic drug, a dose increase, or two such drugs combined, and it begins within hours.</p>
+<h4>Usual causes</h4>
+<p>SSRIs and SNRIs, MAO inhibitors, tramadol, pethidine, linezolid, dextromethorphan, MDMA, and combinations of these.</p>
+<h4>At the bedside</h4>
+<ul>
+<li>Clonus is the key sign: ankle clonus you can induce, spontaneous clonus, or ocular clonus (eyes flicking side to side).</li>
+<li>Hyperreflexia (brisk reflexes) and tremor, more in the legs than the arms.</li>
+<li>Agitation, sweating, mydriasis (dilated pupils), tachycardia, swinging blood pressure.</li>
+<li>Active bowel sounds and diarrhoea.</li>
+<li>In severe cases, rigidity and a temperature above 41 °C.</li>
+</ul>
+<h4>Treatment in order</h4>
+<ol>
+<li>Stop every serotonergic drug. Mild cases settle within a day on this alone.</li>
+<li>Benzodiazepines for agitation and muscle overactivity.</li>
+<li>IV fluids and physical cooling.</li>
+<li>Cyproheptadine if sedation and supportive care aren't enough.</li>
+<li>Temperature above 41.1 °C: sedate, intubate and paralyse with a non-depolarising muscle relaxant. The heat comes from muscle, so stopping the muscle stops the heat.</li>
+</ol>
+<div class="rx">
+<div><b>Diazepam or lorazepam</b><p><code>Diazepam 5 to 10 mg IV, or lorazepam 1 to 2 mg IV, repeated as needed.</code><span>First-line in every grade of severity.</span></p></div>
+<div><b>Cyproheptadine</b><p><code>12 mg by mouth or nasogastric tube, then 2 mg every 2 hours while signs persist. Maximum 32 mg a day.</code><span>A serotonin blocker available only as tablets or syrup. Once stable, 8 mg every 6 hours. The evidence is from case reports.</span></p></div>
+</div>
+<p class="care"><b>Where students slip.</b> It is confused with neuroleptic malignant syndrome. Serotonin syndrome starts within hours and shows clonus and brisk reflexes. Neuroleptic malignant syndrome follows an antipsychotic, builds over days, and shows "lead-pipe" rigidity with slow reflexes. Antipyretics don't help either one.</p>
+</article>
+</section>
+
+<style>
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.pairs .card{display:flex;flex-direction:column;gap:6px}
+.pairs h3{font-size:1.05rem}.pairs p{font-size:.94rem}
+.pairs em{font-style:normal;font-weight:600;color:var(--accent)}
+</style>
+<section id="lookalikes">
+<h2>Pairs that get mixed up</h2>
+<div class="pairs">
+<div class="card"><h3>Anticholinergic or sympathomimetic?</h3><p>Both are hot, fast and dilated. <em>Feel the armpit and listen to the belly.</em> Dry skin with a silent abdomen is anticholinergic. Wet skin with bowel sounds is sympathomimetic.</p></div>
+<div class="card"><h3>Opioid or sedative-hypnotic?</h3><p>Both are drowsy. <em>Look at the pupils and count the breaths.</em> Pinpoint pupils with slow breathing is opioid. Normal pupils with near-normal breathing is sedative-hypnotic.</p></div>
+<div class="card"><h3>Opioid or cholinergic?</h3><p>Both have pinpoint pupils. <em>Look for fluid.</em> The cholinergic patient is drenched, drooling and wheezy with twitching muscles. The opioid patient is dry and quiet.</p></div>
+<div class="card"><h3>Serotonin or sympathomimetic?</h3><p>Both are agitated, sweaty and hot. <em>Tap the ankle.</em> Clonus and brisk leg reflexes with diarrhoea point to serotonin syndrome.</p></div>
+</div>
+</section>
+
+<style>
+.rec{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.rec fieldset{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:0;padding:10px 12px;min-width:0}
+.rec legend{font-family:var(--display);font-weight:700;padding:0 4px}
+.rec .opts{display:flex;flex-wrap:wrap;gap:6px}
+.rec button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 10px;font-size:.9rem}
+.rec button[aria-pressed=true]{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:600}
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar{display:grid;grid-template-columns:150px 1fr 44px;gap:10px;align-items:center;font-size:.92rem}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.bar i u{display:block;height:100%;background:var(--c);border-radius:7px;transition:width .3s}
+.bar span:last-child{font:500 .85rem var(--mono);text-align:right}
+.plain{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 12px;align-self:flex-start}
+@media (max-width:480px){.bar{grid-template-columns:118px 1fr 40px}}
+</style>
+<section id="recogniser">
+<h2>Bedside recogniser</h2>
+<p class="lede">Enter what you find. The bars show how well each toxidrome fits the findings you have entered. This is a learning aid and it doesn't replace clinical judgement.</p>
+<div class="rec" id="rec"></div>
+<div class="card bars" id="bars" aria-live="polite"></div>
+<button class="plain" id="recReset">Clear findings</button>
+</section>
+
+<style>
+.case{display:flex;flex-direction:column;gap:12px}
+.case .meta{font:500 .8rem var(--mono);color:var(--muted);letter-spacing:.05em}
+.case .ans{display:flex;flex-direction:column;gap:8px}
+.case .ans button{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px}
+.case .ans button.right{border-color:var(--chol);background:color-mix(in srgb,var(--chol) 16%,var(--surface));font-weight:600}
+.case .ans button.wrong{border-color:var(--anti);background:color-mix(in srgb,var(--anti) 14%,var(--surface))}
+.case .why{border-left:5px solid var(--accent);padding:6px 12px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+</style>
+<section id="cases">
+<h2>Eight patients</h2>
+<p class="lede">Each case is invented for teaching. Decide before you tap.</p>
+<div class="card case" id="case"></div>
+</section>
+
+<style>
+.fc{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.fc button{min-height:130px;border-radius:14px;border:1px solid var(--line);border-left:8px solid var(--c);background:var(--surface);padding:14px;text-align:left;display:flex;flex-direction:column;gap:8px}
+.fc button small{font:500 .72rem var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.fc button[aria-pressed=true]{background:color-mix(in srgb,var(--c) 14%,var(--surface))}
+.fc .q{font-family:var(--display);font-weight:700;font-size:1.02rem}
+</style>
+<section id="cards">
+<h2>Flashcards</h2>
+<p class="lede">Tap a card to turn it over.</p>
+<div class="fc" id="fc"></div>
+</section>
+
+<style>
+.mn{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.mn .card{border-top:6px solid var(--c);display:flex;flex-direction:column;gap:6px}
+.mn ul{margin:0;padding-left:18px;font-size:.94rem}
+.mn b{font-family:var(--mono)}
+</style>
+<section id="memory">
+<h2>Memory aids</h2>
+<div class="mn">
+<div class="card" data-t="chol"><h3>DUMBELS</h3><p class="lede">The muscarinic signs of cholinergic poisoning.</p><ul><li><b>D</b>iarrhoea</li><li><b>U</b>rination</li><li><b>M</b>iosis</li><li><b>B</b>radycardia, bronchorrhoea, bronchospasm</li><li><b>E</b>mesis</li><li><b>L</b>acrimation</li><li><b>S</b>alivation, sweating</li></ul><p>The three Bs are the ones that kill.</p></div>
+<div class="card" data-t="anti"><h3>The anticholinergic rhyme</h3><ul><li>Hot as a hare (fever)</li><li>Dry as a bone (no sweat)</li><li>Red as a beet (flushed)</li><li>Blind as a bat (dilated pupils)</li><li>Mad as a hatter (delirium)</li><li>Full as a flask (urinary retention)</li></ul></div>
+<div class="card" data-t="opi"><h3>Opioid triad</h3><ul><li>Coma</li><li>Pinpoint pupils</li><li>Slow breathing</li></ul><p>Bag first, naloxone second.</p></div>
+<div class="card" data-t="sero"><h3>Serotonin: three groups</h3><ul><li>Mind: agitation, confusion</li><li>Autonomic: heat, sweat, fast pulse, diarrhoea</li><li>Muscle: clonus, brisk reflexes, tremor</li></ul><p>Clonus plus a serotonergic drug makes the diagnosis.</p></div>
+</div>
+</section>
+
+<style>
+.src{font-size:.88rem;color:var(--muted)}.src ul{margin:6px 0 0;padding-left:18px}.src a{color:var(--accent)}
+</style>
+<section class="src card">
+<p><strong>About the doses.</strong> These are adult figures for teaching, checked against the sources below in December 2026. Children, pregnancy and kidney or liver disease change them. At the bedside, follow your hospital protocol and take advice from a poison information centre.</p>
+<ul>
+<li><a href="https://www.ncbi.nlm.nih.gov/books/NBK470430/">StatPearls: Organophosphate toxicity</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4767211">Pharmacological treatment of organophosphorus insecticide poisoning (Br J Clin Pharmacol)</a></li>
+<li><a href="https://www.merckmanuals.com/en-ca/professional/injuries-poisoning/poisoning/organophosphate-poisoning-and-carbamate-poisoning">MSD Manual: Organophosphate and carbamate poisoning</a></li>
+<li><a href="https://ncbi.nlm.nih.gov/books/NBK441910">StatPearls: Naloxone</a> and <a href="https://poisoncontrol.utah.edu/news/2026/02/naloxone-dosing-strategies">Utah Poison Control: Naloxone dosing strategies</a></li>
+<li><a href="https://ncbi.nlm.nih.gov/books/n/statpearls/article-27198">StatPearls: Physostigmine</a> and <a href="https://litfl.com/ccc/physostigmine/">LITFL: Physostigmine</a></li>
+<li><a href="https://www.ncbi.nlm.nih.gov/books/NBK470180/">StatPearls: Flumazenil</a> and <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5135539">Flumazenil in benzodiazepine overdose (CMAJ)</a></li>
+<li><a href="https://ncbi.nlm.nih.gov/books/NBK430757">StatPearls: Sympathomimetic toxicity</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9440612/table/TAB3">Drugs used in serotonin syndrome and their doses (Cureus)</a></li>
+</ul>
+</section>
+
+</main>
+
+<script>
+document.documentElement.classList.add('js');
+var NAMES={chol:'Cholinergic',anti:'Anticholinergic',symp:'Sympathomimetic',opi:'Opioid',sed:'Sedative-hypnotic',sero:'Serotonin'};
+
+/* toxidrome picker */
+(function(){
+  var btns=[].slice.call(document.querySelectorAll('#pick button'));
+  function show(id){
+    btns.forEach(function(b){
+      var on=b.dataset.for===id;
+      b.setAttribute('aria-pressed',on);
+      document.getElementById(b.dataset.for).hidden=!on;
+    });
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.for);});});
+  show('t-chol');
+})();
+
+/* recogniser */
+(function(){
+  var F=[
+    ['pupils','Pupils',['Pinpoint','Normal','Dilated']],
+    ['skin','Skin',['Dry','Normal','Sweaty']],
+    ['pulse','Pulse',['Slow','Normal','Fast']],
+    ['breath','Breathing',['Slow','Normal','Fast','Wet and wheezy']],
+    ['temp','Temperature',['Low','Normal','High']],
+    ['mind','Mental state',['Drowsy or coma','Agitated or delirious']],
+    ['bowel','Bowel sounds',['Reduced','Normal','Increased']],
+    ['nm','Nerves and muscles',['Nothing special','Fasciculations','Tremor','Clonus']]
+  ];
+  var P={
+    chol:{pupils:['Pinpoint'],skin:['Sweaty'],pulse:['Slow','Fast'],breath:['Wet and wheezy'],temp:['Normal'],mind:['Drowsy or coma'],bowel:['Increased'],nm:['Fasciculations']},
+    anti:{pupils:['Dilated'],skin:['Dry'],pulse:['Fast'],breath:['Normal'],temp:['High'],mind:['Agitated or delirious'],bowel:['Reduced'],nm:['Nothing special']},
+    symp:{pupils:['Dilated'],skin:['Sweaty'],pulse:['Fast'],breath:['Fast'],temp:['High'],mind:['Agitated or delirious'],bowel:['Normal'],nm:['Tremor','Nothing special']},
+    opi:{pupils:['Pinpoint'],skin:['Normal'],pulse:['Slow','Normal'],breath:['Slow'],temp:['Low','Normal'],mind:['Drowsy or coma'],bowel:['Reduced'],nm:['Nothing special']},
+    sed:{pupils:['Normal'],skin:['Normal'],pulse:['Normal','Slow'],breath:['Normal','Slow'],temp:['Normal','Low'],mind:['Drowsy or coma'],bowel:['Normal','Reduced'],nm:['Nothing special']},
+    sero:{pupils:['Dilated'],skin:['Sweaty'],pulse:['Fast'],breath:['Fast'],temp:['High'],mind:['Agitated or delirious'],bowel:['Increased'],nm:['Clonus','Tremor']}
+  };
+  var sel={}, rec=document.getElementById('rec'), bars=document.getElementById('bars');
+  F.forEach(function(f){
+    var fs=document.createElement('fieldset');
+    fs.innerHTML='<legend>'+f[1]+'</legend><div class="opts"></div>';
+    f[2].forEach(function(o){
+      var b=document.createElement('button');b.type='button';b.textContent=o;b.setAttribute('aria-pressed','false');
+      b.addEventListener('click',function(){
+        sel[f[0]]=sel[f[0]]===o?null:o;
+        [].forEach.call(fs.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x.textContent===sel[f[0]]);});
+        draw();
+      });
+      fs.querySelector('.opts').appendChild(b);
+    });
+    rec.appendChild(fs);
+  });
+  function draw(){
+    var keys=Object.keys(sel).filter(function(k){return sel[k];});
+    var rows=Object.keys(P).map(function(t){
+      var m=keys.filter(function(k){return P[t][k].indexOf(sel[k])>-1;}).length;
+      return {t:t,m:m};
+    }).sort(function(a,b){return b.m-a.m;});
+    var h=keys.length?'<p><strong>'+keys.length+' finding'+(keys.length>1?'s':'')+' entered.</strong> '+(keys.length<4?'Enter at least four for a useful comparison.':(rows[0].m===rows[1].m?'Two patterns fit equally. Check the finding that separates them.':'Best fit: '+NAMES[rows[0].t]+'.'))+'</p>':'<p><strong>No findings entered yet.</strong> The bars fill as you tap.</p>';
+    rows.forEach(function(r){
+      h+='<div class="bar" data-t="'+r.t+'"><span>'+NAMES[r.t]+'</span><i><u style="width:'+(keys.length?r.m/keys.length*100:0)+'%"></u></i><span>'+r.m+'/'+keys.length+'</span></div>';
+    });
+    bars.innerHTML=h;
+  }
+  document.getElementById('recReset').addEventListener('click',function(){
+    sel={};[].forEach.call(rec.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed','false');});draw();
+  });
+  draw();
+})();
+
+/* cases */
+(function(){
+  var C=[
+    {s:'A 32-year-old farmer is brought from his field, vomiting. Pupils are pinpoint, his mouth is full of froth, pulse is 48, the chest is full of crackles and his calf muscles are twitching. His shirt smells of kerosene.',q:'Which toxidrome is this?',o:['Opioid','Cholinergic','Sedative-hypnotic','Serotonin syndrome'],a:1,w:'Pinpoint pupils occur in opioid poisoning too, but the froth, wet chest and fasciculations mean acetylcholine excess. This is organophosphate poisoning until proved otherwise.'},
+    {s:'You have started atropine in the same farmer and are doubling the dose every five minutes.',q:'Which finding tells you to stop doubling?',o:['Pupils fully dilated','Pulse above 120','Chest clear on auscultation','Patient fully awake'],a:2,w:'Atropine is given to dry the lungs, because bronchorrhoea is what kills. A clear chest with pulse above 80, systolic pressure above 80 and dry armpits marks atropinisation. Pupils lag behind and mislead.'},
+    {s:'A 16-year-old boy ate seeds from a roadside plant on a dare. He is mumbling, picking at the bedsheet, pupils widely dilated, pulse 132, skin hot and dry, and a mass is palpable above the pubis.',q:'Which single bedside finding best separates this from a stimulant overdose?',o:['Dilated pupils','Fast pulse','Dry armpits and a silent abdomen','Raised temperature'],a:2,w:'This is Datura poisoning, an anticholinergic picture. Stimulants also dilate the pupils and raise pulse and temperature, but the stimulant patient sweats and has bowel sounds. The mass is a full bladder, so catheterise him.'},
+    {s:'A 24-year-old man is brought from a party, shouting and paranoid. Pulse 150, BP 200/110, temperature 40 °C, soaked in sweat, pupils dilated.',q:'Which drug is best avoided as the first step?',o:['Diazepam IV','Propranolol IV','IV fluids','Ice packs and fanning'],a:1,w:'A beta-blocker alone leaves alpha-receptor vasoconstriction unopposed, so pressure and coronary spasm may worsen. Benzodiazepines and cooling treat the cause of the pulse and pressure.'},
+    {s:'A 28-year-old known heroin user is found in a public toilet. Breathing rate 6 a minute, lips blue, pupils pinpoint.',q:'What do you do first?',o:['Naloxone 2 mg IV at once','Bag-and-mask ventilation with oxygen','Flumazenil 0.2 mg IV','Gastric lavage'],a:1,w:'He is dying of hypoxia, and air in the lungs fixes that in seconds. Naloxone follows. Because he is opioid dependent, start with 0.04 to 0.1 mg and titrate to breathing, so that you don\'t trigger violent withdrawal.'},
+    {s:'The same man wakes after naloxone and talks to you. Forty minutes later the nurse finds him drowsy with a breathing rate of 8.',q:'What explains this?',o:['A second overdose in the ward','Naloxone wears off sooner than the opioid','Hypoglycaemia','Withdrawal'],a:1,w:'Naloxone acts for about an hour and most opioids last longer. Give another dose and start an infusion at two-thirds of the effective dose each hour.'},
+    {s:'A 45-year-old woman is drowsy with slurred speech after swallowing a strip of alprazolam. Vitals and pupils are normal. She has taken alprazolam nightly for six years, and an empty strip of amitriptyline is found too.',q:'Should she receive flumazenil?',o:['Yes, it is the specific antidote','Yes, but at half dose','No, the seizure risk is high','Only after gastric lavage'],a:2,w:'Long-term benzodiazepine use means flumazenil can provoke withdrawal seizures. The amitriptyline makes it worse, because the benzodiazepine is protecting her from tricyclic-induced seizures. Supportive care and an ECG are what she needs.'},
+    {s:'A 35-year-old man on sertraline was started on tramadol two days ago for back pain. He is agitated and sweating, temperature 39.5 °C, with brisk knee jerks and ankle clonus that continues for many beats.',q:'Which feature points away from neuroleptic malignant syndrome?',o:['High temperature','Sweating','Clonus and onset within hours','Agitation'],a:2,w:'Serotonin syndrome begins within hours of the drug change and shows clonus and brisk reflexes. Neuroleptic malignant syndrome follows an antipsychotic, builds over days and shows lead-pipe rigidity with slow reflexes. Stop both drugs, give a benzodiazepine and cool him.'}
+  ];
+  var i=0,score=0,done=false,box=document.getElementById('case');
+  function draw(){
+    var c=C[i];
+    box.innerHTML='<div class="meta">CASE '+(i+1)+' OF '+C.length+' · SCORE '+score+'</div><p>'+c.s+'</p><h3>'+c.q+'</h3><div class="ans"></div><div class="row"></div>';
+    var ans=box.querySelector('.ans');
+    c.o.forEach(function(o,n){
+      var b=document.createElement('button');b.type='button';b.textContent=o;
+      b.addEventListener('click',function(){
+        if(done)return;done=true;
+        if(n===c.a)score++;else b.className='wrong';
+        ans.children[c.a].className='right';
+        var w=document.createElement('p');w.className='why';w.textContent=c.w;box.insertBefore(w,box.lastChild);
+        var nx=document.createElement('button');nx.className='plain';nx.type='button';
+        nx.textContent=i<C.length-1?'Next patient':'See result';
+        nx.addEventListener('click',function(){done=false;if(i<C.length-1){i++;draw();}else end();});
+        box.lastChild.appendChild(nx);
+        box.querySelector('.meta').textContent='CASE '+(i+1)+' OF '+C.length+' · SCORE '+score;
+      });
+      ans.appendChild(b);
+    });
+  }
+  function end(){
+    box.innerHTML='<h3>You scored '+score+' out of '+C.length+'</h3><p>'+(score===C.length?'Every patient recognised and treated in the right order.':'Go back to the toxidromes you missed, then try again. The order of treatment matters as much as the diagnosis.')+'</p><div class="row"></div>';
+    var r=document.createElement('button');r.className='plain';r.type='button';r.textContent='Start again';
+    r.addEventListener('click',function(){i=0;score=0;draw();});box.lastChild.appendChild(r);
+  }
+  draw();
+})();
+
+/* flashcards */
+(function(){
+  var D=[
+    ['chol','Endpoint of atropine in organophosphate poisoning?','A clear chest, with pulse above 80, systolic pressure above 80 and dry armpits. Pupils are not the target.'],
+    ['chol','Why give pralidoxime early?','It reactivates acetylcholinesterase only before the enzyme "ages". 30 mg/kg IV, then 8 mg/kg per hour.'],
+    ['chol','What can pralidoxime help that atropine cannot?','Nicotinic effects: muscle weakness and paralysis of breathing.'],
+    ['anti','Two findings that separate anticholinergic from sympathomimetic?','Dry skin and absent bowel sounds (with a full bladder).'],
+    ['anti','When is physostigmine unsafe?','Wide QRS or suspected tricyclic overdose, bradycardia, heart block, bronchospasm.'],
+    ['symp','First-line drug for stimulant toxicity?','A benzodiazepine: diazepam 5 to 10 mg IV, repeated every 10 to 15 minutes.'],
+    ['symp','Why not a beta-blocker alone?','Unopposed alpha vasoconstriction can raise pressure and worsen coronary spasm.'],
+    ['opi','Naloxone starting dose in an opioid-dependent adult?','0.04 to 0.1 mg IV, stepped up, to restore breathing without violent withdrawal.'],
+    ['opi','How do you set a naloxone infusion?','Two-thirds of the bolus dose that worked, given every hour.'],
+    ['sed','Why is flumazenil rarely used?','It provokes seizures in chronic benzodiazepine users and in mixed overdose with a tricyclic.'],
+    ['sero','Most specific sign of serotonin syndrome?','Clonus: inducible, spontaneous or ocular, with brisk reflexes in the legs.'],
+    ['sero','Cyproheptadine dose?','12 mg by mouth or tube, then 2 mg every 2 hours while signs persist, up to 32 mg a day.']
+  ];
+  var fc=document.getElementById('fc');
+  D.forEach(function(d){
+    var b=document.createElement('button');b.type='button';b.dataset.t=d[0];b.setAttribute('aria-pressed','false');
+    function face(back){b.innerHTML='<small>'+NAMES[d[0]]+' · '+(back?'answer':'question')+'</small><span class="'+(back?'':'q')+'"></span>';b.lastChild.textContent=back?d[2]:d[1];}
+    b.addEventListener('click',function(){var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);face(on);});
+    face(false);fc.appendChild(b);
+  });
+})();
+</script>
+<p class="fw-credit" style="max-width:900px;margin:28px auto 0;padding:14px 18px;font-size:13.5px;line-height:1.6;opacity:.85;text-align:center">© 2026 Dr Harvinder Singh Chhabra · <a href="mailto:dr.fmt.hsc@gmail.com" style="color:inherit">dr.fmt.hsc@gmail.com</a> · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license" style="color:inherit">CC BY-NC-ND 4.0</a>. A teaching aid. The opinion in any report belongs to the doctor who signs it.</p>
+<div id="fw-visits" class="fw-visits" hidden aria-hidden="true">
+  <div class="fw-dial"><span class="fw-lab">This page</span><span class="fw-reels" id="fw-page"></span></div>
+  <span class="fw-sep"></span>
+  <div class="fw-dial"><span class="fw-lab">The Workbench</span><span class="fw-reels" id="fw-site"></span></div>
+</div>
+<style>
+.fw-visits{
+  display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;
+  margin:0;padding:22px 20px 30px;
+  font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+.fw-dial{display:flex;align-items:center;gap:9px}
+.fw-lab{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.55}
+.fw-reels{display:inline-flex;gap:2px}
+.fw-reel{
+  position:relative;overflow:hidden;width:1.05em;height:1.55em;border-radius:3px;
+  font-size:16px;line-height:1.55em;text-align:center;
+}
+.fw-reel::before{content:"";position:absolute;inset:0;background:currentColor;opacity:.07;border-radius:3px}
+.fw-reel .fw-strip{position:absolute;left:0;right:0;top:0;z-index:1;transition:transform 1.05s cubic-bezier(.16,.84,.26,1)}
+.fw-reel .fw-strip i{display:block;height:1.55em;font-style:normal;opacity:.85}
+.fw-reel:nth-child(2) .fw-strip{transition-duration:1.18s}
+.fw-reel:nth-child(3) .fw-strip{transition-duration:1.31s}
+.fw-reel:nth-child(4) .fw-strip{transition-duration:1.44s}
+.fw-reel:nth-child(5) .fw-strip{transition-duration:1.57s}
+.fw-reel:nth-child(6) .fw-strip{transition-duration:1.7s}
+.fw-sep{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.3}
+@media (max-width:480px){ .fw-visits{gap:14px} .fw-reel{font-size:15px} .fw-lab{font-size:9.5px} }
+@media (prefers-reduced-motion: reduce){ .fw-reel .fw-strip{transition:none} }
+@media print{ .fw-visits{display:none} }
+</style>
+<script>
+(function(){
+  var PROJECT="ospe-runner", KEY="AIzaSyAy_9SKkCaNTR1rYFZYF_6JLYtmwnk0MfM";
+  var base="https://firestore.googleapis.com/v1/projects/"+PROJECT+"/databases/(default)/documents";
+  var page=(location.pathname.replace(/^\/|\/$|index\.html$/g,"")||"home").replace(/[^A-Za-z0-9_-]+/g,"-").slice(0,80);
+  var box=document.getElementById("fw-visits");
+  var got={};
+
+  function docPath(k){ return "projects/"+PROJECT+"/databases/(default)/documents/counters/"+k; }
+  function post(body){
+    return fetch(base+":commit?key="+KEY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})
+      .then(function(r){ return r.ok?r.json():Promise.reject(r.status); });
+  }
+  function bump(k){
+    return post({writes:[{transform:{document:docPath(k),fieldTransforms:[{fieldPath:"hits",increment:{integerValue:"1"}}]},currentDocument:{exists:true}}]})
+      .then(function(o){ var t=o.writeResults&&o.writeResults[0]&&o.writeResults[0].transformResults; return t&&t[0]?Number(t[0].integerValue):0; })
+      .catch(function(){
+        return post({writes:[{update:{name:docPath(k),fields:{hits:{integerValue:"1"}}},currentDocument:{exists:false}}]}).then(function(){ return 1; });
+      });
+  }
+  function read(k){
+    return fetch(base+"/counters/"+k+"?key="+KEY).then(function(r){ return r.ok?r.json():null; })
+      .then(function(o){ return o&&o.fields&&o.fields.hits?Number(o.fields.hits.integerValue):0; });
+  }
+  function seen(){ try{ return sessionStorage.getItem("fw-counted:"+page)==="1"; }catch(e){ return false; } }
+  function mark(){ try{ sessionStorage.setItem("fw-counted:"+page,"1"); }catch(e){} }
+
+  // Each digit is a reel of 0 to 9 that rolls to its place.
+  function roll(el,n){
+    var s=String(Math.max(0,Math.round(n)));
+    el.innerHTML=s.split("").map(function(){
+      return '<span class="fw-reel"><span class="fw-strip">'+
+        "0123456789".split("").map(function(d){ return "<i>"+d+"</i>"; }).join("")+"</span></span>";
+    }).join("");
+    var strips=el.querySelectorAll(".fw-strip");
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        s.split("").forEach(function(d,i){ strips[i].style.transform="translateY(-"+(Number(d)*1.55)+"em)"; });
+      });
+    });
+  }
+  function show(k,n){
+    got[k]=n;
+    if(got.page>0||got.site>0) box.hidden=false;
+    if(k==="page") roll(document.getElementById("fw-page"),n);
+    if(k==="site") roll(document.getElementById("fw-site"),n);
+  }
+  function fail(){ if(!(got.page>0||got.site>0)) box.hidden=true; }
+
+  if(seen()){
+    read(page).then(function(n){ show("page",n); }).catch(fail);
+    read("_site").then(function(n){ show("site",n); }).catch(fail);
+    return;
+  }
+  bump(page).then(function(n){ mark(); show("page",n); }).catch(fail);
+  bump("_site").then(function(n){ show("site",n); }).catch(fail);
+})();
+</script>
+</body>
+</html>

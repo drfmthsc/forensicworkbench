@@ -1,0 +1,1805 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Noto+Sans+Devanagari:wght@400;500;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* one colour per part of the chapter */
+  --c1:#2F6BF2;  /* basics: oxygen blue */
+  --c2:#E0457B;  /* signs: petechial pink */
+  --c3:#E08A00;  /* hanging: rope amber */
+  --c4:#D6342F;  /* strangulation: crimson */
+  --c5:#7B4AE2;  /* suffocation: violet */
+  --c6:#0C9DAE;  /* drowning: aqua */
+  --c7:#3341A8;  /* law: indigo */
+  --c8:#13A36E;  /* success: oxygenated green */
+  --paper:#F5F6FB; --card:#FFFFFF; --ink:#161A2E; --ink2:#454B66; --muted:#6E7490;
+  --line:#E1E4F0; --soft:#EEF0F8;
+  --night:#0F1230; --night2:#1B1F4B;
+  --shadow:0 1px 2px rgba(22,26,46,.05),0 8px 24px rgba(22,26,46,.07);
+  --lift:0 2px 4px rgba(22,26,46,.06),0 16px 36px rgba(22,26,46,.12);
+  --serif:"Newsreader","Tiro Devanagari Hindi","Iowan Old Style",Georgia,serif;
+  --sans:"Atkinson Hyperlegible","Noto Sans Devanagari","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:"IBM Plex Mono","Noto Sans Devanagari",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --c1:#6E9BFF;--c2:#FF6FA0;--c3:#FFB23E;--c4:#FF6A63;--c5:#A98BFF;--c6:#3FD3E0;--c7:#8C98FF;--c8:#3DDC9C;
+    --paper:#0D0F22; --card:#161936; --ink:#ECEEFA; --ink2:#BCC1DC; --muted:#8C92B3; --line:#262A52; --soft:#1C2044;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3); --lift:0 16px 36px rgba(0,0,0,.45);
+  }
+}
+:root[data-theme="dark"]{
+  --c1:#6E9BFF;--c2:#FF6FA0;--c3:#FFB23E;--c4:#FF6A63;--c5:#A98BFF;--c6:#3FD3E0;--c7:#8C98FF;--c8:#3DDC9C;
+  --paper:#0D0F22; --card:#161936; --ink:#ECEEFA; --ink2:#BCC1DC; --muted:#8C92B3; --line:#262A52; --soft:#1C2044;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3); --lift:0 16px 36px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.58;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+svg{max-width:100%}
+a{color:var(--c1)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--c1);outline-offset:2px;border-radius:8px}
+.wm{position:fixed;inset:0;pointer-events:none;z-index:0;display:flex;align-items:center;justify-content:center;opacity:.03;font-family:var(--serif);font-size:7vw;transform:rotate(-24deg);white-space:nowrap;color:var(--ink)}
+.ico{width:1.1em;height:1.1em;vertical-align:-.18em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.tint{background:color-mix(in srgb,var(--k) 12%,var(--card))}
+
+/* ---------- masthead ---------- */
+header.mast{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.mastin{max-width:1200px;margin:0 auto;padding:10px 20px 0;display:flex;align-items:center;gap:12px}
+.logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;background:conic-gradient(from 200deg,var(--c1),var(--c5),var(--c2),var(--c3),var(--c6),var(--c1))}
+.brand{font-family:var(--serif);font-weight:700;font-size:20px;white-space:nowrap}
+.brand small{font-family:var(--sans);font-weight:400;color:var(--muted);font-size:13px;margin-left:8px}
+.mastright{margin-left:auto;display:flex;gap:10px;align-items:center}
+.meter{display:flex;gap:6px}
+.meter span{font-family:var(--mono);font-size:12px;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--ink2);white-space:nowrap}
+.iconbtn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;font-size:13px;display:inline-flex;gap:6px;align-items:center}
+nav.tabs{max-width:1200px;margin:0 auto;padding:10px 14px 12px;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{--k:var(--c1);flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px 6px 10px;font-size:14.5px;color:var(--ink2);transition:background .25s,color .25s,border-color .25s,transform .15s}
+nav.tabs button .ico{color:var(--k)}
+nav.tabs button:hover{transform:translateY(-1px);border-color:var(--k)}
+nav.tabs button[aria-selected="true"]{background:var(--k);border-color:var(--k);color:#fff;box-shadow:0 6px 16px color-mix(in srgb,var(--k) 40%,transparent)}
+nav.tabs button[aria-selected="true"] .ico{color:#fff}
+nav.tabs button .dot{width:7px;height:7px;border-radius:50%;background:var(--c2);display:none}
+nav.tabs button.fresh .dot{display:inline-block}
+
+main{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:28px 20px 60px}
+section.tab{display:none}
+section.tab.on{display:block;animation:tabin .4s ease}
+@keyframes tabin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.18;margin:0}
+.pagehero{--k:var(--c1);position:relative;border-radius:24px;padding:26px 28px 24px;margin-bottom:24px;overflow:hidden;color:#fff;background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--k) 100%,#fff 0%) 0%,color-mix(in srgb,var(--k) 70%,#101333) 60%,#101333 100%)}
+.pagehero:after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),rgba(255,255,255,0) 70%)}
+.pagehero h2{font-size:clamp(30px,3.6vw,42px);display:flex;align-items:center;gap:12px}
+.pagehero h2 .ico{width:.9em;height:.9em;opacity:.9}
+.pagehero p{margin:8px 0 0;max-width:66ch;color:rgba(255,255,255,.88)}
+.micro{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.2px}
+.src{font-size:13.5px;color:var(--muted);margin-top:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.note{border-radius:14px;padding:14px 16px;margin:14px 0;background:var(--soft);border:1px solid var(--line)}
+.note h4{font-size:17px;margin-bottom:4px;display:flex;gap:8px;align-items:center}
+.note.warn{background:color-mix(in srgb,var(--c3) 13%,var(--card));border-color:color-mix(in srgb,var(--c3) 40%,var(--line))}
+.note.warn h4{color:color-mix(in srgb,var(--c3) 70%,var(--ink))}
+.note.ok{background:color-mix(in srgb,var(--c8) 12%,var(--card));border-color:color-mix(in srgb,var(--c8) 40%,var(--line))}
+.note.ok h4{color:color-mix(in srgb,var(--c8) 70%,var(--ink))}
+.note.bad{background:color-mix(in srgb,var(--c4) 11%,var(--card));border-color:color-mix(in srgb,var(--c4) 40%,var(--line))}
+.btn{--k:var(--c1);border:1px solid var(--k);background:var(--k);color:#fff;border-radius:999px;padding:8px 18px;font-size:15px;display:inline-flex;gap:8px;align-items:center;transition:transform .15s,box-shadow .2s;text-decoration:none}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px color-mix(in srgb,var(--k) 35%,transparent)}
+.btn.ghost{background:var(--card);color:var(--k)}
+.btn.done{--k:var(--c8);background:var(--k);color:#fff}
+.chip{--k:var(--c1);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--ink2);display:inline-flex;gap:7px;align-items:center;transition:all .2s}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--k)}
+.chip[aria-pressed="true"]{background:var(--k);border-color:var(--k);color:#fff}
+.chip[aria-pressed="true"] i{background:#fff}
+
+/* ---------- start ---------- */
+.hero{position:relative;border-radius:28px;overflow:hidden;color:#fff;padding:44px 40px 36px;margin-bottom:22px;
+  background:
+   radial-gradient(60% 80% at 10% 10%,rgba(123,74,226,.75),transparent 60%),
+   radial-gradient(50% 70% at 90% 20%,rgba(12,157,174,.6),transparent 60%),
+   radial-gradient(60% 70% at 70% 100%,rgba(224,69,123,.55),transparent 60%),
+   radial-gradient(50% 60% at 20% 100%,rgba(47,107,242,.55),transparent 60%),
+   var(--night)}
+.hero .bubbles{position:absolute;inset:0;pointer-events:none;transition:opacity 1.6s ease}
+.hero .bubbles span{position:absolute;bottom:-30px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.9),rgba(255,255,255,.25) 45%,rgba(255,255,255,.05) 70%);border:1px solid rgba(255,255,255,.35);animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0) translateX(0);opacity:0}10%{opacity:.9}100%{transform:translateY(-520px) translateX(24px);opacity:0}}
+.hero.still .bubbles{opacity:0}
+.herogrid{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:center}
+.hero h1{font-size:clamp(46px,7vw,92px);letter-spacing:-1px;line-height:.98;font-weight:700}
+.hero h1 em{font-style:italic;font-weight:500;background:linear-gradient(90deg,#FFD28A,#FF8FB7,#B9A6FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .ety{margin:18px 0 0;font-size:18px;color:rgba(255,255,255,.88);max-width:46ch}
+.hero .ety b{font-family:var(--serif);font-weight:700;color:#fff;font-size:20px}
+.wavebox{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:18px 18px 10px;backdrop-filter:blur(6px)}
+.wavebox svg:not(.ico){display:block;width:100%;height:auto;overflow:visible}
+.wavebox path.trace{fill:none;stroke:url(#wg);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(255,160,200,.55))}
+.wavebox.play path.trace{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 4.2s ease-in-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.wavecap{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 2px 4px}
+.wavecap .micro{color:rgba(255,255,255,.7)}
+.wavecap .iconbtn{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-bottom:22px}
+.stat{--k:var(--c1);grid-column:span 3;border-radius:20px;padding:18px 18px 16px;color:#fff;background:linear-gradient(145deg,var(--k),color-mix(in srgb,var(--k) 55%,#101333));box-shadow:0 10px 24px color-mix(in srgb,var(--k) 25%,transparent);position:relative;overflow:hidden}
+.stat:after{content:"";position:absolute;right:-30px;bottom:-30px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.12)}
+.stat .n{font-family:var(--serif);font-size:44px;font-weight:700;line-height:1}
+.stat .l{font-size:14.5px;margin-top:8px;color:rgba(255,255,255,.9)}
+.stat .s{font-size:12px;margin-top:6px;color:rgba(255,255,255,.7)}
+.route{--k:var(--c1);grid-column:span 3;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px;transition:transform .2s,box-shadow .2s,border-color .2s}
+.route:hover{transform:translateY(-3px);box-shadow:var(--lift);border-color:var(--k)}
+.route .badge{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--k),color-mix(in srgb,var(--k) 60%,#101333));margin-bottom:4px}
+.route .badge .ico{width:22px;height:22px}
+.route h3{font-size:20px}
+.route p{margin:0;color:var(--ink2);font-size:15px}
+.carry{padding:22px 24px}
+.carry h3{font-size:24px;margin-bottom:12px}
+.carrylist{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;counter-reset:c}
+.carrylist div{--k:var(--c1);border-radius:14px;padding:12px 14px 12px 52px;position:relative;background:color-mix(in srgb,var(--k) 9%,var(--card));font-size:15.5px}
+.carrylist div:before{counter-increment:c;content:counter(c);position:absolute;left:12px;top:12px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--k);color:#fff;font-family:var(--serif);font-weight:700}
+.care{margin-top:16px;font-size:14.5px;color:var(--ink2)}
+
+/* ---------- mind maps ---------- */
+.mapsw{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.mapstage{border-radius:24px;padding:10px;background:radial-gradient(80% 90% at 50% 45%,color-mix(in srgb,var(--c5) 10%,var(--card)),var(--card) 70%);border:1px solid var(--line)}
+.map{position:relative;display:grid;grid-template-columns:1fr minmax(190px,240px) 1fr;gap:26px 76px;align-items:center;padding:22px 14px}
+.map svg.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.map svg.wires path{fill:none;stroke-width:3;stroke-linecap:round;opacity:.8;stroke-dasharray:var(--l);stroke-dashoffset:var(--l);transition:stroke-dashoffset 1s ease}
+.map.drawn svg.wires path{stroke-dashoffset:0}
+.mcol{display:flex;flex-direction:column;gap:16px}
+.mcenter{position:relative;z-index:1;border-radius:50%;aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;color:#fff;background:radial-gradient(circle at 32% 28%,#8E7BFF,var(--c5) 45%,#2A1C6E);box-shadow:0 0 0 10px color-mix(in srgb,var(--c5) 14%,transparent),0 18px 40px color-mix(in srgb,var(--c5) 40%,transparent);animation:pulse 3.2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 18px color-mix(in srgb,var(--c5) 8%,transparent),0 18px 40px color-mix(in srgb,var(--c5) 40%,transparent)}}
+.mcenter .ico{width:34px;height:34px;margin-bottom:6px}
+.mcenter h3{font-size:25px}
+.mcenter span{font-size:13.5px;opacity:.9;margin-top:4px}
+.mnode{--k:var(--c1);position:relative;z-index:1;text-align:left;background:var(--card);border:1px solid color-mix(in srgb,var(--k) 30%,var(--line));border-radius:16px;padding:0;box-shadow:var(--shadow);overflow:hidden;transition:transform .2s,box-shadow .2s}
+.mnode:hover{transform:translateY(-2px);box-shadow:var(--lift)}
+.mnode .mh{display:flex;align-items:center;gap:10px;padding:10px 14px;background:color-mix(in srgb,var(--k) 14%,var(--card))}
+.mnode .mh .b{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--k);color:#fff}
+.mnode h4{font-size:17.5px;flex:1}
+.mnode .go{font-size:12.5px;color:var(--k);white-space:nowrap}
+.mnode ul{margin:0;padding:8px 14px 12px 32px;font-size:14.5px;color:var(--ink2)}
+.map .mnode{opacity:0;transform:translateY(8px) scale(.98);transition:opacity .45s ease,transform .45s ease,box-shadow .2s}
+.map.drawn .mnode{opacity:1;transform:none}
+
+/* ---------- learn ---------- */
+.learnwrap{display:grid;grid-template-columns:240px 1fr;gap:26px;align-items:start}
+.learnwrap > *{min-width:0}
+.toc{position:sticky;top:128px;display:flex;flex-direction:column;gap:6px}
+.toc button{--k:var(--c1);display:flex;align-items:center;gap:10px;text-align:left;border:1px solid transparent;background:none;padding:8px 10px;border-radius:12px;color:var(--ink2);font-size:15px;transition:background .2s}
+.toc button .n{width:26px;height:26px;flex:0 0 26px;border-radius:8px;display:grid;place-items:center;background:color-mix(in srgb,var(--k) 16%,var(--card));color:var(--k);font-family:var(--serif);font-weight:700}
+.toc button[aria-current="true"]{background:color-mix(in srgb,var(--k) 12%,var(--card));color:var(--ink);border-color:color-mix(in srgb,var(--k) 30%,var(--line))}
+.toc button.isread .n{background:var(--c8);color:#fff}
+.chapter{--k:var(--c1);margin-bottom:24px;scroll-margin-top:136px;overflow:hidden}
+.chhead{position:relative;padding:22px 24px 20px;color:#fff;background:linear-gradient(120deg,var(--k),color-mix(in srgb,var(--k) 55%,#101333));overflow:hidden}
+.chhead .big{position:absolute;right:18px;top:-14px;font-family:var(--serif);font-weight:700;font-size:150px;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.28)}
+.chhead .ico{position:absolute;right:120px;bottom:16px;width:54px;height:54px;opacity:.25}
+.chhead .micro{color:rgba(255,255,255,.75)}
+.chhead h3{font-size:clamp(25px,2.8vw,32px);margin:2px 0 6px;max-width:80%}
+.chhead p{margin:0;max-width:66ch;color:rgba(255,255,255,.9);position:relative}
+.chbody{padding:6px 24px 22px}
+.group{margin-top:18px}
+.group > h4{font-size:19.5px;margin-bottom:8px;color:color-mix(in srgb,var(--k) 75%,var(--ink));display:flex;align-items:center;gap:10px}
+.group > h4:before{content:"";width:22px;height:4px;border-radius:4px;background:var(--k)}
+.item{display:grid;grid-template-columns:16px 1fr;gap:8px;padding:9px 0;border-top:1px dashed var(--line)}
+.group h4 + .item{border-top:0}
+.item .bul{width:9px;height:9px;border-radius:50%;background:var(--k);margin-top:8px;box-shadow:0 0 0 4px color-mix(in srgb,var(--k) 18%,transparent)}
+.item .t{font-weight:700}
+.item .s{font-size:12.5px;color:var(--k);margin-left:6px;white-space:nowrap;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--k) 11%,var(--card))}
+.gotit{margin-top:18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tablewrap{overflow-x:auto;margin-top:10px;border-radius:14px;border:1px solid var(--line)}
+table.cmp{border-collapse:collapse;width:100%;min-width:620px;font-size:15.5px}
+table.cmp th,table.cmp td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+table.cmp thead th{font-family:var(--mono);font-size:12px;font-weight:500;color:#fff;background:var(--night2)}
+table.cmp thead th.h{background:var(--c3)} table.cmp thead th.s{background:var(--c4)}
+table.cmp tr.grp td{font-family:var(--serif);font-weight:600;font-size:16.5px;background:var(--soft)}
+table.cmp td:first-child{font-weight:700;width:28%}
+table.cmp td.h{background:color-mix(in srgb,var(--c3) 6%,var(--card))} table.cmp td.s{background:color-mix(in srgb,var(--c4) 5%,var(--card))}
+
+/* ---------- neck lab ---------- */
+.lab{display:grid;grid-template-columns:minmax(270px,430px) 1fr;gap:26px;align-items:start}
+.lab > *{min-width:0}
+.neckcard{padding:16px;background:linear-gradient(160deg,color-mix(in srgb,var(--c3) 10%,var(--card)),var(--card) 55%,color-mix(in srgb,var(--c4) 8%,var(--card)))}
+.neckcard svg:not(.ico){display:block;width:100%;height:auto}
+.neck .skin{fill:url(#skin);stroke:var(--ink2);stroke-width:2}
+.neck .feat{fill:none;stroke:var(--ink2);stroke-width:2;stroke-linecap:round}
+.neck .ear{fill:color-mix(in srgb,var(--c2) 18%,var(--card));stroke:var(--ink2);stroke-width:2}
+.neck .rope{stroke:#A0702C;stroke-width:6;fill:none;stroke-linecap:round;stroke-dasharray:2 7}
+.neck .rope2{stroke:#C98E3C;stroke-width:6;fill:none;stroke-linecap:round}
+.neck .mark{fill:none;stroke-width:8;stroke-linecap:round;filter:drop-shadow(0 0 5px rgba(214,52,47,.45))}
+.neck #m-hang .mark{stroke:var(--c3)} .neck #m-strang .mark{stroke:var(--c4)}
+.neck .knot{fill:#8A5A1F}
+.neck .lbl{font-family:var(--sans);font-size:12.5px;fill:var(--ink);font-weight:700}
+.neck .lblline{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+.neck g.mode{opacity:0;transition:opacity .4s ease}
+.neck g.mode.on{opacity:1}
+.neck g.mode.on .mark{stroke-dasharray:260;stroke-dashoffset:260;animation:draw 1.1s .15s ease forwards}
+.labtoggle{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.labinfo{padding:22px 24px}
+.labinfo h3{font-size:26px;margin-bottom:8px;color:var(--k)}
+.sorter{margin-top:30px}
+.sorthead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.sorthead h3{font-size:28px}
+.ring{display:flex;align-items:center;gap:12px}
+.ring svg:not(.ico){width:64px;height:64px}
+.ring circle{fill:none;stroke-width:8}
+.ring .bg{stroke:var(--soft)} .ring .fg{stroke:var(--c8);stroke-linecap:round;transition:stroke-dashoffset .6s ease;transform:rotate(-90deg);transform-origin:50% 50%}
+.ring b{font-family:var(--serif);font-size:22px}
+.sortgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin-top:14px}
+.sortcard{padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);transition:transform .25s,background .3s,border-color .3s}
+.sortcard p{margin:0 0 12px;font-weight:700}
+.sortcard .row{display:flex;gap:8px}
+.sortcard .row button{flex:1;border:0;border-radius:999px;padding:7px 8px;font-size:14px;color:#fff;background:var(--c3);transition:transform .15s,opacity .2s}
+.sortcard .row button[data-v="S"]{background:var(--c4)}
+.sortcard .row button:hover:not([disabled]){transform:translateY(-1px)}
+.sortcard .row button[disabled]{opacity:.35}
+.sortcard.right{border-color:var(--c8);background:color-mix(in srgb,var(--c8) 10%,var(--card));animation:pop .35s}
+.sortcard.wrong{border-color:var(--c4);background:color-mix(in srgb,var(--c4) 9%,var(--card));animation:shake .35s}
+@keyframes pop{50%{transform:scale(1.03)}}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.sortcard .why{font-size:14px;color:var(--ink2);margin-top:10px;display:none}
+.sortcard.right .why,.sortcard.wrong .why{display:block}
+
+/* ---------- tricks ---------- */
+.trickgrid{columns:3 300px;column-gap:16px}
+.trick{--k:var(--c1);break-inside:avoid;margin-bottom:16px;overflow:hidden}
+.trick .th{padding:16px 18px 14px;background:linear-gradient(135deg,color-mix(in srgb,var(--k) 16%,var(--card)),var(--card));position:relative}
+.trick .tag{position:absolute;top:14px;right:14px;color:var(--k)}
+.trick h3{font-size:20px;margin:0 90px 8px 0}
+.trick .hook{font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.3;color:color-mix(in srgb,var(--k) 80%,var(--ink))}
+.trick .tb{padding:4px 18px 16px}
+.letters{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 10px}
+.letters span{display:inline-flex;flex-direction:column;align-items:center;min-width:48px;padding:6px 7px 5px;border-radius:12px;background:var(--k);color:rgba(255,255,255,.92);font-size:11.5px;line-height:1.2;text-align:center;box-shadow:0 4px 10px color-mix(in srgb,var(--k) 30%,transparent);transition:transform .2s}
+.letters span:hover{transform:translateY(-3px) rotate(-3deg)}
+.letters span b{font-family:var(--serif);font-size:23px;color:#fff;font-weight:700}
+.trick p{margin:8px 0 4px;font-size:15.5px}
+
+/* ---------- flashcards ---------- */
+.fcbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.deck{position:relative;max-width:640px;margin:0 auto}
+.deck:before,.deck:after{content:"";position:absolute;left:14px;right:14px;height:100%;border-radius:22px;background:var(--card);border:1px solid var(--line);z-index:0}
+.deck:before{top:10px;transform:rotate(-2deg);opacity:.7}
+.deck:after{top:18px;left:28px;right:28px;transform:rotate(1.5deg);opacity:.45}
+.flip{position:relative;z-index:1;perspective:1400px}
+.flipin{position:relative;height:320px;transition:transform .7s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d;cursor:pointer}
+.flip.turned .flipin{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px}
+.face.front{--k:var(--c1);color:#fff;background:radial-gradient(90% 90% at 20% 10%,color-mix(in srgb,var(--k) 80%,#fff 20%),var(--k) 45%,color-mix(in srgb,var(--k) 50%,#101333));box-shadow:0 20px 40px color-mix(in srgb,var(--k) 30%,transparent)}
+.face.back{transform:rotateY(180deg);background:var(--card);border:2px solid var(--k,var(--c1));box-shadow:var(--lift)}
+.face .q{font-family:var(--serif);font-size:clamp(23px,3vw,30px);line-height:1.25}
+.face .big{font-family:var(--serif);font-size:clamp(26px,3.4vw,38px);line-height:1.18;font-weight:700;color:var(--k,var(--c1))}
+.face .line{margin-top:10px;color:var(--ink2);font-size:16.5px}
+.face .fsrc{position:absolute;bottom:16px;left:0;right:0;font-size:13px}
+.face.front .fsrc{color:rgba(255,255,255,.75)}
+.face.back .fsrc{color:var(--muted)}
+.face .ftop{position:absolute;top:16px;left:20px;right:20px;display:flex;justify-content:space-between}
+.face.front .micro{color:rgba(255,255,255,.8)}
+.fcnav{display:flex;justify-content:center;gap:10px;margin-top:30px;align-items:center;flex-wrap:wrap}
+.star{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;display:inline-flex;gap:6px;align-items:center}
+.star[aria-pressed="true"]{background:#FFC53D;border-color:#FFC53D;color:#3A2A00}
+
+/* ---------- quiz ---------- */
+.quizbox{max-width:780px;padding:24px 26px;position:relative;overflow:visible}
+.qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.qprog{height:10px;border-radius:10px;background:var(--soft);overflow:hidden;margin-bottom:18px}
+.qprog i{display:block;height:100%;background:linear-gradient(90deg,var(--c1),var(--c5),var(--c2));width:0;transition:width .5s;border-radius:10px}
+.qtext{font-family:var(--serif);font-size:clamp(22px,2.5vw,26px);line-height:1.3;margin-bottom:16px}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{position:relative;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:11px 14px 11px 52px;transition:background .2s,border-color .2s,transform .15s}
+.opt .L{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-family:var(--serif);font-weight:700;background:var(--soft);color:var(--ink2);transition:all .2s}
+.opt:hover:not([disabled]){border-color:var(--c1);transform:translateX(3px)}
+.opt:hover:not([disabled]) .L{background:var(--c1);color:#fff}
+.opt.right{background:color-mix(in srgb,var(--c8) 13%,var(--card));border-color:var(--c8)}
+.opt.right .L{background:var(--c8);color:#fff}
+.opt.wrong{background:color-mix(in srgb,var(--c4) 11%,var(--card));border-color:var(--c4);animation:shake .35s}
+.opt.wrong .L{background:var(--c4);color:#fff}
+.expl{display:none}
+.expl.on{display:block;animation:tabin .3s}
+.qfoot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px;flex-wrap:wrap}
+.final{text-align:center;padding:10px 0}
+.final .ringbig{width:170px;height:170px;margin:6px auto 4px;position:relative}
+.final .ringbig svg{width:100%;height:100%}
+.final .ringbig circle{fill:none;stroke-width:14}
+.final .ringbig .bg{stroke:var(--soft)}
+.final .ringbig .fg{stroke:url(#rg);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset 1.2s ease}
+.final .ringbig b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:40px}
+.reviewlist{text-align:left;margin-top:18px}
+.reviewlist div{padding:10px 0;border-top:1px dashed var(--line);font-size:15px}
+.spark{position:fixed;width:9px;height:9px;border-radius:50%;pointer-events:none;z-index:50;animation:spark .8s ease-out forwards}
+@keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
+
+/* ---------- cases ---------- */
+.casegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:30px 20px;padding-top:18px}
+.case{--k:var(--c3);position:relative;padding:22px 22px 20px;border-radius:4px 18px 18px 18px;background:color-mix(in srgb,var(--k) 8%,var(--card));border:1px solid color-mix(in srgb,var(--k) 30%,var(--line))}
+.case .ftab{position:absolute;top:-17px;left:-1px;padding:3px 16px 2px;border-radius:10px 12px 0 0;background:var(--k);color:#fff;font-family:var(--mono);font-size:12px}
+.case h3{font-size:22px;margin:0 0 8px}
+.case ul.find{margin:6px 0 14px;padding:10px 14px 10px 30px;background:var(--card);border-radius:12px;border:1px dashed color-mix(in srgb,var(--k) 40%,var(--line))}
+.case ul.find li{margin:3px 0}
+.case .opt{padding-left:14px;font-size:15.5px}
+
+/* ---------- history ---------- */
+.factbox{position:relative;padding:34px 28px 28px;text-align:center;max-width:780px;margin:0 auto 10px;color:#fff;border:0;overflow:hidden;background:
+  radial-gradient(60% 90% at 0% 0%,rgba(224,69,123,.85),transparent 60%),
+  radial-gradient(60% 90% at 100% 100%,rgba(12,157,174,.8),transparent 60%),
+  linear-gradient(135deg,#3B2A9E,#1B1F4B)}
+.factbox .qm{position:absolute;left:18px;top:-24px;font-family:var(--serif);font-size:150px;opacity:.18;line-height:1}
+.factbox .micro{color:rgba(255,255,255,.8)}
+.factbox .fact{font-family:var(--serif);font-size:clamp(21px,2.6vw,28px);line-height:1.35;min-height:3.4em;margin-top:8px;transition:opacity .3s,transform .3s}
+.factbox .fact.fade{opacity:0;transform:translateY(8px)}
+.factbox .src{color:rgba(255,255,255,.75)}
+.factbox .btn{--k:#fff;color:#1B1F4B;background:#fff;border-color:#fff}
+.timeline{position:relative;margin:14px 0 30px;padding-left:34px}
+.timeline:before{content:"";position:absolute;left:21px;top:10px;bottom:10px;width:3px;border-radius:3px;background:linear-gradient(var(--c5),var(--c2),var(--c3),var(--c6))}
+.tl{--k:var(--c5);position:relative;display:grid;grid-template-columns:54px 1fr;gap:14px;padding:14px 16px;margin-bottom:14px;margin-left:10px;transition:transform .2s}
+.tl:hover{transform:translateX(4px)}
+.tl .av{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:var(--serif);font-weight:700;font-size:19px;background:linear-gradient(135deg,var(--k),color-mix(in srgb,var(--k) 50%,#101333));box-shadow:0 0 0 4px var(--paper)}
+.tl .yr{font-family:var(--mono);font-size:12.5px;color:var(--k)}
+.tl h3{font-size:20px;margin:2px 0 4px}
+.tl p{margin:0;font-size:15.5px}
+
+/* ---------- watch ---------- */
+.vidgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.vid{--k:var(--c4);display:flex;flex-direction:column;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.vid:hover{transform:translateY(-3px);box-shadow:var(--lift)}
+.vid .thumb{position:relative;height:140px;display:grid;place-items:center;color:#fff;background:
+  radial-gradient(70% 90% at 20% 20%,color-mix(in srgb,var(--k) 70%,#fff 30%),transparent 60%),
+  linear-gradient(135deg,var(--k),color-mix(in srgb,var(--k) 45%,#101333))}
+.vid .thumb .play{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.7);backdrop-filter:blur(4px);transition:transform .2s}
+.vid:hover .thumb .play{transform:scale(1.1)}
+.vid .thumb .play .ico{width:26px;height:26px;fill:#fff;stroke:none}
+.vid .thumb .kind{position:absolute;left:14px;top:12px;font-family:var(--mono);font-size:12px;padding:2px 9px;border-radius:999px;background:rgba(0,0,0,.25)}
+.vid .vb{padding:14px 18px 18px;display:flex;flex-direction:column;flex:1}
+.vid h3{font-size:19px;margin:0 0 6px}
+.vid p{margin:0 0 12px;font-size:15px;color:var(--ink2);flex:1}
+.vid .btn{align-self:flex-start}
+
+
+/* ---------- post-mortem ---------- */
+.pmorder{padding:22px 24px;margin-bottom:20px}
+.pmorder h3{font-size:24px;margin-bottom:14px}
+.pmsteps{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:14px}
+.pmtrack{position:absolute;left:8%;right:8%;top:19px;height:4px;border-radius:4px;background:var(--soft);z-index:0}
+.pmtrack i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#8A3B12,var(--c4),var(--c2));width:0;transition:width .5s ease}
+.pmstep{position:relative;z-index:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:0 2px}
+.pmstep .dotn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:18px;background:var(--card);border:2px solid var(--line);color:var(--ink2);transition:all .3s}
+.pmstep .lab{font-size:13.5px;color:var(--ink2);line-height:1.25}
+.pmstep.past .dotn{border-color:#8A3B12;color:#8A3B12}
+.pmstep.on .dotn{background:#8A3B12;border-color:#8A3B12;color:#fff;transform:scale(1.12);box-shadow:0 6px 16px rgba(138,59,18,.35)}
+.pmstep.on .lab{color:var(--ink);font-weight:700}
+.pmstepbody{border-radius:14px;padding:14px 16px;background:color-mix(in srgb,#8A3B12 8%,var(--card));border:1px solid color-mix(in srgb,#8A3B12 25%,var(--line));animation:tabin .3s}
+.pmstepbody h4{font-size:19px;margin:2px 0 4px}
+.pmstepbody p{margin:0}
+.pmstepbody .s,.art .s{font-size:12.5px;color:var(--muted)}
+.pmbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+#pmbody{--k:var(--c3);scroll-margin-top:136px}
+.note.pointer{background:color-mix(in srgb,#8A3B12 8%,var(--card));border-color:color-mix(in srgb,#8A3B12 30%,var(--line))}
+.pmhead{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-radius:20px;padding:18px 22px;margin-bottom:14px;color:#fff;background:linear-gradient(120deg,var(--k),color-mix(in srgb,var(--k) 50%,#101333))}
+.pmhead h3{font-size:clamp(26px,3vw,34px)}
+.pmhead .micro{color:rgba(255,255,255,.75)}
+.glance{display:flex;gap:8px;flex-wrap:wrap}
+.glance span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 12px;font-size:14px}
+.pmgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pmcol{padding:16px 18px;--k2:var(--k)}
+.pmcol h4{font-size:20px;display:flex;gap:9px;align-items:center;margin-bottom:6px;color:color-mix(in srgb,var(--k2) 80%,var(--ink))}
+.pmcol h4 .ico{color:var(--k2)}
+.pmcol .item .bul{background:var(--k2);box-shadow:0 0 0 4px color-mix(in srgb,var(--k2) 18%,transparent)}
+.pmcol.life{--k2:var(--c8);background:color-mix(in srgb,var(--c8) 7%,var(--card))}
+.pmcol.trap{--k2:#C2410C;background:color-mix(in srgb,#C2410C 6%,var(--card))}
+.pmcol .item:first-of-type{border-top:0}
+#pmbody.recall .pmi .x{filter:blur(6px);opacity:.55;transition:filter .3s,opacity .3s;cursor:pointer}
+#pmbody.recall .pmi.shown .x{filter:none;opacity:1}
+.pmhandle{padding:16px 18px;margin-top:16px;background:color-mix(in srgb,var(--c3) 8%,var(--card))}
+.pmhandle h4{font-size:20px;display:flex;gap:9px;align-items:center;margin-bottom:8px}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 18px;font-size:15.5px}
+.pmartwrap{padding:20px 22px;margin-top:22px}
+.pmartwrap h3{font-size:24px}
+.artgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.art{border-radius:14px;padding:14px 16px;background:color-mix(in srgb,#C2410C 7%,var(--card));border:1px dashed color-mix(in srgb,#C2410C 40%,var(--line))}
+.art h4{font-size:18px;margin-bottom:4px}
+.art p{margin:0 0 6px;font-size:15px}
+@media (max-width:900px){.pmgrid{grid-template-columns:1fr}}
+@media (max-width:700px){.pmsteps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}.pmtrack{display:none}}
+
+/* ---------- footer ---------- */
+footer{position:relative;z-index:1;margin-top:30px;background:var(--night);color:rgba(255,255,255,.82)}
+footer:before{content:"";display:block;height:5px;background:linear-gradient(90deg,var(--c1),var(--c5),var(--c2),var(--c3),var(--c6))}
+.footin{max-width:1200px;margin:0 auto;padding:26px 20px 40px;display:grid;grid-template-columns:1.2fr 1fr;gap:26px;font-size:14.5px}
+.footin h4{font-size:18px;color:#fff;margin-bottom:6px}
+.footin .iconbtn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff}
+.footin a{color:#B9C6FF}
+
+@media (max-width:980px){
+  .route,.stat{grid-column:span 6}
+}
+@media (max-width:900px){
+  .herogrid{grid-template-columns:1fr}
+  .learnwrap{grid-template-columns:1fr}
+  .toc{position:static;flex-direction:row;overflow-x:auto}
+  .toc button{white-space:nowrap}
+  .lab{grid-template-columns:1fr}
+  .footin{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .map{grid-template-columns:1fr;gap:14px}
+  .map svg.wires{display:none}
+  .mcenter{aspect-ratio:auto;border-radius:18px;order:-1;animation:none}
+  .meter{display:none}
+  .brand small{display:none}
+  body{font-size:16.5px}
+  .hero{padding:30px 22px 26px;border-radius:22px}
+  nav.tabs{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  .chhead .big{font-size:110px}
+}
+@media (max-width:520px){
+  .route,.stat{grid-column:span 12}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important}
+  .wavebox.play path.trace{stroke-dashoffset:0}
+  .map svg.wires path{stroke-dashoffset:0}
+  .map .mnode{opacity:1;transform:none}
+  .hero .bubbles{display:none}
+}
+@media print{
+  header.mast,nav.tabs,.wm,.hero .bubbles{display:none}
+  section.tab{display:block!important}
+}
+</style>
+<style>body{line-height:1.74;font-size:16.5px;text-rendering:optimizeLegibility}h1,h2{line-height:1.3}.chip,.btn{line-height:1.55}p,.lede,.ety{letter-spacing:.004em}</style><title>Asphyxial Deaths हिन्दी में: Forensic Medicine Notes for MBBS</title>
+<meta name="description" content="Asphyxial Deaths हिन्दी में, MBBS के लिए: study notes, flashcards, quiz और case files. Medical और legal शब्द English में, BNS, BNSS और BSA की धाराओं के साथ.">
+<meta name="author" content="Dr Harvinder Singh Chhabra">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://forensicworkbench.com/notes/asphyxial-deaths/hi/">
+<link rel="alternate" hreflang="en" href="https://forensicworkbench.com/notes/asphyxial-deaths/">
+<link rel="alternate" hreflang="hi" href="https://forensicworkbench.com/notes/asphyxial-deaths/hi/">
+<link rel="alternate" hreflang="x-default" href="https://forensicworkbench.com/notes/asphyxial-deaths/">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
+<link rel="icon" href="/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Forensic Medicine Workbench">
+<meta property="og:title" content="Asphyxial Deaths: अध्ययन साथी (हिन्दी)">
+<meta property="og:description" content="Asphyxial Deaths हिन्दी में, MBBS के लिए: study notes, flashcards, quiz और case files. Medical और legal शब्द English में, BNS, BNSS और BSA की धाराओं के साथ.">
+<meta property="og:url" content="https://forensicworkbench.com/notes/asphyxial-deaths/hi/">
+<meta property="og:image" content="https://forensicworkbench.com/seal-card.jpg">
+<meta property="og:image:alt" content="Forensic Medicine Workbench">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "Asphyxial Deaths: अध्ययन साथी (हिन्दी)",
+ "alternateName": "FMT-09",
+ "description": "Asphyxial Deaths हिन्दी में, MBBS के लिए: study notes, flashcards, quiz और case files. Medical और legal शब्द English में, BNS, BNSS और BSA की धाराओं के साथ.",
+ "url": "https://forensicworkbench.com/notes/asphyxial-deaths/hi/",
+ "inLanguage": "hi",
+ "learningResourceType": [
+  "Study notes",
+  "Flashcards",
+  "Quiz"
+ ],
+ "isAccessibleForFree": true,
+ "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+ "dateModified": "2026-12-27",
+ "author": {
+  "@type": "Person",
+  "name": "Dr Harvinder Singh Chhabra"
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "name": "Forensic Medicine Workbench",
+  "url": "https://forensicworkbench.com/"
+ }
+}
+</script>
+</head>
+<body>
+<style>.fw-top{display:flex;gap:8px 16px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:9px 16px;font:500 13px/1.4 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;background:#fff;color:#1b2333;border-bottom:1px solid #d9dde6;position:relative;z-index:3}.fw-top a{color:inherit;text-decoration:none}.fw-top a:hover,.fw-top a:focus-visible{text-decoration:underline}@media print{.fw-top{display:none}}body.playing .fw-top{display:none}</style>
+<nav class="fw-top" aria-label="Forensic Workbench"><a href="/">&larr; Forensic Workbench</a><span><a href="/notes/">All chapters</a> &nbsp; <a href="/notes/asphyxial-deaths/" hreflang="en">Read in English</a></span></nav>
+
+<div class="wm" aria-hidden="true">Dr H S Chhabra</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="wg" x1="0" x2="1"><stop offset="0" stop-color="#8FB3FF"/><stop offset=".45" stop-color="#B9A6FF"/><stop offset=".7" stop-color="#FF8FB7"/><stop offset="1" stop-color="#FF5A5A"/></linearGradient>
+    <linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#2F6BF2"/><stop offset=".5" stop-color="#7B4AE2"/><stop offset="1" stop-color="#E0457B"/></linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBE3D3"/><stop offset="1" stop-color="#F1C7AE"/></linearGradient>
+  </defs>
+</svg>
+
+<header class="mast">
+  <div class="mastin">
+    <div class="logo" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v8M12 11c-1.8 0-3 1.4-4 3M12 11c1.8 0 3 1.4 4 3M8 6C5 6 3 10 3 14.5S4.3 20 6 20s3-1 3-3V8c0-1-.4-2-1-2zM16 6c3 0 5 4 5 8.5S19.7 20 18 20s-3-1-3-3V8c0-1 .4-2 1-2z"/></svg></div>
+    <div class="brand">Asphyxial Deaths <small>a study companion for MBBS</small></div>
+    <div class="mastright">
+      <span class="meter" id="meter"></span>
+      <button class="iconbtn" id="themeBtn" aria-label="Switch light or dark"><svg class="ico" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg><span>रंग-रूप</span></button>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Sections" id="tabs"></nav>
+</header>
+
+<main id="main">
+
+<!-- START -->
+<section class="tab" id="t-start" role="tabpanel">
+  <div class="hero" id="hero">
+    <div class="bubbles" id="bubbles" aria-hidden="true"></div>
+    <div class="herogrid">
+      <div>
+        <h1>Asphyxial<br><em>Deaths</em></h1>
+        <p class="ety"><b>a-</b> without, <b>sphyxis</b> pulse. The Greek name promises a stopped pulse, yet the heart usually beats on for a while after breathing fails. So the word is a misnomer, and today it simply means death from want of oxygen.</p>
+      </div>
+      <div class="wavebox" id="wave">
+        <svg viewBox="0 0 520 170" role="img" aria-label="A breathing trace that grows shallow and then flattens">
+          <line x1="0" y1="85" x2="520" y2="85" stroke="rgba(255,255,255,.18)" stroke-width="1"/>
+          <path class="trace" id="wavePath" d=""/>
+        </svg>
+        <div class="wavecap">
+          <span class="micro">breathing, then struggle, then silence</span>
+          <button class="iconbtn" id="replay"><svg class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 109-9 9 9 0 00-6.4 2.6L3 8M3 3v5h5"/></svg>दोबारा</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bento" id="bento"></div>
+
+  <div class="card carry">
+    <h3>इस अध्याय से साथ ले जाने योग्य छह बातें</h3>
+    <div class="carrylist">
+      <div style="--k:var(--c1)">Every death here ends in the same place: cells that can’t get or use oxygen. What differs is where the chain broke.</div>
+      <div style="--k:var(--c2)">The “classic signs of asphyxia” are real findings, but not one of them is specific. The neck, the mouth, the chest and the scene make the diagnosis.</div>
+      <div style="--k:var(--c3)">Hanging leaves an oblique mark rising to the knot. Strangulation leaves a mark that runs round. Learn why, and the rest of the comparison follows.</div>
+      <div style="--k:var(--c4)">Only 4 to 5 kg on a ligature closes the carotid arteries, so a person can die of hanging with the feet on the floor.</div>
+      <div style="--k:var(--c6)">In drowning, look for what only a living person could have done: breathe in water, froth, grip the weeds, carry diatoms to the marrow.</div>
+      <div style="--k:var(--c7)">Your job ends with the findings and a reasoned opinion. Suicide, homicide or accident is finally the court’s word.</div>
+    </div>
+  </div>
+  <p class="care">This chapter deals with hanging and suicide. If it touches something personal, it’s fine to pause. Tele-MANAS, India’s free mental health line, answers on 14416.</p>
+</section>
+
+<!-- MAPS -->
+<section class="tab" id="t-maps" role="tabpanel">
+  <div class="pagehero" style="--k:var(--c5)"><h2 data-ico="maps">माइंड मैप</h2><p>See the whole shape first, then fill it in. Each branch opens the matching part of the notes.</p></div>
+  <div class="mapsw" id="mapsw"></div>
+  <div class="mapstage"><div class="map" id="map"><svg class="wires" id="wires" aria-hidden="true"></svg></div></div>
+</section>
+
+<!-- LEARN -->
+<section class="tab" id="t-learn" role="tabpanel">
+  <div class="pagehero" style="--k:var(--c6)"><h2 data-ico="learn">अध्ययन नोट्स</h2><p>Each point gives the term first, then one plain sentence on what it means. The source sits beside it so you can go back to the book.</p></div>
+  <div class="learnwrap">
+    <div class="toc" id="toc"></div>
+    <div id="chapters"></div>
+  </div>
+</section>
+
+<!-- POST-MORTEM -->
+<section class="tab" id="t-pm" role="tabpanel">
+  <div class="pagehero" style="--k:#8A3B12"><h2 data-ico="pm">Post-mortem निष्कर्ष</h2><p>The crux of the chapter. What the autopsy shows in each kind of asphyxial death, which findings prove the person was alive, and the artefacts that fool people.</p></div>
+  <div class="card pmorder">
+    <h3>शव को क्रम से पढ़ें</h3>
+    <div class="pmsteps" id="pmsteps"></div>
+    <div class="pmstepbody" id="pmstepbody"></div>
+  </div>
+  <div class="pmbar"><div class="mapsw" id="pmchips" style="margin:0"></div><button class="btn ghost" id="pmrecall" style="--k:#8A3B12" aria-pressed="false">विवरण छिपाकर खुद को परखें</button></div>
+  <div id="pmbody"></div>
+  <div class="card pmartwrap">
+    <h3>भ्रमित करने वाले artefacts</h3>
+    <p style="margin:4px 0 12px;color:var(--ink2)">These can appear in any neck. Knowing them stops a natural death being read as a killing.</p>
+    <div class="artgrid" id="pmart"></div>
+  </div>
+</section>
+
+<!-- NECK LAB -->
+<section class="tab" id="t-lab" role="tabpanel">
+  <div class="pagehero" style="--k:var(--c3)"><h2 data-ico="lab">गर्दन लैब</h2><p>Most of the hanging and strangulation comparison follows from one fact: in hanging, the body’s weight pulls the ligature up towards a fixed knot. Switch between the two and watch where the mark goes.</p></div>
+  <div class="lab">
+    <div class="card neckcard">
+      <div class="labtoggle" id="labtoggle"></div>
+      <svg class="neck" viewBox="0 0 320 360" role="img" aria-label="Side view of a head and neck showing the ligature mark">
+        <path class="skin" d="M200 30 C250 35 262 90 258 130 C255 165 240 185 226 196 L229 262 C233 292 252 306 292 316 L292 360 L36 360 L36 322 C78 313 100 300 110 286 L115 252 Q107 242 116 233 L118 224 C110 216 101 206 102 197 C100 191 104 187 108 185 C100 179 96 169 98 161 C92 157 90 151 94 147 L82 133 L96 121 C92 90 110 40 150 30 C170 25 185 27 200 30 Z"/>
+        <ellipse class="ear" cx="203" cy="126" rx="12" ry="18"/>
+        <circle cx="122" cy="112" r="3.2" fill="var(--ink2)"/>
+        <path class="feat" d="M104 166 L114 168"/>
+        <g class="mode" id="m-hang">
+          <path class="rope2" d="M244 158 L254 0"/>
+          <path class="rope" d="M244 158 L254 0"/>
+          <path class="mark" d="M119 222 C158 214 205 194 238 166"/>
+          <circle class="knot" cx="244" cy="160" r="10"/>
+          <line class="lblline" x1="172" y1="206" x2="160" y2="292"/>
+          <text class="lbl" x="100" y="306">oblique, rising</text><text class="lbl" x="100" y="321">to the knot</text>
+          <line class="lblline" x1="116" y1="238" x2="40" y2="238"/>
+          <text class="lbl" x="6" y="232">thyroid</text><text class="lbl" x="6" y="247">below mark</text>
+          <line class="lblline" x1="244" y1="170" x2="282" y2="208"/>
+          <text class="lbl" x="250" y="222">gap under</text><text class="lbl" x="250" y="237">the knot</text>
+        </g>
+        <g class="mode" id="m-strang">
+          <path class="mark" d="M115 258 C150 266 198 266 229 258"/>
+          <circle class="knot" cx="178" cy="266" r="6"/>
+          <line class="lblline" x1="116" y1="238" x2="40" y2="200"/>
+          <text class="lbl" x="6" y="190">thyroid at or</text><text class="lbl" x="6" y="205">above the mark</text>
+          <line class="lblline" x1="200" y1="266" x2="250" y2="300"/>
+          <text class="lbl" x="200" y="316">horizontal, a</text><text class="lbl" x="200" y="331">complete ring</text>
+          <line class="lblline" x1="118" y1="200" x2="60" y2="120"/>
+          <text class="lbl" x="18" y="110">congested face,</text><text class="lbl" x="18" y="125">petechiae</text>
+        </g>
+      </svg>
+      <p class="src">इस पृष्ठ के लिए बनाया गया रेखाचित्र। पैमाने पर नहीं।</p>
+    </div>
+    <div class="card labinfo" id="labinfo"></div>
+  </div>
+
+  <div class="sorter">
+    <div class="sorthead">
+      <div>
+        <h3>निष्कर्ष छाँटें</h3>
+        <p style="margin:6px 0 0;color:var(--ink2);max-width:62ch">Each card is a finding at autopsy. Decide which death it points to more strongly. Strangulation here means ligature strangulation unless the card says otherwise.</p>
+      </div>
+      <div class="ring"><svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="26"/><circle class="fg" id="sortring" cx="32" cy="32" r="26"/></svg><div><b id="sortnum">0/14</b><div class="micro" id="sortscore"></div></div></div>
+    </div>
+    <div style="margin-top:10px"><button class="btn ghost" id="sortreset" style="--k:var(--c3)">मिलाकर फिर शुरू करें</button></div>
+    <div class="sortgrid" id="sortgrid"></div>
+  </div>
+</section>
+
+<!-- TRICKS -->
+<section class="tab" id="t-tricks" role="tabpanel">
+  <div class="pagehero" style="--k:var(--c2)"><h2 data-ico="tricks">याद रखने की तरकीबें</h2><p>These are memory devices made for this page, not statements from the books. Each one carries the fact it helps you hold, with its source.</p></div>
+  <div class="trickgrid" id="trickgrid"></div>
+</section>
+
+<!-- CARDS -->
+<section class="tab" id="t-cards" role="tabpanel">
+  <div class="pagehero" style="--k:var(--c8)"><h2 data-ico="cards">फ्लैशकार्ड</h2><p>Say the answer out loud before you turn the card. Star the ones that slip away, then study only the starred pile.</p></div>
+  <div class="fcbar" id="fcbar"></div>
+  <div class="deck">
+    <div class="flip" id="flip" tabindex="0" aria-live="polite">
+      <div class="flipin">
+        <div class="face front"><div class="ftop"><span class="micro" id="fcTopic"></span><span class="micro" id="fcCount"></span></div><div class="q" id="fcQ"></div><div class="fsrc">पलटने के लिए दबाएँ या space</div></div>
+        <div class="face back"><div class="big" id="fcA"></div><div class="line" id="fcL"></div><div class="fsrc" id="fcS"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="fcnav">
+    <button class="btn ghost" id="fcPrev"><svg class="ico" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>पिछला</button>
+    <button class="star" id="fcStar" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></svg><span>तारा लगाएँ</span></button>
+    <button class="btn" id="fcNext">आगे<svg class="ico" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="tab" id="t-quiz" role="tabpanel">
+  <div class="pagehero" style="--k:var(--c4)"><h2 data-ico="quiz">खुद को परखें</h2><p>Pick an answer and read the reason, whether you were right or not. The reason is where the learning sits. Keys 1 to 4 work too.</p></div>
+  <div class="card quizbox" id="quiz"></div>
+</section>
+
+<!-- CASES -->
+<section class="tab" id="t-cases" role="tabpanel">
+  <div class="pagehero" style="--k:#B7791F"><h2 data-ico="cases">केस फाइलें</h2><p>Short scenes, the kind you’ll meet in a viva or at your first inquest. Read the findings, then decide.</p></div>
+  <div class="casegrid" id="casegrid"></div>
+</section>
+
+<!-- HISTORY -->
+<section class="tab" id="t-history" role="tabpanel">
+  <div class="pagehero" style="--k:var(--c7)"><h2 data-ico="history">लोग और रोचक तथ्य</h2><p>Half the eponyms in this chapter are people. Knowing who they were makes the names stick.</p></div>
+  <div class="card factbox">
+    <div class="qm" aria-hidden="true">“</div>
+    <div class="micro">क्या आप जानते हैं?</div>
+    <div class="fact" id="fact"></div>
+    <div class="src" id="factsrc"></div>
+    <div style="margin-top:16px"><button class="btn" id="factNext">एक और</button></div>
+  </div>
+  <h3 style="font-size:28px;margin:34px 0 6px">नामों की समयरेखा</h3>
+  <div class="timeline" id="timeline"></div>
+</section>
+
+<!-- WATCH -->
+<section class="tab" id="t-watch" role="tabpanel">
+  <div class="pagehero" style="--k:#C026D3"><h2 data-ico="watch">देखें और पढ़ें</h2><p>Links open in a new tab. These videos are by other people, chosen as starting points and not checked line by line. Where one disagrees with your textbook, go with the textbook and bring the question to class. Some contain descriptions of real killings.</p></div>
+  <div class="vidgrid" id="vidgrid"></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footin">
+    <div>
+      <h4>कृपया पढ़ें</h4>
+      <p>This page guides your study. It doesn’t replace your textbook, your teachers or your own judgement, and any opinion you give in a report or in court is yours alone. The legal sections follow the BNS, BNSS and BSA of 2023; check them against the bare Acts before you rely on them. For guidance, write to Dr Harvinder Singh Chhabra at <a href="mailto:dr.fmt.hsc@gmail.com">dr.fmt.hsc@gmail.com</a>.</p>
+      <p>Sources: Reddy KSN, The Essentials of Forensic Medicine and Toxicology; Vij K, Textbook of Forensic Medicine and Toxicology, 5th ed; Knight’s Forensic Pathology, 5th ed. Facts are restated in our own words; no text or figure is reproduced.</p>
+    </div>
+    <div>
+      <h4>श्रेय और लाइसेंस</h4>
+      <p>Prepared by Dr Harvinder Singh Chhabra.</p>
+      <p>Licensed CC BY-NC-ND 4.0. You may copy and share it for teaching, with credit, unchanged and not for sale.</p>
+      <button class="iconbtn" id="resetAll">Clear my progress on this device</button>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ================= DATA (HINDI): ASPHYXIAL DEATHS ================= */
+const TABS=[
+ ["start","शुरुआत"],["maps","माइंड मैप"],["learn","अध्ययन नोट्स"],["pm","Post-mortem निष्कर्ष"],["lab","गर्दन लैब"],["tricks","याद रखने की तरकीबें"],
+ ["cards","फ्लैशकार्ड"],["quiz","प्रश्नोत्तरी"],["cases","केस फाइलें"],["history","लोग और तथ्य"],["watch","देखें और पढ़ें"]
+];
+
+const CH=[
+ {id:"c1",title:"Asphyxia का अर्थ",lede:"ऑक्सीजन से शुरू करें। हवा से कोशिका तक उसका रास्ता देखें, और इस अध्याय का हर कारण उसी रास्ते के किसी एक बिंदु की रुकावट बन जाता है।",
+  groups:[
+   {h:"शब्द",items:[
+    ["Asphyxia","ऑक्सीजन की कमी से मृत्यु या बीमारी। यूनानी नाम का अर्थ है ‘नाड़ी न होना’, जो ग़लत है, क्योंकि साँस रुकने के बाद भी हृदय अक्सर चलता रहता है।","General"],
+    ["Hypoxia और anoxia","कोशिकाओं तक बहुत कम ऑक्सीजन पहुँचना या बिलकुल न पहुँचना, या उनका उसे इस्तेमाल न कर पाना।","General"]]},
+   {h:"Barcroft के चार प्रकार: ऑक्सीजन कहाँ अटकती है",items:[
+    ["Anoxic anoxia","ऑक्सीजन फेफड़ों तक पहुँच ही नहीं पाती। नाक और मुँह पर रखा हाथ यही करता है।","Lecture deck"],
+    ["Anaemic anoxia","रक्त पर्याप्त ऑक्सीजन ढो नहीं पाता। Carbon monoxide haemoglobin की जगह ले लेती है।","Lecture deck"],
+    ["Stagnant anoxia","रक्त ऑक्सीजन लिए तो है, पर उसे पहुँचा नहीं पाता। Shock, या दबी हुई गर्दन की वाहिनियाँ।","Lecture deck"],
+    ["Histotoxic anoxia","ऑक्सीजन पहुँच तो जाती है, पर कोशिकाएँ उसे इस्तेमाल नहीं कर पातीं। Cyanide इसका क्लासिक उदाहरण है। Peters और Van Slyke ने 1931 में यह चौथा समूह जोड़ा।","Lecture deck"]]},
+   {h:"कारणों के सात समूह",items:[
+    ["Mechanical","कोई चीज़ गर्दन दबाती है, नाक-मुँह बंद करती है, श्वास मार्ग भरती है या छाती को जकड़ देती है। फाँसी, गला दबाना, smothering, choking, डूबना, traumatic asphyxia।","Reddy"],
+    ["Pathological","रोग श्वास मार्ग या फेफड़ों को रोक देता है। Glottis की तीव्र सूजन, laryngeal spasm, रसौली; acute poliomyelitis साँस की मांसपेशियों को लकवाग्रस्त कर देता है।","Reddy"],
+    ["Toxic","कोई विष ऑक्सीजन का ढोया जाना या इस्तेमाल रोक देता है। CO haemoglobin की क्षमता घटाती है, cyanide उसका उपयोग रोकता है, अफ़ीम और barbiturates श्वसन केंद्र दबा देते हैं, और gelsemium साँस की मांसपेशियाँ लकवाग्रस्त कर देता है।","Reddy"],
+    ["Environmental","हवा में ही ऑक्सीजन कम है या वह साँस लेने लायक नहीं। बंद पड़ा refrigerator या संदूक, सीवर की गैस, अधिक ऊँचाई।","Reddy"],
+    ["Traumatic","कोई चोट asphyxia तक ले जाती है। घायल टाँग से थक्का, लंबी हड्डी टूटने के बाद fat embolism, कटी jugular vein से air embolism, दोनों फेफड़ों का बैठ जाना।","Reddy"],
+    ["Postural","बेहोश व्यक्ति इस तरह पड़ा हो कि शरीर का ऊपरी आधा हिस्सा बाकी से नीचे रहे।","Reddy"],
+    ["Iatrogenic","मुख्यतः anaesthesia से जुड़ी मृत्यु।","Reddy"]]}
+  ],
+  notes:[
+   ["‘Traumatic’ के दो अर्थ","सात समूहों में traumatic का अर्थ है वह asphyxia जो किसी चोट के बाद आती है। नामित स्थिति के रूप में ‘traumatic asphyxia’ का अर्थ है छाती का दबना, और वह mechanical asphyxia के नीचे आती है। शब्द एक, ख़ाने अलग।",""],
+   ["जहाँ किताबें अलग बोलती हैं: strychnine","Reddy का वर्गीकरण strychnine को उन दवाओं के साथ रखता है जो श्वसन केंद्र को लकवाग्रस्त करती हैं। उनका अपना strychnine वाला अध्याय मृत्यु को अलग तरह समझाता है: दौरों के दौरान diaphragm और छाती की मांसपेशियाँ ऐंठन में जकड़ जाती हैं, और उसके बाद की hypoxia से medulla जवाब दे जाता है। तंत्र toxicology अध्याय से सीखें।","warn"]
+  ]},
+ {id:"c2",title:"क्लासिक लक्षण, और वे भ्रमित क्यों करते हैं",lede:"छह निष्कर्षों को सौ साल से asphyxia के लक्षण कहा जाता रहा है। इन्हें जानना ज़रूरी है, और यह भी जानना ज़रूरी है कि इनमें से कोई भी asphyxia सिद्ध नहीं करता।",
+  groups:[
+   {h:"वे छह",items:[
+    ["Cyanosis","नीलापन, जो तब दिखता है जब reduced haemoglobin लगभग 5 ग्राम प्रति 100 मिली रक्त तक पहुँच जाए। होंठ, नाखूनों की जड़ और कान की लौ देखें। मृत्यु के बाद lividity इसे काफ़ी हद तक ढक लेती है।","Knight"],
+    ["Congestion","गर्दन की शिराएँ गहरी धमनियों से पहले बंद होती हैं, इसलिए रक्त आता रहता है और निकल नहीं पाता। रुकावट के ऊपर का चेहरा सूज जाता है और गहरा पड़ जाता है।","Knight, Reddy"],
+    ["Petechiae","लगभग 2 मिमी तक के पिनहेड जैसे रक्तस्राव, उन छोटी venules से जो शिरा दबाव बढ़ने पर फट जाती हैं। पलकें, conjunctiva, चेहरा, pleura और epicardium।","Knight"],
+    ["Oedema","क्षतिग्रस्त capillaries से द्रव ढीले ऊतकों में, जैसे पलकों में, रिस जाता है।","Lecture deck"],
+    ["दायाँ हृदय भरा होना","दायाँ अलिंद, दायाँ निलय और बड़ी शिराएँ गहरे रक्त से भरी। ऐसी हर मृत्यु जिसमें अंत में हृदय congested फेफड़ों के साथ जवाब दे, यही करती है।","Knight"],
+    ["रक्त का तरल रहना","मृत्यु के बाद रक्त अनियमित रूप से जमता है, और बाद में fibrinolytic enzymes थक्के घोल देते हैं। तरल या जमा हुआ रक्त asphyxia के बारे में कुछ नहीं बताता।","Knight"]]},
+   {h:"ये भ्रमित क्यों करते हैं",items:[
+    ["विशिष्ट नहीं","हर लक्षण ऐसी मृत्यु में भी मिलता है जिसका asphyxia से कोई संबंध नहीं: हृदय की विफलता, मिर्गी, overdose।","Knight"],
+    ["बिना hypoxia के petechiae","ये तेज़ छींक या खाँसी के तुरंत बाद भी उभर सकते हैं, उससे पहले ही जब hypoxia संभव ही न हो। कारण बढ़ा हुआ शिरा दबाव है, ऑक्सीजन की कमी नहीं।","Knight"],
+    ["मृत्यु के बाद petechiae","Lividity वाले हिस्सों में धब्बे मृत्यु के बाद उभर या बढ़ सकते हैं। इन्हें इस बात के साथ पढ़ें कि शव कैसे पड़ा था।","Knight"],
+    ["Tardieu spots, सख़्ती से","Tardieu ने 1860 में visceral pleura में petechiae का वर्णन उन शिशुओं में किया था जिनके बारे में कहा गया कि वे दबकर मरे। सख़्ती से यह नाम उन्हीं का है।","Knight"]]}
+  ],
+  notes:[["निदान असल में किस पर टिकता है","स्थानीय निष्कर्षों पर (ligature का निशान, गर्दन के नील, gag, कोई बाहरी वस्तु, झाग), घटनास्थल पर, और अन्य कारणों को बाहर करने पर। छह लक्षण समर्थन देते हैं। वे निर्णय नहीं करते।","ok"]]},
+ {id:"c3",title:"फाँसी (Hanging)",lede:"शरीर का अपना वजन ligature को कसता है, और रस्सी किसी स्थिर बिंदु की ओर ऊपर खींचती है। यह तस्वीर दिमाग़ में रखें, और सारे निष्कर्ष अपने आप समझ आ जाते हैं।",
+  groups:[
+   {h:"यह क्या है",items:[
+    ["फाँसी","गर्दन के चारों ओर ligature से शरीर के लटकने से हुई asphyxia, जिसमें कसने वाला बल शरीर का पूरा या आंशिक वजन होता है।","Reddy, Vij"],
+    ["Complete hanging","पैर न ज़मीन को छूते हैं, न किसी और चीज़ को। पूरा शरीर वजन ligature को कसता है।","Vij"],
+    ["Partial (incomplete) hanging","बैठे, घुटनों के बल, यहाँ तक कि लेटे हुए भी। वजन का केवल एक हिस्सा काम करता है, और वही काफ़ी है।","Vij"],
+    ["Typical hanging","गाँठ गर्दन के पीछे, बीचोबीच, occiput के ऊपर।","Vij"],
+    ["Atypical hanging","गाँठ कहीं और: अक्सर mastoid या जबड़े के कोण के पास, कभी ठोड़ी के नीचे।","Vij"]]},
+   {h:"कितना कम काफ़ी है",items:[
+    ["Jugular veins","लगभग 2 किलो के तनाव पर बंद।","Reddy, Vij"],
+    ["Carotid arteries","4 से 5 किलो पर बंद।","Reddy"],
+    ["श्वासनली","लगभग 15 किलो पर बंद।","Reddy, Vij"],
+    ["Vertebral arteries","Reddy में लगभग 20 किलो। Vij 30 किलो बताते हैं।","Reddy, Vij"]]},
+   {h:"फाँसी मारती कैसे है",items:[
+    ["Asphyxia","Ligature जीभ की जड़ को ऊपर और पीछे धकेलता है, और श्वास मार्ग बंद हो जाता है।","Reddy"],
+    ["Venous congestion","चौड़ा, मुलायम ligature या ठोड़ी के नीचे की गाँठ शिराओं को बंद कर देती है जबकि धमनियाँ रक्त भेजती रहती हैं।","Reddy"],
+    ["Asphyxia के साथ venous congestion","दोनों साथ। यही सबसे आम तंत्र है।","Reddy"],
+    ["Cerebral anaemia","Nape पर गाँठ के साथ पतली डोरी धमनियों की आपूर्ति काट देती है; 10 से 15 सेकंड में coma आ जाता है। चेहरा पीला रहता है।","Reddy"],
+    ["Reflex vagal inhibition","Carotid sinus या vagus की म्यान पर दबाव हृदय को रोक देता है।","Reddy"],
+    ["गर्दन का fracture-dislocation","मुख्यतः लंबे drop वाली judicial hanging में, आम तौर पर C2–C3 या C3–C4 पर।","Reddy, Vij"]]},
+   {h:"Autopsy क्या दिखाती है",pointer:"hang",text:"Ligature का निशान, चेहरा, आँखें और जीभ, लार की धार, le facies sympathique, lividity, और गर्दन के भीतर का सब कुछ अब Post-mortem निष्कर्ष टैब में एक साथ हैं, जीवित अवस्था के लक्षणों और सावधानियों के साथ।"}
+  ],
+  notes:[
+   ["जहाँ किताबें अलग बोलती हैं: लार का तंत्र","Reddy बढ़ी हुई लार का श्रेय pterygopalatine ganglion को देते हैं। वह ganglion अश्रु और नाक की ग्रंथियों को संकेत देता है। Submandibular और sublingual ग्रंथियाँ submandibular ganglion से, और parotid otic ganglion से संचालित होती हैं। परीक्षा के लिए किताब जानें; viva के लिए शरीर रचना जानें।","warn"]
+  ]},
+ {id:"c4",title:"गला दबाना (Strangulation)",lede:"यहाँ बल शरीर के वजन के अलावा कुछ और होता है: कसा हुआ ligature, हाथ, बाँह, डंडे। कोई चीज़ निशान को ऊपर नहीं खींचती, इसलिए वह चारों ओर घूमता है।",
+  groups:[
+   {h:"रूप",items:[
+    ["Ligature strangulation","डोरी, बेल्ट, तार या कपड़ा गर्दन पर कसा जाता है। निशान क्षैतिज, पूरा और thyroid cartilage पर या उसके नीचे रहता है। चेहरा congested और petechiae से भरा। आम तौर पर हत्या।","Reddy, Vij"],
+    ["Throttling (manual strangulation)","हाथ गर्दन दबाते हैं। मृत्यु मुख्यतः carotid के बंद होने से; श्वास मार्ग की भूमिका कम रहती है।","Reddy"],
+    ["Palmar strangulation","एक हथेली मुँह और नाक पर, दूसरी उस पर समकोण में दबाव डालती है, जिसका निचला हिस्सा गर्दन के अगले भाग पर पड़ता है।","Reddy, Vij"],
+    ["Mugging","गर्दन पीछे से कोहनी के मोड़ में फँस जाती है: arm lock या choke hold।","Vij"],
+    ["Garrotting","पीड़ित पर बिना चेतावनी पीछे से हमला और ligature तेज़ी से कस दिया जाता है। कभी सुनसान सड़कों पर यात्रियों को लूटने में इस्तेमाल होता था, और स्पेन में यह मृत्युदंड का एक तरीका भी रहा।","Reddy, Vij"],
+    ["Spanish windlass","डंडे को लीवर की तरह घुमाकर ligature और कसा जाता है।","Reddy, Vij"],
+    ["Bansdola","गर्दन को दो बाँसों या डंडों के बीच दबाया जाता है, एक आगे और एक पीछे, और उनके सिरे बाँध दिए जाते हैं। कभी एक ही डंडा सामने रखकर हमलावर दोनों सिरों पर खड़ा हो जाता है।","Reddy, Vij"]]},
+   {h:"Throttling: हाथ क्या छोड़ते हैं",items:[
+    ["उँगलियों के नील","अंडाकार या गोल, लगभग 1.5 से 2 सेमी, अक्सर एक ओर कतार में, और दूसरी ओर अँगूठे का निशान।","Reddy"],
+    ["अर्धचंद्राकार नाखून के निशान","अक्सर पीड़ित के अपने, हाथ हटाने की कोशिश में। पीड़ित और संदिग्ध, दोनों के नाखून जाँचें।","Reddy"],
+    ["Hyoid का fracture","Throttling की ओर मज़बूती से इशारा करता है।","Reddy"],
+    ["Cricoid का fracture","लगभग केवल throttling में मिलता है।","Reddy"],
+    ["नील हो भी न","यदि हाथ और गले के बीच मुलायम कपड़ा रहा हो, या दबाव मृत्यु के बाद तक बना रहा हो।","Reddy"]]},
+   {h:"Manner",items:[
+    ["आत्महत्या में throttling","संभव नहीं। होश जाते ही पकड़ ढीली पड़ जाती है।","Reddy"],
+    ["हत्या में throttling","आम, क्योंकि हाथ हमेशा उपलब्ध रहते हैं। पीड़ित आम तौर पर शिशु, बच्चे या महिलाएँ होती हैं।","Reddy"]]}
+  ],
+  table:true},
+ {id:"c5",title:"Suffocation और अन्य mechanical asphyxia",lede:"न ligature, न पानी। हवा नाक-मुँह पर, श्वास मार्ग के भीतर, या छाती की दीवार पर रोक दी जाती है।",
+  groups:[
+   {h:"नाक और मुँह पर",items:[
+    ["Smothering","हाथ या किसी और तरीके से नाक और मुँह बंद करना, या उनमें मिट्टी, कागज़ या कपड़ा ठूँसना। हाथ से आत्महत्या असंभव है; सिर पर plastic बैग संभव है। घातक smothering अधिकतर दुर्घटना होती है।","Reddy"],
+    ["Gagging","मुँह में ज़बरदस्ती ठूँसा या मुँह पर बाँधा गया कपड़ा। नाक पहले खुली रह सकती है, फिर लार, बलगम और सूजन उसे बंद कर देते हैं।","Reddy"],
+    ["Overlaying","एक ही बिस्तर पर सोता वयस्क शिशु पर लुढ़क जाता है, अक्सर शराब पीने के बाद। बहुत दुर्लभ।","Reddy"]]},
+   {h:"श्वास मार्ग के भीतर",items:[
+    ["Choking","श्वास मार्ग के भीतर, pharynx और श्वासनली के विभाजन के बीच रुकावट। लगभग हमेशा दुर्घटना: हँसते या रोते समय भोजन का भीतर चला जाना, नशे में लोग, बुज़ुर्ग, और उलटे दूध से शिशु।","Reddy"]]},
+   {h:"छाती पर",items:[
+    ["Traumatic asphyxia","भारी वजन छाती को इस तरह जकड़ देता है कि वह हिल ही न सके। भीड़ की भगदड़, गिरी दीवारें, रेत या अनाज में दबे लोग। घातक मामले दुर्घटना होते हैं।","Reddy"],
+    ["Perthes pressure congestion","चेहरा, गर्दन और ऊपरी छाती गहरे बैंगनी हो जाते हैं, कई petechiae के साथ, और वहीं एक तीखी रेखा पर ख़त्म होते हैं जहाँ दबाव समाप्त हुआ।","Knight"],
+    ["Burking","Smothering और traumatic asphyxia साथ-साथ। Burke पीड़ित की छाती पर घुटना रखता और नाक-मुँह बंद करता, जबकि Hare पैरों से खींचकर घुमाता।","Reddy, Vij"]]},
+   {h:"विशेष परिस्थितियाँ",items:[
+    ["Positional asphyxia","शरीर ऐसी स्थिति में फँस जाता है जहाँ साँस चल ही नहीं पाती: उल्टा लटका, restraint में औंधा, कुएँ में फँसा, या नशे में सिर के बल बिस्तर से फिसलता हुआ। हमेशा दुर्घटना।","Reddy"],
+    ["Sexual (autoerotic) asphyxia","अकेले की यौन क्रिया के दौरान जानबूझकर आंशिक asphyxia से हुई दुर्घटनावश मृत्यु। लगभग हमेशा युवा पुरुष। Ligature के नीचे गद्दी, अंगों से बँधा फिसलता फंदा, ज़मीन या स्टूल के पास पैर, और पहले के अभ्यास के पुराने निशान।","Reddy"]]}
+  ]},
+ {id:"c6",title:"डूबना (Drowning)",lede:"फेफड़ों में पानी अकेले बहुत कम सिद्ध करता है; पानी में पड़ा मृत शरीर भी कुछ पानी ले लेता है। वह ढूँढ़ें जो केवल साँस लेता व्यक्ति ही कर सकता था।",
+  groups:[
+   {h:"प्रकार",items:[
+    ["Drowning","किसी द्रव में, आम तौर पर पानी में, डूबने या डुबोए जाने से हुई asphyxia, जो हवा को फेफड़ों में जाने से रोक देती है।","Reddy, Vij"],
+    ["Typical (wet) drowning","पानी श्वास मार्ग और फेफड़ों में भीतर चला जाता है।","Reddy"],
+    ["Dry drowning","Laryngeal spasm पानी को भीतर नहीं जाने देता; post-mortem लक्षण हल्के रहते हैं।","Reddy"],
+    ["Immersion syndrome (hydrocution)","ठंडा पानी चेहरे, नाक या कानों से टकराने पर vagal inhibition से अचानक cardiac arrest।","Reddy"],
+    ["Secondary (near) drowning","बचाए जाने के घंटों या दिनों बाद मृत्यु, फेफड़ों की क्षति, संक्रमण या लवणों के असंतुलन से।","Reddy"]]},
+   {h:"Autopsy क्या दिखाती है",pointer:"dro",text:"झाग, emphysema aquosum, Paltauf’s haemorrhages, cadaveric spasm, आमाशय तथा आँतों में पानी, diatoms, washerwoman’s hands और उनके साथ की सावधानियाँ अब Post-mortem निष्कर्ष टैब में हैं।"},
+   {h:"वह परीक्षण जो अब नहीं होता",items:[
+    ["Gettler’s test","हृदय के दोनों ओर के रक्त में chloride की तुलना (1921)। अब स्वीकार्य नहीं, क्योंकि मृत्यु के बाद chloride वैसे भी इधर-उधर खिसक जाता है।","Vij, Knight"]]}
+  ]},
+ {id:"c7",title:"भारत में कानून",lede:"Asphyxia से मृत्यु में आप यही धाराएँ उद्धृत करेंगे। संख्याएँ 2023 की संहिताओं की हैं, और पुरानी साथ में दी गई हैं क्योंकि पुरानी रिपोर्टें और निर्णय उन्हीं का प्रयोग करते हैं।",
+  groups:[
+   {h:"Inquest",items:[
+    ["Police inquest, BNSS S 194 (CrPC S 174)","आत्महत्या, हत्या, दुर्घटना या कोई भी संदिग्ध मृत्यु।","Statute"],
+    ["विवाह के सात वर्ष के भीतर महिला, BNSS S 194(3) (CrPC S 174(3))","ज़रा भी संदेह हो तो पुलिस को शव post-mortem examination के लिए भेजना होगा। फाँसी पर मिली विवाहित महिला ठीक इसी में आती है।","Statute"],
+    ["Magistrate का inquest, BNSS S 196 (CrPC S 176)","पुलिस या न्यायिक हिरासत में मृत्यु के लिए अनिवार्य।","Statute"]]},
+   {h:"अपराध",items:[
+    ["हत्या, BNS S 101 और S 103 (IPC S 300, S 302)","Throttling और ligature strangulation लगभग हमेशा हत्या होते हैं।","Statute"],
+    ["आत्महत्या का दुष्प्रेरण, BNS S 108 (IPC S 306)","जब किसी ने व्यक्ति को उस ओर धकेला हो।","Statute"],
+    ["Dowry death, BNS S 80 (IPC S 304B)","दहेज के लिए क्रूरता के बाद, विवाह के सात वर्ष के भीतर सामान्य परिस्थितियों से इतर महिला की मृत्यु।","Statute"],
+    ["Dowry death की उपधारणा, BSA S 118 (Evidence Act S 113B)","मृत्यु से कुछ पहले दहेज के लिए क्रूरता सिद्ध होते ही अदालत मान लेती है कि पति या रिश्तेदार ने मृत्यु कारित की।","Statute"]]},
+   {h:"आपकी भूमिका",items:[
+    ["राय","मृत्यु का कारण बताएँ, और यह कि निष्कर्ष आत्मघाती, हत्या या दुर्घटनाजन्य asphyxia से मेल खाते हैं या नहीं, और क्यों। Manner अदालत तय करती है।","General"]]}
+  ],
+  notes:[["उद्धृत करने से पहले जाँच लें","यहाँ इस्तेमाल पाठ्यपुस्तकें 2023 की संहिताओं से पहले की हैं, इसलिए ये धारा संख्याएँ किताबों से नहीं, अधिनियमों से ली गई हैं। बेयर एक्ट से मिला लें।","warn"]]}
+];
+
+const CMP=[
+ ["निशान स्वयं",null,null],
+ ["दिशा","तिरछा, गाँठ की ओर चढ़ता हुआ","क्षैतिज"],
+ ["स्तर","Thyroid cartilage के ऊपर","उस पर या उसके नीचे"],
+ ["पूर्णता","अधूरा, गाँठ के नीचे खाली","पूरा घेरा"],
+ ["खाँचे का तल","पीला, कड़ा, चर्मपत्र जैसा","मुलायम और लालिमा लिए"],
+ ["किनारों पर abrasion और नील","कम","आम"],
+ ["त्वचा के नीचे",null,null],
+ ["त्वचा के नीचे का ऊतक","सफ़ेद, कड़ा और चमकदार","नील पड़ा"],
+ ["गर्दन की मांसपेशियाँ","नील कम आम","नील अधिक आम"],
+ ["Carotid intima की दरारें","दिख सकती हैं","बहुत दुर्लभ"],
+ ["हड्डी और cartilage",null,null],
+ ["Hyoid","Fracture हो सकता है","कम आम (पर throttling में आम)"],
+ ["Thyroid cartilage","Fracture कम आम","Fracture अधिक आम"],
+ ["Larynx और श्वासनली","Fracture दुर्लभ","Fracture मिल सकता है"],
+ ["चेहरा और शरीर",null,null],
+ ["चेहरा","Typical hanging में आम तौर पर पीला, petechiae कम","Congested और नीला, petechiae के साथ"],
+ ["Asphyxia के लक्षण","कम स्पष्ट","अच्छी तरह स्पष्ट"],
+ ["लार बहना","अक्सर मौजूद","अनुपस्थित"],
+ ["नाक, मुँह, कान से रक्तस्राव","कम","आम"],
+ ["Manner",null,null],
+ ["सामान्य manner","आत्मघाती","हत्या"]
+];
+
+const SORT=[
+ ["तिरछा निशान जो कान के पीछे की गाँठ की ओर चढ़ता है","H","शरीर का वजन फंदे को लटकने के स्थिर बिंदु की ओर ऊपर खींचता है।"],
+ ["क्षैतिज निशान जो पूरी गर्दन के चारों ओर घूमता है","S","कोई चीज़ ligature को ऊपर नहीं खींचती, इसलिए वह समतल और पूरा रहता है।"],
+ ["गर्दन के पीछे निशान में खाली जगह","H","गाँठ के नीचे लटकते शरीर में फंदा त्वचा से उठ जाता है।"],
+ ["Thyroid cartilage के नीचे निशान","S","खींचा गया ligature नीचे बैठता है; लटकता हुआ जबड़े के नीचे चढ़ जाता है।"],
+ ["मुँह के कोने से ठोड़ी तक सूखी लार की धार","H","जीवित अवस्था में लार बनी, और गुरुत्व के साथ बही जबकि शरीर लटका रहा।"],
+ ["Petechiae से भरा गहरा congested चेहरा","S","शिराएँ बंद और धमनियाँ सिर में रक्त भेजती रहती हैं।"],
+ ["टाँगों, हाथों और अग्रबाहु में lividity","H","घंटों लटका शरीर अपना रक्त सबसे निचले हिस्सों में बैठा लेता है।"],
+ ["खाँचे के नीचे सफ़ेद, कड़ा, चमकदार ऊतक","H","लगातार दबाव hanging के निशान के नीचे के ऊतक को रक्तहीन कर देता है।"],
+ ["निशान के किनारों पर नील और abrasion","S","संघर्ष और खींचने वाला बल त्वचा छीलते और नील डालते हैं।"],
+ ["गाँठ वाली ओर carotid intima में अनुप्रस्थ दरारें","H","लटके शरीर का खिंचाव धमनी को तान देता है।"],
+ ["Thyroid cartilage का fracture","S","सामने से सीधा दबाव strangulation में अधिक आम है।"],
+ ["अर्धचंद्राकार नाखून के निशान और उँगलियों के नील","S","यह throttling है, strangulation का हाथ वाला रूप।"],
+ ["नाक और कानों से रक्तस्राव","S","गहरी congestion सिर की छोटी वाहिनियाँ फोड़ देती है।"],
+ ["गाँठ वाली ओर की आँख खुली, पुतली फैली","H","Le facies sympathique: गाँठ ग्रीवा sympathetic chain को दबाती है।"]
+];
+
+const TRICKS=[
+ {t:"कारणों के सात समूह",hook:"Mechanical, Pathological, Toxic, Environmental, Traumatic, Postural, Iatrogenic।",letters:[["M","Mechanical"],["P","Pathological"],["T","Toxic"],["E","Environmental"],["T","Traumatic"],["P","Postural"],["I","Iatrogenic"]],p:"Reddy के क्रम में।",src:"Reddy"},
+ {t:"Barcroft के चार",hook:"ऑक्सीजन का पीछा करें: हवा नहीं, वाहक नहीं, बहाव नहीं, उपयोग नहीं।",letters:[["हवा","Anoxic"],["वाहक","Anaemic"],["बहाव","Stagnant"],["उपयोग","Histotoxic"]],p:"हर प्रकार ऑक्सीजन की यात्रा के किसी एक चरण की रुकावट है, हवा से कोशिका तक।",src:"Barcroft, deck के अनुसार"},
+ {t:"छह क्लासिक लक्षण",hook:"Cyanosis, congestion, oedema, petechiae, भरा दायाँ हृदय, तरल रक्त। इनमें से कोई कुछ सिद्ध नहीं करता।",letters:[["C","Cyanosis"],["C","Congestion"],["O","Oedema"],["P","Petechiae"],["R","दायाँ हृदय भरा"],["F","तरल रक्त"]],p:"दूसरी पंक्ति पहली से अधिक मायने रखती है।",src:"Knight"},
+ {t:"कितना कम काफ़ी है",hook:"2, 5, 15, 20: पहले शिराएँ, अंत में श्वासनली और रीढ़ की धमनियाँ।",letters:[["2","Jugular किलो"],["4–5","Carotid किलो"],["15","श्वासनली किलो"],["20","Vertebral किलो"]],p:"इसीलिए व्यक्ति पैर ज़मीन पर रखे हुए भी लटक सकता है। Vij vertebrals को 30 किलो बताते हैं।",src:"Reddy, Vij"},
+ {t:"निशान किस ओर चलता है",hook:"Hanging गाँठ की ओर ऊपर जाती है। Strangling गर्दन के चारों ओर घूमती है।",p:"ऊपर यानी तिरछा, ऊँचा और गाँठ के नीचे टूटा हुआ। चारों ओर यानी समतल, नीचा और पूरा।",src:"Reddy"},
+ {t:"गाँठ कहाँ बैठती है",hook:"Typical पीछे बैठती है। Atypical बग़ल या सामने।",p:"Typical: nape पर, occiput के ऊपर। Atypical: mastoid या जबड़े के कोण के पास, कभी ठोड़ी के नीचे।",src:"Vij"},
+ {t:"Le facies sympathique",hook:"गाँठ वाली ओर की आँख जागी रहती है।",p:"गाँठ की ओर खुली आँख और फैली पुतली: ligature ने जीवित अवस्था में ग्रीवा sympathetic chain दबाई।",src:"Reddy"},
+ {t:"लार बहना",hook:"लार केवल जीवित बनाते हैं; धार गुरुत्व लिखता है।",p:"मुँह के निचले कोने से ठोड़ी और छाती तक जाती धार जीवित अवस्था की फाँसी की ओर इशारा करती है।",src:"Reddy"},
+ {t:"हाथ और हड्डियाँ",hook:"हाथ hyoid तोड़ते हैं। Cricoid केवल हाथ तोड़ते हैं।",p:"Hyoid का fracture throttling की ओर मज़बूती से इशारा करता है, और cricoid का fracture लगभग केवल उसी में मिलता है।",src:"Reddy"},
+ {t:"Strangulation के रूप",hook:"Ligature, throttling, palmar, mugging, garrotting, Spanish windlass, bansdola।",letters:[["L","Ligature"],["T","Throttling"],["P","Palmar"],["M","Mugging"],["G","Garrotting"],["S","Spanish windlass"],["B","Bansdola"]],p:"",src:"Reddy, Vij"},
+ {t:"Burking",hook:"घुटना और ढँकना।",p:"छाती पर घुटना (traumatic asphyxia) और नाक-मुँह ढँकना (smothering)। Burke और Hare, एडिनबरा, 1828।",src:"Reddy, Vij"},
+ {t:"डूबने के लक्षण",hook:"झाग, emphysema aquosum, आमाशय में पानी, Paltauf, cadaveric spasm, diatoms।",letters:[["F","झाग"],["E","Emphysema aquosum"],["W","आमाशय में पानी"],["P","Paltauf’s"],["C","Cadaveric spasm"],["D","Diatoms"]],p:"Washerwoman’s hands इस सूची में नहीं हैं, और वजह साफ़ है: वे पानी में बीता समय बताते हैं, मृत्यु नहीं।",src:"Reddy, Knight"},
+ {t:"डूबने के प्रकार",hook:"गीला, सूखा, आघात, बाद में।",p:"गीला: पानी भीतर गया। सूखा: laryngeal spasm। आघात: immersion syndrome, ठंडे पानी में vagal arrest। बाद में: बचाए जाने के बाद secondary drowning।",src:"Reddy"},
+ {t:"Traumatic asphyxia",hook:"तीखी रेखा के ऊपर बैंगनी मुखौटा।",p:"चेहरा, गर्दन और ऊपरी छाती गहरे बैंगनी, petechiae के साथ, और वहीं ख़त्म जहाँ दबाव ख़त्म हुआ।",src:"Reddy, Knight"},
+ {t:"कौन सा inquest",hook:"पुलिस 194 पर। Magistrate दो कदम ऊपर: 196।",p:"BNSS S 194 पुलिस inquest के लिए, S 194(3) विवाह के सात वर्ष के भीतर महिला के लिए, और S 196 हिरासत में मृत्यु के लिए।",src:"BNSS 2023"}
+];
+
+const CARDS=[
+ ["Basics","‘Asphyxia’ का शाब्दिक अर्थ?","नाड़ी का न होना","ग़लत नाम, हृदय चलता रहता है","Greek roots"],
+ ["Basics","Cyanosis reduced haemoglobin के किस स्तर पर दिखता है?","5 ग्राम प्रति 100 मिली","मात्रा, अनुपात नहीं","Knight"],
+ ["Basics","Histotoxic anoxia: क्लासिक विष?","Cyanide","ऑक्सीजन पहुँचती है, कोशिकाएँ इस्तेमाल नहीं कर पातीं","Barcroft"],
+ ["Basics","Anaemic anoxia: क्लासिक विष?","Carbon monoxide","haemoglobin की जगह ले लेती है","Barcroft"],
+ ["Basics","Reddy के ‘traumatic’ समूह के दो उदाहरण","Fat embolism, दोनों ओर pneumothorax","चोट के बाद आने वाली asphyxia","Reddy"],
+ ["Signs","Petechiae किन वाहिनियों से आते हैं?","छोटी venules","capillaries से नहीं","Knight"],
+ ["Signs","Petechiae का कारण क्या है?","शिरा दबाव का तेज़ बढ़ना","hypoxia नहीं","Knight"],
+ ["Signs","Tardieu spots सख़्ती से कहाँ होते हैं?","Visceral pleura","1860, दबकर मरे शिशु","Knight"],
+ ["Signs","क्या तरल रक्त asphyxia का लक्षण है?","नहीं","मृत्यु के बाद जमना अनियमित होता है","Knight"],
+ ["फाँसी","Jugular veins बंद करने का तनाव","2 किलो","","Reddy, Vij"],
+ ["फाँसी","Carotid arteries बंद करने का तनाव","4–5 किलो","इसीलिए partial hanging भी मारती है","Reddy"],
+ ["फाँसी","श्वासनली बंद करने का तनाव","15 किलो","","Reddy, Vij"],
+ ["फाँसी","Vertebral arteries बंद करने का तनाव","20 किलो","Vij: 30 किलो","Reddy, Vij"],
+ ["फाँसी","Typical hanging: गाँठ कहाँ?","Nape पर","occiput के ऊपर","Vij"],
+ ["फाँसी","सबसे आम atypical गाँठ की जगह","Mastoid या जबड़े का कोण","","Vij"],
+ ["फाँसी","फाँसी में मृत्यु का सबसे आम तंत्र","Asphyxia के साथ venous congestion","","Reddy"],
+ ["फाँसी","Hanging के निशान की दिशा","तिरछा, गाँठ की ओर चढ़ता","","Reddy"],
+ ["फाँसी","Hanging के निशान का स्तर","Thyroid cartilage के ऊपर","","Reddy"],
+ ["फाँसी","Le facies sympathique","गाँठ वाली आँख खुली, पुतली फैली","ग्रीवा sympathetic दबी","Reddy"],
+ ["फाँसी","फाँसी में hyoid fracture की औसत दर","15–20%","40 से कम आयु में दुर्लभ","Reddy"],
+ ["फाँसी","Simon’s haemorrhages कहाँ?","कटि कशेरुकाओं की discs में","लंबे समय लटकने पर","Reddy"],
+ ["फाँसी","Carotid intima की दरारें पहले किसने बताईं?","Amussat","","Knight"],
+ ["Strangulation","Throttling मुख्यतः किससे मारता है?","Carotid के बंद होने से","श्वास मार्ग की भूमिका कम","Reddy"],
+ ["Strangulation","Throttling में उँगलियों के नील का आकार","1.5–2 सेमी","गोल या अंडाकार","Reddy"],
+ ["Strangulation","लगभग केवल throttling में मिलने वाला fracture","Cricoid cartilage","","Reddy"],
+ ["Strangulation","Throttling से आत्महत्या?","संभव नहीं","पकड़ ढीली पड़ जाती है","Reddy"],
+ ["Strangulation","Bansdola","गर्दन दो बाँसों के बीच दबाना","","Reddy, Vij"],
+ ["Strangulation","Mugging","गर्दन कोहनी के मोड़ में","पीछे से","Vij"],
+ ["Suffocation","Burking","Smothering + traumatic asphyxia","Burke और Hare, 1828","Reddy, Vij"],
+ ["Suffocation","Choking: रुकावट का स्तर","Pharynx से श्वासनली के विभाजन तक","लगभग हमेशा दुर्घटना","Reddy"],
+ ["Suffocation","Overlaying","वयस्क शिशु पर लुढ़क जाता है","अक्सर शराब के बाद","Reddy"],
+ ["Suffocation","Positional asphyxia: सामान्य manner","दुर्घटना","","Reddy"],
+ ["Suffocation","Sexual asphyxia: घटनास्थल का सुराग","Ligature के नीचे गद्दी","","Reddy"],
+ ["Drowning","Champignon de mousse","बारीक सफ़ेद झाग, मुँह और नाक पर","पोंछने पर लौट आता है","Reddy"],
+ ["Drowning","Emphysema aquosum","फूले, गुँथे आटे जैसे फेफड़े","हृदय को ढक लेते हैं","Reddy"],
+ ["Drowning","Paltauf’s haemorrhages","Pleura के नीचे, हल्के गुलाबी से नीले-लाल","","Reddy"],
+ ["Drowning","Diatoms के लिए सबसे अच्छा नमूना","Femur की अस्थि मज्जा","","Knight"],
+ ["Drowning","Immersion syndrome को और क्या कहते हैं?","Hydrocution","ठंडे पानी में vagal arrest","Reddy"],
+ ["Drowning","Washerwoman’s hands बताते हैं","पानी में बीता समय","मृत्यु का कारण नहीं","Reddy"],
+ ["Law","Police inquest की धारा","BNSS S 194","CrPC S 174","Statute"],
+ ["Law","हिरासत में मृत्यु का inquest","BNSS S 196","magistrate, अनिवार्य","Statute"],
+ ["Law","Dowry death","BNS S 80","IPC S 304B","Statute"],
+ ["Law","आत्महत्या का दुष्प्रेरण","BNS S 108","IPC S 306","Statute"]
+];
+
+const QUIZ=[
+ {q:"Ligature पर कितना तनाव carotid arteries बंद करने के लिए काफ़ी है?",o:["2 किलो","4 से 5 किलो","15 किलो","20 किलो"],a:1,e:"लगभग 4 से 5 किलो carotids बंद कर देता है। इसीलिए पैर ज़मीन पर रखते हुए partial hanging भी मार देती है। Jugular veins को लगभग 2 किलो चाहिए, श्वासनली को 15।",s:"Reddy"},
+ {q:"Typical hanging में गाँठ कहाँ बैठती है?",o:["ठोड़ी के नीचे","Mastoid के पास","गर्दन के nape पर","जबड़े के कोण के नीचे"],a:2,e:"Typical का अर्थ है कि लटकने का बिंदु बीचोबीच है, nape पर occiput के ऊपर। बाकी सब atypical है।",s:"Vij"},
+ {q:"तिरछा, thyroid cartilage के ऊपर और पीछे से टूटा हुआ ligature का निशान किस ओर इशारा करता है?",o:["Ligature strangulation","फाँसी","Throttling","Garrotting"],a:1,e:"शरीर का वजन फंदे को गाँठ की ओर ऊपर खींचता है। इससे निशान तिरछा और ऊँचा बनता है, और गाँठ के नीचे त्वचा से उठ जाता है।",s:"Reddy"},
+ {q:"Le facies sympathique किस पर दबाव से होता है?",o:["Vagus nerve","ग्रीवा sympathetic chain","Carotid sinus","Facial nerve"],a:1,e:"गाँठ वाली ओर की आँख खुली और पुतली फैली रहती है। यह जीवित अवस्था की फाँसी बताता है।",s:"Reddy"},
+ {q:"फाँसी में लार बहना इसलिए मायने रखता है क्योंकि यह दिखाता है:",o:["सड़न शुरू हो चुकी है","शव हिलाया गया","व्यक्ति के जीवित रहते लार बनी","फाँसी से पहले डूबना"],a:2,e:"मृत शरीर लार नहीं बनाता। मुँह के निचले कोने से गुरुत्व के साथ बहती धार जीवित अवस्था की फाँसी का मज़बूत लक्षण है।",s:"Reddy"},
+ {q:"Cricoid cartilage का fracture लगभग केवल किसमें मिलता है?",o:["फाँसी","Ligature strangulation","Throttling","Judicial hanging"],a:2,e:"हाथ larynx को सीधे सामने से दबाते हैं। Hyoid का fracture भी throttling की ओर मज़बूती से इशारा करता है।",s:"Reddy"},
+ {q:"Throttling से आत्महत्या क्यों संभव नहीं?",o:["हाथ इतना दबा नहीं सकते","होश जाते ही पकड़ ढीली पड़ जाती है","अँगूठा carotid तक नहीं पहुँचता","यह संभव है"],a:1,e:"बेहोशी आते ही हाथ छूट जाते हैं और दबाव ख़त्म हो जाता है।",s:"Reddy"},
+ {q:"Petechiae मुख्यतः किससे बनते हैं?",o:["वाहिनी की दीवार की hypoxia से","शिरा दबाव के तेज़ बढ़ने से","Platelets की कमी से","सड़न से"],a:1,e:"ये तेज़ छींक या खाँसी के बाद भी उभर आते हैं, उससे पहले ही जब hypoxia संभव न हो। ये दबाव से फटी छोटी venules से आते हैं।",s:"Knight"},
+ {q:"Cyanosis तब दिखता है जब reduced haemoglobin पहुँचे लगभग:",o:["1 ग्राम प्रति 100 मिली","3 ग्राम प्रति 100 मिली","5 ग्राम प्रति 100 मिली","8 ग्राम प्रति 100 मिली"],a:2,e:"यह reduced haemoglobin की कुल मात्रा पर निर्भर है, इसलिए गंभीर रक्ताल्पता में दिख भी नहीं सकता।",s:"Knight"},
+ {q:"सख़्ती से कहें तो Tardieu spots किसमें petechiae हैं?",o:["Conjunctiva में","चेहरे की त्वचा में","Visceral pleura में","Scalp में"],a:2,e:"Tardieu ने 1860 में इन्हें उन शिशुओं के pleura में बताया जिनके बारे में कहा गया कि वे दबकर मरे।",s:"Knight"},
+ {q:"Autopsy में दायाँ हृदय भरा मिलना:",o:["Asphyxia सिद्ध करता है","Asphyxia को बाहर करता है","विशिष्ट नहीं है","केवल डूबने में मिलता है"],a:2,e:"अंत में congestion वाली हर मृत्यु, हृदय की प्राथमिक विफलता सहित, दायाँ हृदय और बड़ी शिराएँ भर देती है।",s:"Knight"},
+ {q:"Histotoxic anoxia का उदाहरण कौन सा है?",o:["Smothering","Carbon monoxide","Cyanide","Shock"],a:2,e:"ऑक्सीजन ऊतकों तक पहुँच जाती है, पर cyanide उन enzymes को रोक देता है जो उसे इस्तेमाल करते हैं।",s:"Barcroft"},
+ {q:"Reddy के सात समूहों में ‘traumatic’ के नीचे कौन आता है?",o:["भीड़ की भगदड़","लंबी हड्डी टूटने के बाद fat embolism","फाँसी","Laryngeal spasm"],a:1,e:"उस सूची में traumatic का अर्थ है चोट के बाद आने वाली asphyxia। भीड़ की भगदड़ traumatic asphyxia है, जो mechanical के नीचे आती है।",s:"Reddy"},
+ {q:"Strychnine मुख्यतः किससे मृत्यु कारित करता है?",o:["श्वसन केंद्र को सीधे लकवाग्रस्त करके","Diaphragm और छाती की मांसपेशियों को ऐंठन में जकड़कर","ऑक्सीजन का उपयोग रोककर","Haemoglobin की क्षमता घटाकर"],a:1,e:"दौरों के दौरान रोगी साँस नहीं ले पाता; फिर hypoxia से medulla जवाब दे जाता है। वर्गीकरण की तालिका इसे कहीं और रखती है, इसलिए toxicology अध्याय पढ़ें।",s:"Reddy"},
+ {q:"Burking किसका मेल है?",o:["फाँसी और डूबने का","Smothering और traumatic asphyxia का","Throttling और gagging का","Choking और overlaying का"],a:1,e:"Burke छाती पर घुटना रखता और नाक-मुँह बंद करता था। बाहर बहुत कम निशान बचते थे, जो शव बेचने के लिए सुविधाजनक था।",s:"Reddy, Vij"},
+ {q:"Bansdola में गला दबाया जाता है:",o:["तार के फंदे से","कोहनी के मोड़ से","दो बाँसों या डंडों से","मरोड़े कपड़े और डंडे से"],a:2,e:"गर्दन को आगे और पीछे के डंडे के बीच दबाया जाता है और सिरे बाँध दिए जाते हैं। मरोड़ा कपड़ा और डंडा Spanish windlass है।",s:"Reddy, Vij"},
+ {q:"Positional asphyxia आम तौर पर होती है:",o:["आत्मघाती","हत्या","दुर्घटना","न्यायिक"],a:2,e:"व्यक्ति ऐसी स्थिति में पहुँच जाता है जहाँ साँस नहीं चलती और वह निकल भी नहीं पाता: उल्टा लटका, restraint में औंधा, कुएँ में फँसा।",s:"Reddy"},
+ {q:"Sexual asphyxia में घटनास्थल का एक आम निष्कर्ष है:",o:["आत्महत्या का नोट","Ligature और गर्दन के बीच गद्दी","कई चाकू के घाव","बंद कार"],a:1,e:"गद्दी निशान रोकने के लिए होती है। इसके साथ अक्सर छूटने की कोई व्यवस्था और बार-बार अभ्यास के लक्षण मिलते हैं।",s:"Reddy"},
+ {q:"Champignon de mousse है:",o:["सड़े शव पर फफूँद","मुँह और नाक पर बारीक सफ़ेद झाग","हथेलियों की सिकुड़ी त्वचा","श्वास मार्ग में कीचड़"],a:1,e:"तेज़ साँस पानी को बलगम और surfactant के साथ मथ देती है। पोंछने पर यह बारीक झाग लौट आता है।",s:"Reddy"},
+ {q:"Paltauf’s haemorrhages कहाँ मिलते हैं?",o:["Conjunctiva में","कटि की discs में","फेफड़ों के pleura के नीचे","गर्दन की मांसपेशियों में"],a:2,e:"पानी में ज़ोरदार साँस के दौरान alveoli की दीवारें फटती हैं और pleura के नीचे रक्तस्राव होता है।",s:"Reddy"},
+ {q:"Diatom परीक्षण के लिए सबसे उपयोगी ऊतक है:",o:["आमाशय की दीवार","Femur की अस्थि मज्जा","हथेली की त्वचा","फेफड़े की सतह"],a:1,e:"मज्जा में मिले diatoms चलते रक्त संचार के साथ ही पहुँचे होंगे। फेफड़े में मिले diatoms केवल यह बताते हैं कि पानी भीतर गया।",s:"Knight"},
+ {q:"Gettler’s test किसकी तुलना करता था?",o:["दोनों फेफड़ों के diatoms की","हृदय के दोनों ओर के रक्त में chloride की","आमाशय और फेफड़ों के पानी की","मुँह और नाक के झाग की"],a:1,e:"1921 में सुझाया गया और अब स्वीकार्य नहीं, क्योंकि मृत्यु के बाद chloride वैसे भी खिसक जाता है, चाहे व्यक्ति डूबा हो या नहीं।",s:"Vij"},
+ {q:"Washerwoman’s hands बताते हैं:",o:["जीवित अवस्था में डूबना","पानी में बीता समय","खारे पानी में डूबना","Cadaveric spasm"],a:1,e:"भीगने से त्वचा जीवित और मृत, दोनों में सिकुड़ती और सफ़ेद पड़ती है।",s:"Reddy"},
+ {q:"विवाह के दो वर्ष बाद संदिग्ध परिस्थितियों में फाँसी पर मिली महिला। पुलिस को शव किस धारा के तहत post-mortem के लिए भेजना होगा?",o:["BNSS S 194(3)","BNSS S 196","BNS S 80","BSA S 118"],a:0,e:"S 194(3) विवाह के सात वर्ष के भीतर महिला की मृत्यु को कवर करती है। BNS S 80 dowry death का अपराध है; BSA S 118 उपधारणा।",s:"BNSS 2023"},
+ {q:"फाँसी पर लटके 25 वर्ष के व्यक्ति में hyoid का fracture:",o:["अपेक्षित है","असामान्य है, क्योंकि cartilage अभी लचीली है","Throttling का प्रमाण है","हमेशा post-mortem होता है"],a:1,e:"फाँसी में hyoid का fracture 40 से कम आयु में दुर्लभ है, क्योंकि cartilage लचीली और जोड़ गतिशील रहते हैं।",s:"Reddy"}
+];
+
+const CASES=[
+ {t:"पंखे का हुक",f:["26 वर्ष की महिला, विवाह को तीन वर्ष, छत के पंखे से लटकी मिली","पैर बिस्तर को छू रहे हैं","दाएँ कान के पीछे की गाँठ की ओर चढ़ता तिरछा निशान, पीछे खाली जगह","मुँह के बाएँ कोने से ठोड़ी तक लार की धार"],
+  q:"Autopsy शुरू होने से पहले ही क्या हो चुका होना चाहिए?",o:["कुछ ख़ास नहीं; सामान्य फाँसी","पुलिस ने BNSS S 194(3) के तहत शव भेजा हो, और magistrate जाँच कर सकता है","केवल magistrate ही उसकी जाँच कर सकता है","Post-mortem का फ़ैसला परिवार करेगा"],a:1,
+  e:"विवाह के सात वर्ष के भीतर संदिग्ध परिस्थितियों में महिला की मृत्यु S 194(3) ले आती है। आपके निष्कर्ष (partial hanging, तिरछा निशान, लार की धार) जीवित अवस्था की फाँसी से मेल खाते हैं, पर यह आत्महत्या थी, दुष्प्रेरित आत्महत्या या dowry death, यह जाँच का विषय है। बाकी शरीर की चोटें भी ध्यान से देखें।"},
+ {t:"गेट पर भीड़",f:["40 वर्ष का व्यक्ति, धार्मिक आयोजन की भगदड़ से लाया गया","चेहरा, गर्दन और ऊपरी छाती गहरे बैंगनी, और निपल के स्तर पर तीखी रेखा पर ख़त्म","चेहरे और conjunctiva में कई petechiae","गर्दन पर कोई निशान नहीं"],
+  q:"सबसे संभावित निदान क्या है?",o:["Throttling","Traumatic asphyxia","Positional asphyxia","डूबना"],a:1,
+  e:"भीड़ के वजन से छाती जकड़ी गई, और तीखी रेखा के ऊपर बैंगनी मुखौटा। Traumatic asphyxia, और भगदड़ में दुर्घटना।"},
+ {t:"तालाब से",f:["कुछ घंटों बाद गाँव के तालाब से निकाला गया शव","नाक पर बारीक सफ़ेद झाग, पोंछने पर लौट आता है","दाएँ हाथ में कसकर पकड़ी घास","हथेलियाँ सिकुड़ी और सफ़ेद"],
+  q:"कौन सा निष्कर्ष यह सबसे कम बताता है कि वह डूबी थी या नहीं?",o:["झाग","हाथ में पकड़ी घास","सिकुड़ी हथेलियाँ","तीनों बराबर मज़बूत हैं"],a:2,
+  e:"Washerwoman’s change भीगने का समय बताता है। झाग और cadaveric spasm पानी में जीवित होने की ओर इशारा करते हैं। Femur की मज्जा और घटनास्थल के पानी का नमूना diatoms के लिए भेजें।"},
+ {t:"वह रस्सी जो बैठती नहीं",f:["बंद कमरे में व्यक्ति लटका मिला","तिरछे hanging निशान के नीचे, गर्दन पर नीचे की ओर नील पड़ी क्षैतिज पट्टी","गर्दन की बाईं ओर अंडाकार नील और अर्धचंद्राकार नाखून के निशान","Cricoid cartilage टूटी हुई"],
+  q:"किस बात से चिंता होनी चाहिए?",o:["कुछ नहीं; सामान्य आत्मघाती फाँसी","फाँसी के नीचे throttling के लक्षण: पहले गला दबाया, फिर लटकाया","Autoerotic asphyxia","Positional asphyxia"],a:1,
+  e:"Cricoid का fracture लगभग केवल throttling में मिलता है, और उँगलियों के नील तथा नाखून के निशान हाथों की ओर इशारा करते हैं। लटके शरीर में गर्दन की व्यापक चोट का अर्थ है पहले strangulation, फिर मृत्यु के बाद लटकाना।"}
+];
+
+const PEOPLE=[
+ {y:"1791 से 1862",n:"Robert Knox",p:"एडिनबरा के anatomist, जिन्होंने Burke और Hare के शिकारों के शव अपनी dissection कक्षाओं के लिए ख़रीदे। उन पर आरोप कभी नहीं लगा, पर उनका करियर फिर कभी नहीं सँभला।",s:"Reddy; सामान्य इतिहास"},
+ {y:"1827 से 1828",n:"William Burke और William Hare",p:"एडिनबरा में 16 लोगों को मारा और शव Knox को बेचे। Hare सरकारी गवाह बनकर छूट गया; Burke को 1829 में फाँसी हुई। उनके तरीके से ही burking शब्द आया।",s:"Reddy, Vij"},
+ {y:"1796 से 1856",n:"Jean Zuléma Amussat",p:"फ्रांसीसी सर्जन, जिन्होंने सबसे पहले फाँसी में carotid artery की भीतरी परत की क्षति बताई। Carotid intima की दरारें आज भी Amussat’s sign कहलाती हैं।",s:"Knight"},
+ {y:"1830 का दशक",n:"William Henry Sleeman",p:"ब्रिटिश अधिकारी, जिन्होंने मध्य भारत के उन ठगों के विरुद्ध अभियान चलाया जिनके बारे में कहा जाता था कि वे रास्ते में यात्रियों का गला घोंटते थे। आज इतिहासकार बहस करते हैं कि इस कहानी में औपनिवेशिक अतिशयोक्ति कितनी थी।",s:"Vij; सामान्य इतिहास"},
+ {y:"1818 से 1879",n:"Ambroise Tardieu",p:"पेरिस के forensic चिकित्सक। 1860 में उन्होंने उन शिशुओं के pleura में पिनहेड जैसे रक्तस्राव बताए जिनके बारे में कहा गया कि वे दबकर मरे। Tardieu spots नाम उन्हीं से आया।",s:"Knight"},
+ {y:"19वीं सदी",n:"Arnold Paltauf",p:"वियना के forensic pathologist, जिनका नाम डूबने में मिलने वाले हल्के subpleural रक्तस्रावों पर आज भी टिका है।",s:"Reddy; सामान्य इतिहास"},
+ {y:"1869 से 1927",n:"Georg Perthes",p:"जर्मन सर्जन, जिन्होंने छाती दबने से बनने वाला बैंगनी मुखौटा बताया। Orthopaedics उन्हें कूल्हे के Legg-Calvé-Perthes रोग वाले Perthes के रूप में भी जानती है।",s:"Knight; सामान्य इतिहास"},
+ {y:"1921",n:"Alexander Gettler",p:"न्यूयॉर्क के toxicologist, जिन्होंने डूबने के निदान के लिए हृदय के दोनों ओर chloride की तुलना का सुझाव दिया। यह परीक्षण अब छोड़ दिया गया है।",s:"Vij"},
+ {y:"1931 से 2023",n:"Bernard Knight",p:"वेल्श forensic pathologist, जिनकी पाठ्यपुस्तक आप स्नातकोत्तर वर्षों में पढ़ेंगे। उन्होंने Crowner John नाम की अपराध कथाएँ भी लिखीं, जो एक मध्यकालीन coroner पर आधारित हैं।",s:"सामान्य इतिहास"}
+];
+
+const FACTS=[
+ ["साँस रुकने के बाद भी हृदय अक्सर चलता रहता है, इसलिए ‘asphyxia’, यानी नाड़ी का न होना, ग़लत नाम है।","General"],
+ ["William Burke के नाम से अंग्रेज़ी में ‘to burke’ क्रिया बनी, जिसका अर्थ है किसी बात को चुपचाप दबा देना।","सामान्य इतिहास"],
+ ["स्कॉटलैंड में ताज़ी कब्रों पर लोहे के पिंजरे, mortsafes, इसलिए लगाए जाते थे कि शव चुराने वाले दूर रहें।","आपके lecture deck से"],
+ ["Burke और Hare के 16 शिकार कब्र से नहीं निकाले गए थे। वे 1827 और 1828 में, लगभग एक वर्ष में, मारे गए थे।","Reddy, Vij"],
+ ["Ligature पर केवल 2 किलो jugular veins बंद कर देता है। अकेले सिर का वजन इससे अधिक होता है।","Reddy, Vij"],
+ ["तेज़ छींक या खाँसी आँखों में petechiae उभार सकती है, उससे पहले ही जब hypoxia का समय ही न मिला हो।","Knight"],
+ ["Diatoms की दीवारें silica की काँच जैसी होती हैं। इसीलिए वे अस्थि मज्जा को गलाने वाले अम्ल में भी बचे रहते हैं।","सामान्य विज्ञान"],
+ ["40 वर्ष से कम आयु में hyoid के fracture दुर्लभ हैं, क्योंकि cartilage अभी लचीली और जोड़ गतिशील रहते हैं।","Reddy"],
+ ["अंग्रेज़ी शब्द ‘thug’ हिंदी के ठग से आया है, जिसका अर्थ है धोखेबाज़ या लुटेरा।","सामान्य इतिहास"],
+ ["स्पेन ने 1970 के दशक तक मृत्युदंड के लिए garrotte का प्रयोग किया।","Reddy, Vij; सामान्य इतिहास"],
+ ["अपने ही हाथों से गला घोंटना संभव नहीं। होश जाते ही हाथ छूट जाते हैं।","Reddy"],
+ ["डूबने के लिए Gettler का 1921 का chloride परीक्षण कभी मानक था और अब छोड़ दिया गया है। मृत्यु के बाद chloride वैसे भी खिसक जाता है।","Vij"]
+];
+
+const VIDEOS=[
+ {t:"Asphyxial deaths: hanging, strangulation, suffocation और drowning",w:"पूरे अध्याय पर एक व्याख्यान। माइंड मैप देखने के बाद, अध्ययन नोट्स साथ खोलकर देखें।",u:"https://www.youtube.com/watch?v=uB6PXCnFkQw",k:"Lecture"},
+ {t:"Hanging और strangulation का अंतर",w:"एक short। परीक्षा से पहले आख़िरी नज़र के लिए अच्छा; हर बिंदु तुलना तालिका से मिलाएँ।",u:"https://www.youtube.com/shorts/ezcJA76GOnc",k:"Short"},
+ {t:"Forensic diatom test समझाया गया",w:"यह परीक्षण कैसे होता है, और घटनास्थल के पानी का नमूना कैसे काम आता है।",u:"https://www.youtube.com/watch?v=Wq2yYZg6BkQ",k:"Explainer"},
+ {t:"Burke और Hare की हत्याएँ",w:"Burking शब्द के पीछे के मामले का एक animated इतिहास।",u:"https://www.youtube.com/watch?v=lNV_cvdJlxs",k:"History"},
+ {t:"Dissection के लिए शव बेचना: Burke और Hare की हत्याएँ",w:"एक लंबी प्रस्तुति, शिकारों और Robert Knox पर अधिक विस्तार के साथ।",u:"https://www.youtube.com/watch?v=-JGDnkq5EgI",k:"History"},
+ {t:"Burke और Hare: विज्ञान के लिए सिलसिलेवार हत्या",w:"इसी कहानी की तीसरी प्रस्तुति। तीनों में से कोई एक चुन लें।",u:"https://www.youtube.com/watch?v=-O-970Unboo",k:"History"},
+ {t:"पढ़ाई: diatom परीक्षण, एक समीक्षा",w:"International Journal of Legal Medicine में 2024 की समीक्षा। उस छात्र के लिए जो परीक्षण के पीछे का प्रमाण देखना चाहे।",u:"https://link.springer.com/article/10.1007/s00414-024-03370-5",k:"पढ़ाई"},
+ {t:"पढ़ाई: Thuggee",w:"ठगों का इतिहास, और इतिहासकारों के बीच यह बहस कि यह गिरोह वास्तव में कितना था।",u:"https://en.wikipedia.org/wiki/Thuggee",k:"पढ़ाई"}
+];
+
+const MAPS={
+ whole:{label:"पूरा अध्याय",center:["Asphyxial deaths","ऑक्सीजन की कमी"],
+  L:[{h:"इसका अर्थ",b:["Barcroft के चार प्रकार","Reddy के सात समूह"],go:"c1"},{h:"क्लासिक लक्षण",b:["छह निष्कर्ष","कोई विशिष्ट नहीं"],go:"c2"},{h:"फाँसी",b:["Complete या partial","Typical या atypical","तिरछा निशान"],go:"c3"},{h:"गला दबाना",b:["Ligature, throttling","Palmar, mugging","Garrotting, windlass, bansdola"],go:"c4"}],
+  R:[{h:"Suffocation और अन्य",b:["Smothering, gagging, choking","Traumatic, positional","Burking, sexual asphyxia"],go:"c5"},{h:"डूबना",b:["गीला, सूखा, immersion, secondary","झाग, Paltauf’s","Diatoms"],go:"c6"},{h:"कानून",b:["Inquest: BNSS S 194, 196","BNS S 80, 101, 103, 108"],go:"c7"}]},
+ hanging:{label:"फाँसी एक नज़र में",center:["फाँसी","शरीर का वजन ऊपर खींचता है"],
+  L:[{h:"मात्रा",b:["Complete: पैर मुक्त","Partial: वजन का हिस्सा"],go:"c3"},{h:"गाँठ",b:["Typical: nape","Atypical: बग़ल या सामने"],go:"c3"},{h:"यह मारती कैसे है",b:["Asphyxia के साथ congestion (सबसे आम)","Cerebral anaemia, vagal","गर्दन का fracture (judicial)"],go:"c3"},{h:"तनाव",b:["2 किलो शिराएँ, 4–5 किलो carotids","15 किलो श्वासनली"],go:"c3"}],
+  R:[{h:"निशान",b:["तिरछा, ऊँचा","गाँठ के नीचे खाली","चर्मपत्र जैसा तल"],go:"c3"},{h:"जीवित अवस्था के लक्षण",b:["लार की धार","Facies sympathique","Carotid की दरारें"],go:"c3"},{h:"भीतर",b:["Hyoid 15–20%, 40 से कम में दुर्लभ","Simon’s haemorrhages"],go:"c3"}]},
+ drowning:{label:"डूबना एक नज़र में",center:["डूबना","वही जो केवल जीवित करते हैं"],
+  L:[{h:"प्रकार",b:["गीला और सूखा","Immersion syndrome","Secondary"],go:"c6"},{h:"बाहर",b:["बारीक सफ़ेद झाग","Cadaveric spasm"],go:"c6"}],
+  R:[{h:"भीतर",b:["Emphysema aquosum","Paltauf’s haemorrhages","आमाशय में पानी"],go:"c6"},{h:"प्रयोगशाला",b:["Femur की मज्जा में diatoms","Gettler’s test छोड़ा गया"],go:"c6"},{h:"सावधानियाँ",b:["Washerwoman’s hands भीगने का समय बताते हैं","पानी मृत शरीर में भी जाता है"],go:"c6"}]}
+};
+
+const LABINFO={
+ hang:{h:"फाँसी",p:["गाँठ ऊपर स्थिर रहती है, और शरीर उसके नीचे लटकता है। फंदा जबड़े के नीचे और गाँठ की ओर ऊपर खिंचता है, इसलिए निशान तिरछा चढ़ता है और thyroid cartilage के ऊपर बैठता है।","गाँठ के नीचे फंदा त्वचा से उठ जाता है, जिससे खाली जगह रह जाती है। दबाव लगातार रहता है, इसलिए खाँचा सूखकर पीला, कड़ा और चर्मपत्र जैसा हो जाता है।","4 से 5 किलो carotids बंद कर देता है, इसलिए nape पर typical गाँठ के साथ चेहरा अक्सर पीला रहता है।"],s:"Reddy, Vij"},
+ strang:{h:"Ligature strangulation",p:["कोई चीज़ ligature को ऊपर नहीं खींचती। वह वहीं कसा जाता है जहाँ पड़ा है, इसलिए निशान समतल चलता है और पूरी गर्दन घूम जाता है, आम तौर पर thyroid cartilage पर या उससे नीचे।","शिराएँ बंद हो जाती हैं जबकि धमनियाँ रक्त भेजती रहती हैं, इसलिए ऊपर का चेहरा congested और petechiae से भरा रहता है। किनारों पर नील और abrasion खिंचाव तथा संघर्ष से आते हैं।"],s:"Reddy, Vij"}
+};
+
+CARDS.push(
+ ["Post-mortem","गर्दन खोलने से पहले मस्तिष्क और छाती के अंग क्यों निकालें?","गर्दन का रक्त निकल जाए","खून सूखा क्षेत्र; नील साफ़ दिखते हैं","Reddy, Knight"],
+ ["Post-mortem","Autopsy में ligature कैसे हटाया जाता है?","गाँठ से दूर काटकर","फिर कटे सिरे बाँध दें","Reddy"],
+ ["Post-mortem","Thyroid cartilage के ऊपर hanging का निशान कितने प्रतिशत में","लगभग 80%","15% उस पर, 5% नीचे","Reddy"],
+ ["Post-mortem","जहाँ रस्सी फंदे से निकलती है","लटकने का बिंदु","गाँठ की ओर इशारा करता उल्टा V","Reddy"],
+ ["Post-mortem","Hanging के खाँचे के नीचे का ऊतक","सूखा, सफ़ेद, चमकदार","रक्तहीन दबा हुआ","Reddy"],
+ ["Post-mortem","Hanging के खाँचे के किनारों पर लाल रेखा","खिसका हुआ रक्त","vital reaction नहीं","Reddy"],
+ ["Post-mortem","फाँसी में carotid intima की दरारें","5–10%, गाँठ वाली ओर","खिंचाव से","Reddy"],
+ ["Post-mortem","Ligature strangulation में सबसे आम fracture","Thyroid cartilage के superior horns","","Reddy"],
+ ["Post-mortem","Ligature strangulation में hyoid का fracture","10–15%","ज़्यादातर बुज़ुर्गों में","Reddy"],
+ ["Post-mortem","Prinsloo–Gordon artefact","ग्रासनली के पीछे रक्त","फटी शिरा जालिकाएँ, चोट नहीं","Knight, Reddy"],
+ ["Post-mortem","Traumatic asphyxia: बाँहें क्यों बच जाती हैं?","Subclavian शिराओं के वाल्व","","Reddy"],
+ ["Post-mortem","डूबने में emphysema aquosum","लगभग 80%","","Reddy"],
+ ["Post-mortem","डूबने में Paltauf’s haemorrhages","लगभग आधे मामलों में","ज़्यादातर निचले lobes में","Reddy"],
+ ["Post-mortem","आमाशय में और छोटी आँत में पानी","70% और 20%","घटनास्थल के पानी से मिलाएँ","Reddy"]
+);
+QUIZ.push(
+ {q:"गर्दन के dissection से पहले pathologist को सबसे पहले क्या करना चाहिए?",o:["Carotid arteries खोलनी चाहिए","मस्तिष्क और छाती के अंग निकालने चाहिए","Larynx अलग करनी चाहिए","Hyoid की तस्वीर लेनी चाहिए"],a:1,e:"रक्त गर्दन से निकल जाता है और साफ़ क्षेत्र बचता है, जिससे सच्चा नील congestion या शिराओं के रिसाव से भ्रमित नहीं होता।",s:"Reddy, Knight"},
+ {q:"Autopsy में शव पर मिला ligature हटाया जाना चाहिए:",o:["गाँठ खोलकर","गाँठ के आर-पार काटकर","गाँठ से दूर काटकर, और कटे सिरे बाँधकर","सिर के ऊपर से खींचकर"],a:2,e:"गाँठ स्वयं साक्ष्य है। उसका प्रकार बता सकता है कि उसे किसी और ने बाँधा था या नहीं।",s:"Reddy"},
+ {q:"Hanging के खाँचे के किनारों पर पतली लाल रेखा का अर्थ है:",o:["फाँसी ante-mortem थी","दबाव के नीचे से रक्त बग़ल में धकेला गया","शव हिलाया गया","सड़न"],a:1,e:"यह तब भी बनती है जब व्यक्ति जीवित न रहा हो, इसलिए vital reaction नहीं है। खाँचे में रक्तस्राव सहित abrasion अधिक मज़बूत लक्षण है।",s:"Reddy"},
+ {q:"Ligature strangulation में सबसे अधिक मिलने वाली हड्डी या cartilage की चोट है:",o:["Cricoid का fracture","श्वासनली का fracture","Thyroid cartilage के superior horns का fracture","C2 का fracture"],a:2,e:"Hyoid लगभग 10 से 15% में टूटता है, ज़्यादातर बुज़ुर्गों में। Cricoid और श्वासनली के लिए बहुत अधिक बल चाहिए।",s:"Reddy"},
+ {q:"हृदयाघात से मरे व्यक्ति में ग्रासनली के पीछे, ग्रीवा रीढ़ के सामने रक्त सबसे संभवतः है:",o:["Throttling","Prinsloo–Gordon artefact","गिरना","फाँसी"],a:1,e:"भरी हुई शिरा जालिकाएँ मृत्यु के आसपास रिस जाती हैं। गर्दन से पहले मस्तिष्क निकाल लेने से यह कम होता है।",s:"Knight, Reddy"},
+ {q:"Traumatic asphyxia में बाँहें बैंगनी congestion से क्यों बच जाती हैं?",o:["उनकी मांसपेशियों के कारण","Subclavian शिराओं के वाल्वों के कारण","हृदय से दूरी के कारण","कमीज़ के कॉलर के कारण"],a:1,e:"दबाव रक्त को superior vena cava में वापस धकेलता है; सिर और गर्दन की बिना वाल्व वाली शिराएँ यह झटका झेलती हैं।",s:"Reddy"},
+ {q:"Emphysema aquosum डूबने के लगभग कितने हिस्से में मिलता है?",o:["10%","30%","50%","80%"],a:3,e:"फूले, गुँथे आटे जैसे फेफड़े, जिनकी कटी सतह पर पानी जैसा झाग रहता है। Paltauf’s haemorrhages लगभग आधे मामलों में मिलते हैं।",s:"Reddy"},
+ {q:"फेफड़े की सतह पर हवा के दो तरह के बुलबुले: दबाने पर कौन खिसक जाता है?",o:["Strangulation के emphysematous bullae","सड़न के bullae","दोनों","कोई नहीं"],a:1,e:"सड़न की गैस दबाव में खिसकती है; बंद श्वास मार्ग के विरुद्ध ज़ोरदार साँस से बने emphysematous bullae नहीं खिसकते।",s:"Reddy"}
+);
+TRICKS.push(
+ {t:"मेज़ पर काम का क्रम",hook:"Dissection से पहले रक्त निकलने दें।",p:"पहले मस्तिष्क और छाती के अंग, फिर गर्दन परत-दर-परत। साफ़ क्षेत्र congestion को नील बनने से रोकता है।",src:"Reddy, Knight"},
+ {t:"खाँचे के नीचे क्या है",hook:"Hanging में सफ़ेद, strangling में लाल।",p:"फाँसी निशान के नीचे के ऊतक को सूखा, सफ़ेद और चमकदार कर देती है। Strangulation उसे नील छोड़ जाती है।",src:"Reddy"},
+ {t:"डूबना आँकड़ों में",hook:"80, 50, 70, 20।",letters:[["80","Emphysema aquosum %"],["50","Paltauf’s %"],["70","आमाशय में पानी %"],["20","छोटी आँत %"]],p:"हर निष्कर्ष दिखाने वाले डूबने के मामलों का अनुमानित हिस्सा।",src:"Reddy"}
+);
+MAPS.whole.R.push({h:"Post-mortem निष्कर्ष",b:["बाहर, भीतर, जीवित अवस्था का प्रमाण","भ्रमित करने वाले artefacts"],go:"pm"});
+MAPS.pm={label:"Post-mortem एक नज़र में",center:["Autopsy","पहले रक्त निकालें, फिर dissect करें"],
+  L:[{h:"फाँसी",b:["तिरछा, ऊँचा निशान","लटकने का बिंदु","खाँचे के नीचे सफ़ेद ऊतक"],go:"pm:hang"},{h:"Ligature strangulation",b:["समतल, पूरा निशान","Congested, petechial चेहरा","Thyroid के horns टूटते हैं"],go:"pm:lig"},{h:"Throttling",b:["उँगलियों के नील","नाखून के निशान","Cricoid का fracture"],go:"pm:thr"}],
+  R:[{h:"Smothering और gagging",b:["देखने को बहुत कम","होंठों के भीतर नील"],go:"pm:smo"},{h:"Traumatic asphyxia",b:["रेखा के ऊपर बैंगनी मुखौटा","बाँहें बची रहती हैं"],go:"pm:tra"},{h:"डूबना",b:["लौट आने वाला झाग","80, 50, 70, 20"],go:"pm:dro"}]};
+
+/* ================= POST-MORTEM TAB (HINDI) ================= */
+const PM_STEPS=[
+ ["घटनास्थल पर","शव और ligature की तस्वीर वैसी ही लें जैसे वे मिले, कुछ भी हिलाने से पहले। लटकने का बिंदु, गाँठ और फ़र्श से पैरों की ऊँचाई नोट करें।","Reddy"],
+ ["Ligature","उसे गाँठ से दूर काटें, कभी गाँठ के आर-पार नहीं, और कटे सिरे बाँध दें ताकि गाँठ बची रहे। उस पर रक्त, त्वचा, बाल और रेशे देखें।","Reddy"],
+ ["शरीर के बाहर","चेहरा, आँखें, जीभ, गर्दन का निशान, हाथ और नाखून, lividity, और कहीं भी अन्य चोटें। गर्दन को छूने से पहले साफ़ टेप से रेशे उठा लें।","Reddy"],
+ ["पहले गर्दन का रक्त निकलने दें","गर्दन खोलने से पहले मस्तिष्क और छाती के अंग निकालें। रक्त निकल जाता है और साफ़ क्षेत्र बचता है, जिससे सच्चा नील congestion से भ्रमित नहीं होता।","Reddy, Knight"],
+ ["गर्दन, परत-दर-परत","त्वचा, fascia, फिर एक-एक मांसपेशी, thyroid, और उसके बाद hyoid तथा larynx को मांसपेशियों से अलग करके fracture देखें।","Reddy, Knight"],
+ ["छाती, फेफड़े और बाकी सब","फेफड़े, हृदय, आमाशय और अन्य अंग। मामले के अनुसार नमूने लें: diatoms, खाँचे का ऊतक सूक्ष्मदर्शी के लिए, और toxicology के लिए रक्त।","Reddy, Knight"]
+];
+
+const PM=[
+ {id:"hang",name:"फाँसी",col:"var(--c3)",glance:["तिरछा निशान, गर्दन पर ऊँचा","लटकने के बिंदु पर खाली जगह","खाँचे के नीचे पीला, सूखा ऊतक"],
+  out:[
+   ["Ligature का निशान (खाँचा)","ऐसा खाँचा जो शुरू में पीला रहता है और घंटों में सूखकर पीला-भूरा, फिर गहरा भूरा और चर्मपत्र जैसा कड़ा हो जाता है, क्योंकि छिली त्वचा सूखती है।"],
+   ["निशान का स्तर","लगभग 80% में thyroid cartilage के ऊपर, larynx और ठोड़ी के बीच। लगभग 15% में उसी पर, और 5% में उससे नीचे, ज़्यादातर partial hanging में।"],
+   ["लटकने का बिंदु","जहाँ रस्सी फंदे से बाहर निकलती है, वहाँ फंदा त्वचा से उठ जाता है और कोई निशान नहीं छोड़ता। दोनों सिरे उल्टे V में मिलते हैं, जो गाँठ की ओर इशारा करता है।"],
+   ["स्थिर गाँठ या फिसलता फंदा","स्थिर गाँठ के साथ निशान गाँठ से दूर की ओर सबसे गहरा और लगभग समतल रहता है, फिर गाँठ की ओर चढ़ जाता है। फिसलता फंदा चारों ओर समतल कसता है, strangulation जैसा, पर आम तौर पर ऊँचा बैठता है।"],
+   ["Ligature का नमूना","रस्सी की बटें या ज़ंजीर की कड़ियाँ खाँचे में छप सकती हैं। लेंस और तिरछी पड़ती रोशनी इन्हें उभार देती है।"],
+   ["चेहरा","Complete hanging में पीला, क्योंकि धमनियाँ भी बंद हो जाती हैं। Partial hanging या नीचे के बिंदु से लटकने में congested और petechiae के साथ, क्योंकि vertebral arteries उस सिर को रक्त देती रहती हैं जिसकी शिराएँ बंद हैं।"],
+   ["आँखें","अक्सर उभरी हुई, conjunctiva congested। गाँठ एक कान के सामने रही हो तो रक्तस्राव एक ही ओर हो सकता है।"],
+   ["लार बहना","मुँह के निचले कोने से ठोड़ी और छाती तक सूखी धार। Ligature ने जीवित अवस्था में लार ग्रंथियों को दबाया और उत्तेजित किया, इसलिए यह ante-mortem फाँसी का मज़बूत लक्षण है। (Reddy और शरीर रचना जहाँ तंत्रिका आपूर्ति पर अलग बोलते हैं, वह अध्ययन नोट्स भाग 3 में है।)"],
+   ["Le facies sympathique","गाँठ ग्रीवा sympathetic chain को दबाए तो उस ओर की आँख खुली रहती है और पुतली फैली। यह बताता है कि फाँसी जीवित अवस्था में हुई।"],
+   ["जीभ","जड़ पर सूजी और नीली; नोक दाँतों के बीच निकलकर सूखते हुए गहरी भूरी से काली पड़ सकती है।"],
+   ["सिर और गर्दन","गर्दन खिंची हुई लगती है और सिर गाँठ से विपरीत ओर झुका रहता है।"],
+   ["नाक या मुँह से रक्त","भरी हुई, फटी वाहिनियों से थोड़ा खून मिला झाग। अकेले यह गड़बड़ी का लक्षण नहीं है।"],
+   ["Lividity (hypostasis)","शरीर कुछ देर लटका रहे तो टाँगों, पैरों, हाथों और अग्रबाहु में, और 2 से 4 घंटे में टाँगों की त्वचा में petechiae। लगभग 4 घंटे के भीतर उतारकर पीठ के बल लिटाया जाए तो यह पीठ और नितंबों पर खिसक सकती है।"],
+   ["जननांग और sphincters","लिंग में रक्त बैठने से वह आधा तना हुआ मिल सकता है और कुछ वीर्य दिख सकता है, और मूत्राशय या आँत ख़ाली हो सकते हैं।"]],
+  inn:[
+   ["खाँचे के नीचे का ऊतक","सूखा, सफ़ेद और चमकदार, लगातार दबाव से रक्तहीन, और बगल की मांसपेशियों में कभी-कभार छोटा नील।"],
+   ["Strap मांसपेशियाँ","लगभग एक चौथाई मामलों में रक्तस्राव। Platysma या sternomastoid 5 से 10% में फटती है, और वह भी तभी जब बल बहुत अधिक रहा हो।"],
+   ["Carotid arteries","5 से 10% में गाँठ वाली ओर intima की अनुप्रस्थ दरारें, जो सीधे दबाव से नहीं, खिंचाव से बनती हैं। Amussat ने इन्हें पहले बताया। इन्हें देखने के लिए carotids को जबड़े तक खोलें।"],
+   ["Hyoid","रिपोर्टों में 0 से 60% तक, औसतन 15 से 20%, आम तौर पर कोई greater horn। 40 वर्ष से कम आयु में दुर्लभ, जब तक cartilage लचीली और जोड़ गतिशील रहते हैं।"],
+   ["जीभ की जड़","गहरा नील, जहाँ फंदे ने उसे तालु से जा दबाया।"],
+   ["Larynx और lymph nodes","Epiglottis और larynx पर petechiae; निशान के ऊपर और नीचे के nodes congested।"],
+   ["कटि की discs","Simon’s haemorrhages, discs में लाल धारियाँ, जब शरीर लंबे समय लटका रहा हो।"]],
+  life:[
+   ["खाँचे में रक्तस्राव सहित abrasion","मज़बूती से बताता है कि व्यक्ति जीवित अवस्था में लटका।"],
+   ["सूक्ष्मदर्शी पर ऊतक प्रतिक्रिया","खाँचे से त्वचा और गहरा ऊतक लें। प्रतिक्रिया का अर्थ है जीवन; उसका न होना जीवन को बाहर नहीं करता।"],
+   ["दीवार में रक्तस्राव के साथ carotid intima की दरारें","रक्तस्राव के लिए चलता हृदय चाहिए।"],
+   ["लार की धार और le facies sympathique","दोनों के लिए जीवित शरीर चाहिए।"]],
+  traps:[
+   ["खाँचे के किनारों पर लाल रेखा","दबाव के नीचे से बग़ल में धकेला गया रक्त। यह vital reaction नहीं है।"],
+   ["केवल खाँचे में नील","यह नहीं बताता कि फाँसी जीवित अवस्था में हुई या नहीं।"],
+   ["गर्दन में रस्सी बाँधकर घसीटा शव","मृत्यु के थोड़ी ही देर बाद ऐसा करने पर hanging जैसा निशान बन सकता है।"],
+   ["कोई निशान ही नहीं","जल्दी उतार लिया गया मुलायम, चौड़ा ligature, फंदे के नीचे दाढ़ी या कॉलर, या सड़न कुछ भी देखने लायक नहीं छोड़ सकते।"],
+   ["लटके शरीर की गर्दन में गहरी गंभीर चोट","पहले throttling और मृत्यु के बाद लटकाए जाने की सोचें।"]],
+  handle:true},
+ {id:"lig",name:"Ligature strangulation",col:"var(--c4)",glance:["समतल निशान, पूरी गर्दन घूमता","Congested, petechial चेहरा","निशान के नीचे नील पड़ा ऊतक"],
+  out:[
+   ["Ligature का निशान","तीखे किनारों वाला और थोड़ा धँसा, आम तौर पर thyroid cartilage पर या उससे नीचे, और पूरी गर्दन के चारों ओर समतल चलता हुआ।"],
+   ["निशान में खाली जगह","कपड़े, लंबे बाल या डोरी खींचती पीड़ित की अपनी उँगलियाँ निशान में खाली जगह छोड़ सकती हैं, आम तौर पर सामने की ओर।"],
+   ["सिरों का क्रॉस होना","जहाँ सिरे क्रॉस करके खींचे गए, वहाँ निशान सबसे गहरा होता है और दोनों सिरे अलग-अलग स्तर पर बैठते हैं। यह जगह बताती है कि हमलावर कहाँ खड़ा था।"],
+   ["गाँठ","जहाँ गाँठ दबी, वहाँ चौड़ा नील।"],
+   ["खाँचे का तल","मुलायम ligature के बाद लाल। रस्सी, डोरी या तार ने त्वचा छील दी हो तो सूखकर कड़ा और भूरा, चर्मपत्र जैसा।"],
+   ["निशान के आसपास","ठीक उसके बगल में petechiae, और ऊपर-नीचे लालिमा की पट्टी, क्योंकि हृदय चलते हुए रक्त बग़ल में धकेला गया।"],
+   ["ऊपर और नीचे","ऊपर: सूजा, congested, नीला और त्वचा में रक्तस्राव लिए। नीचे: पीला।"],
+   ["गर्दन पर खरोंचें","आम तौर पर खड़ी, कभी अर्धचंद्राकार, और अक्सर पीड़ित के अपने नाखूनों से। नाखून काटकर सुरक्षित रखें।"],
+   ["चेहरा","गहरी congestion और cyanosis, पलकों, माथे, कानों के पीछे और scalp में petechiae; अक्सर नाक और कानों से रक्तस्राव।"],
+   ["जीभ","सूजी, गहरी, अक्सर नील पड़ी और बाहर निकली।"],
+   ["संघर्ष के लक्षण","कहीं और नील और खरोंचें। हमलावर ने छाती पर घुटना रखा हो तो टूटी पसलियाँ।"]],
+  inn:[
+   ["निशान के नीचे और ऊपर","दबे क्षेत्र में और उसके ऊपर रक्तस्राव तथा भराव; गर्दन की मांसपेशियाँ अक्सर नील पड़ी या फटी।"],
+   ["Thyroid ग्रंथि","उसके capsule के नीचे और भीतर रक्तस्राव आम है।"],
+   ["गले की परत","Pharynx, epiglottis और larynx में रक्तस्राव; vocal cords के नीचे के धब्बे, जो asphyxia के petechiae से बड़े होते हैं, सीधे दबाव से आते हैं।"],
+   ["Cartilage और हड्डी","Thyroid cartilage के superior horns सबसे अधिक टूटते हैं। Hyoid लगभग 10 से 15% में टूटता है, ज़्यादातर बुज़ुर्गों में। Cricoid और श्वासनली बहुत अधिक बल पर ही टूटते हैं।"],
+   ["Carotid arteries","आम तौर पर बचे रहते हैं, सिवाय तब जब पतली डोरी ज़ोर से धँसाई गई हो।"],
+   ["फेफड़े","Congested, pleura के नीचे रक्तस्राव के साथ, और आधे से अधिक मामलों में फटे हवा के थैलों के चाँदी जैसे धब्बे।"],
+   ["अन्य अंग","गहरे congested; मस्तिष्क में petechiae।"]],
+  life:[
+   ["निशान से सटे petechiae","पुष्टि करते हैं कि ligature जीवित अवस्था में लगा।"],
+   ["गर्दन की मांसपेशियों और त्वचा के नीचे नील","इसके लिए रक्त संचार चाहिए।"]],
+  traps:[
+   ["कसे ligature के नीचे कोई नील नहीं","दबाव मृत्यु तक बना रहा हो तो देखने लायक रक्तस्राव न भी हो।"],
+   ["तिरछा निशान","लेटे हुए गला दबाकर फिर डोरी से घसीटा गया पीड़ित hanging जैसा चढ़ता निशान दिखा सकता है।"],
+   ["झूठे strangulation के निशान","शिशुओं और छोटी गर्दन वाले लोगों की त्वचा की सलवटें, या सूजते-सड़ते शरीर में कसा कॉलर, खाँचा बना सकते हैं।"],
+   ["सड़न","निशान अपने आसपास की त्वचा से बेहतर बचा रहता है, क्योंकि दबाव ने रक्त और जीवाणु बाहर रखे।"],
+   ["फेफड़ों पर दो तरह के bullae","सड़न की गैस के बुलबुले दबाव में खिसक जाते हैं; strangulation के emphysematous bullae नहीं।"]],
+  handle:true},
+ {id:"thr",name:"Throttling",col:"#C2410C",glance:["कतार में उँगलियों के नील","अर्धचंद्राकार नाखून के निशान","Larynx के fracture"],
+  out:[
+   ["उँगलियों के नील","गोल या अंडाकार, लगभग 1.5 से 2 सेमी, अक्सर गर्दन की एक ओर कतार में और दूसरी ओर एक बड़ा नील।"],
+   ["पकड़ पढ़ना","सामने से दायाँ हाथ अँगूठे का नील पीड़ित की दाईं ओर जबड़े के नीचे छोड़ता है और उँगलियाँ बाईं ओर। पीछे से पकड़ चारों ओर नील छोड़ती है। खिसकती उँगलियाँ जबड़े के साथ लंबे नील बना देती हैं।"],
+   ["नाखून के निशान","हमलावर के नाखूनों से, या पकड़ छुड़ाने की कोशिश में पीड़ित के अपने नाखूनों से, अर्धचंद्राकार खरोंचें।"],
+   ["नीलों का रंग","ताज़े होने पर मुलायम और लाल; कुछ घंटों बाद भूरे, सूखे और चर्मपत्र जैसे।"],
+   ["चेहरा","Congested, asphyxia के लक्षणों के साथ।"]],
+  inn:[
+   ["हर परत में नील","त्वचा, सतही और गहरी fascia, मांसपेशियाँ, thyroid, यहाँ तक कि submandibular ग्रंथियों के capsule के नीचे भी। हर मांसपेशी को उसकी जगह पर खोलें।"],
+   ["त्वचा और गहरे नील मेल न खाएँ","त्वचा नीचे की संरचनाओं पर फिसलती है।"],
+   ["गर्दन का पिछला हिस्सा","वहाँ नील, जहाँ दूसरे हाथ ने दबाया।"],
+   ["Carotid arteries","10 से 15% में carotid sinus के पास intima की दरारें।"],
+   ["गले की परत","Pharynx, epiglottis, tonsils, जीभ की जड़ और vocal cords के नीचे रक्तस्राव।"],
+   ["Hyoid और thyroid के horns","उँगलियों के बग़ली दबाव से भीतर की ओर धँसे। कड़ी cartilage वाले बुज़ुर्गों में आम। इन्हें देखने के लिए larynx पूरी तरह साफ़ करें।"],
+   ["Cricoid","लगभग केवल throttling में।"]],
+  life:[
+   ["नील","केवल तभी बनते हैं जब रक्त बह रहा हो। नाखून के निशान मृत्यु से ठीक पहले और ठीक बाद एक जैसे दिखते हैं, इसलिए वे throttling का समय नहीं बता सकते।"]],
+  traps:[
+   ["बाहर कोई नील नहीं","हाथ और गले के बीच कपड़ा, या मृत्यु के बाद तक बना दबाव, त्वचा साफ़ छोड़ सकता है जबकि भीतर के ऊतक नील पड़े हों।"],
+   ["Pharynx और larynx के पीछे रक्त","अक्सर फटी शिराओं से बना Prinsloo–Gordon artefact (नीचे artefacts देखें)।"]],
+  handle:false},
+ {id:"smo",name:"Smothering और gagging",col:"var(--c5)",glance:["अक्सर देखने को बहुत कम","होंठों के भीतर देखें","श्वास मार्ग में झाग और बलगम"],
+  out:[
+   ["तकिए में दबा चेहरा","कोई निशान न भी छोड़े, ख़ासकर शिशुओं और बुज़ुर्गों में। नाक और मुँह के आसपास की त्वचा दबाव से पीली मिल सकती है।"],
+   ["तकिया","उस पर चेहरे की लार, रक्त और कोशिकाएँ हो सकती हैं। उसे सुरक्षित रखें।"],
+   ["चेहरे पर हाथ","खरोंचें, नाखून के निशान, होंठों की फटन; होंठों और मसूड़ों के भीतर नील, जहाँ वे दाँतों से दबे।"],
+   ["Plastic बैग","चेहरा अक्सर पीला, petechiae कम या बिलकुल नहीं, क्योंकि reflex cardiac arrest से मृत्यु अचानक हो सकती है। बैग के भीतर नमी साँस चलने का प्रमाण नहीं; त्वचा और मुँह भी नमी छोड़ते हैं।"],
+   ["Gag","Gag अब भी अपनी जगह मिल सकता है। चेहरा congested रहता है, चेहरे और आँखों में petechiae के साथ, क्योंकि मृत्यु आम तौर पर धीमी होती है।"]],
+  inn:[
+   ["श्वास मार्ग","श्वास मार्ग में खून मिला झाग, और मुँह के पिछले हिस्से में बलगम।"],
+   ["फेफड़े","थोड़ा अधिक फूलना और सूजन, जगह-जगह बैठे हिस्से, petechiae, congestion।"],
+   ["मुँह और नाक के भीतर","छोटे नील। इनकी पुष्टि सूक्ष्मदर्शी से करें।"]],
+  life:[
+   ["होंठों और मसूड़ों का नील","इसके लिए रक्त संचार चाहिए, और यह मुँह पर लगे बल को भी दिखाता है।"]],
+  traps:[
+   ["स्थानीय कुछ भी न मिलना","तब निदान परिस्थितियों और अन्य कारणों को बाहर करने पर टिकता है।"],
+   ["Petechiae","तब तक दुर्लभ जब तक पीड़ित ने साँस के लिए संघर्ष न किया हो।"]],
+  handle:false},
+ {id:"tra",name:"Traumatic asphyxia",col:"var(--c7)",glance:["तीखी रेखा के ऊपर बैंगनी मुखौटा","कपड़ों के दबाव से पीली पट्टियाँ","आँखें रक्त से भरी"],
+  out:[
+   ["Congestion का मुखौटा (masque ecchymotique)","सिर, गर्दन और ऊपरी छाती की गहरी बैंगनी से बैंगनी-लाल congestion, petechiae और धब्बों के साथ, जो उसी स्तर पर रुक जाती है जहाँ दबाव पड़ा।"],
+   ["रेखा के नीचे","पीला या हल्का नीला।"],
+   ["पीली पट्टियाँ","जहाँ कॉलर, सलवटें, बटन या braces दबे, वहाँ रंग त्वचा को छोड़ देता है।"],
+   ["चेहरा","होंठ, चेहरा और scalp सूजे और petechiae से भरे; नाक और कानों से रक्तस्राव।"],
+   ["आँखें","Conjunctiva और sclera भरी हुई; रक्तस्राव पूरी sclera ढक सकता है।"],
+   ["पसलियाँ","टूट सकती हैं।"]],
+  inn:[
+   ["मस्तिष्क","गोलार्धों की सतह पर petechiae।"],
+   ["फेफड़े","गहरे और भारी, pleura के नीचे petechiae के साथ।"],
+   ["हृदय और शिराएँ","दायाँ भाग और महाधमनी के ऊपर की हर शिरा फैली हुई; अंग congested।"]],
+  life:[
+   ["बाँहें क्यों बच जाती हैं","अचानक दबाव रक्त को superior vena cava में वापस धकेलता है। Subclavian शिराओं के वाल्व बाँहों की रक्षा करते हैं; सिर और गर्दन की बिना वाल्व वाली शिराएँ यह झटका झेलती हैं और उनकी छोटी वाहिनियाँ फट जाती हैं।"],
+   ["बचे हुए लोगों में","बैंगनी रंग 10 से 14 दिन में मिट जाता है, और नील के रंगों से होकर नहीं गुज़रता।"]],
+  traps:[
+   ["Burking","छाती के दबाव के साथ smothering जोड़ देता है और सतह पर बहुत कम छोड़ सकता है।"]],
+  handle:false},
+ {id:"dro",name:"डूबना",col:"var(--c6)",glance:["बारीक सफ़ेद झाग जो लौट आता है","फूले, गुँथे आटे जैसे फेफड़े","आमाशय और आँत में पानी"],
+  out:[
+   ["त्वचा","मृत्यु के थोड़ी देर बाद निकाले जाने पर ठंडी, गीली और पीली।"],
+   ["कीचड़, रेत और घास","मुँह, नाक और कानों में, और शरीर पर।"],
+   ["Lividity","ठंड के कारण अक्सर हल्की गुलाबी; मुख्यतः सिर, गर्दन और अगले हिस्से पर, क्योंकि डूबा शरीर औंधा तैरता है।"],
+   ["झाग (champignon de mousse)","बारीक, सफ़ेद, झागदार, और कभी मुँह तथा नाक पर छोटा गुब्बारा। चाकू की नोक छूने पर बुलबुले फूटते नहीं, और पोंछने या छाती दबाने पर यह लौट आता है।"],
+   ["Cadaveric spasm","हाथ में कसकर पकड़ी घास, टहनी या कंकड़; टूटे नाखूनों के नीचे रेत।"],
+   ["Cutis anserina (रोंगटे खड़े होना)","सिकुड़ी त्वचा, मुख्यतः जाँघों पर, बालों की छोटी मांसपेशियों के सिकुड़ने से। भारत के गर्म पानी में कम ही दिखती है, और विशिष्ट नहीं है।"],
+   ["Washerwoman’s hands","भीगी, सिकुड़ी, सफ़ेद त्वचा: उँगलियों के सिरे 2 से 4 घंटे में, पूरा हाथ लगभग एक दिन में; जूतों के भीतर धीमी।"],
+   ["चोटें","नील और खरोंचें त्वचा सूखने पर ही दिख सकती हैं।"]],
+  inn:[
+   ["फूले फेफड़े","इतने भारी कि हृदय को ढक लें और छाती की हड्डी उठाते ही बाहर उभर आएँ; उनके किनारों पर पसलियों के निशान छपे मिल सकते हैं।"],
+   ["Emphysema aquosum","कटी सतह पानी जैसे झाग से गीली। लगभग 80% में मौजूद।"],
+   ["Paltauf’s haemorrhages","Pleura के नीचे हल्के गुलाबी से नीले-लाल धब्बे, ज़्यादातर निचले lobes में, लगभग आधे मामलों में।"],
+   ["आमाशय और छोटी आँत","आमाशय में पानी लगभग 70% में, छोटी आँत में लगभग 20% में। इसे घटनास्थल के पानी से मिलाएँ।"],
+   ["मध्य कान","लगभग आधे मामलों में रक्तस्राव।"],
+   ["हृदय और रक्त","दायाँ भाग फैला, गहरे तरल रक्त के साथ।"],
+   ["गहरा श्वास मार्ग","फेफड़े में गहराई तक गई गाद, रेत या घास मायने रखती है; केवल श्वासनली में मिले तो वह मृत्यु के बाद भी बह कर आ सकती है।"],
+   ["Diatoms","Femur की मज्जा या गुर्दे में मिले diatoms चलते रक्त संचार के साथ ही पहुँचे। तुलना के लिए घटनास्थल के पानी का नमूना भेजें।"]],
+  life:[
+   ["झाग, cadaveric spasm, छोटी आँत में पानी, गहराई तक गई बाहरी वस्तु, मज्जा में diatoms","इनमें से हर एक के लिए साँस, धड़कता हृदय या संघर्ष चाहिए।"]],
+  traps:[
+   ["दूसरी मृत्यु में झाग","Strangulation, pulmonary oedema, electrocution, मिर्गी और अफ़ीम की विषाक्तता में भी झाग बनता है, पर कम, और बुलबुले बड़े होते हैं।"],
+   ["सड़न","झाग को लालिमा लिए, दुर्गंधयुक्त, बुलबुलेदार द्रव में बदल देती है।"],
+   ["Washerwoman’s hands","पानी में बीता समय नापते हैं, मृत्यु का कारण नहीं।"],
+   ["फेफड़े की सतह पर petechiae","डूबने में दुर्लभ; पानी septal वाहिनियों को दबा देता है।"]],
+  handle:false}
+];
+
+const PM_HANDLE=[
+ ["पहले तस्वीर","Ligature की, अपनी जगह पर, पास से ली गई तस्वीरें, कुछ भी छूने से पहले।"],
+ ["गाँठ से दूर काटें","फिर दोनों कटे सिरे आपस में बाँध दें ताकि गाँठ अपना आकार बनाए रखे।"],
+ ["गर्दन से tape-lift","साफ़ टेप की छोटी पट्टियाँ त्वचा पर दबाकर slides पर लगाने से उस ligature के रेशे मिल सकते हैं जो अब मौजूद नहीं।"],
+ ["निशान का वर्णन","दिशा; लगातार या टूटा हुआ; रंग; गहराई और चौड़ाई; कोई pattern; गर्दन के कौन से हिस्सों से गुज़रता है; स्थिर बिंदुओं से दूरी।"],
+ ["तिरछी और ultraviolet रोशनी","हल्का pattern उभार देती है, या मुलायम चीज़ से बना निशान।"]
+];
+
+const PM_ART=[
+ ["Prinsloo–Gordon artefact","ग्रासनली के पीछे और ग्रीवा रीढ़ के सामने जमा रक्त, उन भरी हुई शिरा जालिकाओं से जो मृत्यु के आसपास फट जाती हैं। पहले मस्तिष्क निकाल लेने से यह कम होता है।","Knight, Reddy"],
+ ["Hypostatic रक्तस्राव","औंधा पड़ा शव, जिसकी गर्दन सबसे नीचे हो, मृत्यु के बाद गर्दन की अगली मांसपेशियों में रक्तस्राव कर सकता है। सूक्ष्मदर्शी पर यह बिलकुल नील जैसा दिख सकता है।","Knight"],
+ ["झूठे ligature के निशान","मोटे लोगों और शिशुओं की गर्दन की सलवटें, जो refrigeration के बाद और साफ़ हो जाती हैं; या सूजती, सड़ती गर्दन में गहने या कसा कॉलर।","Reddy"],
+ ["Resuscitation और सँभालना","जान बचाने की कोशिशें और घटनास्थल पर लापरवाही से सँभालना नील और खरोंच बना सकते हैं। इन्हें दर्ज करें और बताएँ कि ये किससे बने।","General"]
+];
+
+let pmSel="hang",pmRecall=false,pmStep=0;
+function buildPM(){
+  const st=$("#pmsteps");
+  st.innerHTML='<div class="pmtrack"><i id="pmfill"></i></div>'+PM_STEPS.map((s,i)=>'<button class="pmstep" data-i="'+i+'"><span class="dotn">'+(i+1)+'</span><span class="lab">'+esc(s[0])+'</span></button>').join("");
+  st.querySelectorAll(".pmstep").forEach(b=>b.addEventListener("click",()=>setStep(+b.dataset.i)));
+  setStep(0);
+  const ch=$("#pmchips");
+  PM.forEach(p=>{const b=el("button",{class:"chip","data-k":p.id,"aria-pressed":"false",style:"--k:"+p.col},'<i></i>'+esc(p.name));b.addEventListener("click",()=>{pmSel=p.id;drawPM()});ch.appendChild(b)});
+  $("#pmrecall").addEventListener("click",()=>{pmRecall=!pmRecall;drawPM()});
+  $("#pmart").innerHTML=PM_ART.map(([t,x,s])=>'<div class="art"><h4>'+esc(t)+'</h4><p>'+esc(x)+'</p><span class="s">'+esc(s)+'</span></div>').join("");
+  drawPM();
+}
+function setStep(i){
+  pmStep=i;
+  document.querySelectorAll("#pmsteps .pmstep").forEach((b,j)=>{b.classList.toggle("on",j===i);b.classList.toggle("past",j<i)});
+  $("#pmfill").style.width=(i/(PM_STEPS.length-1)*100)+"%";
+  const s=PM_STEPS[i];
+  $("#pmstepbody").innerHTML='<span class="micro">चरण '+(i+1)+' / '+PM_STEPS.length+'</span><h4>'+esc(s[0])+'</h4><p>'+esc(s[1])+'</p><span class="s">'+esc(s[2])+'</span>';
+}
+function pmList(arr){return arr.map(([t,x])=>'<div class="item pmi" tabindex="0"><span class="bul"></span><div><span class="t">'+esc(t)+'.</span> <span class="x">'+esc(x)+'</span></div></div>').join("")}
+function drawPM(){
+  const p=PM.find(x=>x.id===pmSel);
+  document.querySelectorAll("#pmchips .chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.k===pmSel?"true":"false"));
+  const b=$("#pmrecall");b.setAttribute("aria-pressed",pmRecall?"true":"false");b.textContent=pmRecall?"सब दिखाएँ":"विवरण छिपाकर खुद को परखें";
+  const box=$("#pmbody");
+  box.style.setProperty("--k",p.col);
+  box.classList.toggle("recall",pmRecall);
+  let h='<div class="pmhead"><div><span class="micro">Autopsy के निष्कर्ष</span><h3>'+esc(p.name)+'</h3></div><div class="glance">'+p.glance.map(g=>'<span>'+esc(g)+'</span>').join("")+'</div></div>';
+  h+='<div class="pmgrid">';
+  h+='<div class="card pmcol"><h4>'+ico("lab")+'शरीर के बाहर</h4>'+pmList(p.out)+'</div>';
+  h+='<div class="card pmcol"><h4>'+ico("learn")+'भीतर</h4>'+pmList(p.inn)+'</div>';
+  h+='<div class="card pmcol life"><h4>'+ico("quiz")+'जीवित अवस्था का प्रमाण</h4>'+pmList(p.life)+'</div>';
+  h+='<div class="card pmcol trap"><h4>'+ico("c2")+'सावधानियाँ</h4>'+pmList(p.traps)+'</div>';
+  h+='</div>';
+  if(p.handle)h+='<div class="card pmhandle"><h4>'+ico("c3")+'Ligature को सँभालना और उसका वर्णन</h4><div class="hgrid">'+PM_HANDLE.map(([t,x],i)=>'<div><b>'+(i+1)+'. '+esc(t)+'.</b> '+esc(x)+'</div>').join("")+'</div></div>';
+  h+='<p class="src">Mainly Reddy, with Knight for the artefacts and the diatoms. Restated and arranged for this page.</p>';
+  box.innerHTML=h;
+  box.querySelectorAll(".pmi").forEach(it=>{const f=()=>{if(box.classList.contains("recall"))it.classList.toggle("shown")};it.addEventListener("click",f);it.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f()}})});
+}
+
+/* ================= LOOK: icons and colours ================= */
+const IC={
+ start:"M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z",
+ maps:"M9 12a3 3 0 106 0 3 3 0 10-6 0M3 5a2 2 0 104 0 2 2 0 10-4 0M17 5a2 2 0 104 0 2 2 0 10-4 0M3 19a2 2 0 104 0 2 2 0 10-4 0M17 19a2 2 0 104 0 2 2 0 10-4 0M6.5 6.5l3.2 3.2M17.5 6.5l-3.2 3.2M6.5 17.5l3.2-3.2M17.5 17.5l-3.2-3.2",
+ learn:"M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5zM4 20.5V5.5M8 7h8M8 11h6",
+ lab:"M4 11a7 7 0 1014 0 7 7 0 10-14 0M21 21l-5-5",
+ tricks:"M9 18h6M10 21h4M12 3a6 6 0 00-3.8 10.6c.6.5.8 1.2.8 1.9V16h6v-.5c0-.7.2-1.4.8-1.9A6 6 0 0012 3z",
+ cards:"M4 7h12a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V9a2 2 0 012-2zM7 3h13a2 2 0 012 2v11",
+ quiz:"M3 12a9 9 0 1018 0 9 9 0 10-18 0M8 12l3 3 5-6",
+ cases:"M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z",
+ history:"M3 12a9 9 0 1018 0 9 9 0 10-18 0M12 7v5l3 3",
+ watch:"M3 12a9 9 0 1018 0 9 9 0 10-18 0M10 8.5l5 3.5-5 3.5z",
+ c1:"M12 3v8M12 11c-1.8 0-3 1.4-4 3M12 11c1.8 0 3 1.4 4 3M8 6C5 6 3 10 3 14.5S4.3 20 6 20s3-1 3-3V8c0-1-.4-2-1-2zM16 6c3 0 5 4 5 8.5S19.7 20 18 20s-3-1-3-3V8c0-1 .4-2 1-2z",
+ c2:"M10 12a2 2 0 104 0 2 2 0 10-4 0M3.5 7a1.5 1.5 0 103 0 1.5 1.5 0 10-3 0M16.5 6a1.5 1.5 0 103 0 1.5 1.5 0 10-3 0M5.5 17a1.5 1.5 0 103 0 1.5 1.5 0 10-3 0M15.5 17a1.5 1.5 0 103 0 1.5 1.5 0 10-3 0",
+ c3:"M12 2v6M7 14a5 5 0 1010 0 5 5 0 10-10 0",
+ c4:"M8 13V5a1.5 1.5 0 013 0v6M11 11V3.5a1.5 1.5 0 013 0V11M14 11V5a1.5 1.5 0 013 0v7M8 12V9a1.5 1.5 0 00-3 0v4c0 4 3 8 7 8s6-3 6-7v-2",
+ c5:"M3 8h11a3 3 0 10-3-3M3 12h16a3 3 0 11-3 3M3 16h7",
+ c6:"M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.5 6-11 6-11z",
+ c7:"M12 3v18M5 7h14M7 7l-3 7a3 3 0 006 0zM17 7l-3 7a3 3 0 006 0zM8 21h8",
+ play:"M8 5l12 7-12 7z",
+ pm:"M9 3h6v3H9zM7 4.5H5V21h14V4.5h-2M8 11h8M8 15h5"
+};
+const ico=(k,cls="ico")=>'<svg class="'+cls+'" viewBox="0 0 24 24" aria-hidden="true"><path d="'+IC[k]+'"/></svg>';
+const TABCOL={start:"var(--c1)",maps:"var(--c5)",learn:"var(--c6)",pm:"#8A3B12",lab:"var(--c3)",tricks:"var(--c2)",cards:"var(--c8)",quiz:"var(--c4)",cases:"#B7791F",history:"var(--c7)",watch:"#C026D3"};
+const CHCOL={c1:"var(--c1)",c2:"var(--c2)",c3:"var(--c3)",c4:"var(--c4)",c5:"var(--c5)",c6:"var(--c6)",c7:"var(--c7)"};
+const TOPICCOL={Basics:"var(--c1)",Signs:"var(--c2)",Hanging:"var(--c3)",Strangulation:"var(--c4)",Suffocation:"var(--c5)",Drowning:"var(--c6)",Law:"var(--c7)","Post-mortem":"#8A3B12",All:"var(--c1)",Starred:"#E0A800"};
+const TRICKCOL=["var(--c1)","var(--c1)","var(--c2)","var(--c3)","var(--c3)","var(--c3)","var(--c3)","var(--c3)","var(--c4)","var(--c4)","var(--c5)","var(--c6)","var(--c6)","var(--c5)","var(--c7)","#8A3B12","#8A3B12","var(--c6)"];
+const CASECOL=["var(--c7)","var(--c5)","var(--c6)","var(--c4)"];
+const PEOPLECOL=["var(--c5)","var(--c2)","var(--c3)","var(--c4)","var(--c1)","var(--c6)","var(--c5)","var(--c7)","var(--c8)"];
+const VIDCOL={Lecture:"var(--c1)",Short:"var(--c3)",Explainer:"var(--c6)",History:"var(--c5)",Reading:"var(--c7)"};
+
+/* ================= STATE ================= */
+const KEY="asphyxia.hi.study.v1";
+let S={seen:[],read:[],stars:[],quizBest:null,sortBest:null};
+function load(){try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);S=Object.assign(S,o)}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function meter(){
+  const q=S.quizBest==null?"–":S.quizBest+"/"+QUIZ.length;
+  $("#meter").innerHTML='<span>read '+S.read.length+'/'+CH.length+'</span><span>quiz '+q+'</span><span>★ '+S.stars.length+'</span>';
+}
+const $=s=>document.querySelector(s);
+const el=(t,a={},h="")=>{const e=document.createElement(t);for(const k in a){if(k==="class")e.className=a[k];else if(k==="style")e.style.cssText=a[k];else e.setAttribute(k,a[k])}if(h)e.innerHTML=h;return e};
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const reduced=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ================= TABS ================= */
+let current="start";
+function buildTabs(){
+  const nav=$("#tabs");
+  TABS.forEach(([id,label])=>{
+    const b=el("button",{role:"tab","aria-selected":"false","aria-controls":"t-"+id,id:"tb-"+id,style:"--k:"+TABCOL[id]},ico(id)+"<span>"+esc(label)+'</span><span class="dot"></span>');
+    if(!S.seen.includes(id)&&id!=="start")b.classList.add("fresh");
+    b.addEventListener("click",()=>show(id));
+    nav.appendChild(b);
+  });
+  document.querySelectorAll(".pagehero h2[data-ico]").forEach(h=>h.insertAdjacentHTML("afterbegin",ico(h.dataset.ico)));
+}
+function show(id,opts={}){
+  current=id;
+  document.querySelectorAll("section.tab").forEach(s=>s.classList.toggle("on",s.id==="t-"+id));
+  document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-selected",b.id==="tb-"+id?"true":"false"));
+  const tb=$("#tb-"+id);tb.classList.remove("fresh");
+  tb.scrollIntoView({block:"nearest",inline:"nearest"});
+  if(!S.seen.includes(id)){S.seen.push(id);save()}
+  if(id==="maps")drawMap();
+  if(id==="start")playWave();
+  if(!opts.keepScroll)window.scrollTo(0,0);
+  try{history.replaceState(null,"","#"+id)}catch(e){}
+}
+
+/* ================= START ================= */
+function wavePath(){
+  const W=520,mid=85,pts=[],cycles=9;
+  for(let x=0;x<=W;x+=2){
+    const t=x/W;let amp;
+    if(t<.42)amp=38;else if(t<.62)amp=38+(t-.42)/.2*18;else if(t<.84)amp=56*(1-(t-.62)/.22);else amp=0;
+    const freq=t<.42?cycles:t<.62?cycles*1.9:cycles*1.2;
+    pts.push((x===0?"M":"L")+x+" "+(mid-amp*Math.sin(2*Math.PI*freq*t)).toFixed(1));
+  }
+  return pts.join(" ");
+}
+let stillT=null;
+function playWave(){
+  const w=$("#wave"),p=$("#wavePath"),h=$("#hero");
+  if(!p.getAttribute("d"))p.setAttribute("d",wavePath());
+  w.style.setProperty("--len",p.getTotalLength());
+  w.classList.remove("play");void w.offsetWidth;w.classList.add("play");
+  h.classList.remove("still");clearTimeout(stillT);
+  if(!reduced())stillT=setTimeout(()=>h.classList.add("still"),4000);
+}
+function buildBubbles(){
+  const b=$("#bubbles");let h="";
+  for(let i=0;i<22;i++){
+    const sz=6+Math.random()*18,left=Math.random()*100,dur=6+Math.random()*7,del=-Math.random()*dur;
+    h+='<span style="left:'+left.toFixed(1)+'%;width:'+sz.toFixed(0)+'px;height:'+sz.toFixed(0)+'px;animation-duration:'+dur.toFixed(1)+'s;animation-delay:'+del.toFixed(1)+'s"></span>';
+  }
+  b.innerHTML=h;
+}
+function buildStart(){
+  buildBubbles();
+  const stats=[
+   ["4–5 kg","on a ligature closes the carotid arteries","Reddy","var(--c4)"],
+   ["2 kg","is enough to shut the jugular veins","Reddy, Vij","var(--c3)"],
+   ["15–20%","of hangings fracture the hyoid","Reddy","var(--c5)"],
+   ["5 g","of reduced Hb per 100 mL shows as cyanosis","Knight","var(--c1)"]
+  ];
+  const routes=[
+   ["maps","अध्याय नया है?","Start with the whole-chapter map, then read the notes one part at a time."],
+   ["lab","Hanging या strangulation?","Watch the mark move in the neck lab, then sort fourteen findings."],
+   ["cards","परीक्षा से एक रात पहले?","पहले फ्लैशकार्ड, फिर प्रश्नोत्तरी। जो छूटे उस पर तारा लगाएँ।"],
+   ["cases","Viva सामने है?","केस फाइलें हल करें और अपना तर्क बोलकर दोहराएँ।"]
+  ];
+  const g=$("#bento");
+  stats.forEach(([n,l,s,k])=>g.appendChild(el("div",{class:"stat",style:"--k:"+k},'<div class="n">'+esc(n)+'</div><div class="l">'+esc(l)+'</div><div class="s">'+esc(s)+'</div>')));
+  routes.forEach(([id,h,p])=>{const b=el("button",{class:"route",style:"--k:"+TABCOL[id]},'<span class="badge">'+ico(id)+'</span><span class="micro">'+esc(TABS.find(t=>t[0]===id)[1])+'</span><h3>'+esc(h)+'</h3><p>'+esc(p)+'</p>');b.addEventListener("click",()=>show(id));g.appendChild(b)});
+  $("#replay").addEventListener("click",playWave);
+}
+
+/* ================= MAPS ================= */
+let mapKey="whole";
+function buildMapSwitch(){
+  const sw=$("#mapsw");
+  Object.entries(MAPS).forEach(([k,m])=>{
+    const b=el("button",{class:"chip","aria-pressed":k===mapKey?"true":"false",style:"--k:var(--c5)"},'<i></i>'+esc(m.label));
+    b.addEventListener("click",()=>{mapKey=k;sw.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");drawMap()});
+    sw.appendChild(b);
+  });
+}
+function nodeEl(n,i){
+  const isPM=n.go.startsWith("pm");
+  const pmType=isPM&&n.go.includes(":")?n.go.split(":")[1]:null;
+  const k=isPM?(pmType?PM.find(x=>x.id===pmType).col:"#8A3B12"):CHCOL[n.go];
+  const icon=isPM?"pm":mapKey==="whole"?n.go:(mapKey==="drowning"?"c6":"c3");
+  const b=el("button",{class:"mnode",style:"--k:"+(mapKey==="whole"||mapKey==="pm"?k:["var(--c3)","var(--c4)","var(--c5)","var(--c1)","var(--c2)","var(--c6)","var(--c7)"][i%7])},
+   '<div class="mh"><span class="b">'+ico(icon)+'</span><h4>'+esc(n.h)+'</h4><span class="go">open notes</span></div><ul>'+n.b.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>");
+  b.addEventListener("click",()=>{if(isPM)openPM(pmType);else{show("learn");openChapter(n.go)}});
+  return b;
+}
+function drawMap(){
+  const m=MAPS[mapKey],map=$("#map");
+  map.classList.remove("drawn");
+  map.querySelectorAll(".mcol,.mcenter").forEach(e=>e.remove());
+  const L=el("div",{class:"mcol"}),R=el("div",{class:"mcol"});
+  const C=el("div",{class:"mcenter"},ico(mapKey==="drowning"?"c6":mapKey==="hanging"?"c3":mapKey==="pm"?"pm":"c1")+"<h3>"+esc(m.center[0])+"</h3><span>"+esc(m.center[1])+"</span>");
+  let i=0;m.L.forEach(n=>L.appendChild(nodeEl(n,i++)));m.R.forEach(n=>R.appendChild(nodeEl(n,i++)));
+  map.append(L,C,R);
+  map.querySelectorAll(".mnode").forEach((n,j)=>n.style.transitionDelay=(0.2+j*0.08)+"s");
+  requestAnimationFrame(()=>{wire();requestAnimationFrame(()=>map.classList.add("drawn"))});
+}
+function wire(){
+  const map=$("#map"),svg=$("#wires");
+  if(!map.offsetParent)return;
+  const mr=map.getBoundingClientRect(),c=map.querySelector(".mcenter");if(!c)return;
+  const cr=c.getBoundingClientRect(),cx=cr.left+cr.width/2-mr.left,cy=cr.top+cr.height/2-mr.top,rad=cr.width/2;
+  svg.setAttribute("viewBox","0 0 "+mr.width+" "+mr.height);
+  let html="";
+  map.querySelectorAll(".mcol").forEach((col,ci)=>{
+    col.querySelectorAll(".mnode").forEach(n=>{
+      const r=n.getBoundingClientRect(),left=ci===0;
+      const nx=left?r.right-mr.left:r.left-mr.left,ny=r.top+r.height/2-mr.top;
+      const ang=Math.atan2(ny-cy,nx-cx),sx=cx+Math.cos(ang)*rad,sy=cy+Math.sin(ang)*rad,dx=(nx-sx)*.5;
+      const k=getComputedStyle(n).getPropertyValue("--k").trim();
+      html+='<path style="stroke:'+k+'" d="M'+sx.toFixed(1)+' '+sy.toFixed(1)+' C'+(sx+dx).toFixed(1)+' '+sy.toFixed(1)+' '+(nx-dx).toFixed(1)+' '+ny.toFixed(1)+' '+nx.toFixed(1)+' '+ny.toFixed(1)+'"/>';
+    });
+  });
+  svg.innerHTML=html;
+  svg.querySelectorAll("path").forEach(p=>p.style.setProperty("--l",p.getTotalLength()));
+}
+window.addEventListener("resize",()=>{if(current==="maps")wire()});
+
+/* ================= LEARN ================= */
+function buildLearn(){
+  const toc=$("#toc"),box=$("#chapters");
+  CH.forEach((c,i)=>{
+    const k=CHCOL[c.id];
+    const tb=el("button",{"data-go":c.id,style:"--k:"+k},'<span class="n">'+(i+1)+'</span><span>'+esc(c.title)+'</span>');
+    tb.addEventListener("click",()=>openChapter(c.id));
+    toc.appendChild(tb);
+    const art=el("article",{class:"card chapter",id:c.id,style:"--k:"+k});
+    let h='<div class="chhead"><span class="big" aria-hidden="true">'+(i+1)+'</span>'+ico(c.id)+'<span class="micro">Part '+(i+1)+' of '+CH.length+'</span><h3>'+esc(c.title)+'</h3><p>'+esc(c.lede)+'</p></div><div class="chbody">';
+    c.groups.forEach(g=>{
+      if(g.pointer){h+='<div class="group"><h4>'+esc(g.h)+'</h4><div class="note pointer"><div>'+esc(g.text)+'</div><button class="btn" style="--k:#8A3B12;margin-top:10px" data-pm="'+g.pointer+'">'+ico("pm")+'Open the post-mortem findings</button></div></div>';return}
+      h+='<div class="group"><h4>'+esc(g.h)+'</h4>';
+      g.items.forEach(([t,x,s])=>{h+='<div class="item"><span class="bul"></span><div><span class="t">'+esc(t)+'.</span> <span class="x">'+esc(x)+'</span>'+(s?'<span class="s">'+esc(s)+'</span>':'')+'</div></div>'});
+      h+='</div>';
+    });
+    if(c.table){
+      h+='<div class="group"><h4>Hanging और ligature strangulation आमने-सामने</h4><div class="tablewrap"><table class="cmp"><thead><tr><th>विशेषता</th><th class="h">फाँसी</th><th class="s">Ligature strangulation</th></tr></thead><tbody>';
+      CMP.forEach(r=>{h+=r[1]===null?'<tr class="grp"><td colspan="3">'+esc(r[0])+'</td></tr>':'<tr><td>'+esc(r[0])+'</td><td class="h">'+esc(r[1])+'</td><td class="s">'+esc(r[2])+'</td></tr>'});
+      h+='</tbody></table></div><p class="src">Reddy और Vij से इस पृष्ठ के लिए सजाया गया।</p></div>';
+    }
+    (c.notes||[]).forEach(([t,x,kk])=>{h+='<div class="note '+(kk||"")+'"><h4>'+esc(t)+'</h4><div>'+esc(x)+'</div></div>'});
+    h+='<div class="gotit"><button class="btn ghost" style="--k:'+k+'" data-read="'+c.id+'">पढ़ लिया</button>'+(i<CH.length-1?'<button class="btn ghost" style="--k:'+CHCOL[CH[i+1].id]+'" data-next="'+CH[i+1].id+'">Next: '+esc(CH[i+1].title)+'</button>':'<button class="btn" style="--k:var(--c4)" data-quiz="1">प्रश्नोत्तरी पर जाएँ</button>')+'</div></div>';
+    art.innerHTML=h;box.appendChild(art);
+  });
+  box.addEventListener("click",e=>{
+    const r=e.target.closest("[data-read]");if(r){toggleRead(r.dataset.read);return}
+    const n=e.target.closest("[data-next]");if(n){openChapter(n.dataset.next);return}
+    const pm=e.target.closest("[data-pm]");if(pm){openPM(pm.dataset.pm);return}
+    if(e.target.closest("[data-quiz]"))show("quiz");
+  });
+  paintRead();
+  const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)toc.querySelectorAll("button").forEach(b=>b.setAttribute("aria-current",b.dataset.go===en.target.id?"true":"false"))})},{rootMargin:"-40% 0px -55% 0px"});
+  CH.forEach(c=>io.observe(document.getElementById(c.id)));
+}
+function openPM(t){show("pm");if(t){pmSel=t;drawPM();setTimeout(()=>{const b=document.getElementById("pmbody");if(b)b.scrollIntoView({behavior:reduced()?"auto":"smooth",block:"start"})},60)}}
+function openChapter(id){const t=document.getElementById(id);if(t)setTimeout(()=>t.scrollIntoView({behavior:reduced()?"auto":"smooth",block:"start"}),40)}
+function toggleRead(id){const i=S.read.indexOf(id);if(i<0)S.read.push(id);else S.read.splice(i,1);save();paintRead();meter()}
+function paintRead(){
+  document.querySelectorAll("[data-read]").forEach(b=>{const on=S.read.includes(b.dataset.read);b.classList.toggle("done",on);b.classList.toggle("ghost",!on);b.textContent=on?"✓ Read":"पढ़ लिया"});
+  document.querySelectorAll("#toc button").forEach(b=>b.classList.toggle("isread",S.read.includes(b.dataset.go)));
+}
+
+/* ================= LAB ================= */
+function setLab(k){
+  $("#m-hang").classList.toggle("on",k==="hang");$("#m-strang").classList.toggle("on",k==="strang");
+  document.querySelectorAll("#labtoggle .chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.k===k?"true":"false"));
+  const d=LABINFO[k],box=$("#labinfo");
+  box.style.setProperty("--k",k==="hang"?"var(--c3)":"var(--c4)");
+  box.innerHTML='<h3>'+esc(d.h)+'</h3>'+d.p.map(x=>'<p>'+esc(x)+'</p>').join("")+'<p class="src">'+esc(d.s)+'</p><div class="note ok"><h4>एक पंक्ति में</h4><div>Hanging गाँठ की ओर ऊपर जाती है। Strangling गर्दन के चारों ओर घूमती है।</div></div>';
+}
+function buildLab(){
+  const t=$("#labtoggle");
+  [["hang","फाँसी","var(--c3)"],["strang","Ligature strangulation","var(--c4)"]].forEach(([k,l,c])=>{const b=el("button",{class:"chip","data-k":k,"aria-pressed":"false",style:"--k:"+c},'<i></i>'+esc(l));b.addEventListener("click",()=>setLab(k));t.appendChild(b)});
+  setLab("hang");buildSort();
+  $("#sortreset").addEventListener("click",buildSort);
+}
+let sortDone=0,sortRight=0;
+function buildSort(){
+  const g=$("#sortgrid");g.innerHTML="";sortDone=0;sortRight=0;
+  shuffle(SORT).forEach(([f,ans,why])=>{
+    const c=el("div",{class:"sortcard"},'<p>'+esc(f)+'</p><div class="row"><button data-v="H">फाँसी</button><button data-v="S">Strangulation</button></div><div class="why"></div>');
+    c.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+      if(c.dataset.done)return;c.dataset.done=1;sortDone++;
+      const ok=b.dataset.v===ans;if(ok){sortRight++;burst(b)}
+      c.classList.add(ok?"right":"wrong");
+      c.querySelector(".why").textContent=(ok?"सही। ":"यह इशारा करता है: "+(ans==="H"?"hanging":"strangulation")+". ")+why;
+      c.querySelectorAll("button").forEach(x=>{x.disabled=true;if(x.dataset.v===ans)x.disabled=false,x.style.pointerEvents="none"});
+      sortScore();
+    }));
+    g.appendChild(c);
+  });
+  sortScore();
+}
+function sortScore(){
+  const C=2*Math.PI*26,r=$("#sortring");
+  r.style.strokeDasharray=C;r.style.strokeDashoffset=C*(1-(sortDone?sortRight/SORT.length:0));
+  $("#sortnum").textContent=sortRight+"/"+SORT.length;
+  let t=(SORT.length-sortDone)+" left to sort";
+  if(sortDone===SORT.length){if(S.sortBest==null||sortRight>S.sortBest){S.sortBest=sortRight;save()}t="best so far "+S.sortBest+"/"+SORT.length}
+  $("#sortscore").textContent=t;
+}
+
+/* ================= CELEBRATION ================= */
+function burst(from){
+  if(reduced())return;
+  const r=from.getBoundingClientRect(),cols=["#2F6BF2","#E0457B","#E08A00","#7B4AE2","#0C9DAE","#13A36E","#FFC53D"];
+  for(let i=0;i<16;i++){
+    const s=el("span",{class:"spark"});const a=Math.random()*Math.PI*2,d=40+Math.random()*60;
+    s.style.left=(r.left+r.width/2)+"px";s.style.top=(r.top+r.height/2)+"px";s.style.background=cols[i%cols.length];
+    s.style.setProperty("--dx",(Math.cos(a)*d).toFixed(0)+"px");s.style.setProperty("--dy",(Math.sin(a)*d-20).toFixed(0)+"px");
+    document.body.appendChild(s);setTimeout(()=>s.remove(),850);
+  }
+}
+
+/* ================= TRICKS ================= */
+function buildTricks(){
+  const g=$("#trickgrid");
+  TRICKS.forEach((k,i)=>{
+    let h='<div class="th"><span class="micro tag">memory device</span><h3>'+esc(k.t)+'</h3><div class="hook">'+esc(k.hook)+'</div></div><div class="tb">';
+    if(k.letters)h+='<div class="letters">'+k.letters.map(([a,b])=>'<span><b>'+esc(a)+'</b>'+esc(b)+'</span>').join("")+'</div>';
+    if(k.p)h+='<p>'+esc(k.p)+'</p>';
+    h+='<div class="src">Fact from: '+esc(k.src)+'</div></div>';
+    g.appendChild(el("div",{class:"card trick",style:"--k:"+TRICKCOL[i%TRICKCOL.length]},h));
+  });
+}
+
+/* ================= FLASHCARDS ================= */
+let fcTopic="सभी",fcList=[],fcI=0;
+function fcTopics(){return ["सभी","तारांकित"].concat([...new Set(CARDS.map(c=>c[0]))])}
+function buildCards(){
+  const bar=$("#fcbar");
+  fcTopics().forEach(t=>{const b=el("button",{class:"chip","aria-pressed":t===fcTopic?"true":"false","data-t":t,style:"--k:"+(TOPICCOL[t]||TOPICCOL[{"सभी":"All","तारांकित":"Starred"}[t]]||"var(--c1)")},'<i></i>'+esc(t));b.addEventListener("click",()=>{fcTopic=t;bar.querySelectorAll(".chip[data-t]").forEach(c=>c.setAttribute("aria-pressed",c.dataset.t===t?"true":"false"));fcFilter()});bar.appendChild(b)});
+  const sh=el("button",{class:"btn ghost",style:"--k:var(--c8)"},"मिलाएँ");sh.addEventListener("click",()=>{fcList=shuffle(fcList);fcI=0;fcShow()});bar.appendChild(sh);
+  const flip=$("#flip");
+  flip.addEventListener("click",()=>flip.classList.toggle("turned"));
+  flip.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();flip.classList.toggle("turned")}else if(e.key==="ArrowRight")fcMove(1);else if(e.key==="ArrowLeft")fcMove(-1)});
+  $("#fcNext").addEventListener("click",()=>fcMove(1));$("#fcPrev").addEventListener("click",()=>fcMove(-1));
+  $("#fcStar").addEventListener("click",e=>{if(!fcList.length)return;const id=fcList[fcI];const i=S.stars.indexOf(id);if(i<0){S.stars.push(id);burst(e.currentTarget)}else S.stars.splice(i,1);save();meter();fcShow()});
+  fcFilter();
+}
+function fcFilter(){fcList=CARDS.map((c,i)=>i).filter(i=>fcTopic==="सभी"||(fcTopic==="तारांकित"?S.stars.includes(i):CARDS[i][0]===fcTopic));fcI=0;fcShow()}
+function fcMove(d){if(!fcList.length)return;fcI=(fcI+d+fcList.length)%fcList.length;$("#flip").classList.remove("turned");setTimeout(fcShow,180)}
+function fcShow(){
+  const st=$("#fcStar"),flip=$("#flip");
+  if(!fcList.length){flip.style.setProperty("--k","#E0A800");$("#fcQ").textContent=fcTopic==="तारांकित"?"No starred cards yet. Star a card you find hard and it will wait for you here.":"कोई कार्ड नहीं।";["#fcA","#fcL","#fcS","#fcCount"].forEach(s=>$(s).textContent="");$("#fcTopic").textContent=fcTopic;st.setAttribute("aria-pressed","false");return}
+  const i=fcList[fcI],c=CARDS[i];
+  flip.style.setProperty("--k",TOPICCOL[c[0]]||"var(--c1)");
+  flip.querySelectorAll(".face").forEach(f=>f.style.setProperty("--k",TOPICCOL[c[0]]||"var(--c1)"));
+  $("#fcTopic").textContent=c[0];$("#fcCount").textContent=(fcI+1)+" of "+fcList.length;
+  $("#fcQ").textContent=c[1];$("#fcA").textContent=c[2];$("#fcL").textContent=c[3];$("#fcS").textContent=c[4];
+  const on=S.stars.includes(i);st.setAttribute("aria-pressed",on?"true":"false");st.querySelector("span").textContent=on?"तारांकित":"Star";
+}
+
+/* ================= QUIZ ================= */
+let qOrder=[],qI=0,qScore=0,qWrong=[],qLocked=false;
+function quizStart(){qOrder=shuffle(QUIZ.map((_,i)=>i));qI=0;qScore=0;qWrong=[];quizShow()}
+function quizShow(){
+  const box=$("#quiz");qLocked=false;
+  if(qI>=qOrder.length){
+    if(S.quizBest==null||qScore>S.quizBest){S.quizBest=qScore;save()}meter();
+    const pct=qScore/QUIZ.length,C=2*Math.PI*70;
+    const msg=pct>=.8?"बढ़िया। अब केस फाइलें देखें।":pct>=.6?"आधार अच्छा है। नीचे वाली बातें दोबारा देखें, फिर कोशिश करें।":"पहले नोट्स एक बार और पढ़ लें, फिर लौटें।";
+    box.innerHTML='<div class="final"><div class="micro">आपका स्कोर</div><div class="ringbig"><svg viewBox="0 0 170 170"><circle class="bg" cx="85" cy="85" r="70"/><circle class="fg" id="qring" cx="85" cy="85" r="70" style="stroke-dasharray:'+C+';stroke-dashoffset:'+C+'"/></svg><b>'+qScore+'/'+QUIZ.length+'</b></div><p>'+esc(msg)+'</p><button class="btn" id="qAgain" style="--k:var(--c4)">फिर से</button></div>'+(qWrong.length?'<div class="reviewlist"><h4 style="font-size:20px">इन्हें दोबारा देखें</h4>'+qWrong.map(i=>'<div><b>'+esc(QUIZ[i].q)+'</b><br>'+esc(QUIZ[i].o[QUIZ[i].a])+'. '+esc(QUIZ[i].e)+'</div>').join("")+'</div>':'');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{$("#qring").style.strokeDashoffset=C*(1-pct)}));
+    $("#qAgain").addEventListener("click",quizStart);return;
+  }
+  const Q=QUIZ[qOrder[qI]],order=shuffle(Q.o.map((_,i)=>i));
+  box.innerHTML='<div class="qhead"><span class="micro">Question '+(qI+1)+' of '+QUIZ.length+'</span><span class="micro">Score '+qScore+'</span></div><div class="qprog"><i style="width:'+(qI/QUIZ.length*100)+'%"></i></div><div class="qtext">'+esc(Q.q)+'</div><div class="opts">'+order.map((i,j)=>'<button class="opt" data-i="'+i+'"><span class="L">'+"ABCD"[j]+'</span>'+esc(Q.o[i])+'</button>').join("")+'</div><div class="expl note"></div><div class="qfoot"><span class="src">स्रोत: '+esc(Q.s)+'</span><button class="btn" id="qNext" style="--k:var(--c4);visibility:hidden">अगला प्रश्न</button></div>';
+  box.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>answer(b,Q)));
+  $("#qNext").addEventListener("click",()=>{qI++;quizShow()});
+}
+function answer(b,Q){
+  if(qLocked)return;qLocked=true;
+  const box=$("#quiz"),ok=+b.dataset.i===Q.a;
+  box.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.i===Q.a)x.classList.add("right")});
+  if(ok){qScore++;burst(b)}else{b.classList.add("wrong");qWrong.push(qOrder[qI])}
+  const ex=box.querySelector(".expl");ex.classList.add("on",ok?"ok":"bad");ex.innerHTML='<h4>'+(ok?"सही।":"बिलकुल नहीं।")+'</h4><div>'+esc(Q.e)+'</div>';
+  const n=$("#qNext");n.style.visibility="visible";n.focus();
+}
+document.addEventListener("keydown",e=>{
+  if(current!=="quiz"||e.target.closest("input,textarea"))return;
+  const n="1234".indexOf(e.key);if(n<0)return;
+  const b=document.querySelectorAll("#quiz .opt")[n];if(b&&!b.disabled)b.click();
+});
+
+/* ================= CASES ================= */
+function buildCases(){
+  const g=$("#casegrid");
+  CASES.forEach((c,ci)=>{
+    const d=el("div",{class:"case",style:"--k:"+CASECOL[ci%CASECOL.length]});
+    d.innerHTML='<span class="ftab">CASE FILE '+(ci+1)+'</span><h3>'+esc(c.t)+'</h3><ul class="find">'+c.f.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul><p><b>'+esc(c.q)+'</b></p><div class="opts">'+c.o.map((o,i)=>'<button class="opt" data-i="'+i+'">'+esc(o)+'</button>').join("")+'</div><div class="expl note"></div>';
+    d.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{
+      if(d.dataset.done)return;d.dataset.done=1;
+      const ok=+b.dataset.i===c.a;
+      d.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.i===c.a)x.classList.add("right")});
+      if(ok)burst(b);else b.classList.add("wrong");
+      const ex=d.querySelector(".expl");ex.classList.add("on",ok?"ok":"bad");ex.innerHTML='<h4>'+(ok?"सही।":"फिर सोचें।")+'</h4><div>'+esc(c.e)+'</div>';
+    }));
+    g.appendChild(d);
+  });
+}
+
+/* ================= HISTORY ================= */
+let factOrder=[],factI=0;
+function nextFact(){
+  const f=$("#fact");f.classList.add("fade");
+  setTimeout(()=>{if(factI>=factOrder.length){factOrder=shuffle(FACTS.map((_,i)=>i));factI=0}const x=FACTS[factOrder[factI++]];f.textContent=x[0];$("#factsrc").textContent="स्रोत: "+x[1];f.classList.remove("fade")},260);
+}
+function initials(n){return n.split(/\s+/).filter(w=>/^[A-Z]/.test(w)&&w!=="and").slice(0,2).map(w=>w[0]).join("")}
+function buildHistory(){
+  const tl=$("#timeline");
+  PEOPLE.forEach((p,i)=>tl.appendChild(el("div",{class:"card tl",style:"--k:"+PEOPLECOL[i%PEOPLECOL.length]},'<div class="av" aria-hidden="true">'+esc(initials(p.n))+'</div><div><div class="yr">'+esc(p.y)+'</div><h3>'+esc(p.n)+'</h3><p>'+esc(p.p)+'</p><div class="src">'+esc(p.s)+'</div></div>')));
+  factOrder=shuffle(FACTS.map((_,i)=>i));nextFact();
+  $("#factNext").addEventListener("click",nextFact);
+}
+
+/* ================= WATCH ================= */
+function buildWatch(){
+  const g=$("#vidgrid");
+  VIDEOS.forEach(v=>{
+    const read=v.k==="Reading";
+    g.appendChild(el("div",{class:"card vid",style:"--k:"+(VIDCOL[v.k]||"var(--c4)")},'<div class="thumb"><span class="kind">'+esc(v.k)+'</span><span class="play">'+(read?ico("learn"):'<svg class="ico" viewBox="0 0 24 24"><path d="'+IC.play+'"/></svg>')+'</span></div><div class="vb"><h3>'+esc(v.t)+'</h3><p>'+esc(v.w)+'</p><a class="btn" style="--k:'+(VIDCOL[v.k]||"var(--c4)")+'" href="'+esc(v.u)+'" target="_blank" rel="noopener noreferrer">'+(read?"पृष्ठ खोलें":"YouTube पर देखें")+'</a></div>'));
+  });
+}
+
+/* ================= THEME, RESET ================= */
+function buildTheme(){
+  let t=null;try{t=localStorage.getItem(KEY+".theme")}catch(e){}
+  if(t)document.documentElement.setAttribute("data-theme",t);
+  $("#themeBtn").addEventListener("click",()=>{
+    const cur=document.documentElement.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+    const nx=cur==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",nx);
+    try{localStorage.setItem(KEY+".theme",nx)}catch(e){}
+    if(current==="maps")setTimeout(wire,50);
+  });
+  $("#resetAll").addEventListener("click",()=>{if(!confirm("इस डिवाइस से पढ़े हुए निशान, तारे और सर्वोत्तम स्कोर हटा दें?"))return;S={seen:[],read:[],stars:[],quizBest:null,sortBest:null};save();paintRead();fcFilter();meter()});
+}
+
+/* ================= BOOT (kept last so every declaration above exists) ================= */
+load();
+buildTabs();buildStart();buildMapSwitch();buildLearn();buildPM();buildLab();buildTricks();buildCards();quizStart();buildCases();buildHistory();buildWatch();buildTheme();meter();
+const start=(location.hash||"").slice(1);
+show(TABS.some(t=>t[0]===start)?start:"start");
+</script>
+<div id="fw-visits" class="fw-visits" hidden aria-hidden="true">
+  <div class="fw-dial"><span class="fw-lab">This page</span><span class="fw-reels" id="fw-page"></span></div>
+  <span class="fw-sep"></span>
+  <div class="fw-dial"><span class="fw-lab">The Workbench</span><span class="fw-reels" id="fw-site"></span></div>
+</div>
+<style>
+.fw-visits{
+  display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;
+  margin:0;padding:22px 20px 30px;
+  font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+.fw-dial{display:flex;align-items:center;gap:9px}
+.fw-lab{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.55}
+.fw-reels{display:inline-flex;gap:2px}
+.fw-reel{
+  position:relative;overflow:hidden;width:1.05em;height:1.55em;border-radius:3px;
+  font-size:16px;line-height:1.55em;text-align:center;
+}
+.fw-reel::before{content:"";position:absolute;inset:0;background:currentColor;opacity:.07;border-radius:3px}
+.fw-reel .fw-strip{position:absolute;left:0;right:0;top:0;z-index:1;transition:transform 1.05s cubic-bezier(.16,.84,.26,1)}
+.fw-reel .fw-strip i{display:block;height:1.55em;font-style:normal;opacity:.85}
+.fw-reel:nth-child(2) .fw-strip{transition-duration:1.18s}
+.fw-reel:nth-child(3) .fw-strip{transition-duration:1.31s}
+.fw-reel:nth-child(4) .fw-strip{transition-duration:1.44s}
+.fw-reel:nth-child(5) .fw-strip{transition-duration:1.57s}
+.fw-reel:nth-child(6) .fw-strip{transition-duration:1.7s}
+.fw-sep{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.3}
+@media (max-width:480px){ .fw-visits{gap:14px} .fw-reel{font-size:15px} .fw-lab{font-size:9.5px} }
+@media (prefers-reduced-motion: reduce){ .fw-reel .fw-strip{transition:none} }
+@media print{ .fw-visits{display:none} }
+</style>
+<script>
+(function(){
+  var PROJECT="ospe-runner", KEY="AIzaSyAy_9SKkCaNTR1rYFZYF_6JLYtmwnk0MfM";
+  var base="https://firestore.googleapis.com/v1/projects/"+PROJECT+"/databases/(default)/documents";
+  var page=(location.pathname.replace(/^\/|\/$|index\.html$/g,"")||"home").replace(/[^A-Za-z0-9_-]+/g,"-").slice(0,80);
+  var box=document.getElementById("fw-visits");
+  var got={};
+
+  function docPath(k){ return "projects/"+PROJECT+"/databases/(default)/documents/counters/"+k; }
+  function post(body){
+    return fetch(base+":commit?key="+KEY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})
+      .then(function(r){ return r.ok?r.json():Promise.reject(r.status); });
+  }
+  function bump(k){
+    return post({writes:[{transform:{document:docPath(k),fieldTransforms:[{fieldPath:"hits",increment:{integerValue:"1"}}]},currentDocument:{exists:true}}]})
+      .then(function(o){ var t=o.writeResults&&o.writeResults[0]&&o.writeResults[0].transformResults; return t&&t[0]?Number(t[0].integerValue):0; })
+      .catch(function(){
+        return post({writes:[{update:{name:docPath(k),fields:{hits:{integerValue:"1"}}},currentDocument:{exists:false}}]}).then(function(){ return 1; });
+      });
+  }
+  function read(k){
+    return fetch(base+"/counters/"+k+"?key="+KEY).then(function(r){ return r.ok?r.json():null; })
+      .then(function(o){ return o&&o.fields&&o.fields.hits?Number(o.fields.hits.integerValue):0; });
+  }
+  function seen(){ try{ return sessionStorage.getItem("fw-counted:"+page)==="1"; }catch(e){ return false; } }
+  function mark(){ try{ sessionStorage.setItem("fw-counted:"+page,"1"); }catch(e){} }
+
+  // Each digit is a reel of 0 to 9 that rolls to its place.
+  function roll(el,n){
+    var s=String(Math.max(0,Math.round(n)));
+    el.innerHTML=s.split("").map(function(){
+      return '<span class="fw-reel"><span class="fw-strip">'+
+        "0123456789".split("").map(function(d){ return "<i>"+d+"</i>"; }).join("")+"</span></span>";
+    }).join("");
+    var strips=el.querySelectorAll(".fw-strip");
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        s.split("").forEach(function(d,i){ strips[i].style.transform="translateY(-"+(Number(d)*1.55)+"em)"; });
+      });
+    });
+  }
+  function show(k,n){
+    got[k]=n;
+    if(got.page>0||got.site>0) box.hidden=false;
+    if(k==="page") roll(document.getElementById("fw-page"),n);
+    if(k==="site") roll(document.getElementById("fw-site"),n);
+  }
+  function fail(){ if(!(got.page>0||got.site>0)) box.hidden=true; }
+
+  if(seen()){
+    read(page).then(function(n){ show("page",n); }).catch(fail);
+    read("_site").then(function(n){ show("site",n); }).catch(fail);
+    return;
+  }
+  bump(page).then(function(n){ mark(); show("page",n); }).catch(fail);
+  bump("_site").then(function(n){ show("site",n); }).catch(fail);
+})();
+</script>
+</body>
+</html>

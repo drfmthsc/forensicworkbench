@@ -1,0 +1,1809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* one colour per part of the chapter */
+  --c1:#2F6BF2;  /* basics: oxygen blue */
+  --c2:#E0457B;  /* signs: petechial pink */
+  --c3:#E08A00;  /* hanging: rope amber */
+  --c4:#D6342F;  /* strangulation: crimson */
+  --c5:#7B4AE2;  /* suffocation: violet */
+  --c6:#0C9DAE;  /* drowning: aqua */
+  --c7:#3341A8;  /* law: indigo */
+  --c8:#13A36E;  /* success: oxygenated green */
+  --paper:#F5F6FB; --card:#FFFFFF; --ink:#161A2E; --ink2:#454B66; --muted:#6E7490;
+  --line:#E1E4F0; --soft:#EEF0F8;
+  --night:#0F1230; --night2:#1B1F4B;
+  --shadow:0 1px 2px rgba(22,26,46,.05),0 8px 24px rgba(22,26,46,.07);
+  --lift:0 2px 4px rgba(22,26,46,.06),0 16px 36px rgba(22,26,46,.12);
+  --serif:"Newsreader","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:"Atkinson Hyperlegible","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --c1:#6E9BFF;--c2:#FF6FA0;--c3:#FFB23E;--c4:#FF6A63;--c5:#A98BFF;--c6:#3FD3E0;--c7:#8C98FF;--c8:#3DDC9C;
+    --paper:#0D0F22; --card:#161936; --ink:#ECEEFA; --ink2:#BCC1DC; --muted:#8C92B3; --line:#262A52; --soft:#1C2044;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3); --lift:0 16px 36px rgba(0,0,0,.45);
+  }
+}
+:root[data-theme="dark"]{
+  --c1:#6E9BFF;--c2:#FF6FA0;--c3:#FFB23E;--c4:#FF6A63;--c5:#A98BFF;--c6:#3FD3E0;--c7:#8C98FF;--c8:#3DDC9C;
+  --paper:#0D0F22; --card:#161936; --ink:#ECEEFA; --ink2:#BCC1DC; --muted:#8C92B3; --line:#262A52; --soft:#1C2044;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3); --lift:0 16px 36px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.58;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+svg{max-width:100%}
+a{color:var(--c1)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--c1);outline-offset:2px;border-radius:8px}
+.wm{position:fixed;inset:0;pointer-events:none;z-index:0;display:flex;align-items:center;justify-content:center;opacity:.03;font-family:var(--serif);font-size:7vw;transform:rotate(-24deg);white-space:nowrap;color:var(--ink)}
+.ico{width:1.1em;height:1.1em;vertical-align:-.18em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.tint{background:color-mix(in srgb,var(--k) 12%,var(--card))}
+
+/* ---------- masthead ---------- */
+header.mast{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.mastin{max-width:1200px;margin:0 auto;padding:10px 20px 0;display:flex;align-items:center;gap:12px}
+.logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;background:conic-gradient(from 200deg,var(--c1),var(--c6),var(--c3),var(--c4),var(--c2),var(--c1))}
+.brand{font-family:var(--serif);font-weight:700;font-size:20px;white-space:nowrap}
+.brand small{font-family:var(--sans);font-weight:400;color:var(--muted);font-size:13px;margin-left:8px}
+.mastright{margin-left:auto;display:flex;gap:10px;align-items:center}
+.meter{display:flex;gap:6px}
+.meter span{font-family:var(--mono);font-size:12px;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--ink2);white-space:nowrap}
+.iconbtn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;font-size:13px;display:inline-flex;gap:6px;align-items:center}
+nav.tabs{max-width:1200px;margin:0 auto;padding:10px 14px 12px;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{--k:var(--c1);flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px 6px 10px;font-size:14.5px;color:var(--ink2);transition:background .25s,color .25s,border-color .25s,transform .15s}
+nav.tabs button .ico{color:var(--k)}
+nav.tabs button:hover{transform:translateY(-1px);border-color:var(--k)}
+nav.tabs button[aria-selected="true"]{background:var(--k);border-color:var(--k);color:#fff;box-shadow:0 6px 16px color-mix(in srgb,var(--k) 40%,transparent)}
+nav.tabs button[aria-selected="true"] .ico{color:#fff}
+nav.tabs button .dot{width:7px;height:7px;border-radius:50%;background:var(--c2);display:none}
+nav.tabs button.fresh .dot{display:inline-block}
+
+main{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:28px 20px 60px}
+section.tab{display:none}
+section.tab.on{display:block;animation:tabin .4s ease}
+@keyframes tabin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.18;margin:0}
+.pagehero{--k:var(--c1);position:relative;border-radius:24px;padding:26px 28px 24px;margin-bottom:24px;overflow:hidden;color:#fff;background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--k) 100%,#fff 0%) 0%,color-mix(in srgb,var(--k) 70%,#101333) 60%,#101333 100%)}
+.pagehero:after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),rgba(255,255,255,0) 70%)}
+.pagehero h2{font-size:clamp(30px,3.6vw,42px);display:flex;align-items:center;gap:12px}
+.pagehero h2 .ico{width:.9em;height:.9em;opacity:.9}
+.pagehero p{margin:8px 0 0;max-width:66ch;color:rgba(255,255,255,.88)}
+.micro{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.2px}
+.src{font-size:13.5px;color:var(--muted);margin-top:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.note{border-radius:14px;padding:14px 16px;margin:14px 0;background:var(--soft);border:1px solid var(--line)}
+.note h4{font-size:17px;margin-bottom:4px;display:flex;gap:8px;align-items:center}
+.note.warn{background:color-mix(in srgb,var(--c3) 13%,var(--card));border-color:color-mix(in srgb,var(--c3) 40%,var(--line))}
+.note.warn h4{color:color-mix(in srgb,var(--c3) 70%,var(--ink))}
+.note.ok{background:color-mix(in srgb,var(--c8) 12%,var(--card));border-color:color-mix(in srgb,var(--c8) 40%,var(--line))}
+.note.ok h4{color:color-mix(in srgb,var(--c8) 70%,var(--ink))}
+.note.bad{background:color-mix(in srgb,var(--c4) 11%,var(--card));border-color:color-mix(in srgb,var(--c4) 40%,var(--line))}
+.btn{--k:var(--c1);border:1px solid var(--k);background:var(--k);color:#fff;border-radius:999px;padding:8px 18px;font-size:15px;display:inline-flex;gap:8px;align-items:center;transition:transform .15s,box-shadow .2s;text-decoration:none}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px color-mix(in srgb,var(--k) 35%,transparent)}
+.btn.ghost{background:var(--card);color:var(--k)}
+.btn.done{--k:var(--c8);background:var(--k);color:#fff}
+.chip{--k:var(--c1);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--ink2);display:inline-flex;gap:7px;align-items:center;transition:all .2s}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--k)}
+.chip[aria-pressed="true"]{background:var(--k);border-color:var(--k);color:#fff}
+.chip[aria-pressed="true"] i{background:#fff}
+
+/* ---------- start ---------- */
+.hero{position:relative;border-radius:28px;overflow:hidden;color:#fff;padding:44px 40px 36px;margin-bottom:22px;
+  background:
+   radial-gradient(60% 80% at 10% 10%,rgba(123,74,226,.75),transparent 60%),
+   radial-gradient(50% 70% at 90% 20%,rgba(12,157,174,.6),transparent 60%),
+   radial-gradient(60% 70% at 70% 100%,rgba(224,69,123,.55),transparent 60%),
+   radial-gradient(50% 60% at 20% 100%,rgba(47,107,242,.55),transparent 60%),
+   var(--night)}
+.hero .bubbles{position:absolute;inset:0;pointer-events:none;transition:opacity 1.6s ease}
+.hero .bubbles span{position:absolute;bottom:-30px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.9),rgba(255,255,255,.25) 45%,rgba(255,255,255,.05) 70%);border:1px solid rgba(255,255,255,.35);animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0) translateX(0);opacity:0}10%{opacity:.9}100%{transform:translateY(-520px) translateX(24px);opacity:0}}
+.hero.still .bubbles{opacity:0}
+.herogrid{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:center}
+.hero h1{font-size:clamp(46px,7vw,92px);letter-spacing:-1px;line-height:.98;font-weight:700}
+.hero h1 em{font-style:italic;font-weight:500;background:linear-gradient(90deg,#FFD28A,#FF8FB7,#B9A6FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .ety{margin:18px 0 0;font-size:18px;color:rgba(255,255,255,.88);max-width:46ch}
+.hero .ety b{font-family:var(--serif);font-weight:700;color:#fff;font-size:20px}
+.wavebox{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:18px 18px 10px;backdrop-filter:blur(6px)}
+.wavebox svg:not(.ico){display:block;width:100%;height:auto;overflow:visible}
+.wavebox path.trace{fill:none;stroke:url(#wg);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(255,160,200,.55))}
+.wavebox.play path.trace{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 4.2s ease-in-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.wavecap{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 2px 4px}
+.wavecap .micro{color:rgba(255,255,255,.7)}
+.wavecap .iconbtn{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-bottom:22px}
+.stat{--k:var(--c1);grid-column:span 3;border-radius:20px;padding:18px 18px 16px;color:#fff;background:linear-gradient(145deg,var(--k),color-mix(in srgb,var(--k) 55%,#101333));box-shadow:0 10px 24px color-mix(in srgb,var(--k) 25%,transparent);position:relative;overflow:hidden}
+.stat:after{content:"";position:absolute;right:-30px;bottom:-30px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.12)}
+.stat .n{font-family:var(--serif);font-size:44px;font-weight:700;line-height:1}
+.stat .l{font-size:14.5px;margin-top:8px;color:rgba(255,255,255,.9)}
+.stat .s{font-size:12px;margin-top:6px;color:rgba(255,255,255,.7)}
+.route{--k:var(--c1);grid-column:span 3;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px;transition:transform .2s,box-shadow .2s,border-color .2s}
+.route:hover{transform:translateY(-3px);box-shadow:var(--lift);border-color:var(--k)}
+.route .badge{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--k),color-mix(in srgb,var(--k) 60%,#101333));margin-bottom:4px}
+.route .badge .ico{width:22px;height:22px}
+.route h3{font-size:20px}
+.route p{margin:0;color:var(--ink2);font-size:15px}
+.carry{padding:22px 24px}
+.carry h3{font-size:24px;margin-bottom:12px}
+.carrylist{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;counter-reset:c}
+.carrylist div{--k:var(--c1);border-radius:14px;padding:12px 14px 12px 52px;position:relative;background:color-mix(in srgb,var(--k) 9%,var(--card));font-size:15.5px}
+.carrylist div:before{counter-increment:c;content:counter(c);position:absolute;left:12px;top:12px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--k);color:#fff;font-family:var(--serif);font-weight:700}
+.care{margin-top:16px;font-size:14.5px;color:var(--ink2)}
+
+/* ---------- mind maps ---------- */
+.mapsw{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.mapstage{border-radius:24px;padding:10px;background:radial-gradient(80% 90% at 50% 45%,color-mix(in srgb,var(--c5) 10%,var(--card)),var(--card) 70%);border:1px solid var(--line)}
+.map{position:relative;display:grid;grid-template-columns:1fr minmax(190px,240px) 1fr;gap:26px 76px;align-items:center;padding:22px 14px}
+.map svg.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.map svg.wires path{fill:none;stroke-width:3;stroke-linecap:round;opacity:.8;stroke-dasharray:var(--l);stroke-dashoffset:var(--l);transition:stroke-dashoffset 1s ease}
+.map.drawn svg.wires path{stroke-dashoffset:0}
+.mcol{display:flex;flex-direction:column;gap:16px}
+.mcenter{position:relative;z-index:1;border-radius:50%;aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;color:#fff;background:radial-gradient(circle at 32% 28%,#8E7BFF,var(--c5) 45%,#2A1C6E);box-shadow:0 0 0 10px color-mix(in srgb,var(--c5) 14%,transparent),0 18px 40px color-mix(in srgb,var(--c5) 40%,transparent);animation:pulse 3.2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 18px color-mix(in srgb,var(--c5) 8%,transparent),0 18px 40px color-mix(in srgb,var(--c5) 40%,transparent)}}
+.mcenter .ico{width:34px;height:34px;margin-bottom:6px}
+.mcenter h3{font-size:25px}
+.mcenter span{font-size:13.5px;opacity:.9;margin-top:4px}
+.mnode{--k:var(--c1);position:relative;z-index:1;text-align:left;background:var(--card);border:1px solid color-mix(in srgb,var(--k) 30%,var(--line));border-radius:16px;padding:0;box-shadow:var(--shadow);overflow:hidden;transition:transform .2s,box-shadow .2s}
+.mnode:hover{transform:translateY(-2px);box-shadow:var(--lift)}
+.mnode .mh{display:flex;align-items:center;gap:10px;padding:10px 14px;background:color-mix(in srgb,var(--k) 14%,var(--card))}
+.mnode .mh .b{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--k);color:#fff}
+.mnode h4{font-size:17.5px;flex:1}
+.mnode .go{font-size:12.5px;color:var(--k);white-space:nowrap}
+.mnode ul{margin:0;padding:8px 14px 12px 32px;font-size:14.5px;color:var(--ink2)}
+.map .mnode{opacity:0;transform:translateY(8px) scale(.98);transition:opacity .45s ease,transform .45s ease,box-shadow .2s}
+.map.drawn .mnode{opacity:1;transform:none}
+
+/* ---------- learn ---------- */
+.learnwrap{display:grid;grid-template-columns:240px 1fr;gap:26px;align-items:start}
+.learnwrap > *{min-width:0}
+.toc{position:sticky;top:128px;display:flex;flex-direction:column;gap:6px}
+.toc button{--k:var(--c1);display:flex;align-items:center;gap:10px;text-align:left;border:1px solid transparent;background:none;padding:8px 10px;border-radius:12px;color:var(--ink2);font-size:15px;transition:background .2s}
+.toc button .n{width:26px;height:26px;flex:0 0 26px;border-radius:8px;display:grid;place-items:center;background:color-mix(in srgb,var(--k) 16%,var(--card));color:var(--k);font-family:var(--serif);font-weight:700}
+.toc button[aria-current="true"]{background:color-mix(in srgb,var(--k) 12%,var(--card));color:var(--ink);border-color:color-mix(in srgb,var(--k) 30%,var(--line))}
+.toc button.isread .n{background:var(--c8);color:#fff}
+.chapter{--k:var(--c1);margin-bottom:24px;scroll-margin-top:136px;overflow:hidden}
+.chhead{position:relative;padding:22px 24px 20px;color:#fff;background:linear-gradient(120deg,var(--k),color-mix(in srgb,var(--k) 55%,#101333));overflow:hidden}
+.chhead .big{position:absolute;right:18px;top:-14px;font-family:var(--serif);font-weight:700;font-size:150px;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.28)}
+.chhead .ico{position:absolute;right:120px;bottom:16px;width:54px;height:54px;opacity:.25}
+.chhead .micro{color:rgba(255,255,255,.75)}
+.chhead h3{font-size:clamp(25px,2.8vw,32px);margin:2px 0 6px;max-width:80%}
+.chhead p{margin:0;max-width:66ch;color:rgba(255,255,255,.9);position:relative}
+.chbody{padding:6px 24px 22px}
+.group{margin-top:18px}
+.group > h4{font-size:19.5px;margin-bottom:8px;color:color-mix(in srgb,var(--k) 75%,var(--ink));display:flex;align-items:center;gap:10px}
+.group > h4:before{content:"";width:22px;height:4px;border-radius:4px;background:var(--k)}
+.item{display:grid;grid-template-columns:16px 1fr;gap:8px;padding:9px 0;border-top:1px dashed var(--line)}
+.group h4 + .item{border-top:0}
+.item .bul{width:9px;height:9px;border-radius:50%;background:var(--k);margin-top:8px;box-shadow:0 0 0 4px color-mix(in srgb,var(--k) 18%,transparent)}
+.item .t{font-weight:700}
+.item .s{font-size:12.5px;color:var(--k);margin-left:6px;white-space:nowrap;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--k) 11%,var(--card))}
+.gotit{margin-top:18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tablewrap{overflow-x:auto;margin-top:10px;border-radius:14px;border:1px solid var(--line)}
+table.cmp{border-collapse:collapse;width:100%;min-width:620px;font-size:15.5px}
+table.cmp th,table.cmp td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+table.cmp thead th{font-family:var(--mono);font-size:12px;font-weight:500;color:#fff;background:var(--night2)}
+table.cmp thead th.h{background:var(--c3)} table.cmp thead th.s{background:var(--c4)}
+table.cmp tr.grp td{font-family:var(--serif);font-weight:600;font-size:16.5px;background:var(--soft)}
+table.cmp td:first-child{font-weight:700;width:28%}
+table.cmp td.h{background:color-mix(in srgb,var(--c3) 6%,var(--card))} table.cmp td.s{background:color-mix(in srgb,var(--c4) 5%,var(--card))}
+
+/* ---------- neck lab ---------- */
+.lab{display:grid;grid-template-columns:minmax(270px,430px) 1fr;gap:26px;align-items:start}
+.lab > *{min-width:0}
+.neckcard{padding:16px;background:linear-gradient(160deg,color-mix(in srgb,var(--c3) 10%,var(--card)),var(--card) 55%,color-mix(in srgb,var(--c4) 8%,var(--card)))}
+.neckcard svg:not(.ico){display:block;width:100%;height:auto}
+.neck .skin{fill:url(#skin);stroke:var(--ink2);stroke-width:2}
+.neck .feat{fill:none;stroke:var(--ink2);stroke-width:2;stroke-linecap:round}
+.neck .ear{fill:color-mix(in srgb,var(--c2) 18%,var(--card));stroke:var(--ink2);stroke-width:2}
+.neck .rope{stroke:#A0702C;stroke-width:6;fill:none;stroke-linecap:round;stroke-dasharray:2 7}
+.neck .rope2{stroke:#C98E3C;stroke-width:6;fill:none;stroke-linecap:round}
+.neck .mark{fill:none;stroke-width:8;stroke-linecap:round;filter:drop-shadow(0 0 5px rgba(214,52,47,.45))}
+.neck #m-hang .mark{stroke:var(--c3)} .neck #m-strang .mark{stroke:var(--c4)}
+.neck .knot{fill:#8A5A1F}
+.neck .lbl{font-family:var(--sans);font-size:12.5px;fill:var(--ink);font-weight:700}
+.neck .lblline{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+.neck g.mode{opacity:0;transition:opacity .4s ease}
+.neck g.mode.on{opacity:1}
+.neck g.mode.on .mark{stroke-dasharray:260;stroke-dashoffset:260;animation:draw 1.1s .15s ease forwards}
+.labtoggle{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.labinfo{padding:22px 24px}
+.labinfo h3{font-size:26px;margin-bottom:8px;color:var(--k)}
+.sorter{margin-top:30px}
+.sorthead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.sorthead h3{font-size:28px}
+.ring{display:flex;align-items:center;gap:12px}
+.ring svg:not(.ico){width:64px;height:64px}
+.ring circle{fill:none;stroke-width:8}
+.ring .bg{stroke:var(--soft)} .ring .fg{stroke:var(--c8);stroke-linecap:round;transition:stroke-dashoffset .6s ease;transform:rotate(-90deg);transform-origin:50% 50%}
+.ring b{font-family:var(--serif);font-size:22px}
+.sortgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin-top:14px}
+.sortcard{padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);transition:transform .25s,background .3s,border-color .3s}
+.sortcard p{margin:0 0 12px;font-weight:700}
+.sortcard .row{display:flex;gap:8px}
+.sortcard .row button{flex:1;border:0;border-radius:999px;padding:7px 8px;font-size:14px;color:#fff;background:var(--c3);transition:transform .15s,opacity .2s}
+.sortcard .row button[data-v="S"]{background:var(--c4)}
+.sortcard .row button:hover:not([disabled]){transform:translateY(-1px)}
+.sortcard .row button[disabled]{opacity:.35}
+.sortcard.right{border-color:var(--c8);background:color-mix(in srgb,var(--c8) 10%,var(--card));animation:pop .35s}
+.sortcard.wrong{border-color:var(--c4);background:color-mix(in srgb,var(--c4) 9%,var(--card));animation:shake .35s}
+@keyframes pop{50%{transform:scale(1.03)}}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.sortcard .why{font-size:14px;color:var(--ink2);margin-top:10px;display:none}
+.sortcard.right .why,.sortcard.wrong .why{display:block}
+
+/* ---------- tricks ---------- */
+.trickgrid{columns:3 300px;column-gap:16px}
+.trick{--k:var(--c1);break-inside:avoid;margin-bottom:16px;overflow:hidden}
+.trick .th{padding:16px 18px 14px;background:linear-gradient(135deg,color-mix(in srgb,var(--k) 16%,var(--card)),var(--card));position:relative}
+.trick .tag{position:absolute;top:14px;right:14px;color:var(--k)}
+.trick h3{font-size:20px;margin:0 90px 8px 0}
+.trick .hook{font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.3;color:color-mix(in srgb,var(--k) 80%,var(--ink))}
+.trick .tb{padding:4px 18px 16px}
+.letters{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 10px}
+.letters span{display:inline-flex;flex-direction:column;align-items:center;min-width:48px;padding:6px 7px 5px;border-radius:12px;background:var(--k);color:rgba(255,255,255,.92);font-size:11.5px;line-height:1.2;text-align:center;box-shadow:0 4px 10px color-mix(in srgb,var(--k) 30%,transparent);transition:transform .2s}
+.letters span:hover{transform:translateY(-3px) rotate(-3deg)}
+.letters span b{font-family:var(--serif);font-size:23px;color:#fff;font-weight:700}
+.trick p{margin:8px 0 4px;font-size:15.5px}
+
+/* ---------- flashcards ---------- */
+.fcbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.deck{position:relative;max-width:640px;margin:0 auto}
+.deck:before,.deck:after{content:"";position:absolute;left:14px;right:14px;height:100%;border-radius:22px;background:var(--card);border:1px solid var(--line);z-index:0}
+.deck:before{top:10px;transform:rotate(-2deg);opacity:.7}
+.deck:after{top:18px;left:28px;right:28px;transform:rotate(1.5deg);opacity:.45}
+.flip{position:relative;z-index:1;perspective:1400px}
+.flipin{position:relative;height:320px;transition:transform .7s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d;cursor:pointer}
+.flip.turned .flipin{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px}
+.face.front{--k:var(--c1);color:#fff;background:radial-gradient(90% 90% at 20% 10%,color-mix(in srgb,var(--k) 80%,#fff 20%),var(--k) 45%,color-mix(in srgb,var(--k) 50%,#101333));box-shadow:0 20px 40px color-mix(in srgb,var(--k) 30%,transparent)}
+.face.back{transform:rotateY(180deg);background:var(--card);border:2px solid var(--k,var(--c1));box-shadow:var(--lift)}
+.face .q{font-family:var(--serif);font-size:clamp(23px,3vw,30px);line-height:1.25}
+.face .big{font-family:var(--serif);font-size:clamp(26px,3.4vw,38px);line-height:1.18;font-weight:700;color:var(--k,var(--c1))}
+.face .line{margin-top:10px;color:var(--ink2);font-size:16.5px}
+.face .fsrc{position:absolute;bottom:16px;left:0;right:0;font-size:13px}
+.face.front .fsrc{color:rgba(255,255,255,.75)}
+.face.back .fsrc{color:var(--muted)}
+.face .ftop{position:absolute;top:16px;left:20px;right:20px;display:flex;justify-content:space-between}
+.face.front .micro{color:rgba(255,255,255,.8)}
+.fcnav{display:flex;justify-content:center;gap:10px;margin-top:30px;align-items:center;flex-wrap:wrap}
+.star{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;display:inline-flex;gap:6px;align-items:center}
+.star[aria-pressed="true"]{background:#FFC53D;border-color:#FFC53D;color:#3A2A00}
+
+/* ---------- quiz ---------- */
+.quizbox{max-width:780px;padding:24px 26px;position:relative;overflow:visible}
+.qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.qprog{height:10px;border-radius:10px;background:var(--soft);overflow:hidden;margin-bottom:18px}
+.qprog i{display:block;height:100%;background:linear-gradient(90deg,var(--c1),var(--c5),var(--c2));width:0;transition:width .5s;border-radius:10px}
+.qtext{font-family:var(--serif);font-size:clamp(22px,2.5vw,26px);line-height:1.3;margin-bottom:16px}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{position:relative;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:11px 14px 11px 52px;transition:background .2s,border-color .2s,transform .15s}
+.opt .L{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-family:var(--serif);font-weight:700;background:var(--soft);color:var(--ink2);transition:all .2s}
+.opt:hover:not([disabled]){border-color:var(--c1);transform:translateX(3px)}
+.opt:hover:not([disabled]) .L{background:var(--c1);color:#fff}
+.opt.right{background:color-mix(in srgb,var(--c8) 13%,var(--card));border-color:var(--c8)}
+.opt.right .L{background:var(--c8);color:#fff}
+.opt.wrong{background:color-mix(in srgb,var(--c4) 11%,var(--card));border-color:var(--c4);animation:shake .35s}
+.opt.wrong .L{background:var(--c4);color:#fff}
+.expl{display:none}
+.expl.on{display:block;animation:tabin .3s}
+.qfoot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px;flex-wrap:wrap}
+.final{text-align:center;padding:10px 0}
+.final .ringbig{width:170px;height:170px;margin:6px auto 4px;position:relative}
+.final .ringbig svg{width:100%;height:100%}
+.final .ringbig circle{fill:none;stroke-width:14}
+.final .ringbig .bg{stroke:var(--soft)}
+.final .ringbig .fg{stroke:url(#rg);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset 1.2s ease}
+.final .ringbig b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:40px}
+.reviewlist{text-align:left;margin-top:18px}
+.reviewlist div{padding:10px 0;border-top:1px dashed var(--line);font-size:15px}
+.spark{position:fixed;width:9px;height:9px;border-radius:50%;pointer-events:none;z-index:50;animation:spark .8s ease-out forwards}
+@keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
+
+/* ---------- cases ---------- */
+.casegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:30px 20px;padding-top:18px}
+.case{--k:var(--c3);position:relative;padding:22px 22px 20px;border-radius:4px 18px 18px 18px;background:color-mix(in srgb,var(--k) 8%,var(--card));border:1px solid color-mix(in srgb,var(--k) 30%,var(--line))}
+.case .ftab{position:absolute;top:-17px;left:-1px;padding:3px 16px 2px;border-radius:10px 12px 0 0;background:var(--k);color:#fff;font-family:var(--mono);font-size:12px}
+.case h3{font-size:22px;margin:0 0 8px}
+.case ul.find{margin:6px 0 14px;padding:10px 14px 10px 30px;background:var(--card);border-radius:12px;border:1px dashed color-mix(in srgb,var(--k) 40%,var(--line))}
+.case ul.find li{margin:3px 0}
+.case .opt{padding-left:14px;font-size:15.5px}
+
+/* ---------- history ---------- */
+.factbox{position:relative;padding:34px 28px 28px;text-align:center;max-width:780px;margin:0 auto 10px;color:#fff;border:0;overflow:hidden;background:
+  radial-gradient(60% 90% at 0% 0%,rgba(224,69,123,.85),transparent 60%),
+  radial-gradient(60% 90% at 100% 100%,rgba(12,157,174,.8),transparent 60%),
+  linear-gradient(135deg,#3B2A9E,#1B1F4B)}
+.factbox .qm{position:absolute;left:18px;top:-24px;font-family:var(--serif);font-size:150px;opacity:.18;line-height:1}
+.factbox .micro{color:rgba(255,255,255,.8)}
+.factbox .fact{font-family:var(--serif);font-size:clamp(21px,2.6vw,28px);line-height:1.35;min-height:3.4em;margin-top:8px;transition:opacity .3s,transform .3s}
+.factbox .fact.fade{opacity:0;transform:translateY(8px)}
+.factbox .src{color:rgba(255,255,255,.75)}
+.factbox .btn{--k:#fff;color:#1B1F4B;background:#fff;border-color:#fff}
+.timeline{position:relative;margin:14px 0 30px;padding-left:34px}
+.timeline:before{content:"";position:absolute;left:21px;top:10px;bottom:10px;width:3px;border-radius:3px;background:linear-gradient(var(--c5),var(--c2),var(--c3),var(--c6))}
+.tl{--k:var(--c5);position:relative;display:grid;grid-template-columns:54px 1fr;gap:14px;padding:14px 16px;margin-bottom:14px;margin-left:10px;transition:transform .2s}
+.tl:hover{transform:translateX(4px)}
+.tl .av{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:var(--serif);font-weight:700;font-size:19px;background:linear-gradient(135deg,var(--k),color-mix(in srgb,var(--k) 50%,#101333));box-shadow:0 0 0 4px var(--paper)}
+.tl .yr{font-family:var(--mono);font-size:12.5px;color:var(--k)}
+.tl h3{font-size:20px;margin:2px 0 4px}
+.tl p{margin:0;font-size:15.5px}
+
+/* ---------- watch ---------- */
+.vidgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.vid{--k:var(--c4);display:flex;flex-direction:column;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.vid:hover{transform:translateY(-3px);box-shadow:var(--lift)}
+.vid .thumb{position:relative;height:140px;display:grid;place-items:center;color:#fff;background:
+  radial-gradient(70% 90% at 20% 20%,color-mix(in srgb,var(--k) 70%,#fff 30%),transparent 60%),
+  linear-gradient(135deg,var(--k),color-mix(in srgb,var(--k) 45%,#101333))}
+.vid .thumb .play{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.7);backdrop-filter:blur(4px);transition:transform .2s}
+.vid:hover .thumb .play{transform:scale(1.1)}
+.vid .thumb .play .ico{width:26px;height:26px;fill:#fff;stroke:none}
+.vid .thumb .kind{position:absolute;left:14px;top:12px;font-family:var(--mono);font-size:12px;padding:2px 9px;border-radius:999px;background:rgba(0,0,0,.25)}
+.vid .vb{padding:14px 18px 18px;display:flex;flex-direction:column;flex:1}
+.vid h3{font-size:19px;margin:0 0 6px}
+.vid p{margin:0 0 12px;font-size:15px;color:var(--ink2);flex:1}
+.vid .btn{align-self:flex-start}
+
+
+/* ---------- post-mortem ---------- */
+.pmorder{padding:22px 24px;margin-bottom:20px}
+.pmorder h3{font-size:24px;margin-bottom:14px}
+.pmsteps{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:14px}
+.pmtrack{position:absolute;left:8%;right:8%;top:19px;height:4px;border-radius:4px;background:var(--soft);z-index:0}
+.pmtrack i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#8A3B12,var(--c4),var(--c2));width:0;transition:width .5s ease}
+.pmstep{position:relative;z-index:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:0 2px}
+.pmstep .dotn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:18px;background:var(--card);border:2px solid var(--line);color:var(--ink2);transition:all .3s}
+.pmstep .lab{font-size:13.5px;color:var(--ink2);line-height:1.25}
+.pmstep.past .dotn{border-color:#8A3B12;color:#8A3B12}
+.pmstep.on .dotn{background:#8A3B12;border-color:#8A3B12;color:#fff;transform:scale(1.12);box-shadow:0 6px 16px rgba(138,59,18,.35)}
+.pmstep.on .lab{color:var(--ink);font-weight:700}
+.pmstepbody{border-radius:14px;padding:14px 16px;background:color-mix(in srgb,#8A3B12 8%,var(--card));border:1px solid color-mix(in srgb,#8A3B12 25%,var(--line));animation:tabin .3s}
+.pmstepbody h4{font-size:19px;margin:2px 0 4px}
+.pmstepbody p{margin:0}
+.pmstepbody .s,.art .s{font-size:12.5px;color:var(--muted)}
+.pmbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+#pmbody{--k:var(--c3);scroll-margin-top:136px}
+.note.pointer{background:color-mix(in srgb,#8A3B12 8%,var(--card));border-color:color-mix(in srgb,#8A3B12 30%,var(--line))}
+.pmhead{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-radius:20px;padding:18px 22px;margin-bottom:14px;color:#fff;background:linear-gradient(120deg,var(--k),color-mix(in srgb,var(--k) 50%,#101333))}
+.pmhead h3{font-size:clamp(26px,3vw,34px)}
+.pmhead .micro{color:rgba(255,255,255,.75)}
+.glance{display:flex;gap:8px;flex-wrap:wrap}
+.glance span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 12px;font-size:14px}
+.pmgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pmcol{padding:16px 18px;--k2:var(--k)}
+.pmcol h4{font-size:20px;display:flex;gap:9px;align-items:center;margin-bottom:6px;color:color-mix(in srgb,var(--k2) 80%,var(--ink))}
+.pmcol h4 .ico{color:var(--k2)}
+.pmcol .item .bul{background:var(--k2);box-shadow:0 0 0 4px color-mix(in srgb,var(--k2) 18%,transparent)}
+.pmcol.life{--k2:var(--c8);background:color-mix(in srgb,var(--c8) 7%,var(--card))}
+.pmcol.trap{--k2:#C2410C;background:color-mix(in srgb,#C2410C 6%,var(--card))}
+.pmcol .item:first-of-type{border-top:0}
+#pmbody.recall .pmi .x{filter:blur(6px);opacity:.55;transition:filter .3s,opacity .3s;cursor:pointer}
+#pmbody.recall .pmi.shown .x{filter:none;opacity:1}
+.pmhandle{padding:16px 18px;margin-top:16px;background:color-mix(in srgb,var(--c3) 8%,var(--card))}
+.pmhandle h4{font-size:20px;display:flex;gap:9px;align-items:center;margin-bottom:8px}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 18px;font-size:15.5px}
+.pmartwrap{padding:20px 22px;margin-top:22px}
+.pmartwrap h3{font-size:24px}
+.artgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.art{border-radius:14px;padding:14px 16px;background:color-mix(in srgb,#C2410C 7%,var(--card));border:1px dashed color-mix(in srgb,#C2410C 40%,var(--line))}
+.art h4{font-size:18px;margin-bottom:4px}
+.art p{margin:0 0 6px;font-size:15px}
+@media (max-width:900px){.pmgrid{grid-template-columns:1fr}}
+@media (max-width:700px){.pmsteps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}.pmtrack{display:none}}
+
+
+/* ---------- thermal additions ---------- */
+.hero .embers span{background:radial-gradient(circle at 40% 40%,#FFE08A,#FF8A3D 45%,rgba(214,52,47,.2) 75%);border:0;box-shadow:0 0 10px rgba(255,140,60,.7)}
+.hero{background:
+   radial-gradient(60% 80% at 10% 10%,rgba(47,107,242,.55),transparent 60%),
+   radial-gradient(50% 70% at 90% 15%,rgba(214,52,47,.65),transparent 60%),
+   radial-gradient(60% 70% at 75% 100%,rgba(224,138,0,.6),transparent 60%),
+   radial-gradient(50% 60% at 15% 100%,rgba(12,157,174,.45),transparent 60%),
+   var(--night)}
+#ladder .tick{opacity:0;transform:translateY(6px);transition:opacity .4s ease,transform .4s ease}
+#ladder.play .tick{opacity:1;transform:none}
+#ladder .lt{font-family:var(--sans);font-size:11.5px;fill:#fff}
+#ladder .lv{font-family:var(--serif);font-weight:700;font-size:15px;fill:#fff}
+#ladder .mer{transition:width 3.2s cubic-bezier(.4,.1,.2,1)}
+.labblock{padding:20px 22px;margin-bottom:22px}
+.labhead{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start;margin-bottom:10px}
+.labhead h3{font-size:26px}
+.labhead p{margin:4px 0 0;color:var(--ink2)}
+.nines{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:start}
+.nines > *{min-width:0}
+.bodies{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bodies figure{margin:0;text-align:center}
+.bodies figcaption{font-family:var(--mono);font-size:12px;color:var(--muted)}
+svg.body{width:100%;max-width:220px;height:auto}
+svg.body .rg{fill:color-mix(in srgb,var(--c3) 10%,var(--card));stroke:var(--ink2);stroke-width:1.5;cursor:pointer;transition:fill .25s}
+svg.body .rg:hover{fill:color-mix(in srgb,var(--c3) 30%,var(--card))}
+svg.body .rg.on{fill:var(--c4)}
+svg.body .rg:focus-visible{outline:none;stroke:var(--c1);stroke-width:3}
+.bigpct{font-family:var(--serif);font-weight:700;font-size:72px;line-height:1;color:var(--c4)}
+.bigpct small{font-size:32px}
+.gauge{position:relative;height:14px;border-radius:14px;background:var(--soft);overflow:hidden;margin-top:12px}
+.gauge i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--c3),var(--c4));border-radius:14px;transition:width .5s ease}
+.gauge span{position:absolute;top:0;bottom:0;width:2px;background:var(--ink)}
+.gauge .t15{left:15%}.gauge .t50{left:50%}
+.gaugelbl{position:relative;height:16px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.gaugelbl span{position:absolute;transform:translateX(-50%)}
+.gaugelbl span:nth-child(1){left:0;transform:none}.gaugelbl span:nth-child(2){left:15%}.gaugelbl span:nth-child(3){left:50%}.gaugelbl span:nth-child(4){right:0;left:auto;transform:none}
+.ninesbtns{display:flex;gap:8px;flex-wrap:wrap}
+.nineslist{margin-top:10px;font-size:14.5px;color:var(--ink2)}
+.depth{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;align-items:center}
+.depth > *{min-width:0}
+#skinsec{width:100%;height:auto;border-radius:14px;background:var(--soft)}
+#skinsec .lay{transition:fill .5s ease,opacity .5s ease}
+#skinsec .dead{fill:#3A2A22}
+#skinsec .lname{font-family:var(--sans);font-size:12px;fill:var(--ink);font-weight:700}
+#skinsec .band{transition:height .7s cubic-bezier(.3,.7,.3,1)}
+#depthtext h4{font-size:21px;margin:10px 0 4px}
+#depthtext p{margin:0 0 8px}
+.sortcard .row button[data-v="A"]{background:var(--c8)}
+.sortcard .row button[data-v="D"]{background:var(--c4)}
+.sortcard .row button[data-v="N"]{background:#6B7288}
+@media (max-width:900px){.nines,.depth{grid-template-columns:1fr}}
+
+
+/* ---------- infanticide additions ---------- */
+.hero .motes span{background:radial-gradient(circle at 40% 40%,#fff,rgba(255,220,240,.6) 45%,rgba(255,255,255,0) 75%);border:0;box-shadow:0 0 8px rgba(255,210,235,.6)}
+.hero{background:
+   radial-gradient(60% 80% at 10% 10%,rgba(168,85,247,.6),transparent 60%),
+   radial-gradient(50% 70% at 90% 15%,rgba(224,69,123,.55),transparent 60%),
+   radial-gradient(60% 70% at 75% 100%,rgba(12,157,174,.5),transparent 60%),
+   radial-gradient(50% 60% at 15% 100%,rgba(47,107,242,.5),transparent 60%),
+   var(--night)}
+.hydro{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;align-items:start;margin-top:12px}
+.hydro > *{min-width:0}
+#beaker{width:100%;height:auto;border-radius:14px;background:var(--soft)}
+#beaker .pc{transition:transform 1.1s cubic-bezier(.3,.7,.3,1)}
+#beaker .lbl{font-family:var(--sans);font-size:12px;fill:var(--ink);font-weight:700}
+.hysteps{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.hysteps span{font-family:var(--mono);font-size:12px;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--muted)}
+.hysteps span.on{background:var(--c1);color:#fff}
+.hysteps span.done{background:color-mix(in srgb,var(--c1) 18%,var(--card));color:var(--ink2)}
+#hytext h4{font-size:20px;margin:4px 0}
+#hytext p{margin:0 0 8px}
+.haase{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
+.haase > *{min-width:0}
+#baby{width:100%;height:auto;border-radius:14px;background:var(--soft)}
+#hlen{width:100%;accent-color:var(--c1)}
+.hout{display:flex;align-items:baseline;gap:14px;margin:8px 0}
+.hout .bigpct{color:var(--c1);font-size:60px}
+.harrow{font-size:28px;color:var(--muted)}
+.sortcard .row button[data-v="A"]{background:var(--c8)}
+.sortcard .row button[data-v="D"]{background:#64748B}
+.sortcard .row button[data-v="N"]{background:var(--c5)}
+@media (max-width:900px){.hydro,.haase{grid-template-columns:1fr}}
+
+
+/* ---------- starvation additions ---------- */
+.hero{background:
+   radial-gradient(60% 80% at 10% 10%,rgba(224,138,0,.55),transparent 60%),
+   radial-gradient(50% 70% at 90% 15%,rgba(214,52,47,.5),transparent 60%),
+   radial-gradient(60% 70% at 75% 100%,rgba(123,74,226,.45),transparent 60%),
+   radial-gradient(50% 60% at 15% 100%,rgba(12,157,174,.4),transparent 60%),
+   var(--night)}
+#w0,#w1{width:100%;accent-color:var(--c4);margin:4px 0 12px}
+.gauge .t40{position:absolute;top:0;bottom:0;width:2px;background:var(--ink)}
+.fpbar{position:relative;height:22px;border-radius:22px;background:var(--soft);overflow:hidden;margin:14px 0 4px}
+.fpbar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:22px;background:linear-gradient(90deg,var(--c3),var(--c4));transition:width 1.6s cubic-bezier(.3,.7,.3,1)}
+.fpbar b{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,rgba(0,0,0,.18) 0 6px,transparent 6px 12px)}
+.fpscale{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.sortcard .row button[data-v="S"]{background:var(--c4)}
+.sortcard .row button[data-v="D"]{background:var(--c1)}
+.sortcard .row button[data-v="N"]{background:#6B7288}
+
+
+/* ---------- anaesthetic additions ---------- */
+@media (max-width:760px){.brand{white-space:normal;font-size:16px;line-height:1.15;min-width:0}.mastin{gap:8px}}
+.hero{background:
+   radial-gradient(60% 80% at 10% 10%,rgba(12,157,174,.6),transparent 60%),
+   radial-gradient(50% 70% at 90% 15%,rgba(47,107,242,.55),transparent 60%),
+   radial-gradient(60% 70% at 75% 100%,rgba(19,163,110,.45),transparent 60%),
+   radial-gradient(50% 60% at 15% 100%,rgba(123,74,226,.4),transparent 60%),
+   var(--night)}
+#donut{width:100%;max-width:260px;height:auto;margin:0 auto;display:block}
+#donut circle.seg{fill:none;stroke-width:28;transition:stroke-dasharray 1s ease}
+#guess{width:100%;accent-color:var(--c1)}
+.dlegend{margin-top:12px;display:grid;gap:6px;font-size:15px}
+.dlegend div{display:flex;gap:8px;align-items:center}
+.dlegend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.asagrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.asacard{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;transition:all .2s}
+.asacard:hover{border-color:var(--c6)}
+.asacard b.g{display:none;font-family:var(--serif);font-size:26px;color:var(--c6)}
+.asacard .d{display:none;font-size:14px;color:var(--ink2);margin-top:4px}
+.asacard.open{background:color-mix(in srgb,var(--c6) 10%,var(--card));border-color:var(--c6)}
+.asacard.open b.g,.asacard.open .d{display:block}
+.sortcard .row button[data-v="D"]{background:var(--c6)}
+.sortcard .row button[data-v="S"]{background:var(--c4)}
+.sortcard .row button[data-v="A"]{background:var(--c1)}
+
+/* ---------- footer ---------- */
+footer{position:relative;z-index:1;margin-top:30px;background:var(--night);color:rgba(255,255,255,.82)}
+footer:before{content:"";display:block;height:5px;background:linear-gradient(90deg,var(--c1),var(--c5),var(--c2),var(--c3),var(--c6))}
+.footin{max-width:1200px;margin:0 auto;padding:26px 20px 40px;display:grid;grid-template-columns:1.2fr 1fr;gap:26px;font-size:14.5px}
+.footin h4{font-size:18px;color:#fff;margin-bottom:6px}
+.footin .iconbtn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff}
+.footin a{color:#B9C6FF}
+
+@media (max-width:980px){
+  .route,.stat{grid-column:span 6}
+}
+@media (max-width:900px){
+  .herogrid{grid-template-columns:1fr}
+  .learnwrap{grid-template-columns:1fr}
+  .toc{position:static;flex-direction:row;overflow-x:auto}
+  .toc button{white-space:nowrap}
+  .lab{grid-template-columns:1fr}
+  .footin{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .map{grid-template-columns:1fr;gap:14px}
+  .map svg.wires{display:none}
+  .mcenter{aspect-ratio:auto;border-radius:18px;order:-1;animation:none}
+  .meter{display:none}
+  .brand small{display:none}
+  body{font-size:16.5px}
+  .hero{padding:30px 22px 26px;border-radius:22px}
+  nav.tabs{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  .chhead .big{font-size:110px}
+}
+@media (max-width:520px){
+  .route,.stat{grid-column:span 12}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important}
+  .wavebox.play path.trace{stroke-dashoffset:0}
+  .map svg.wires path{stroke-dashoffset:0}
+  .map .mnode{opacity:1;transform:none}
+  .hero .bubbles{display:none}
+}
+@media print{
+  header.mast,nav.tabs,.wm,.hero .bubbles{display:none}
+  section.tab{display:block!important}
+}
+
+/* clinic lab */
+#fundsvg .lmk line,#invsvg .lmk line{stroke:var(--muted);stroke-dasharray:2 4}
+#fundsvg .lmk text,#invsvg .lmk text{font-family:var(--mono);font-size:10.5px;fill:var(--ink2)}
+.invgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.invgrid div{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.invgrid b{display:block;font-size:14.5px;font-weight:600}
+@media (max-width:520px){.invgrid{grid-template-columns:1fr}}
+.whorow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+#whosvg .wl{font-family:var(--mono);font-size:10.5px;fill:var(--ink2)}
+#whosvg .wpulse{transform-box:fill-box;transform-origin:center}
+#whosvg .wpulse.go{animation:wpop .5s ease both;animation-delay:var(--d)}
+@keyframes wpop{0%{transform:scale(.6);opacity:.2}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+.asacard b.g{font-size:21px}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+header.mast{top:env(safe-area-inset-top,0px)}
+@media (prefers-reduced-motion: reduce){#whosvg .wpulse.go{animation:none}}
+</style>
+<title>Virginity, Pregnancy and Delivery: Forensic Medicine Notes for MBBS</title>
+<meta name="description" content="Virginity, Pregnancy and Delivery: Virginity, and what the hymen can’t tell you. Study notes, flashcards, quiz and cases for MBBS.">
+<meta name="author" content="Dr Harvinder Singh Chhabra">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://forensicworkbench.com/notes/virginity-pregnancy-delivery/">
+<link rel="alternate" hreflang="en" href="https://forensicworkbench.com/notes/virginity-pregnancy-delivery/">
+<link rel="alternate" hreflang="hi" href="https://forensicworkbench.com/notes/virginity-pregnancy-delivery/hi/">
+<link rel="alternate" hreflang="x-default" href="https://forensicworkbench.com/notes/virginity-pregnancy-delivery/">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
+<link rel="icon" href="/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Forensic Medicine Workbench">
+<meta property="og:title" content="Virginity, Pregnancy and Delivery: a study companion for MBBS">
+<meta property="og:description" content="Virginity, Pregnancy and Delivery: Virginity, and what the hymen can’t tell you. Study notes, flashcards, quiz and cases for MBBS.">
+<meta property="og:url" content="https://forensicworkbench.com/notes/virginity-pregnancy-delivery/">
+<meta property="og:image" content="https://forensicworkbench.com/seal-card.jpg">
+<meta property="og:image:alt" content="Forensic Medicine Workbench">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "Virginity, Pregnancy and Delivery: a study companion for MBBS",
+ "alternateName": "FMT-09",
+ "description": "Virginity, Pregnancy and Delivery: Virginity, and what the hymen can’t tell you. Study notes, flashcards, quiz and cases for MBBS.",
+ "url": "https://forensicworkbench.com/notes/virginity-pregnancy-delivery/",
+ "inLanguage": "en-IN",
+ "learningResourceType": [
+  "Study notes",
+  "Flashcards",
+  "Quiz"
+ ],
+ "isAccessibleForFree": true,
+ "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+ "dateModified": "2026-12-27",
+ "author": {
+  "@type": "Person",
+  "name": "Dr Harvinder Singh Chhabra"
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "name": "Forensic Medicine Workbench",
+  "url": "https://forensicworkbench.com/"
+ }
+}
+</script>
+</head>
+<body>
+<style>.fw-top{display:flex;gap:8px 16px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:9px 16px;font:500 13px/1.4 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;background:#fff;color:#1b2333;border-bottom:1px solid #d9dde6;position:relative;z-index:3}.fw-top a{color:inherit;text-decoration:none}.fw-top a:hover,.fw-top a:focus-visible{text-decoration:underline}@media print{.fw-top{display:none}}body.playing .fw-top{display:none}</style>
+<nav class="fw-top" aria-label="Forensic Workbench"><a href="/">&larr; Forensic Workbench</a><span><a href="/notes/">All chapters</a> &nbsp; <a href="/notes/virginity-pregnancy-delivery/hi/" hreflang="hi" lang="hi">हिन्दी में पढ़ें</a></span></nav>
+
+<div class="wm" aria-hidden="true">Dr H S Chhabra</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="wg" x1="0" x2="1"><stop offset="0" stop-color="#8FB3FF"/><stop offset=".45" stop-color="#B9A6FF"/><stop offset=".7" stop-color="#FF8FB7"/><stop offset="1" stop-color="#FF5A5A"/></linearGradient>
+    <linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#2F6BF2"/><stop offset=".5" stop-color="#7B4AE2"/><stop offset="1" stop-color="#E0457B"/></linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBE3D3"/><stop offset="1" stop-color="#F1C7AE"/></linearGradient>
+  </defs>
+</svg>
+
+<header class="mast">
+  <div class="mastin">
+    <div class="logo" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20l6-6M10 14l8-8a2 2 0 013 3l-8 8M14 6l4 4"/></svg></div>
+    <div class="brand">Virginity, Pregnancy and Delivery <small>a study companion for MBBS</small></div>
+    <div class="mastright">
+      <span class="meter" id="meter"></span>
+      <button class="iconbtn" id="themeBtn" aria-label="Switch light or dark"><svg class="ico" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg><span>Theme</span></button>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Sections" id="tabs"></nav>
+</header>
+
+<main id="main">
+
+<!-- START -->
+<section class="tab" id="t-start" role="tabpanel">
+  <div class="hero" id="hero">
+    <div class="bubbles motes" id="bubbles" aria-hidden="true"></div>
+    <div class="herogrid">
+      <div>
+        <h1>Virginity, Pregnancy<br><em>and Delivery</em></h1>
+        <p class="ety">Three questions a court may put about a woman’s body. Each has signs you can find and limits you must state, because <b>what she reports, what you find and what proves it</b> aren’t the same thing.</p>
+      </div>
+      <div class="wavebox" id="wave">
+        <div class="micro" style="color:rgba(255,255,255,.75);margin-bottom:6px">the pregnancy timeline</div>
+        <svg viewBox="0 0 520 196" role="img" aria-label="When the main signs of pregnancy appear, from a missed period at four weeks to term at forty" id="ladder"></svg>
+        <div class="wavecap">
+          <span class="micro">when each sign appears</span>
+          <button class="iconbtn" id="replay"><svg class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 109-9 9 9 0 00-6.4 2.6L3 8M3 3v5h5"/></svg>Replay</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bento" id="bento"></div>
+
+  <div class="card carry">
+    <h3>Five ideas to carry out of this chapter</h3>
+    <div class="carrylist">
+      <div style="--k:var(--c1)">An intact hymen presumes virginity; it doesn’t prove it, and a torn one doesn’t prove intercourse. Past sexual experience has no place in a rape report.</div>
+      <div style="--k:var(--c2)">Signs of pregnancy come in three tiers. Only those from the foetus itself, its heart, its movements under your hand and its image, prove it.</div>
+      <div style="--k:var(--c6)">Consent comes first: hers, in writing, before witnesses. An arrested woman is examined by or under a female doctor.</div>
+      <div style="--k:var(--c3)">The law sets no maximum length for pregnancy. 280 days is the average, 210 days the usual threshold of viability.</div>
+      <div style="--k:var(--c4)">A delivery is dated by the uterus, the cervix and the lochia, which change on a known schedule over the first six weeks.</div>
+    </div>
+  </div>
+</section>
+
+<!-- MAPS -->
+<section class="tab" id="t-maps" role="tabpanel">
+  <div class="pagehero" style="--k:var(--c5)"><h2 data-ico="maps">Mind maps</h2><p>See the whole shape first, then fill it in. Each branch opens the matching part of the notes.</p></div>
+  <div class="mapsw" id="mapsw"></div>
+  <div class="mapstage"><div class="map" id="map"><svg class="wires" id="wires" aria-hidden="true"></svg></div></div>
+</section>
+
+<!-- LEARN -->
+<section class="tab" id="t-learn" role="tabpanel">
+  <div class="pagehero" style="--k:var(--c6)"><h2 data-ico="learn">Study notes</h2><p>Each point gives the term first, then one plain sentence on what it means. The source sits beside it so you can go back to the book.</p></div>
+  <div class="learnwrap">
+    <div class="toc" id="toc"></div>
+    <div id="chapters"></div>
+  </div>
+</section>
+
+<!-- POST-MORTEM -->
+<section class="tab" id="t-pm" role="tabpanel">
+  <div class="pagehero" style="--k:#8A3B12"><h2 data-ico="pm">The examination</h2><p>The practical core of the chapter. The six steps of examining a woman for virginity, pregnancy or delivery, then what to ask, look for and test in each kind of case, living or dead.</p></div>
+  <div class="card pmorder">
+    <h3>Examine in order</h3>
+    <div class="pmsteps" id="pmsteps"></div>
+    <div class="pmstepbody" id="pmstepbody"></div>
+  </div>
+  <div class="pmbar"><div class="mapsw" id="pmchips" style="margin:0"></div><button class="btn ghost" id="pmrecall" style="--k:#8A3B12" aria-pressed="false">Hide the details and test yourself</button></div>
+  <div id="pmbody"></div>
+  <div class="card pmartwrap">
+    <h3>Things that mislead</h3>
+    <p style="margin:4px 0 12px;color:var(--ink2)">Four points on which a sound examination can still lead to a wrong opinion.</p>
+    <div class="artgrid" id="pmart"></div>
+  </div>
+</section>
+
+<!-- CLINIC LAB -->
+<section class="tab" id="t-lab" role="tabpanel">
+  <div class="pagehero" style="--k:var(--c1)"><h2 data-ico="lab">Clinic lab</h2><p>Move the uterus through pregnancy and back again after delivery, then sort the signs of pregnancy into the three tiers.</p></div>
+
+  <div class="card labblock">
+    <div class="labhead"><div><h3>Height of the fundus</h3><p>Drag through the weeks and watch where the top of the uterus sits against the three landmarks.</p></div></div>
+    <div class="haase">
+      <svg viewBox="0 0 330 270" id="fundsvg" role="img" aria-label="The abdomen with the height of the pregnant uterus against the symphysis, umbilicus and xiphisternum"></svg>
+      <div>
+        <label class="micro" for="fw">weeks of pregnancy: <b id="fwv">12</b></label>
+        <input type="range" id="fw" min="12" max="40" value="24" style="width:100%">
+        <div id="fundout"></div>
+      </div>
+    </div>
+    <p class="src">Levels after Reddy; Vij puts the umbilicus at 20 weeks. A guide, not a measurement: the umbilicus sits at different heights in different women.</p>
+  </div>
+
+  <div class="card labblock">
+    <div class="labhead"><div><h3>Dating a delivery</h3><p>Drag through the days after birth. Every finding changes on its own schedule, so read them together.</p></div></div>
+    <div class="haase">
+      <svg viewBox="0 0 330 270" id="invsvg" role="img" aria-label="The uterus shrinking back into the pelvis after delivery"></svg>
+      <div>
+        <label class="micro" for="iv">days since delivery: <b id="ivv">0</b></label>
+        <input type="range" id="iv" min="0" max="42" value="0" style="width:100%">
+        <div id="invout"></div>
+      </div>
+    </div>
+    <p class="src">Figures from Reddy, after a full-term delivery. After a premature delivery the signs are weaker.</p>
+  </div>
+
+  <div class="sorter">
+    <div class="sorthead">
+      <div>
+        <h3>Presumptive, probable or positive?</h3>
+        <p style="margin:6px 0 0;color:var(--ink2);max-width:62ch">Each card is a finding in a woman thought to be pregnant. Which tier does it belong to?</p>
+      </div>
+      <div class="ring"><svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="26"/><circle class="fg" id="sortring" cx="32" cy="32" r="26"/></svg><div><b id="sortnum">0/14</b><div class="micro" id="sortscore"></div></div></div>
+    </div>
+    <div style="margin-top:10px"><button class="btn ghost" id="sortreset" style="--k:var(--c1)">Shuffle and start again</button></div>
+    <div class="sortgrid" id="sortgrid"></div>
+  </div>
+</section>
+
+<!-- TRICKS -->
+<section class="tab" id="t-tricks" role="tabpanel">
+  <div class="pagehero" style="--k:var(--c2)"><h2 data-ico="tricks">Memory tricks</h2><p>These are memory devices made for this page, not statements from the books. Each one carries the fact it helps you hold, with its source.</p></div>
+  <div class="trickgrid" id="trickgrid"></div>
+</section>
+
+<!-- CARDS -->
+<section class="tab" id="t-cards" role="tabpanel">
+  <div class="pagehero" style="--k:var(--c8)"><h2 data-ico="cards">Flashcards</h2><p>Say the answer out loud before you turn the card. Star the ones that slip away, then study only the starred pile.</p></div>
+  <div class="fcbar" id="fcbar"></div>
+  <div class="deck">
+    <div class="flip" id="flip" tabindex="0" aria-live="polite">
+      <div class="flipin">
+        <div class="face front"><div class="ftop"><span class="micro" id="fcTopic"></span><span class="micro" id="fcCount"></span></div><div class="q" id="fcQ"></div><div class="fsrc">Tap or press space to turn</div></div>
+        <div class="face back"><div class="big" id="fcA"></div><div class="line" id="fcL"></div><div class="fsrc" id="fcS"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="fcnav">
+    <button class="btn ghost" id="fcPrev"><svg class="ico" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>Previous</button>
+    <button class="star" id="fcStar" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></svg><span>Star</span></button>
+    <button class="btn" id="fcNext">Next<svg class="ico" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="tab" id="t-quiz" role="tabpanel">
+  <div class="pagehero" style="--k:var(--c4)"><h2 data-ico="quiz">Test yourself</h2><p>Pick an answer and read the reason, whether you were right or not. The reason is where the learning sits. Keys 1 to 4 work too.</p></div>
+  <div class="card quizbox" id="quiz"></div>
+</section>
+
+<!-- CASES -->
+<section class="tab" id="t-cases" role="tabpanel">
+  <div class="pagehero" style="--k:#B7791F"><h2 data-ico="cases">Case files</h2><p>Short scenes, the kind you’ll meet in a viva or in your first year of medicolegal work. Read the findings, then decide.</p></div>
+  <div class="casegrid" id="casegrid"></div>
+</section>
+
+<!-- HISTORY -->
+<section class="tab" id="t-history" role="tabpanel">
+  <div class="pagehero" style="--k:var(--c7)"><h2 data-ico="history">People and fun facts</h2><p>Half the signs in this chapter are named after people. Knowing who they were makes the names stick.</p></div>
+  <div class="card factbox">
+    <div class="qm" aria-hidden="true">“</div>
+    <div class="micro">Did you know?</div>
+    <div class="fact" id="fact"></div>
+    <div class="src" id="factsrc"></div>
+    <div style="margin-top:16px"><button class="btn" id="factNext">Another one</button></div>
+  </div>
+  <h3 style="font-size:28px;margin:34px 0 6px">A timeline of names</h3>
+  <div class="timeline" id="timeline"></div>
+</section>
+
+<!-- WATCH -->
+<section class="tab" id="t-watch" role="tabpanel">
+  <div class="pagehero" style="--k:#C026D3"><h2 data-ico="watch">Watch and read</h2><p>Links open in a new tab. These videos are by other people, chosen as starting points and not checked line by line. Where one disagrees with your textbook, go with the textbook and bring the question to class.</p></div>
+  <div class="vidgrid" id="vidgrid"></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footin">
+    <div>
+      <h4>Please read</h4>
+      <p>This page guides your study. It doesn’t replace your textbook, your teachers or your own judgement, and any opinion you give in a report or in court is yours alone. The legal sections follow the BNS, BNSS and BSA of 2023, the Hindu Marriage Act 1955 and the PCPNDT Act 1994; check them against the bare Acts and current rules before you rely on them. For guidance, write to Dr Harvinder Singh Chhabra at <a href="mailto:dr.fmt.hsc@gmail.com">dr.fmt.hsc@gmail.com</a>.</p>
+      <p>Sources: Reddy KSN, The Essentials of Forensic Medicine and Toxicology; Vij K, Textbook of Forensic Medicine and Toxicology, 5th ed. Facts are restated in our own words; no text or figure is reproduced.</p>
+    </div>
+    <div>
+      <h4>Credits and licence</h4>
+      <p>Prepared by Dr Harvinder Singh Chhabra.</p>
+      <p>Licensed CC BY-NC-ND 4.0. You may copy and share it for teaching, with credit, unchanged and not for sale.</p>
+      <button class="iconbtn" id="resetAll">Clear my progress on this device</button>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ================= DATA: VIRGINITY, PREGNANCY AND DELIVERY ================= */
+const TABS=[
+ ["start","Start"],["maps","Mind maps"],["learn","Study notes"],["pm","The examination"],["lab","Clinic lab"],["tricks","Memory tricks"],
+ ["cards","Flashcards"],["quiz","Quiz"],["cases","Case files"],["history","People and facts"],["watch","Watch and read"]
+];
+
+const CH=[
+ {id:"c1",title:"Virginity, and what the hymen can’t tell you",lede:"The body keeps a poor record of sexual history. Learn the signs so you can explain, in court, why none of them proves anything on its own.",
+  groups:[
+   {h:"The terms",items:[
+    ["Virgin (virgo intacta)","A woman who has never had sexual intercourse.","Reddy, Vij"],
+    ["Defloration","Loss of virginity.","Reddy, Vij"],
+    ["When the question arises","Nullity of marriage, divorce, defamation and rape.","Reddy"],
+    ["True and false virgin","A true virgin has an intact hymen and no sexual experience. A false virgin has had intercourse, but her loose, elastic or thick hymen has stretched without tearing.","Reddy, Vij"]]},
+   {h:"The hymen",items:[
+    ["What it is","A fold of mucous membrane about 1 mm thick at the vaginal opening, usually broadest at the back.","Reddy"],
+    ["Its opening in children","Roughly 1 mm of diameter per year of age. At ten the tip of the little finger passes; at puberty, one finger.","Reddy"],
+    ["Types","Crescentic (semilunar), the commonest; annular; infantile; cribriform (several holes); vertical; septate (two holes side by side); microperforate; fimbriated; imperforate (no opening).","Reddy"],
+    ["Natural notch or tear?","Natural notches are usually symmetrical, sit at the front, stop short of the vaginal wall and are covered with mucosa. Tears from intercourse or an object usually sit at the back or sides, reach the vaginal wall and have raw edges.","Reddy"],
+    ["Carunculae myrtiformes (hymenal tags)","Small fleshy tags round the hymenal ring left after repeated intercourse and childbirth.","Reddy"]]},
+   {h:"Other causes of a torn hymen",items:[
+    ["Accidental fall","A straddle fall on a projecting object tears the labia, perineum and hymen together, usually with injuries elsewhere on the body. Riding, jumping and dancing don’t tear the hymen.","Reddy"],
+    ["Foreign bodies and masturbation","Large objects can tear it, but masturbation is usually confined to parts in front of the hymen.","Reddy"],
+    ["Medical","Surgery and gynaecological examination; rarely a tampon.","Reddy"],
+    ["Disease","Ulceration from infection, or scratching from irritation.","Reddy"]]},
+   {h:"What the findings mean",items:[
+    ["An intact hymen","A presumption of virginity, not proof. Women who have had intercourse, pregnant women and even sex workers have been found with an intact hymen.","Reddy, Vij"],
+    ["Signs taken together","Hymen unbroken, fourchette and posterior commissure unscarred, vagina narrow and ridged: together these point to virginity. None does alone.","Reddy"],
+    ["A single act","Changes the parts very little, apart from tearing the hymen.","Reddy"],
+    ["After repeated intercourse","The vagina lengthens and the rugae flatten. Tampons and fingers usually don’t cause this.","Reddy, Vij"]]}
+  ],
+  tables:["virgin"],
+  notes:[["Why this examination is now rarely done","The Supreme Court has held the two-finger test unconstitutional (Lillu v State of Haryana, 2013) and said anyone doing it is guilty of misconduct (State of Jharkhand v Shailendra Kumar Rai, 2022). In a rape case the victim’s past sexual experience isn’t relevant to consent (BSA S 48, Evidence Act S 53A), so a report shouldn’t comment on it. The anatomy is taught here so you can explain why hymen findings prove so little.","warn"]]},
+ {id:"c2",title:"Pregnancy: why it matters, and the early signs",lede:"The question is rarely clinical. Someone has a legal reason to claim or deny a pregnancy, so the examination has to stand up in court.",
+  groups:[
+   {h:"When a court asks",items:[
+    ["As a witness","Pregnancy alone doesn’t excuse a woman from court. She is excused if delivery is near or attendance would endanger her or the child.","Reddy, Vij"],
+    ["Under sentence of death","If she is found pregnant, the High Court must commute the sentence to imprisonment for life (BNSS S 456, CrPC S 416).","Statute; Vij"],
+    ["Property and compensation","A widow may feign pregnancy to produce an heir, or to claim more compensation after her husband’s death.","Reddy, Vij"],
+    ["Marriage and reputation","Pregnancy in divorce, breach of promise, seduction or blackmail; an unmarried woman or widow defamed by the allegation.","Reddy, Vij"],
+    ["Crime","Pregnancy as a motive for suicide or murder; in criminal abortion, concealment of birth and infanticide.","Reddy, Vij"],
+    ["Pregnancy at marriage","A wife pregnant by another man at the marriage makes it voidable (HMA S 12(1)(d)).","Statute; Reddy"]]},
+   {h:"Consent",items:[
+    ["Her written consent","Explain why she is being examined and what may follow, then take written consent before witnesses. A relative’s request gives no authority.","Reddy, Vij"],
+    ["Without consent","Examining without consent invites a civil claim and a charge of assault.","Vij"],
+    ["An arrested woman","On a police request, an arrested woman can be examined, but only by or under the supervision of a female registered medical practitioner (BNSS S 51(2), CrPC S 53(2)).","Statute; Vij"],
+    ["A minor or a woman of unsound mind","Consent comes from a parent or guardian.","Vij"]]},
+   {h:"Presumptive signs: what she notices",items:[
+    ["Amenorrhoea (missed periods)","The earliest symptom, but fear, illness or longing for a child can stop periods, and bleeding can occur in the first two to three months of pregnancy.","Reddy, Vij"],
+    ["Breast changes","Tingling, enlargement and nodularity after two months; darker areola; Montgomery’s tubercles by the end of the second month; colostrum from about the third. Useful in a first pregnancy, much less so later.","Reddy, Vij"],
+    ["Morning sickness","From about four to six weeks to about sixteen. Variable and unreliable.","Reddy, Vij"],
+    ["Quickening","The mother first feels the baby move, at about 16 to 20 weeks.","Reddy, Vij"],
+    ["Pigmentation","Linea nigra from pubis to umbilicus, and darker vulva, areolae and face.","Reddy, Vij"],
+    ["Chadwick’s or Jacquemier’s sign","The vaginal lining turns violet then blue from venous congestion, from about 4 to 8 weeks.","Reddy, Vij"],
+    ["Others","Frequent passing of urine, tiredness, salivation, odd food cravings (pica).","Reddy, Vij"]]}
+  ]},
+ {id:"c3",title:"Probable and positive signs",lede:"Presumptive signs are what she reports. Probable signs are what you find. Only the positive signs, which come from the foetus itself, prove a pregnancy.",
+  groups:[
+   {h:"Probable signs",items:[
+    ["Enlarging abdomen","The uterus rises out of the pelvis after 12 weeks and reaches the umbilicus at about 20 to 24 weeks and the xiphisternum at 36; then it sinks a little. Striae gravidarum appear late in pregnancy.","Reddy, Vij"],
+    ["Hegar’s sign","The soft, compressible isthmus felt between two hands, from about 6 to 12 weeks. No other physical finding in early pregnancy is worth as much.","Reddy, Vij"],
+    ["Goodell’s sign","The cervix softens from the second month.","Reddy"],
+    ["Braxton Hicks contractions","Painless, intermittent contractions felt after about 16 weeks. They continue even if the foetus is dead.","Reddy, Vij"],
+    ["Ballottement","A tap sends the foetus up through the fluid and it drops back onto the fingers, at 16 to 20 weeks.","Reddy, Vij"],
+    ["Uterine souffle","A soft blowing sound over the uterus in time with the mother’s pulse, from the end of the fourth month. A fibroid can produce it too.","Reddy, Vij"],
+    ["Pregnancy tests","hCG (human chorionic gonadotrophin) can be found in blood about 8 days after conception. Immunological tests are about 98% accurate; the old animal tests are no longer used. A negative test is repeated a week later.","Reddy, Vij"]]},
+   {h:"Positive signs: from the foetus",items:[
+    ["Foetal heart sounds","The only sign that, alone, is perfectly reliable. Heard with a Doppler from about 10 weeks and a Pinard stethoscope at about 17 to 20. Rate 120 to 160 a minute, not in time with the mother’s pulse.","Vij, Reddy"],
+    ["Foetal parts and movements","Movements felt by the examiner’s hand by about 24 weeks; parts clearly palpable later.","Reddy"],
+    ["Funic (umbilical) and placental souffle","Sounds in time with the foetal heart, not the mother’s.","Reddy"],
+    ["Ultrasound","Gestational sac by 6 weeks, embryo by 7, heartbeat soon after. Crown–rump length at 8 to 14 weeks gives the most accurate age.","Reddy, Vij"],
+    ["X-ray","Foetal skeleton from about 16 weeks. Rarely used now because of radiation.","Reddy, Vij"]]},
+   {h:"When the signs mislead",items:[
+    ["Pseudocyesis (false pregnancy)","A woman near menopause, or longing for a child, develops many symptoms, a swollen abdomen from fat or gas, and even imagined movements. Tests and ultrasound are negative.","Reddy, Vij"],
+    ["Unaware pregnancy","A woman can be pregnant, rarely even to term, without knowing it.","Reddy"],
+    ["Size and dates","The uterus is smaller than expected in ectopic pregnancy, foetal death or too little fluid; larger in twins, hydatidiform mole or too much fluid.","Vij"]]},
+   {h:"Pregnancy in the dead",pointer:"preg",text:"The autopsy proof of pregnancy, and how to date a delivery from the uterus, are in The examination tab."}
+  ]},
+ {id:"c4",title:"How long, how many, and whose",lede:"The law sets no fixed length for a pregnancy. Twins, posthumous children and disputed fathers all turn on the same question: could this man have fathered this child?",
+  groups:[
+   {h:"Length of pregnancy",items:[
+    ["Average","280 days from the first day of the last period; about 270 days from conception.","Reddy, Vij"],
+    ["Conception can’t be dated exactly","Sperm can fertilise for about 48 hours and the egg survives about a day, so even a known date of intercourse gives only an estimate.","Reddy, Vij"],
+    ["No legal maximum","Each case is decided on its facts. Pregnancies of 328 days are well documented; 331 days was accepted in Gaskill v Gaskill, and 360 days was rejected by the House of Lords.","Reddy, Vij"],
+    ["Viability","A baby born at or after 210 days (30 weeks) of uterine life is viable. One born after 180 days may survive, and some born earlier have.","Reddy, Vij"],
+    ["Posthumous child","Born after the father’s death, conceived by him. Legitimacy and inheritance are the issues.","Reddy"]]},
+   {h:"Twins, and the odd cases",items:[
+    ["Twin pregnancy","About 1.5% of pregnancies; about 70% of twins come from two eggs.","Reddy"],
+    ["Superfecundation","Two eggs from the same cycle fertilised by two acts of intercourse, possibly by two men. Proved only when twins differ in race or blood group in a way one father can’t explain.","Reddy, Vij"],
+    ["Superfoetation","A second egg fertilised when the woman is already pregnant, before the decidua closes the cavity in the first trimester. Possible, hard to prove.","Reddy, Vij"],
+    ["Foetus papyraceus (foetus compressus)","One twin dies early and is flattened by the other, delivered with it at term.","Reddy"]]},
+   {h:"Legitimacy and paternity",items:[
+    ["Presumption of legitimacy, BSA S 116 (Evidence Act S 112)","A child born during a valid marriage, or within 280 days after it ends while the mother stays unmarried, is conclusively legitimate unless the husband had no access.","Statute; Reddy"],
+    ["Rebutting it","Proof that the husband was pre-pubertal, incapable of fathering, had no access when the child was conceived, or has an incompatible blood group.","Reddy"],
+    ["Parental likeness","Only corroborative, even when strong.","Reddy"],
+    ["Atavism","A child resembling grandparents rather than parents.","Reddy"],
+    ["Blood groups and DNA","Blood groups can exclude a man; DNA profiling can include or exclude him with near certainty.","Reddy"],
+    ["Maintenance of the child, BNSS S 144 (CrPC S 125)","Once paternity is fixed, a magistrate can order the father to pay for the child’s necessities.","Statute; Reddy"],
+    ["Supposititious child","A woman pretends pregnancy and produces another’s baby, or swaps a girl for a boy, to claim property or money. Examine her for signs of pregnancy and delivery; DNA settles it.","Reddy, Vij"]]}
+  ]},
+ {id:"c5",title:"Delivery, recent and remote",lede:"The uterus is a clock. It shrinks on a known schedule after birth, so its size, the cervix and the lochia date a delivery to within days.",
+  groups:[
+   {h:"When it matters",items:[
+    ["Delivery","The birth of the child, whether pushed out or drawn out. Courts ask about it in abortion, infanticide, concealment of birth, feigned delivery, legitimacy, nullity, divorce and blackmail.","Reddy"]]},
+   {h:"Recent delivery in the living",items:[
+    ["General","Pale, tired, slightly feverish with a fast pulse for two or three days.","Reddy"],
+    ["Breasts","Full and tender, colostrum or milk expressible. Colostrum corpuscles in the milk point to a delivery within days.","Reddy"],
+    ["Abdomen","Lax and wrinkled with striae, which may fade and don’t always form.","Reddy"],
+    ["Perineum and labia","Swollen, bruised or torn. The age of a tear helps date the delivery.","Reddy"],
+    ["Vagina","Smooth, roomy, with tears that heal by about the seventh day. Rugae return by about the third week.","Reddy"],
+    ["Uterus","Just after birth a hard mass 3 cm below the umbilicus, falling about 1.5 cm a day: midway to the pubis by day 6, at the pubis by day 14. Normal weight by 6 to 8 weeks.","Reddy"],
+    ["Cervix","The internal os starts closing in 24 hours; the external os admits two fingers, one with difficulty by a week, and is closed by two weeks.","Reddy"],
+    ["Lochia","Red (rubra) for 4 to 5 days, pale and serous (serosa) for the next 4, then yellowish-white (alba) until it stops at 2 to 3 weeks. It has a sour smell.","Reddy"],
+    ["Pregnancy test","Stays positive for about 7 to 10 days after delivery.","Reddy"],
+    ["A caution","These signs are clearer after a full-term delivery than a premature one.","Reddy"]]},
+   {h:"Remote delivery",items:[
+    ["What lasts","A full-term pregnancy leaves permanent marks; one short pregnancy may leave little or none.","Reddy"],
+    ["Signs in the living","Lax abdomen with silvery striae (linea albicantes); lax breasts with dark areolae; labia that don’t close the opening; an old perineal scar; smooth vaginal walls; a transverse, scarred external os.","Reddy"],
+    ["Signs in the dead","The uterus is bigger and heavier, its body runs to twice the cervix’s length, and the cavity is rounded.","Reddy"]]}
+  ],
+  tables:["parous"]},
+ {id:"c6",title:"The law today",lede:"Most of the law here protects the woman: her consent, her privacy and her child. Know the sections so your report fits the question the court is actually asking.",
+  groups:[
+   {h:"Examination",items:[
+    ["Consent","Written, informed, before witnesses. A family’s request isn’t consent.","Reddy, Vij"],
+    ["Examination of an arrested woman, BNSS S 51(2) (CrPC S 53(2))","Only by or under the supervision of a female registered medical practitioner.","Statute"],
+    ["Examination of a rape victim, BNSS S 184 (CrPC S 164A)","With her consent, by a registered medical practitioner, reporting injuries, her mental condition and material particulars.","Statute"],
+    ["No two-finger test","Held to violate privacy and dignity (Lillu, 2013); doing it is misconduct (Shailendra Kumar Rai, 2022). The 2014 Health Ministry guidelines also exclude it.","Case law"],
+    ["Past sexual experience, BSA S 48 (Evidence Act S 53A)","Not relevant to consent in a rape trial. A report shouldn’t say a woman is ‘habituated to intercourse’.","Statute; Case law"],
+    ["Sex of the foetus, PCPNDT Act 1994","It must not be disclosed after an ultrasound.","Statute; Reddy"]]},
+   {h:"Pregnancy and the courts",items:[
+    ["Death sentence, BNSS S 456 (CrPC S 416)","A pregnant woman’s death sentence must be commuted to imprisonment for life. Older editions of Reddy describe postponement; the 2008 amendment made commutation mandatory.","Statute; Vij"],
+    ["Quick with child, BNS S 88 (IPC S 312)","Causing miscarriage carries a heavier punishment when the woman is quick with child, meaning she has felt the foetus move.","Statute; Vij"],
+    ["Voidable marriage, HMA S 12(1)(d)","The wife was pregnant by another man at marriage, the husband didn’t know, he petitions within a year and hasn’t had intercourse with her since learning of it.","Statute; Vij"],
+    ["Legitimacy, BSA S 116","Birth in a valid marriage is conclusive proof of legitimacy unless there was no access.","Statute"],
+    ["Maintenance, BNSS S 144","A father can be ordered to maintain his child, legitimate or not.","Statute"]]}
+  ],
+  notes:[["Check before you quote","Section numbers under the BNS, BNSS and BSA come from the Acts, not the textbooks. Confirm each against the bare Act.","warn"]]}
+];
+
+const TABLES={
+ virgin:{title:"Virgin and deflorated: the textbook comparison",head:["Part","Virgin","After intercourse"],rows:[
+  ["Hymen","Intact and firm, smooth edges, opening admits a little finger","Torn, or intact but loose with a wide opening"],
+  ["Labia majora","Full, meeting in the midline, hiding the opening","Less full, apart, opening may be visible"],
+  ["Labia minora","Covered by the labia majora","Exposed, may protrude"],
+  ["Fourchette and fossa navicularis","Intact; fossa inconspicuous","May show a healed tear; fossa more obvious"],
+  ["Vestibule","Narrow","Wider"],
+  ["Vagina","Narrow, marked rugae","Longer, rugae flatter"]],
+  note:"Restated from Reddy and Vij. No single row proves anything; see the note below."},
+ parous:{title:"The uterus that has carried a baby to term",head:["Feature","Parous","Nulliparous"],rows:[
+  ["Size","About 9 × 6.5 cm, thicker","About 7 × 4.5 cm, thinner"],
+  ["Weight","80 to 120 g","40 to 60 g"],
+  ["Body and cervix","Body twice the cervix’s length","Body and cervix about equal"],
+  ["Fundus","More convex, above the broad ligaments","Flatter, level with them"],
+  ["Cavity","Rounded, walls concave inside","Triangular, walls convex inside"],
+  ["External os","Transverse, irregular, scarred","Round, smooth, closed"]],
+  note:"Restated from Reddy."}
+};
+
+const SORT=[
+ ["Periods have stopped for eight weeks","A","The earliest symptom, but many other things stop periods."],
+ ["Nausea and vomiting every morning","A","Common, variable and unreliable."],
+ ["Montgomery’s tubercles and a darkening areola","A","Useful in a first pregnancy, much less later."],
+ ["She feels fluttering movements at 18 weeks","A","Quickening is what she reports; it can be imagined in pseudocyesis."],
+ ["The vaginal lining looks violet-blue","A","Chadwick’s sign comes from congestion, which other conditions can cause."],
+ ["A soft, compressible isthmus between two hands","B","Hegar’s sign: the most valuable early physical sign, but not proof."],
+ ["Painless contractions felt through the abdomen","B","Braxton Hicks contractions persist even after the foetus dies."],
+ ["A tap on the fornix; something bounces back","B","Ballottement can be mimicked by a tumour with fluid round it."],
+ ["A blowing sound in time with the mother’s pulse","B","Uterine souffle is heard over a fibroid too."],
+ ["A positive urine hCG test","B","Also positive in a molar pregnancy and some tumours."],
+ ["A heartbeat of 140 a minute, not in time with the mother’s pulse","C","Foetal heart sounds alone prove pregnancy."],
+ ["The examiner feels limbs move under the hand","C","Movements felt by the examiner come from the foetus itself."],
+ ["A foetal skull and spine on X-ray","C","The foetal skeleton is conclusive."],
+ ["A sound in time with the foetal heart over the cord","C","Funic souffle comes from the foetal circulation."]
+];
+
+const TRICKS=[
+ {t:"Three tiers of signs",col:"var(--c2)",hook:"She feels it, you find it, the foetus proves it.",letters:[["Presumptive","her symptoms"],["Probable","your findings"],["Positive","from the foetus"]],p:"",src:"Reddy, Vij"},
+ {t:"Hymen notch or tear",col:"var(--c1)",hook:"Front and covered: natural. Back and raw: torn.",p:"Natural notches are symmetrical, in front and covered by mucosa; tears are behind or at the sides and reach the vaginal wall.",src:"Reddy"},
+ {t:"Hymen in children",col:"var(--c1)",hook:"A millimetre a year.",p:"The opening grows about 1 mm in diameter for each year of age.",src:"Reddy"},
+ {t:"Chadwick and Hegar",col:"var(--c2)",hook:"Chadwick is a colour, Hegar is a softness.",p:"Blue vagina from 4 to 8 weeks; soft isthmus from 6 to 12 weeks.",src:"Reddy, Vij"},
+ {t:"Goodell’s sign",col:"var(--c2)",hook:"Goodell, the gooey cervix.",p:"The cervix softens from the second month.",src:"Reddy"},
+ {t:"Souffles",col:"var(--c6)",hook:"Uterine keeps her time; funic keeps the baby’s.",p:"Uterine souffle matches the mother’s pulse; funic and placental souffles match the foetal heart.",src:"Reddy"},
+ {t:"Gestation numbers",col:"var(--c3)",hook:"280 average, 210 viable, no legal maximum.",p:"Gaskill’s 331 days was accepted; 360 was not.",src:"Reddy, Vij"},
+ {t:"Superfecundation and superfoetation",col:"var(--c3)",hook:"Fecundation: same cycle. Foetation: already pregnant.",p:"Superfecundation fertilises two eggs of one cycle; superfoetation fertilises a new egg in a pregnant woman.",src:"Reddy, Vij"},
+ {t:"Lochia",col:"var(--c4)",hook:"Red four, serous four, white till three weeks.",letters:[["Rubra","days 1 to 4 or 5"],["Serosa","next 4 days"],["Alba","to 2 or 3 weeks"]],p:"",src:"Reddy"},
+ {t:"The shrinking uterus",col:"var(--c4)",hook:"A finger a day, gone by fourteen.",p:"About 1.5 cm a day: midway by day 6, at the pubis by day 14.",src:"Reddy"},
+ {t:"Uterine weight after birth",col:"var(--c4)",hook:"1000, 500, 350, 100.",p:"At delivery, one week, two weeks and six weeks, in grams.",src:"Reddy"},
+ {t:"Parous uterus",col:"var(--c5)",hook:"Body twice the cervix.",p:"In a nulliparous uterus body and cervix are about equal.",src:"Reddy"}
+];
+
+const CARDS=[
+ ["Virginity","Virgo intacta","A woman who has never had intercourse","","Reddy, Vij"],
+ ["Virginity","Commonest type of hymen","Crescentic (semilunar)","","Reddy"],
+ ["Virginity","Hymenal opening in children","About 1 mm per year of age","","Reddy"],
+ ["Virginity","Where tears from intercourse usually sit","Behind or at the sides, reaching the vaginal wall","","Reddy"],
+ ["Virginity","Carunculae myrtiformes","Hymenal tags after repeated intercourse and childbirth","","Reddy"],
+ ["Virginity","Two-finger test held unconstitutional","Lillu v State of Haryana, 2013","","Case law"],
+ ["Pregnancy","Earliest symptom of pregnancy","Amenorrhoea","","Reddy"],
+ ["Pregnancy","Quickening","16–20 weeks","first movements she feels","Reddy, Vij"],
+ ["Pregnancy","Chadwick’s (Jacquemier’s) sign","Bluish vagina, 4–8 weeks","","Reddy, Vij"],
+ ["Pregnancy","Hegar’s sign","Soft isthmus, 6–12 weeks","most valuable early sign","Reddy, Vij"],
+ ["Pregnancy","Goodell’s sign","Softening of the cervix","","Reddy"],
+ ["Pregnancy","Ballottement","16–20 weeks","","Reddy, Vij"],
+ ["Pregnancy","Montgomery’s tubercles","Enlarged areolar glands by end of month 2","","Reddy"],
+ ["Pregnancy","Only sign reliable on its own","Foetal heart sounds","","Vij"],
+ ["Pregnancy","Foetal heart rate","120–160 a minute","","Vij"],
+ ["Pregnancy","Gestational sac on ultrasound","By 6 weeks","","Reddy, Vij"],
+ ["Pregnancy","Best ultrasound measure of age, 8–14 weeks","Crown–rump length","","Reddy, Vij"],
+ ["Pregnancy","Radiological sign of foetal death","Spalding’s sign: overlapping skull bones","","Reddy"],
+ ["Pregnancy","False pregnancy","Pseudocyesis","","Reddy, Vij"],
+ ["Gestation","Average length","280 days from LMP","","Reddy, Vij"],
+ ["Gestation","Viable after","210 days","180 days may survive","Reddy, Vij"],
+ ["Gestation","Gaskill v Gaskill accepted","331 days","","Vij"],
+ ["Gestation","Superfoetation","A second conception during pregnancy","","Reddy, Vij"],
+ ["Gestation","Foetus papyraceus","A dead twin flattened by the other","","Reddy"],
+ ["Delivery","Uterus at pubis after delivery","Day 14","","Reddy"],
+ ["Delivery","Lochia rubra lasts","4–5 days","","Reddy"],
+ ["Delivery","Vaginal tears heal by","About day 7","","Reddy"],
+ ["Delivery","External os closed by","2 weeks","","Reddy"],
+ ["Delivery","Uterine weight at 1 week","About 500 g","","Reddy"],
+ ["Delivery","Parous uterus weight","80–120 g","nulliparous 40–60 g","Reddy"],
+ ["Law","Pregnant woman sentenced to death","Commuted to life, BNSS S 456","CrPC S 416","Statute"],
+ ["Law","Arrested woman examined by","Or under a female doctor, BNSS S 51(2)","","Statute"],
+ ["Law","Presumption of legitimacy","BSA S 116","Evidence Act S 112","Statute"],
+ ["Law","Pregnant by another man at marriage","HMA S 12(1)(d): voidable","","Statute"]
+];
+
+const QUIZ=[
+ {q:"An intact hymen in an adult woman:",o:["Proves virginity","Is a presumption, not proof, of virginity","Rules out rape","Proves she has had intercourse"],a:1,e:"A loose, elastic or thick hymen can stretch without tearing. Cases are recorded in pregnant women and sex workers.",s:"Reddy, Vij"},
+ {q:"A natural notch in the hymen, unlike a tear, is usually:",o:["Posterior and reaching the vaginal wall","Anterior, symmetrical and covered by mucosa","Bleeding","At 6 o’clock"],a:1,e:"Tears from intercourse usually sit behind or at the sides and reach the vaginal wall.",s:"Reddy"},
+ {q:"Which is a positive sign of pregnancy?",o:["Amenorrhoea","Hegar’s sign","Foetal heart sounds","Uterine souffle"],a:2,e:"Only signs from the foetus itself prove pregnancy. Foetal heart sounds are the one sign reliable on their own.",s:"Vij"},
+ {q:"Hegar’s sign is:",o:["Blue discolouration of the vagina","Softening of the isthmus felt bimanually","Painless uterine contractions","Softening of the cervix"],a:1,e:"From about 6 to 12 weeks; the best physical finding in early pregnancy.",s:"Reddy, Vij"},
+ {q:"The uterine souffle is:",o:["In time with the foetal heart","In time with the mother’s pulse","Heard only after 36 weeks","Proof of pregnancy"],a:1,e:"A fibroid can produce it too, so it is only a probable sign.",s:"Reddy, Vij"},
+ {q:"Under BNSS S 456, a woman sentenced to death who is found pregnant:",o:["Has execution postponed till six months after delivery","Must have her sentence commuted to life imprisonment","Is released","Is executed after delivery"],a:1,e:"The 2008 amendment to CrPC S 416 made commutation mandatory, and the BNSS keeps it.",s:"Statute"},
+ {q:"The average length of pregnancy from the first day of the last period is:",o:["240 days","266 days","280 days","300 days"],a:2,e:"About 270 days from conception. The law sets no maximum.",s:"Reddy, Vij"},
+ {q:"A baby is generally regarded as viable if born after:",o:["120 days","150 days","210 days","260 days"],a:2,e:"One born after 180 days may also survive.",s:"Reddy, Vij"},
+ {q:"A new egg fertilised in a woman already carrying a pregnancy is called:",o:["Superfecundation","Superfoetation","Foetus papyraceus","Atavism"],a:1,e:"Possible in the first trimester before the decidual cavity closes, but hard to prove.",s:"Reddy, Vij"},
+ {q:"The uterus is no longer palpable above the pubis after delivery by about day:",o:["3","6","14","42"],a:2,e:"It falls about 1.5 cm a day and is midway by day 6.",s:"Reddy"},
+ {q:"Lochia serosa is seen:",o:["Days 1 to 4","Days 5 to 9 or so","After three weeks","Never"],a:1,e:"Red for 4 to 5 days, then serous for about 4, then white until it stops.",s:"Reddy"},
+ {q:"In a parous uterus, the body is:",o:["Equal to the cervix in length","Twice the length of the cervix","Half the cervix","Absent"],a:1,e:"In a nulliparous uterus body and cervix are about equal.",s:"Reddy"},
+ {q:"An arrested woman may be examined at police request only:",o:["By any doctor","By or under the supervision of a female registered medical practitioner","With her husband’s consent","In court"],a:1,e:"BNSS S 51(2), formerly CrPC S 53(2).",s:"Statute"},
+ {q:"The birth of a child during a valid marriage is conclusive proof of legitimacy under:",o:["BNS S 88","BSA S 116","BNSS S 144","HMA S 13"],a:1,e:"Unless the husband had no access when the child could have been conceived.",s:"Statute"},
+ {q:"A negative urine pregnancy test in early pregnancy should be:",o:["Accepted as final","Repeated about a week later","Replaced by an X-ray","Ignored"],a:1,e:"Immunoassays miss very early pregnancies; hCG rises over the following weeks.",s:"Vij"},
+ {q:"The Supreme Court in State of Jharkhand v Shailendra Kumar Rai (2022) held that the two-finger test:",o:["Is optional","Should be done only in adults","Amounts to misconduct by whoever performs it","Is needed to prove rape"],a:2,e:"It follows Lillu (2013), which held the test violates privacy and dignity.",s:"Case law"}
+];
+
+const CASES=[
+ {t:"The widow’s heir",f:["A man dies leaving property; his brother is next heir","Two months later the widow says she is pregnant","She reports missed periods and morning sickness","Breasts unremarkable; urine hCG and ultrasound negative"],
+  q:"What is your opinion?",o:["Pregnant: she has two presumptive signs","Not pregnant at present on examination and tests","Pseudocyesis proved","Can’t examine her"],a:1,
+  e:"Presumptive signs are her report. With negative tests and no foetus on ultrasound, there is no evidence of pregnancy. Repeat the test if the timing is very early."},
+ {t:"Dating a delivery",f:["A woman’s body is found in a canal","Breasts full, colostrum expressible","Uterus about 13 cm long and 500 g; placental site still raised","Cervix admits one finger with difficulty; brownish serous discharge"],
+  q:"About how long before death did she deliver?",o:["Within 24 hours","About a week","About six weeks","Never delivered"],a:1,
+  e:"A 500 g uterus 13 to 14 cm long, an os closing on one finger and lochia serosa all point to about a week."},
+ {t:"The 330-day child",f:["A husband left for work abroad and never returned","His wife delivers a healthy term baby 330 days later","He denies paternity","She says the baby is simply late"],
+  q:"What is the best medical answer?",o:["Impossible: the limit is 300 days","Possible: the law sets no maximum; DNA will settle it","He must be the father by presumption","Only blood groups can decide"],a:1,
+  e:"Gaskill v Gaskill accepted 331 days. The doctor explains that it is possible though unusual; DNA profiling answers the real question."},
+ {t:"The intact hymen",f:["A 24-year-old reports rape the night before","The hymen is intact, fimbriated and elastic, admitting two fingers easily","Bruises on the inner thighs and wrists","The investigating officer asks if she is ‘habituated to sex’"],
+  q:"How should you report?",o:["Hymen intact, so no rape","She is habituated to sex","Record injuries and samples; state that an intact elastic hymen doesn’t exclude penetration; don’t comment on past sexual experience","Refuse to examine"],a:2,
+  e:"An elastic hymen can stretch without tearing. Her past sexual experience isn’t relevant to consent (BSA S 48), and the courts have condemned such remarks."}
+];
+
+const PEOPLE=[
+ {y:"1837",n:"William Montgomery",p:"The Dublin obstetrician who described the enlarged areolar glands of pregnancy, Montgomery’s tubercles.",s:"General history"},
+ {y:"1872",n:"John Braxton Hicks",p:"The London physician who described the painless contractions of pregnancy that still carry his name.",s:"General history"},
+ {y:"1886",n:"James Chadwick and Jacquemier",p:"Chadwick popularised the bluish vagina of early pregnancy; the French obstetrician Jacquemier had described it half a century earlier.",s:"Vij; general history"},
+ {y:"1890s",n:"Alfred Hegar",p:"The German gynaecologist whose softened isthmus became the most valued early physical sign.",s:"General history"},
+ {y:"1921",n:"Gaskill v Gaskill",p:"An English court accepted a pregnancy of 331 days, showing that the law sets no fixed upper limit.",s:"Vij"},
+ {y:"1922",n:"Alfred Spalding",p:"Described the overlapping skull bones on X-ray that mark a foetus dead in the womb.",s:"Reddy; general history"},
+ {y:"1928",n:"Aschheim and Zondek",p:"Their test used mice to detect pregnancy hormone in urine, the first reliable laboratory test for pregnancy.",s:"Reddy; general history"},
+ {y:"2013",n:"Lillu v State of Haryana",p:"The Supreme Court held the two-finger test violates a rape survivor’s privacy and dignity.",s:"Case law"},
+ {y:"2022",n:"State of Jharkhand v Shailendra Kumar Rai",p:"The Supreme Court said anyone who performs the two-finger test is guilty of misconduct.",s:"Case law"}
+];
+
+const FACTS=[
+ ["Riding, jumping and dancing don’t tear the hymen, whatever folklore says.","Reddy"],
+ ["Bleeding can occur in the first two or three months of pregnancy, so a period doesn’t exclude pregnancy.","Reddy, Vij"],
+ ["Braxton Hicks contractions carry on even after the foetus has died.","Reddy, Vij"],
+ ["In pseudocyesis, labour pains have stopped the moment the woman was told she wasn’t pregnant.","Reddy"],
+ ["A girl of six years and six months has been recorded delivering a full-term baby.","Reddy"],
+ ["When a mother delivers herself, scratch marks from her own nails may be found on the baby’s neck.","Reddy"],
+ ["Straight after delivery the uterus weighs about a kilogram; six weeks later, about a tenth of that.","Reddy"],
+ ["The only certain proof of superfecundation is twins of different races or blood groups that one father couldn’t produce.","Reddy, Vij"]
+];
+
+const VIDEOS=[
+ {t:"Forensic medicine lectures by Dr J. Magendran",w:"A YouTube channel of FMT lectures. Search it for signs of pregnancy, virginity or delivery.",u:"https://www.youtube.com/channel/UC6GUO9kblfbGmihYJKfad8Q",k:"Channel"}
+];
+
+const MAPS={
+ whole:{label:"The whole chapter",center:["Virginity, pregnancy, delivery","what the body can prove"],
+  L:[{h:"Virginity",b:["Hymen types, notch or tear","Presumption, not proof"],go:"c1"},{h:"Why pregnancy matters",b:["Courts, consent","Presumptive signs"],go:"c2"},{h:"Probable and positive",b:["Hegar, ballottement, hCG","Foetal heart proves it"],go:"c3"}],
+  R:[{h:"How long, whose",b:["280 average, 210 viable","Legitimacy, DNA"],go:"c4"},{h:"Delivery",b:["The shrinking uterus","Parous uterus"],go:"c5"},{h:"The law today",b:["BNSS S 456, S 51(2)","No two-finger test"],go:"c6"}]},
+ pm:{label:"The examination at a glance",center:["The examination","consent first"],
+  L:[{h:"Virginity",b:["Rarely justified now","Intact isn’t proof"],go:"pm:vir"},{h:"Is she pregnant?",b:["Tests and ultrasound","Foetus is the proof"],go:"pm:preg"},{h:"Remote delivery",b:["Lasting marks","Parous uterus"],go:"pm:rem"}],
+  R:[{h:"Recent delivery, living",b:["Uterus, cervix, lochia","Date it in days"],go:"pm:rdl"},{h:"Recent delivery, dead",b:["Weigh and measure","Placental site"],go:"pm:rdd"}]}
+};
+
+/* ================= THE EXAMINATION TAB ================= */
+const PM_STEPS=[
+ ["Requisition and consent","A written request from the police or court. Explain the purpose and consequences, then take her written consent before witnesses. A female attendant is present throughout.","Reddy, Vij"],
+ ["History","Last menstrual period and cycle, previous pregnancies and deliveries, symptoms, and the date of any alleged event.","Reddy, Vij"],
+ ["General and breasts","Build, pulse, temperature; breasts for size, areola, Montgomery’s tubercles, secretion and striae.","Reddy, Vij"],
+ ["Abdomen","Fundal height, striae, linea nigra, palpable foetal parts, foetal heart.","Reddy, Vij"],
+ ["Genital examination","Vulva, perineum, vagina and cervix by inspection; bimanual examination only where needed and justified.","Reddy, Vij"],
+ ["Tests and opinion","Urine or blood hCG and ultrasound. The opinion states what the findings show and the limits of what they can show.","Reddy, Vij"]
+];
+
+const PM=[
+ {id:"vir",name:"Virginity",col:"var(--c1)",glance:["Rarely justified now","Intact isn’t proof","No comment on past sexual life"],
+  out:[
+   ["Why it is asked","Nullity, divorce or defamation in civil courts. In a rape case past sexual experience isn’t relevant to consent.","Reddy; Statute"],
+   ["What she reports","Any injury, surgery or medical procedure involving the genitals.","Reddy"]],
+  inn:[
+   ["Hymen","Type, thickness, elasticity, opening, and any notch or tear with its position and edges. No finger insertion to measure it.","Reddy; Case law"],
+   ["Fourchette and posterior commissure","Intact or scarred.","Reddy, Vij"],
+   ["Labia and vestibule","Apposition of the labia, width of the vestibule.","Reddy, Vij"]],
+  life:[
+   ["Photographs and diagrams","A body chart or clock-face diagram records the hymen better than words.","General practice"]],
+  traps:[
+   ["False virgin","An elastic or fleshy hymen stretches without tearing.","Reddy, Vij"],
+   ["Non-sexual tears","Falls, surgery, objects and infection can tear the hymen.","Reddy"],
+   ["Congenital absence","Very rarely the hymen was never there.","Reddy"]]},
+ {id:"preg",name:"Is she pregnant?",col:"var(--c2)",glance:["Presumptive, probable, positive","The foetus is the proof","In the dead: products of conception"],
+  out:[
+   ["Menses","Date of the last period, regularity, any bleeding since.","Reddy, Vij"],
+   ["Symptoms","Sickness, breast changes, movements felt and when.","Reddy, Vij"]],
+  inn:[
+   ["Breasts and skin","Areola, tubercles, colostrum, linea nigra, striae.","Reddy, Vij"],
+   ["Abdomen","Fundal height against the dates; ballottement; souffle.","Reddy, Vij"],
+   ["Pelvic","Chadwick’s colour, Goodell’s softening, Hegar’s sign.","Reddy, Vij"],
+   ["In the dead","An embryo, foetus, placenta or membranes is positive proof. The uterus is enlarged and thick, with a well-formed corpus luteum. Even in a skeleton, foetal bones may be found.","Reddy"]],
+  life:[
+   ["hCG","Early-morning urine has the most hormone; blood tests are more sensitive. Repeat a negative test after a week.","Reddy, Vij"],
+   ["Ultrasound","Sac by 6 weeks, heartbeat soon after; confirms dates, twins, a mole or foetal death.","Reddy, Vij"],
+   ["Foetal heart","Doppler from about 10 weeks, stethoscope from about 17 to 20.","Vij"]],
+  traps:[
+   ["Pseudocyesis","All the symptoms, with negative tests and an empty uterus.","Reddy, Vij"],
+   ["A positive test","Also positive in a molar pregnancy and certain tumours, and for about 7 to 10 days after delivery or abortion.","Reddy"],
+   ["Size against dates","A fibroid, twins or excess fluid enlarge the uterus; foetal death or ectopic pregnancy leaves it small.","Vij"]]},
+ {id:"rdl",name:"Recent delivery: living",col:"var(--c4)",glance:["Uterus falls 1.5 cm a day","Lochia red, serous, white","Os closed by two weeks"],
+  out:[
+   ["Her account","Date and place of delivery, and what happened to the baby.","Reddy"]],
+  inn:[
+   ["General","Pale, tired, fast pulse, slight fever for 2 or 3 days.","Reddy"],
+   ["Breasts","Full, tender, colostrum or milk.","Reddy"],
+   ["Uterus","3 cm below the umbilicus at birth, midway by day 6, at the pubis by day 14.","Reddy"],
+   ["Genitals","Swollen, bruised labia; tears healing by day 7; smooth vagina; soft, torn cervix.","Reddy"]],
+  life:[
+   ["Colostrum corpuscles","In the milk, they point to a delivery within days.","Reddy"],
+   ["Pregnancy test","Positive for about 7 to 10 days.","Reddy"],
+   ["Ultrasound","Retained products; an enlarged uterus.","General practice"]],
+  traps:[
+   ["Premature delivery","Leaves weaker signs than a full-term one.","Reddy"],
+   ["Abortion","Early abortion can mimic a small delivery; the size of the uterus guides you.","Reddy"]]},
+ {id:"rdd",name:"Recent delivery: dead",col:"var(--c5)",glance:["Weigh and measure the uterus","Placental site shrinks","Corpus luteum"],
+  out:[
+   ["Local signs","All the signs seen in the living may be present.","Reddy"]],
+  inn:[
+   ["Uterus at term","About 1000 g, walls 4 to 5 cm thick, 20 cm long with a 15 cm cavity.","Reddy"],
+   ["After a week","13 to 14 cm long, about 500 g.","Reddy"],
+   ["After two weeks","Under 12 cm, about 350 g.","Reddy"],
+   ["By six weeks","Back to 7 to 8 cm and 100 to 120 g.","Reddy"],
+   ["Placental site","15 cm, raised and clotted at birth; 3 to 4 cm at two weeks; 1 to 2 cm at six weeks.","Reddy"]],
+  life:[
+   ["Ovaries","A large corpus luteum.","Reddy"],
+   ["Bladder","Oedema, congestion and small bleeds soon after delivery.","Reddy"],
+   ["Histology","Decidua and placental tissue at the site.","General practice"]],
+  traps:[
+   ["Putrefaction","Softens and discolours the uterus; weigh and measure early.","General practice"],
+   ["Abortion versus delivery","Size of the uterus and placental site separate an early abortion from a term birth.","Reddy"]]},
+ {id:"rem",name:"Remote delivery",col:"var(--c7)",glance:["Full term leaves marks","Silvery striae","Transverse scarred os"],
+  out:[
+   ["History","Number of pregnancies, deliveries and whether each went to term.","Reddy"]],
+  inn:[
+   ["Abdomen","Lax, silvery striae (linea albicantes), linea nigra.","Reddy"],
+   ["Breasts","Lax, dark areolae, Montgomery’s tubercles.","Reddy"],
+   ["Genitals","Labia apart; old perineal scar; smooth vaginal walls.","Reddy"],
+   ["Cervix","External os transverse, irregular and scarred.","Reddy"]],
+  life:[
+   ["Ultrasound","Uterine size and shape.","General practice"],
+   ["In the dead","Heavier uterus, body twice the cervix, rounded cavity.","Reddy"]],
+  traps:[
+   ["One short pregnancy","May leave no sign at all.","Reddy"],
+   ["Striae","Obesity and some diseases also cause them.","General practice"]]}
+];
+
+const PM_ART=[
+ ["The intact hymen","An elastic hymen can survive intercourse and even childbirth rarely; its presence isn’t proof.","Reddy, Vij"],
+ ["The period","Bleeding in early pregnancy doesn’t exclude it.","Reddy, Vij"],
+ ["The test","hCG stays positive for days after delivery or abortion, and is positive in a mole.","Reddy"],
+ ["The dates","Conception can’t be dated exactly from intercourse, and pregnancy has no legal maximum.","Reddy, Vij"]
+];
+
+let pmSel="vir",pmRecall=false,pmStep=0;
+function buildPM(){
+  const st=$("#pmsteps");
+  st.innerHTML='<div class="pmtrack"><i id="pmfill"></i></div>'+PM_STEPS.map((s,i)=>'<button class="pmstep" data-i="'+i+'"><span class="dotn">'+(i+1)+'</span><span class="lab">'+esc(s[0])+'</span></button>').join("");
+  st.querySelectorAll(".pmstep").forEach(b=>b.addEventListener("click",()=>setStep(+b.dataset.i)));
+  setStep(0);
+  const ch=$("#pmchips");
+  PM.forEach(p=>{const b=el("button",{class:"chip","data-k":p.id,"aria-pressed":"false",style:"--k:"+p.col},'<i></i>'+esc(p.name));b.addEventListener("click",()=>{pmSel=p.id;drawPM()});ch.appendChild(b)});
+  $("#pmrecall").addEventListener("click",()=>{pmRecall=!pmRecall;drawPM()});
+  $("#pmart").innerHTML=PM_ART.map(([t,x,s])=>'<div class="art"><h4>'+esc(t)+'</h4><p>'+esc(x)+'</p><span class="s">'+esc(s)+'</span></div>').join("");
+  drawPM();
+}
+function setStep(i){
+  pmStep=i;
+  document.querySelectorAll("#pmsteps .pmstep").forEach((b,j)=>{b.classList.toggle("on",j===i);b.classList.toggle("past",j<i)});
+  $("#pmfill").style.width=(i/(PM_STEPS.length-1)*100)+"%";
+  const s=PM_STEPS[i];
+  $("#pmstepbody").innerHTML='<span class="micro">Step '+(i+1)+' of '+PM_STEPS.length+'</span><h4>'+esc(s[0])+'</h4><p>'+esc(s[1])+'</p><span class="s">'+esc(s[2])+'</span>';
+}
+function pmList(arr){return arr.map(([t,x,s])=>'<div class="item pmi" tabindex="0"><span class="bul"></span><div><span class="t">'+esc(t)+'.</span> <span class="x">'+esc(x)+'</span>'+(s?'<span class="s">'+esc(s)+'</span>':'')+'</div></div>').join("")}
+function drawPM(){
+  const p=PM.find(x=>x.id===pmSel);
+  document.querySelectorAll("#pmchips .chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.k===pmSel?"true":"false"));
+  const b=$("#pmrecall");b.setAttribute("aria-pressed",pmRecall?"true":"false");b.textContent=pmRecall?"Show everything":"Hide the details and test yourself";
+  const box=$("#pmbody");
+  box.style.setProperty("--k",p.col);
+  box.classList.toggle("recall",pmRecall);
+  let h='<div class="pmhead"><div><span class="micro">What to look for</span><h3>'+esc(p.name)+'</h3></div><div class="glance">'+p.glance.map(g=>'<span>'+esc(g)+'</span>').join("")+'</div></div>';
+  h+='<div class="pmgrid">';
+  h+='<div class="card pmcol"><h4>'+ico("learn")+'History</h4>'+pmList(p.out)+'</div>';
+  h+='<div class="card pmcol"><h4>'+ico("lab")+'Examination</h4>'+pmList(p.inn)+'</div>';
+  h+='<div class="card pmcol life"><h4>'+ico("quiz")+'Tests</h4>'+pmList(p.life)+'</div>';
+  h+='<div class="card pmcol trap"><h4>'+ico("warn")+'Traps</h4>'+pmList(p.traps)+'</div>';
+  h+='</div>';
+  h+='<p class="src">Mainly Reddy and Vij; lines marked General practice describe standard practice not set out in these books. Restated and arranged for this page.</p>';
+  box.innerHTML=h;
+  box.querySelectorAll(".pmi").forEach(it=>{const f=()=>{if(box.classList.contains("recall"))it.classList.toggle("shown")};it.addEventListener("click",f);it.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f()}})});
+}
+
+/* ================= LOOK: icons and colours ================= */
+const IC={
+ start:"M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z",
+ maps:"M9 12a3 3 0 106 0 3 3 0 10-6 0M3 5a2 2 0 104 0 2 2 0 10-4 0M17 5a2 2 0 104 0 2 2 0 10-4 0M3 19a2 2 0 104 0 2 2 0 10-4 0M17 19a2 2 0 104 0 2 2 0 10-4 0M6.5 6.5l3.2 3.2M17.5 6.5l-3.2 3.2M6.5 17.5l3.2-3.2M17.5 17.5l-3.2-3.2",
+ learn:"M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5zM4 20.5V5.5M8 7h8M8 11h6",
+ lab:"M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3M7.5 14h9",
+ tricks:"M9 18h6M10 21h4M12 3a6 6 0 00-3.8 10.6c.6.5.8 1.2.8 1.9V16h6v-.5c0-.7.2-1.4.8-1.9A6 6 0 0012 3z",
+ cards:"M4 7h12a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V9a2 2 0 012-2zM7 3h13a2 2 0 012 2v11",
+ quiz:"M3 12a9 9 0 1018 0 9 9 0 10-18 0M8 12l3 3 5-6",
+ cases:"M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z",
+ history:"M3 12a9 9 0 1018 0 9 9 0 10-18 0M12 7v5l3 3",
+ watch:"M3 12a9 9 0 1018 0 9 9 0 10-18 0M10 8.5l5 3.5-5 3.5z",
+ c1:"M12 21c-4-3-7-6-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 4-3 7-7 10z",
+ c2:"M12 4a2 2 0 100 4 2 2 0 100-4M10 9h4l1 5a4 4 0 01-3 6 4 4 0 01-3-6z",
+ c3:"M6 3v6a5 5 0 0010 0V3M11 14v3a4 4 0 008 0v-2M19 13a2 2 0 100 .01",
+ c4:"M4 6h16v14H4zM4 10h16M8 3v5M16 3v5",
+ c5:"M12 8a3 3 0 100-6 3 3 0 100 6M7 21v-6a5 5 0 0110 0v6",
+ c6:"M12 3v18M5 7h14M7 7l-3 7a3 3 0 006 0zM17 7l-3 7a3 3 0 006 0zM8 21h8",
+ warn:"M12 3l10 18H2zM12 10v5M12 18v.01",
+ play:"M8 5l12 7-12 7z",
+ pm:"M9 3h6v3H9zM7 4.5H5V21h14V4.5h-2M8 11h8M8 15h5"
+};
+const ico=(k,cls="ico")=>'<svg class="'+cls+'" viewBox="0 0 24 24" aria-hidden="true"><path d="'+IC[k]+'"/></svg>';
+const TABCOL={start:"var(--c6)",maps:"var(--c5)",learn:"var(--c6)",pm:"#8A3B12",lab:"var(--c1)",tricks:"var(--c2)",cards:"var(--c8)",quiz:"var(--c4)",cases:"#B7791F",history:"var(--c7)",watch:"#C026D3"};
+const CHCOL={c1:"var(--c1)",c2:"var(--c2)",c3:"var(--c6)",c4:"var(--c3)",c5:"var(--c4)",c6:"var(--c7)"};
+const TOPICCOL={Virginity:"var(--c1)",Pregnancy:"var(--c2)",Gestation:"var(--c3)",Delivery:"var(--c4)",Law:"var(--c7)",All:"var(--c1)",Starred:"#E0A800"};
+const TRICKCOL=["var(--c1)","var(--c6)","var(--c2)","var(--c3)","var(--c4)","var(--c5)","var(--c7)"];
+const CASECOL=["var(--c3)","var(--c2)","var(--c4)","var(--c5)"];
+const PEOPLECOL=["var(--c5)","var(--c2)","var(--c3)","var(--c4)","var(--c1)","var(--c6)","var(--c5)","var(--c7)","var(--c8)"];
+const VIDCOL={Lecture:"var(--c1)",Short:"var(--c3)",Channel:"var(--c4)",Explainer:"var(--c6)",History:"var(--c5)",Reading:"var(--c7)"};
+
+/* ================= STATE ================= */
+const KEY="pregnancy.study.v1";
+let S={seen:[],read:[],stars:[],quizBest:null,sortBest:null};
+function load(){try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);S=Object.assign(S,o)}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function meter(){
+  const q=S.quizBest==null?"–":S.quizBest+"/"+QUIZ.length;
+  $("#meter").innerHTML='<span>read '+S.read.length+'/'+CH.length+'</span><span>quiz '+q+'</span><span>★ '+S.stars.length+'</span>';
+}
+const $=s=>document.querySelector(s);
+const el=(t,a={},h="")=>{const e=document.createElement(t);for(const k in a){if(k==="class")e.className=a[k];else if(k==="style")e.style.cssText=a[k];else e.setAttribute(k,a[k])}if(h)e.innerHTML=h;return e};
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const reduced=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ================= TABS ================= */
+let current="start";
+function buildTabs(){
+  const nav=$("#tabs");
+  TABS.forEach(([id,label])=>{
+    const b=el("button",{role:"tab","aria-selected":"false","aria-controls":"t-"+id,id:"tb-"+id,style:"--k:"+TABCOL[id]},ico(id)+"<span>"+esc(label)+'</span><span class="dot"></span>');
+    if(!S.seen.includes(id)&&id!=="start")b.classList.add("fresh");
+    b.addEventListener("click",()=>show(id));
+    nav.appendChild(b);
+  });
+  document.querySelectorAll(".pagehero h2[data-ico]").forEach(h=>h.insertAdjacentHTML("afterbegin",ico(h.dataset.ico)));
+}
+function show(id,opts={}){
+  current=id;
+  document.querySelectorAll("section.tab").forEach(s=>s.classList.toggle("on",s.id==="t-"+id));
+  document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-selected",b.id==="tb-"+id?"true":"false"));
+  const tb=$("#tb-"+id);tb.classList.remove("fresh");
+  tb.scrollIntoView({block:"nearest",inline:"nearest"});
+  if(!S.seen.includes(id)){S.seen.push(id);save()}
+  if(id==="maps")drawMap();
+  if(id==="start")playWave();
+  if(!opts.keepScroll)window.scrollTo(0,0);
+  try{history.replaceState(null,"","#"+id)}catch(e){}
+}
+
+/* ================= START ================= */
+const LADDER=[["4 wk","missed period","a"],["6 wk","Hegar; sac on scan","b1"],["10 wk","heart on Doppler","a"],["16–20 wk","quickening","b1"],["20 wk","heart by stethoscope","a"],["30 wk","viable: 210 days","b1"],["40 wk","term: 280 days","a"]];
+function tx(i){return 55+i*68}
+function buildLadder(){
+  const s=$("#ladder");
+  let h='<defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#F9A8D4"/><stop offset=".5" stop-color="#C4B5FD"/><stop offset="1" stop-color="#5EEAD4"/></linearGradient></defs>';
+  h+='<rect x="20" y="95" width="480" height="16" rx="8" fill="url(#lg)" opacity=".95"/>';
+  h+='<rect class="mer" id="mer" x="20" y="99" width="0" height="8" rx="4" fill="rgba(0,0,0,.3)"/>';
+  LADDER.forEach(([t,l,row],i)=>{
+    const x=tx(i).toFixed(1),d=(0.25+i*0.35).toFixed(2);
+    let g='<g class="tick" style="transition-delay:'+d+'s">';
+    if(row==="a"){g+='<line x1="'+x+'" y1="72" x2="'+x+'" y2="95" stroke="rgba(255,255,255,.7)"/><text class="lv" x="'+x+'" y="48" text-anchor="middle">'+t+'</text><text class="lt" x="'+x+'" y="64" text-anchor="middle">'+l+'</text>';}
+    else {g+='<line x1="'+x+'" y1="111" x2="'+x+'" y2="124" stroke="rgba(255,255,255,.7)"/><text class="lv" x="'+x+'" y="140" text-anchor="middle">'+t+'</text><text class="lt" x="'+x+'" y="155" text-anchor="middle">'+l+'</text>';}
+    g+='</g>';h+=g;
+  });
+  s.innerHTML=h;
+}
+function playWave(){
+  const s=$("#ladder"),m=$("#mer");
+  s.classList.remove("play");m.style.transition="none";m.setAttribute("width","0");void s.getBoundingClientRect();
+  m.style.transition="";
+  requestAnimationFrame(()=>{s.classList.add("play");m.setAttribute("width","480")});
+}
+function buildBubbles(){
+  const b=$("#bubbles");let h="";
+  for(let i=0;i<18;i++){
+    const sz=3+Math.random()*6,left=Math.random()*100,dur=8+Math.random()*7,del=-Math.random()*dur;
+    h+='<span style="left:'+left.toFixed(1)+'%;width:'+sz.toFixed(0)+'px;height:'+sz.toFixed(0)+'px;animation-duration:'+dur.toFixed(1)+'s;animation-delay:'+del.toFixed(1)+'s"></span>';
+  }
+  b.innerHTML=h;
+}
+function buildStart(){
+  buildBubbles();buildLadder();
+  const stats=[
+   ["280","days, the average pregnancy from the last period","Reddy, Vij","var(--c2)"],
+   ["210","days of uterine life: generally viable","Reddy, Vij","var(--c3)"],
+   ["1.5 cm","a day: how fast the uterus falls after delivery","Reddy","var(--c4)"],
+   ["~98%","accuracy of immunological pregnancy tests","Reddy","var(--c6)"]
+  ];
+  const routes=[
+   ["maps","New to the chapter?","Start with the whole-chapter map, then read the notes one part at a time."],
+   ["lab","See the uterus move","Watch it rise through pregnancy and shrink after delivery, then sort 14 signs of pregnancy."],
+   ["pm","Examining a woman?","The six steps, and what to look for in pregnancy, recent and remote delivery."],
+   ["cases","Facing a viva?","Work through the case files and say your reasoning aloud."]
+  ];
+  const g=$("#bento");
+  stats.forEach(([n,l,s,k])=>g.appendChild(el("div",{class:"stat",style:"--k:"+k},'<div class="n">'+esc(n)+'</div><div class="l">'+esc(l)+'</div><div class="s">'+esc(s)+'</div>')));
+  routes.forEach(([id,h,p])=>{const b=el("button",{class:"route",style:"--k:"+TABCOL[id]},'<span class="badge">'+ico(id)+'</span><span class="micro">'+esc(TABS.find(t=>t[0]===id)[1])+'</span><h3>'+esc(h)+'</h3><p>'+esc(p)+'</p>');b.addEventListener("click",()=>show(id));g.appendChild(b)});
+  $("#replay").addEventListener("click",playWave);
+}
+
+/* ================= CLINIC LAB ================= */
+/* body scale: symphysis y=250, umbilicus y=150, xiphisternum y=50 */
+const FUND=[[12,238],[16,217],[20,183],[24,150],[28,117],[32,83],[36,50],[38,54],[40,80]];
+const FUNDTXT=[[12,"Just above the symphysis: the uterus has risen out of the pelvis."],[16,"About a third of the way to the umbilicus."],[20,"Two thirds of the way. Vij places the fundus at the umbilicus at 20 weeks; Reddy at 24."],[24,"At the umbilicus."],[28,"A third of the way from umbilicus to xiphisternum."],[32,"Two thirds of the way to the xiphisternum."],[36,"At the xiphisternum, its highest point."],[38,"Beginning to sink as the head engages."],[40,"Sunk back to about the 32-week level and falling forward (lightening)."]];
+function lerp(tab,x){for(let i=0;i<tab.length-1;i++){const[a,ya]=tab[i],[b,yb]=tab[i+1];if(x<=b)return ya+(yb-ya)*(x-a)/(b-a)}return tab[tab.length-1][1]}
+function bodySVG(){
+  return '<path d="M70 20 C60 90 58 170 70 262 L230 262 C242 170 240 90 230 20" fill="var(--soft)" stroke="var(--line)" stroke-width="2"/>'+
+   '<g class="lmk"><line x1="80" y1="50" x2="220" y2="50"/><text x="236" y="54">xiphisternum</text>'+
+   '<line x1="80" y1="150" x2="220" y2="150"/><circle cx="150" cy="150" r="3" fill="var(--muted)"/><text x="236" y="154">umbilicus</text>'+
+   '<line x1="80" y1="250" x2="220" y2="250"/><text x="236" y="254">symphysis</text></g>';
+}
+function drawFund(){
+  const w=+$("#fw").value,top=lerp(FUND,w),bot=262,cx=150,rx=Math.min(78,26+(250-top)*0.3);
+  $("#fwv").textContent=w;
+  const u='<path class="ut" d="M'+(cx-rx)+' '+bot+' C'+(cx-rx)+' '+(top+30)+' '+(cx-rx*0.7)+' '+top+' '+cx+' '+top+' C'+(cx+rx*0.7)+' '+top+' '+(cx+rx)+' '+(top+30)+' '+(cx+rx)+' '+bot+'Z" fill="var(--c2)" opacity=".75"/>';
+  $("#fundsvg").innerHTML=bodySVG()+u+'<line x1="70" y1="'+top+'" x2="230" y2="'+top+'" stroke="var(--c2)" stroke-dasharray="4 4"/>';
+  let t=FUNDTXT[0][1];FUNDTXT.forEach(([k,v])=>{if(w>=k)t=v});
+  $("#fundout").innerHTML='<div class="note"><h4>'+w+' weeks</h4><div>'+esc(t)+'</div></div><p class="micro" style="margin:6px 0 0">Twins, a mole or excess fluid make the uterus larger than the dates; foetal death, an ectopic or too little fluid make it smaller.</p>';
+}
+/* involution: day 0 top 165 (3 cm below umbilicus); day 6 midway 200; day 14 at pubis 250 */
+const INV=[[0,165],[6,200],[14,250],[42,262]];
+const WT=[[0,1000],[7,500],[14,350],[42,110]];
+function invRead(d){
+  const lochia=d<=4?"Rubra: bright red with clots":d<=9?"Serosa: paler and serous":d<=21?"Alba: yellowish-white":"Stopped";
+  const os=d<1?"Soft and patulous, admits two fingers; internal os starting to close":d<7?"Narrowing":d<14?"Admits one finger with difficulty":"Closed";
+  const vag=d<7?"Recent tears present, rugae absent":d<21?"Tears healed, rugae not yet back":"Rugae reappearing";
+  const hcg=d<=10?"Likely still positive":"Likely negative";
+  const pal=d<14?"Palpable above the pubis":"No longer palpable above the pubis";
+  return [["Uterus",pal],["Weight",Math.round(lerp(WT,d)/10)*10+" g (approx.)"],["Lochia",lochia],["Cervix",os],["Vagina",vag],["Pregnancy test",hcg]];
+}
+function drawInv(){
+  const d=+$("#iv").value,top=lerp(INV,d),bot=262,cx=150,rx=Math.max(22,70-d*1.4);
+  $("#ivv").textContent=d;
+  const u=top<256?'<path d="M'+(cx-rx)+' '+bot+' C'+(cx-rx)+' '+(top+20)+' '+(cx-rx*0.7)+' '+top+' '+cx+' '+top+' C'+(cx+rx*0.7)+' '+top+' '+(cx+rx)+' '+(top+20)+' '+(cx+rx)+' '+bot+'Z" fill="var(--c4)" opacity=".75"/>':'';
+  $("#invsvg").innerHTML=bodySVG()+u;
+  $("#invout").innerHTML='<div class="invgrid">'+invRead(d).map(([a,b])=>'<div><span class="micro">'+esc(a)+'</span><b>'+esc(b)+'</b></div>').join("")+'</div>';
+}
+function buildLab(){
+  $("#fw").addEventListener("input",drawFund);drawFund();
+  $("#iv").addEventListener("input",drawInv);drawInv();
+  buildSort();$("#sortreset").addEventListener("click",buildSort);
+}
+const SORTLBL={A:"Presumptive",B:"Probable",C:"Positive"};
+let sortDone=0,sortRight=0;
+function buildSort(){
+  const g=$("#sortgrid");g.innerHTML="";sortDone=0;sortRight=0;
+  shuffle(SORT).forEach(([f,ans,why])=>{
+    const c=el("div",{class:"sortcard"},'<p>'+esc(f)+'</p><div class="row">'+["A","B","C"].map(v=>'<button data-v="'+v+'">'+esc(SORTLBL[v])+'</button>').join("")+'</div><div class="why"></div>');
+    c.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+      if(c.dataset.done)return;c.dataset.done=1;sortDone++;
+      const ok=b.dataset.v===ans;if(ok){sortRight++;burst(b)}
+      c.classList.add(ok?"right":"wrong");
+      c.querySelector(".why").textContent=(ok?"Right. ":"Better: "+SORTLBL[ans].toLowerCase()+". ")+why;
+      c.querySelectorAll("button").forEach(x=>{if(x.dataset.v!==ans)x.disabled=true;else x.style.pointerEvents="none"});
+      sortScore();
+    }));
+    g.appendChild(c);
+  });
+  sortScore();
+}
+function sortScore(){
+  const C=2*Math.PI*26,r=$("#sortring");
+  r.style.strokeDasharray=C;r.style.strokeDashoffset=C*(1-(sortDone?sortRight/SORT.length:0));
+  $("#sortnum").textContent=sortRight+"/"+SORT.length;
+  let t=(SORT.length-sortDone)+" left to sort";
+  if(sortDone===SORT.length){if(S.sortBest==null||sortRight>S.sortBest){S.sortBest=sortRight;save()}t="best so far "+S.sortBest+"/"+SORT.length}
+  $("#sortscore").textContent=t;
+}
+
+/* ================= MAPS ================= */
+let mapKey="whole";
+function buildMapSwitch(){
+  const sw=$("#mapsw");
+  Object.entries(MAPS).forEach(([k,m])=>{
+    const b=el("button",{class:"chip","aria-pressed":k===mapKey?"true":"false",style:"--k:var(--c5)"},'<i></i>'+esc(m.label));
+    b.addEventListener("click",()=>{mapKey=k;sw.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");drawMap()});
+    sw.appendChild(b);
+  });
+}
+function nodeEl(n,i){
+  const isPM=n.go.startsWith("pm");
+  const pmType=isPM&&n.go.includes(":")?n.go.split(":")[1]:null;
+  const k=isPM?(pmType?PM.find(x=>x.id===pmType).col:"#8A3B12"):CHCOL[n.go];
+  const icon=isPM?"pm":mapKey==="whole"?n.go:"c1";
+  const b=el("button",{class:"mnode",style:"--k:"+(mapKey==="whole"||mapKey==="pm"?k:["var(--c4)","var(--c3)","var(--c5)","var(--c6)","var(--c2)","var(--c1)","var(--c7)"][i%7])},
+   '<div class="mh"><span class="b">'+ico(icon)+'</span><h4>'+esc(n.h)+'</h4><span class="go">open notes</span></div><ul>'+n.b.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>");
+  b.addEventListener("click",()=>{if(isPM)openPM(pmType);else{show("learn");openChapter(n.go)}});
+  return b;
+}
+function drawMap(){
+  const m=MAPS[mapKey],map=$("#map");
+  map.classList.remove("drawn");
+  map.querySelectorAll(".mcol,.mcenter").forEach(e=>e.remove());
+  const L=el("div",{class:"mcol"}),R=el("div",{class:"mcol"});
+  const C=el("div",{class:"mcenter"},ico(mapKey==="pm"?"pm":"c1")+"<h3>"+esc(m.center[0])+"</h3><span>"+esc(m.center[1])+"</span>");
+  let i=0;m.L.forEach(n=>L.appendChild(nodeEl(n,i++)));m.R.forEach(n=>R.appendChild(nodeEl(n,i++)));
+  map.append(L,C,R);
+  map.querySelectorAll(".mnode").forEach((n,j)=>n.style.transitionDelay=(0.2+j*0.08)+"s");
+  requestAnimationFrame(()=>{wire();requestAnimationFrame(()=>map.classList.add("drawn"))});
+}
+function wire(){
+  const map=$("#map"),svg=$("#wires");
+  if(!map.offsetParent)return;
+  const mr=map.getBoundingClientRect(),c=map.querySelector(".mcenter");if(!c)return;
+  const cr=c.getBoundingClientRect(),cx=cr.left+cr.width/2-mr.left,cy=cr.top+cr.height/2-mr.top,rad=cr.width/2;
+  svg.setAttribute("viewBox","0 0 "+mr.width+" "+mr.height);
+  let html="";
+  map.querySelectorAll(".mcol").forEach((col,ci)=>{
+    col.querySelectorAll(".mnode").forEach(n=>{
+      const r=n.getBoundingClientRect(),left=ci===0;
+      const nx=left?r.right-mr.left:r.left-mr.left,ny=r.top+r.height/2-mr.top;
+      const ang=Math.atan2(ny-cy,nx-cx),sx=cx+Math.cos(ang)*rad,sy=cy+Math.sin(ang)*rad,dx=(nx-sx)*.5;
+      const k=getComputedStyle(n).getPropertyValue("--k").trim();
+      html+='<path style="stroke:'+k+'" d="M'+sx.toFixed(1)+' '+sy.toFixed(1)+' C'+(sx+dx).toFixed(1)+' '+sy.toFixed(1)+' '+(nx-dx).toFixed(1)+' '+ny.toFixed(1)+' '+nx.toFixed(1)+' '+ny.toFixed(1)+'"/>';
+    });
+  });
+  svg.innerHTML=html;
+  svg.querySelectorAll("path").forEach(p=>p.style.setProperty("--l",p.getTotalLength()));
+}
+window.addEventListener("resize",()=>{if(current==="maps")wire()});
+
+/* ================= LEARN ================= */
+function buildLearn(){
+  const toc=$("#toc"),box=$("#chapters");
+  CH.forEach((c,i)=>{
+    const k=CHCOL[c.id];
+    const tb=el("button",{"data-go":c.id,style:"--k:"+k},'<span class="n">'+(i+1)+'</span><span>'+esc(c.title)+'</span>');
+    tb.addEventListener("click",()=>openChapter(c.id));
+    toc.appendChild(tb);
+    const art=el("article",{class:"card chapter",id:c.id,style:"--k:"+k});
+    let h='<div class="chhead"><span class="big" aria-hidden="true">'+(i+1)+'</span>'+ico(c.id)+'<span class="micro">Part '+(i+1)+' of '+CH.length+'</span><h3>'+esc(c.title)+'</h3><p>'+esc(c.lede)+'</p></div><div class="chbody">';
+    c.groups.forEach(g=>{
+      if(g.pointer){h+='<div class="group"><h4>'+esc(g.h)+'</h4><div class="note pointer"><div>'+esc(g.text)+'</div><button class="btn" style="--k:#8A3B12;margin-top:10px" data-pm="'+g.pointer+'">'+ico("pm")+'Open the examination guide</button></div></div>';return}
+      h+='<div class="group"><h4>'+esc(g.h)+'</h4>';
+      g.items.forEach(([t,x,s])=>{h+='<div class="item"><span class="bul"></span><div><span class="t">'+esc(t)+'.</span> <span class="x">'+esc(x)+'</span>'+(s?'<span class="s">'+esc(s)+'</span>':'')+'</div></div>'});
+      h+='</div>';
+    });
+    (c.tables||[]).forEach(tk=>{const T=TABLES[tk];const n=T.head.length;
+      h+='<div class="group"><h4>'+esc(T.title)+'</h4><div class="tablewrap"><table class="cmp"><thead><tr>'+T.head.map((x,j)=>'<th'+(j===1?' class="h"':j===2?' class="s"':'')+'>'+esc(x)+'</th>').join("")+'</tr></thead><tbody>';
+      T.rows.forEach(r=>{h+=r[1]===null?'<tr class="grp"><td colspan="'+n+'">'+esc(r[0])+'</td></tr>':'<tr>'+r.map((x,j)=>'<td'+(j===1?' class="h"':j===2?' class="s"':'')+'>'+esc(x)+'</td>').join("")+'</tr>'});
+      h+='</tbody></table></div><p class="src">'+esc(T.note)+'</p></div>';});
+    (c.notes||[]).forEach(([t,x,kk])=>{h+='<div class="note '+(kk||"")+'"><h4>'+esc(t)+'</h4><div>'+esc(x)+'</div></div>'});
+    h+='<div class="gotit"><button class="btn ghost" style="--k:'+k+'" data-read="'+c.id+'">Mark as read</button>'+(i<CH.length-1?'<button class="btn ghost" style="--k:'+CHCOL[CH[i+1].id]+'" data-next="'+CH[i+1].id+'">Next: '+esc(CH[i+1].title)+'</button>':'<button class="btn" style="--k:var(--c4)" data-quiz="1">Go to the quiz</button>')+'</div></div>';
+    art.innerHTML=h;box.appendChild(art);
+  });
+  box.addEventListener("click",e=>{
+    const r=e.target.closest("[data-read]");if(r){toggleRead(r.dataset.read);return}
+    const n=e.target.closest("[data-next]");if(n){openChapter(n.dataset.next);return}
+    const pm=e.target.closest("[data-pm]");if(pm){openPM(pm.dataset.pm);return}
+    if(e.target.closest("[data-quiz]"))show("quiz");
+  });
+  paintRead();
+  const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)toc.querySelectorAll("button").forEach(b=>b.setAttribute("aria-current",b.dataset.go===en.target.id?"true":"false"))})},{rootMargin:"-40% 0px -55% 0px"});
+  CH.forEach(c=>io.observe(document.getElementById(c.id)));
+}
+function openPM(t){show("pm");if(t){pmSel=t;drawPM();setTimeout(()=>{const b=document.getElementById("pmbody");if(b)b.scrollIntoView({behavior:reduced()?"auto":"smooth",block:"start"})},60)}}
+function openChapter(id){const t=document.getElementById(id);if(t)setTimeout(()=>t.scrollIntoView({behavior:reduced()?"auto":"smooth",block:"start"}),40)}
+function toggleRead(id){const i=S.read.indexOf(id);if(i<0)S.read.push(id);else S.read.splice(i,1);save();paintRead();meter()}
+function paintRead(){
+  document.querySelectorAll("[data-read]").forEach(b=>{const on=S.read.includes(b.dataset.read);b.classList.toggle("done",on);b.classList.toggle("ghost",!on);b.textContent=on?"✓ Read":"Mark as read"});
+  document.querySelectorAll("#toc button").forEach(b=>b.classList.toggle("isread",S.read.includes(b.dataset.go)));
+}
+
+/* ================= CELEBRATION ================= */
+function burst(from){
+  if(reduced())return;
+  const r=from.getBoundingClientRect(),cols=["#2F6BF2","#E0457B","#E08A00","#7B4AE2","#0C9DAE","#13A36E","#FFC53D"];
+  for(let i=0;i<16;i++){
+    const s=el("span",{class:"spark"});const a=Math.random()*Math.PI*2,d=40+Math.random()*60;
+    s.style.left=(r.left+r.width/2)+"px";s.style.top=(r.top+r.height/2)+"px";s.style.background=cols[i%cols.length];
+    s.style.setProperty("--dx",(Math.cos(a)*d).toFixed(0)+"px");s.style.setProperty("--dy",(Math.sin(a)*d-20).toFixed(0)+"px");
+    document.body.appendChild(s);setTimeout(()=>s.remove(),850);
+  }
+}
+
+/* ================= TRICKS ================= */
+function buildTricks(){
+  const g=$("#trickgrid");
+  TRICKS.forEach((k,i)=>{
+    let h='<div class="th"><span class="micro tag">memory device</span><h3>'+esc(k.t)+'</h3><div class="hook">'+esc(k.hook)+'</div></div><div class="tb">';
+    if(k.letters)h+='<div class="letters">'+k.letters.map(([a,b])=>'<span><b>'+esc(a)+'</b>'+esc(b)+'</span>').join("")+'</div>';
+    if(k.p)h+='<p>'+esc(k.p)+'</p>';
+    h+='<div class="src">Fact from: '+esc(k.src)+'</div></div>';
+    g.appendChild(el("div",{class:"card trick",style:"--k:"+(k.col||TRICKCOL[i%TRICKCOL.length])},h));
+  });
+}
+
+/* ================= FLASHCARDS ================= */
+let fcTopic="All",fcList=[],fcI=0;
+function fcTopics(){return ["All","Starred"].concat([...new Set(CARDS.map(c=>c[0]))])}
+function buildCards(){
+  const bar=$("#fcbar");
+  fcTopics().forEach(t=>{const b=el("button",{class:"chip","aria-pressed":t===fcTopic?"true":"false","data-t":t,style:"--k:"+(TOPICCOL[t]||"var(--c1)")},'<i></i>'+esc(t));b.addEventListener("click",()=>{fcTopic=t;bar.querySelectorAll(".chip[data-t]").forEach(c=>c.setAttribute("aria-pressed",c.dataset.t===t?"true":"false"));fcFilter()});bar.appendChild(b)});
+  const sh=el("button",{class:"btn ghost",style:"--k:var(--c8)"},"Shuffle");sh.addEventListener("click",()=>{fcList=shuffle(fcList);fcI=0;fcShow()});bar.appendChild(sh);
+  const flip=$("#flip");
+  flip.addEventListener("click",()=>flip.classList.toggle("turned"));
+  flip.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();flip.classList.toggle("turned")}else if(e.key==="ArrowRight")fcMove(1);else if(e.key==="ArrowLeft")fcMove(-1)});
+  $("#fcNext").addEventListener("click",()=>fcMove(1));$("#fcPrev").addEventListener("click",()=>fcMove(-1));
+  $("#fcStar").addEventListener("click",e=>{if(!fcList.length)return;const id=fcList[fcI];const i=S.stars.indexOf(id);if(i<0){S.stars.push(id);burst(e.currentTarget)}else S.stars.splice(i,1);save();meter();fcShow()});
+  fcFilter();
+}
+function fcFilter(){fcList=CARDS.map((c,i)=>i).filter(i=>fcTopic==="All"||(fcTopic==="Starred"?S.stars.includes(i):CARDS[i][0]===fcTopic));fcI=0;fcShow()}
+function fcMove(d){if(!fcList.length)return;fcI=(fcI+d+fcList.length)%fcList.length;$("#flip").classList.remove("turned");setTimeout(fcShow,180)}
+function fcShow(){
+  const st=$("#fcStar"),flip=$("#flip");
+  if(!fcList.length){flip.style.setProperty("--k","#E0A800");$("#fcQ").textContent=fcTopic==="Starred"?"No starred cards yet. Star a card you find hard and it will wait for you here.":"No cards.";["#fcA","#fcL","#fcS","#fcCount"].forEach(s=>$(s).textContent="");$("#fcTopic").textContent=fcTopic;st.setAttribute("aria-pressed","false");return}
+  const i=fcList[fcI],c=CARDS[i];
+  flip.style.setProperty("--k",TOPICCOL[c[0]]||"var(--c1)");
+  flip.querySelectorAll(".face").forEach(f=>f.style.setProperty("--k",TOPICCOL[c[0]]||"var(--c1)"));
+  $("#fcTopic").textContent=c[0];$("#fcCount").textContent=(fcI+1)+" of "+fcList.length;
+  $("#fcQ").textContent=c[1];$("#fcA").textContent=c[2];$("#fcL").textContent=c[3];$("#fcS").textContent=c[4];
+  const on=S.stars.includes(i);st.setAttribute("aria-pressed",on?"true":"false");st.querySelector("span").textContent=on?"Starred":"Star";
+}
+
+/* ================= QUIZ ================= */
+let qOrder=[],qI=0,qScore=0,qWrong=[],qLocked=false;
+function quizStart(){qOrder=shuffle(QUIZ.map((_,i)=>i));qI=0;qScore=0;qWrong=[];quizShow()}
+function quizShow(){
+  const box=$("#quiz");qLocked=false;
+  if(qI>=qOrder.length){
+    if(S.quizBest==null||qScore>S.quizBest){S.quizBest=qScore;save()}meter();
+    const pct=qScore/QUIZ.length,C=2*Math.PI*70;
+    const msg=pct>=.8?"Strong. Now try the case files.":pct>=.6?"Good base. Go back over the ones below, then try again.":"Worth another pass through the notes first, then come back.";
+    box.innerHTML='<div class="final"><div class="micro">Your score</div><div class="ringbig"><svg viewBox="0 0 170 170"><circle class="bg" cx="85" cy="85" r="70"/><circle class="fg" id="qring" cx="85" cy="85" r="70" style="stroke-dasharray:'+C+';stroke-dashoffset:'+C+'"/></svg><b>'+qScore+'/'+QUIZ.length+'</b></div><p>'+esc(msg)+'</p><button class="btn" id="qAgain" style="--k:var(--c4)">Try again</button></div>'+(qWrong.length?'<div class="reviewlist"><h4 style="font-size:20px">Look again at these</h4>'+qWrong.map(i=>'<div><b>'+esc(QUIZ[i].q)+'</b><br>'+esc(QUIZ[i].o[QUIZ[i].a])+'. '+esc(QUIZ[i].e)+'</div>').join("")+'</div>':'');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{$("#qring").style.strokeDashoffset=C*(1-pct)}));
+    $("#qAgain").addEventListener("click",quizStart);return;
+  }
+  const Q=QUIZ[qOrder[qI]],order=shuffle(Q.o.map((_,i)=>i));
+  box.innerHTML='<div class="qhead"><span class="micro">Question '+(qI+1)+' of '+QUIZ.length+'</span><span class="micro">Score '+qScore+'</span></div><div class="qprog"><i style="width:'+(qI/QUIZ.length*100)+'%"></i></div><div class="qtext">'+esc(Q.q)+'</div><div class="opts">'+order.map((i,j)=>'<button class="opt" data-i="'+i+'"><span class="L">'+"ABCD"[j]+'</span>'+esc(Q.o[i])+'</button>').join("")+'</div><div class="expl note"></div><div class="qfoot"><span class="src">Source: '+esc(Q.s)+'</span><button class="btn" id="qNext" style="--k:var(--c4);visibility:hidden">Next question</button></div>';
+  box.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>answer(b,Q)));
+  $("#qNext").addEventListener("click",()=>{qI++;quizShow()});
+}
+function answer(b,Q){
+  if(qLocked)return;qLocked=true;
+  const box=$("#quiz"),ok=+b.dataset.i===Q.a;
+  box.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.i===Q.a)x.classList.add("right")});
+  if(ok){qScore++;burst(b)}else{b.classList.add("wrong");qWrong.push(qOrder[qI])}
+  const ex=box.querySelector(".expl");ex.classList.add("on",ok?"ok":"bad");ex.innerHTML='<h4>'+(ok?"Right.":"Not quite.")+'</h4><div>'+esc(Q.e)+'</div>';
+  const n=$("#qNext");n.style.visibility="visible";n.focus();
+}
+document.addEventListener("keydown",e=>{
+  if(current!=="quiz"||e.target.closest("input,textarea"))return;
+  const n="1234".indexOf(e.key);if(n<0)return;
+  const b=document.querySelectorAll("#quiz .opt")[n];if(b&&!b.disabled)b.click();
+});
+
+/* ================= CASES ================= */
+function buildCases(){
+  const g=$("#casegrid");
+  CASES.forEach((c,ci)=>{
+    const d=el("div",{class:"case",style:"--k:"+CASECOL[ci%CASECOL.length]});
+    d.innerHTML='<span class="ftab">CASE FILE '+(ci+1)+'</span><h3>'+esc(c.t)+'</h3><ul class="find">'+c.f.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul><p><b>'+esc(c.q)+'</b></p><div class="opts">'+c.o.map((o,i)=>'<button class="opt" data-i="'+i+'">'+esc(o)+'</button>').join("")+'</div><div class="expl note"></div>';
+    d.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{
+      if(d.dataset.done)return;d.dataset.done=1;
+      const ok=+b.dataset.i===c.a;
+      d.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.i===c.a)x.classList.add("right")});
+      if(ok)burst(b);else b.classList.add("wrong");
+      const ex=d.querySelector(".expl");ex.classList.add("on",ok?"ok":"bad");ex.innerHTML='<h4>'+(ok?"Right.":"Think again.")+'</h4><div>'+esc(c.e)+'</div>';
+    }));
+    g.appendChild(d);
+  });
+}
+
+/* ================= HISTORY ================= */
+let factOrder=[],factI=0;
+function nextFact(){
+  const f=$("#fact");f.classList.add("fade");
+  setTimeout(()=>{if(factI>=factOrder.length){factOrder=shuffle(FACTS.map((_,i)=>i));factI=0}const x=FACTS[factOrder[factI++]];f.textContent=x[0];$("#factsrc").textContent="Source: "+x[1];f.classList.remove("fade")},260);
+}
+function initials(n){return n.split(/\s+/).filter(w=>/^[A-Z]/.test(w)&&w!=="and").slice(0,2).map(w=>w[0]).join("")}
+function buildHistory(){
+  const tl=$("#timeline");
+  PEOPLE.forEach((p,i)=>tl.appendChild(el("div",{class:"card tl",style:"--k:"+PEOPLECOL[i%PEOPLECOL.length]},'<div class="av" aria-hidden="true">'+esc(initials(p.n))+'</div><div><div class="yr">'+esc(p.y)+'</div><h3>'+esc(p.n)+'</h3><p>'+esc(p.p)+'</p><div class="src">'+esc(p.s)+'</div></div>')));
+  factOrder=shuffle(FACTS.map((_,i)=>i));nextFact();
+  $("#factNext").addEventListener("click",nextFact);
+}
+
+/* ================= WATCH ================= */
+function buildWatch(){
+  const g=$("#vidgrid");
+  VIDEOS.forEach(v=>{
+    const read=v.k==="Reading";
+    g.appendChild(el("div",{class:"card vid",style:"--k:"+(VIDCOL[v.k]||"var(--c4)")},'<div class="thumb"><span class="kind">'+esc(v.k)+'</span><span class="play">'+(read?ico("learn"):'<svg class="ico" viewBox="0 0 24 24"><path d="'+IC.play+'"/></svg>')+'</span></div><div class="vb"><h3>'+esc(v.t)+'</h3><p>'+esc(v.w)+'</p><a class="btn" style="--k:'+(VIDCOL[v.k]||"var(--c4)")+'" href="'+esc(v.u)+'" target="_blank" rel="noopener noreferrer">'+(read?"Open the page":"Watch on YouTube")+'</a></div>'));
+  });
+}
+
+/* ================= THEME, RESET ================= */
+function buildTheme(){
+  let t=null;try{t=localStorage.getItem(KEY+".theme")}catch(e){}
+  if(t)document.documentElement.setAttribute("data-theme",t);
+  $("#themeBtn").addEventListener("click",()=>{
+    const cur=document.documentElement.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+    const nx=cur==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",nx);
+    try{localStorage.setItem(KEY+".theme",nx)}catch(e){}
+    if(current==="maps")setTimeout(wire,50);
+  });
+  $("#resetAll").addEventListener("click",()=>{if(!confirm("Clear your read marks, stars and best scores on this device?"))return;S={seen:[],read:[],stars:[],quizBest:null,sortBest:null};save();paintRead();fcFilter();meter()});
+}
+
+/* ================= BOOT (kept last so every declaration above exists) ================= */
+load();
+buildTabs();buildStart();buildMapSwitch();buildLearn();buildPM();buildLab();buildTricks();buildCards();quizStart();buildCases();buildHistory();buildWatch();buildTheme();meter();
+const start=(location.hash||"").slice(1);
+show(TABS.some(t=>t[0]===start)?start:"start");
+</script>
+<div id="fw-visits" class="fw-visits" hidden aria-hidden="true">
+  <div class="fw-dial"><span class="fw-lab">This page</span><span class="fw-reels" id="fw-page"></span></div>
+  <span class="fw-sep"></span>
+  <div class="fw-dial"><span class="fw-lab">The Workbench</span><span class="fw-reels" id="fw-site"></span></div>
+</div>
+<style>
+.fw-visits{
+  display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;
+  margin:0;padding:22px 20px 30px;
+  font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+.fw-dial{display:flex;align-items:center;gap:9px}
+.fw-lab{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.55}
+.fw-reels{display:inline-flex;gap:2px}
+.fw-reel{
+  position:relative;overflow:hidden;width:1.05em;height:1.55em;border-radius:3px;
+  font-size:16px;line-height:1.55em;text-align:center;
+}
+.fw-reel::before{content:"";position:absolute;inset:0;background:currentColor;opacity:.07;border-radius:3px}
+.fw-reel .fw-strip{position:absolute;left:0;right:0;top:0;z-index:1;transition:transform 1.05s cubic-bezier(.16,.84,.26,1)}
+.fw-reel .fw-strip i{display:block;height:1.55em;font-style:normal;opacity:.85}
+.fw-reel:nth-child(2) .fw-strip{transition-duration:1.18s}
+.fw-reel:nth-child(3) .fw-strip{transition-duration:1.31s}
+.fw-reel:nth-child(4) .fw-strip{transition-duration:1.44s}
+.fw-reel:nth-child(5) .fw-strip{transition-duration:1.57s}
+.fw-reel:nth-child(6) .fw-strip{transition-duration:1.7s}
+.fw-sep{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.3}
+@media (max-width:480px){ .fw-visits{gap:14px} .fw-reel{font-size:15px} .fw-lab{font-size:9.5px} }
+@media (prefers-reduced-motion: reduce){ .fw-reel .fw-strip{transition:none} }
+@media print{ .fw-visits{display:none} }
+</style>
+<script>
+(function(){
+  var PROJECT="ospe-runner", KEY="AIzaSyAy_9SKkCaNTR1rYFZYF_6JLYtmwnk0MfM";
+  var base="https://firestore.googleapis.com/v1/projects/"+PROJECT+"/databases/(default)/documents";
+  var page=(location.pathname.replace(/^\/|\/$|index\.html$/g,"")||"home").replace(/[^A-Za-z0-9_-]+/g,"-").slice(0,80);
+  var box=document.getElementById("fw-visits");
+  var got={};
+
+  function docPath(k){ return "projects/"+PROJECT+"/databases/(default)/documents/counters/"+k; }
+  function post(body){
+    return fetch(base+":commit?key="+KEY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})
+      .then(function(r){ return r.ok?r.json():Promise.reject(r.status); });
+  }
+  function bump(k){
+    return post({writes:[{transform:{document:docPath(k),fieldTransforms:[{fieldPath:"hits",increment:{integerValue:"1"}}]},currentDocument:{exists:true}}]})
+      .then(function(o){ var t=o.writeResults&&o.writeResults[0]&&o.writeResults[0].transformResults; return t&&t[0]?Number(t[0].integerValue):0; })
+      .catch(function(){
+        return post({writes:[{update:{name:docPath(k),fields:{hits:{integerValue:"1"}}},currentDocument:{exists:false}}]}).then(function(){ return 1; });
+      });
+  }
+  function read(k){
+    return fetch(base+"/counters/"+k+"?key="+KEY).then(function(r){ return r.ok?r.json():null; })
+      .then(function(o){ return o&&o.fields&&o.fields.hits?Number(o.fields.hits.integerValue):0; });
+  }
+  function seen(){ try{ return sessionStorage.getItem("fw-counted:"+page)==="1"; }catch(e){ return false; } }
+  function mark(){ try{ sessionStorage.setItem("fw-counted:"+page,"1"); }catch(e){} }
+
+  // Each digit is a reel of 0 to 9 that rolls to its place.
+  function roll(el,n){
+    var s=String(Math.max(0,Math.round(n)));
+    el.innerHTML=s.split("").map(function(){
+      return '<span class="fw-reel"><span class="fw-strip">'+
+        "0123456789".split("").map(function(d){ return "<i>"+d+"</i>"; }).join("")+"</span></span>";
+    }).join("");
+    var strips=el.querySelectorAll(".fw-strip");
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        s.split("").forEach(function(d,i){ strips[i].style.transform="translateY(-"+(Number(d)*1.55)+"em)"; });
+      });
+    });
+  }
+  function show(k,n){
+    got[k]=n;
+    if(got.page>0||got.site>0) box.hidden=false;
+    if(k==="page") roll(document.getElementById("fw-page"),n);
+    if(k==="site") roll(document.getElementById("fw-site"),n);
+  }
+  function fail(){ if(!(got.page>0||got.site>0)) box.hidden=true; }
+
+  if(seen()){
+    read(page).then(function(n){ show("page",n); }).catch(fail);
+    read("_site").then(function(n){ show("site",n); }).catch(fail);
+    return;
+  }
+  bump(page).then(function(n){ mark(); show("page",n); }).catch(fail);
+  bump("_site").then(function(n){ show("site",n); }).catch(fail);
+})();
+</script>
+</body>
+</html>

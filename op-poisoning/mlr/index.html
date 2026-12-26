@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F3F6F7; --sheet:#FFFFFF; --ink:#1D2733; --muted:#5B6875; --rule:#CCD5DC;
+  --leaf:#2F5D50; --leaf-soft:#E3EEEA; --seal:#A8302B; --seal-soft:#F8E6E4;
+  --amber:#8A5A12; --amber-soft:#FBF0DC; --chip:#EEF2F4; --focus:#1F6FB2;
+  --sans:"Libre Franklin",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#11171C; --sheet:#1A2229; --ink:#E4E9ED; --muted:#9AA7B2; --rule:#2F3B45;
+    --leaf:#7FC3AE; --leaf-soft:#1D332D; --seal:#F08A83; --seal-soft:#3A1E1C;
+    --amber:#E8B96A; --amber-soft:#3A2D16; --chip:#222C34; --focus:#7DB8EA;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#11171C; --sheet:#1A2229; --ink:#E4E9ED; --muted:#9AA7B2; --rule:#2F3B45;
+  --leaf:#7FC3AE; --leaf-soft:#1D332D; --seal:#F08A83; --seal-soft:#3A1E1C;
+  --amber:#E8B96A; --amber-soft:#3A2D16; --chip:#222C34; --focus:#7DB8EA;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+header.top{background:var(--leaf);color:#fff;padding:20px 20px 0}
+:root[data-theme="dark"] header.top{color:#10201B}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) header.top{color:#10201B}}
+.top-in{max-width:1180px;margin:0 auto}
+.form-no{font-size:.82rem;opacity:.85;letter-spacing:.02em}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(1.5rem,4vw,2.25rem);line-height:1.15;margin:4px 0 6px}
+.sub{max-width:62ch;opacity:.92;margin:0 0 14px;font-size:.95rem}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tools button{background:transparent;border:1px solid currentColor;border-radius:6px;padding:6px 12px;font-size:.85rem;cursor:pointer;color:inherit}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{background:transparent;border:0;color:inherit;opacity:.8;padding:10px 14px;border-radius:8px 8px 0 0;cursor:pointer;white-space:nowrap;font-weight:500}
+.tab[aria-selected="true"]{background:var(--paper);color:var(--ink);opacity:1}
+.badge{display:inline-block;min-width:1.4em;padding:0 5px;margin-left:6px;border-radius:9px;font-size:.75rem;background:var(--seal);color:#fff;text-align:center}
+.badge.amber{background:var(--amber)}
+:root[data-theme="dark"] .badge{color:#1A1A1A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .badge{color:#1A1A1A}}
+
+main{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
+.panel{display:none}.panel.on{display:block}
+
+/* write layout */
+.write{display:grid;grid-template-columns:260px 1fr;gap:24px;align-items:start}
+.rail{position:sticky;top:12px;background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:8px}
+.rail button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:transparent;border:0;border-radius:6px;padding:8px 10px;cursor:pointer;font-size:.9rem}
+.rail button[aria-current="true"]{background:var(--leaf-soft);color:var(--leaf);font-weight:600}
+.rail .n{color:var(--muted);font-variant-numeric:tabular-nums;margin-right:8px}
+.rail .p{font-size:.75rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.rail .p.done{color:var(--leaf)}
+@media (max-width:820px){
+  .write{grid-template-columns:1fr}
+  .rail{top:0;display:flex;overflow-x:auto;gap:4px;border-radius:0;margin:0 -16px;border-left:0;border-right:0;z-index:3;top:env(safe-area-inset-top,0px)}
+  .rail button{width:auto;white-space:nowrap;flex:0 0 auto}
+  .rail .p{margin-left:8px}
+}
+.head-title{font-family:var(--serif);font-size:1.5rem;font-weight:600;margin:0 0 4px}
+.head-note{color:var(--muted);max-width:68ch;margin:0 0 18px}
+.field{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:14px 16px;margin-bottom:12px}
+.field label.lab,.field .lab{display:block;font-weight:600;margin-bottom:2px}
+.term{font-size:.9rem;margin:2px 0 0}
+.term b{color:var(--leaf);font-weight:600}
+.why{font-size:.88rem;color:var(--amber);background:var(--amber-soft);border-radius:6px;padding:6px 10px;margin:8px 0 0}
+.ctl{margin-top:10px}
+input[type=text],input[type=number],input[type=datetime-local],textarea{width:100%;max-width:100%;padding:9px 11px;border:1px solid var(--rule);border-radius:7px;background:var(--paper)}
+textarea{min-height:76px;resize:vertical}
+.num{display:flex;align-items:center;gap:8px;max-width:220px}
+.num span{color:var(--muted);font-size:.9rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--rule);background:var(--chip);border-radius:18px;padding:6px 12px;cursor:pointer;font-size:.9rem;text-align:left;line-height:1.3}
+.chip[aria-pressed="true"]{background:var(--leaf);border-color:var(--leaf);color:#fff}
+:root[data-theme="dark"] .chip[aria-pressed="true"]{color:#0F1D19}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip[aria-pressed="true"]{color:#0F1D19}}
+.live{margin-top:8px}
+.msg{font-size:.88rem;border-radius:6px;padding:7px 10px;margin-top:6px;border-left:3px solid}
+.msg.conflict{background:var(--seal-soft);border-color:var(--seal)}
+.msg.prompt{background:var(--amber-soft);border-color:var(--amber)}
+.msg b{font-weight:600}
+.nav-bottom{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.btn{background:var(--leaf);color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;font-weight:600}
+:root[data-theme="dark"] .btn{color:#0F1D19}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#0F1D19}}
+.btn.ghost{background:transparent;color:var(--leaf);border:1px solid var(--leaf)}
+.sub-h{font-family:var(--serif);font-size:1.1rem;margin:22px 0 8px;color:var(--leaf)}
+
+/* report sheet */
+.report-wrap{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start}
+@media (max-width:980px){.report-wrap{grid-template-columns:1fr}}
+.sheet{background:var(--sheet);border:1px solid var(--rule);border-radius:4px;padding:28px clamp(16px,4vw,40px);font-family:var(--serif);box-shadow:0 1px 0 var(--rule)}
+.sheet .mast{text-align:center;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:16px}
+.sheet .mast .t1{font-family:var(--sans);font-size:.8rem;color:var(--muted)}
+.sheet .mast .t2{font-size:1.2rem;font-weight:600}
+.sheet h3{font-family:var(--sans);font-size:.95rem;margin:20px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--rule)}
+.row{display:grid;grid-template-columns:minmax(120px,38%) 1fr;gap:12px;padding:5px 0;border-bottom:1px dotted var(--rule);font-size:.95rem}
+.row .k{color:var(--muted);font-family:var(--sans);font-size:.85rem}
+.row .v.blank{color:var(--muted);font-style:italic}
+.opinion-block{border:2px solid var(--leaf);border-radius:6px;padding:4px 14px 12px;margin-top:22px}
+.opinion-block h3{border:0;color:var(--leaf)}
+.side{position:sticky;top:12px}
+.card{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:14px 16px;margin-bottom:12px}
+.card h4{margin:0 0 8px;font-size:1rem}
+.card ul{margin:0;padding-left:18px}
+.card li{margin-bottom:6px;font-size:.9rem}
+.grounds{width:100%;border-collapse:collapse;font-size:.88rem}
+.grounds td,.grounds th{border-bottom:1px solid var(--rule);padding:6px 4px;text-align:left;vertical-align:top}
+.grounds th{font-weight:600;color:var(--muted)}
+.tbl-wrap{overflow-x:auto}
+
+/* spot the defect */
+.spot{max-width:820px}
+.spot .sheet{padding:18px clamp(12px,3vw,28px)}
+.line{display:block;width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:6px;padding:8px 10px;margin:2px 0;cursor:pointer;font-family:var(--serif);font-size:.98rem}
+.line:hover{border-color:var(--rule)}
+.line[aria-pressed="true"]{background:var(--amber-soft);border-color:var(--amber)}
+.line.right{background:var(--leaf-soft);border-color:var(--leaf)}
+.line.wrong{background:var(--seal-soft);border-color:var(--seal)}
+.line .ex{display:block;font-family:var(--sans);font-size:.86rem;margin-top:6px;color:var(--ink)}
+.line .lk{font-family:var(--sans);font-size:.78rem;color:var(--muted);display:block}
+.score{font-weight:600;margin:12px 0}
+
+/* key points */
+.kp{max-width:760px}
+.kp section{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:14px 18px;margin-bottom:12px}
+.kp h3{font-family:var(--serif);margin:0 0 8px;font-size:1.15rem}
+.kp p{margin:6px 0}
+.kp .t{color:var(--leaf);font-weight:600}
+footer{max-width:1180px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:.8rem}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:8px;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.lvl{display:inline-flex;border:1px solid currentColor;border-radius:6px;overflow:hidden}
+.lvl button{border:0!important;border-radius:0!important}
+.lvl button[aria-pressed="true"]{background:rgba(255,255,255,.22);font-weight:700}
+.bodychart{width:100%;max-width:440px;display:block;touch-action:manipulation;cursor:crosshair;background:var(--paper);border:1px solid var(--rule);border-radius:8px}
+.bodychart .fig{fill:none;stroke:var(--muted);stroke-width:2}
+.bodychart text{font-family:var(--sans);font-size:11px;fill:var(--muted)}
+.bodychart .mk circle{fill:var(--seal)}
+.bodychart .mk text{fill:#fff;font-size:10px;font-weight:700}
+.chart-btns{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.btn.sm{padding:6px 12px;font-size:.85rem}
+.casebar{background:var(--amber-soft);border:1px solid var(--amber);border-radius:10px;padding:12px 16px;margin-bottom:16px}
+.casebar h3{margin:0 0 6px;font-family:var(--serif);font-size:1.1rem}
+.casebar ul{margin:6px 0 0;padding-left:18px;font-size:.92rem}
+.cases{max-width:820px}
+.case{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:14px 18px;margin-bottom:12px}
+.case h3{font-family:var(--serif);margin:0 0 4px;font-size:1.15rem}
+.case .tag{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.crit{list-style:none;padding:0;margin:10px 0 0}
+.crit li{padding:6px 0;border-bottom:1px solid var(--rule);font-size:.92rem}
+.crit .ok{color:var(--leaf);font-weight:700;margin-right:6px}
+.crit .no{color:var(--seal);font-weight:700;margin-right:6px}
+.crit .w{display:block;color:var(--muted);font-size:.85rem}
+.letters{max-width:820px}
+.letter{white-space:pre-wrap;font-family:var(--serif);font-size:.98rem;line-height:1.6}
+.dl-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 24px}
+.no-dl .dlb{display:none}
+</style>
+<title>OP Poisoning MLR: Medico-legal Report Writing Trainer (Form II)</title>
+<meta name="description" content="Write the medico-legal report (MLR) of a living patient with organophosphorus poisoning, head by head on Form II, with letters, practice cases and spot the defect.">
+<meta name="author" content="Dr Harvinder Singh Chhabra">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://forensicworkbench.com/op-poisoning/mlr/">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
+<link rel="icon" href="/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Forensic Medicine Workbench">
+<meta property="og:title" content="OP Poisoning: Writing the MLR">
+<meta property="og:description" content="Write the medico-legal report (MLR) of a living patient with organophosphorus poisoning, head by head on Form II, with letters, practice cases and spot the defect.">
+<meta property="og:url" content="https://forensicworkbench.com/op-poisoning/mlr/">
+<meta property="og:image" content="https://forensicworkbench.com/seal-card.jpg">
+<meta property="og:image:alt" content="Forensic Medicine Workbench">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "OP Poisoning: Writing the MLR",
+ "alternateName": "FMT-20",
+ "description": "Write the medico-legal report (MLR) of a living patient with organophosphorus poisoning, head by head on Form II, with letters, practice cases and spot the defect.",
+ "url": "https://forensicworkbench.com/op-poisoning/mlr/",
+ "inLanguage": "en-IN",
+ "learningResourceType": [
+  "Interactive trainer"
+ ],
+ "isAccessibleForFree": true,
+ "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+ "dateModified": "2026-12-27",
+ "author": {
+  "@type": "Person",
+  "name": "Dr Harvinder Singh Chhabra"
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "name": "Forensic Medicine Workbench",
+  "url": "https://forensicworkbench.com/"
+ }
+}
+</script>
+</head>
+<body>
+<style>.fw-top{display:flex;gap:8px 16px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:9px 16px;font:500 13px/1.4 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;background:#fff;color:#1b2333;border-bottom:1px solid #d9dde6;position:relative;z-index:3}.fw-top a{color:inherit;text-decoration:none}.fw-top a:hover,.fw-top a:focus-visible{text-decoration:underline}@media print{.fw-top{display:none}}body.playing .fw-top{display:none}</style>
+<nav class="fw-top" aria-label="Forensic Workbench"><a href="/">&larr; Forensic Workbench</a></nav>
+
+<header class="top">
+  <div class="top-in">
+    <div class="form-no">Form II, Medico-legal report: injury</div>
+    <h1>Organophosphorus poisoning: writing the medico-legal report</h1>
+    <p class="sub">For a living patient. Fill the proforma head by head. The tool writes the report, forms the opinions from what you recorded, and flags what doesn't fit.</p>
+    <div class="tools">
+      <button type="button" id="loadSample">Load a sample case</button>
+      <button type="button" id="clearAll">Clear the form</button>
+      <button type="button" id="themeBtn">Light / dark</button>
+      <span class="lvl" role="group" aria-label="Level"><button type="button" data-lvl="MBBS">MBBS</button><button type="button" data-lvl="MD">MD</button></span>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-tab="write" aria-selected="true">Write the report</button>
+      <button class="tab" role="tab" data-tab="report" aria-selected="false">Report and opinion<span class="badge" id="checkBadge" hidden>0</span></button>
+      <button class="tab" role="tab" data-tab="letters" aria-selected="false">Letters</button>
+      <button class="tab" role="tab" data-tab="cases" aria-selected="false">Practice cases</button>
+      <button class="tab" role="tab" data-tab="spot" aria-selected="false">Spot the defect</button>
+      <button class="tab" role="tab" data-tab="key" aria-selected="false">Key points</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="panel on" id="p-write">
+    <div class="write">
+      <nav class="rail" id="rail" aria-label="Proforma heads"></nav>
+      <div><div id="caseBar"></div><div id="headArea"></div></div>
+    </div>
+  </section>
+
+  <section class="panel" id="p-report">
+    <div class="report-wrap">
+      <div>
+        <div class="sheet" id="sheet"></div>
+        <div class="nav-bottom" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn" id="copyBtn" type="button">Copy report text</button><button class="btn ghost dlb" type="button" data-dl="report" data-fmt="docx">Download Word</button><button class="btn ghost dlb" type="button" data-dl="report" data-fmt="pdf">Download PDF</button></div>
+      </div>
+      <aside class="side" id="side"></aside>
+    </div>
+  </section>
+
+  <section class="panel" id="p-letters">
+    <div class="letters" id="lettersArea"></div>
+  </section>
+
+  <section class="panel" id="p-cases">
+    <div class="cases" id="casesArea"></div>
+  </section>
+
+  <section class="panel" id="p-spot">
+    <div class="spot">
+      <h2 class="head-title">Spot the defect</h2>
+      <p class="head-note">A finished MLR from a living patient with organophosphorus poisoning. The material went for chemical analysis. Tap every line you think is faulty, then check.</p>
+      <div class="sheet" id="spotSheet"></div>
+      <div class="score" id="spotScore" aria-live="polite"></div>
+      <div class="nav-bottom"><button class="btn" id="spotCheck" type="button">Check my answers</button><button class="btn ghost" id="spotReset" type="button">Start again</button></div>
+    </div>
+  </section>
+
+  <section class="panel" id="p-key">
+    <div class="kp" id="keyArea"></div>
+  </section>
+</main>
+<footer>Teaching tool for MBBS and MD Forensic Medicine. Follows the head order of the Punjab MedLEaPR Form II. Clinical features follow Reddy (Essentials of Forensic Medicine and Toxicology) and Vij (Textbook of Forensic Medicine and Toxicology), rewritten. Injury age bands are teaching bands, not a calendar; your state FSL directive governs samples. Text CC BY-NC-ND 4.0.</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = t => String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const has = (a,v) => Array.isArray(a) && a.includes(v);
+const hrs = (a,b) => { if(!a||!b) return null; const d=(new Date(b)-new Date(a))/36e5; return isFinite(d)?d:null; };
+const fmtDT = v => { if(!v) return ""; const d=new Date(v); if(!isFinite(d)) return v;
+  const p=n=>String(n).padStart(2,"0"); return `${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()}, ${p(d.getHours())}${p(d.getMinutes())} hrs`; };
+const round = h => Math.round(h*2)/2;
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");setTimeout(()=>el.classList.remove("on"),1800);}
+
+/* ---------- state ---------- */
+let S = {};
+try{ const raw = localStorage.getItem("op-mlr-v1"); if(raw) S = JSON.parse(raw)||{}; }catch(e){}
+function save(){ try{ localStorage.setItem("op-mlr-v1", JSON.stringify(S)); }catch(e){} }
+
+let LEVEL="MBBS";
+try{ const l=localStorage.getItem("op-mlr-level"); if(l==="MD"||l==="MBBS") LEVEL=l; }catch(e){}
+const okLvl = o => !(o && o[2]==="md" && LEVEL!=="MD");
+
+/* ---------- option sets ---------- */
+const hospYes = s => true;
+
+/* ---------- proforma heads ---------- */
+const AB_AGE=[["fresh","Bright red, no scab"],["s1","Reddish scab"],["s2","Reddish-brown scab"],["s3","Dark brown to black scab"],["s4","Scab falling off; pale skin beneath"]];
+const BR_AGE=[["red","Red"],["blue","Bluish to bluish-purple"],["bb","Bluish-black to brown"],["green","Greenish"],["yellow","Yellow"]];
+const AGE_BAND={fresh:"fresh, within about 12 hours",s1:"about 12 to 24 hours",s2:"about 2 to 3 days",s3:"about 4 to 7 days",s4:"about 7 to 10 days",
+  red:"fresh, within about a day",blue:"about 1 to 3 days",bb:"about 4 days",green:"about 5 to 6 days",yellow:"about 7 to 12 days"};
+const INJ_T=[["ab","Abrasion"],["br","Bruise (contusion)"],["lac","Laceration"],["oth","Other injury"]];
+function injSlot(k){
+  const prev = k===1 ? (s=>s.inj==="other") : (s=>s.inj==="other" && !!s[`inj${k-1}_t`]);
+  return [
+   {sub:`Injury No. ${k}`, cond:prev},
+   {id:`inj${k}_t`,type:"one",label:`Injury No. ${k}: type`,cond:prev,opts:INJ_T},
+   {id:`inj${k}_d`,type:"area",label:`Injury No. ${k}: description`,cond:s=>prev(s)&&!!s[`inj${k}_t`],plain:"Shape, site measured from fixed points, size, then appearance. Plain words: front, back, inner side, outer side."},
+   {id:`inj${k}_a`,type:"one",label:`Injury No. ${k}: colour or scab`,cond:s=>prev(s)&&(s[`inj${k}_t`]==="ab"||s[`inj${k}_t`]==="br"),optsFn:s=>s[`inj${k}_t`]==="ab"?AB_AGE:BR_AGE}
+  ];
+}
+const HEADS = [
+{ id:"papers", t:"Consent, identity and timings",
+  note:"Pages 1 and 2 of Form II. Consent comes first, and it is taken separately and attached to the report.",
+  f:[
+  {id:"mlr",type:"text",label:"MLR number (given by doctor)"},
+  {id:"doctors",type:"text",label:"Doctors who examined the patient",plain:"Name, designation and council registration number of each."},
+  {id:"consent",type:"one",label:"Consent for medico-legal examination",term:"Informed consent",plain:"The examinee is told the findings may go in their favour or against them. Treatment never waits for it, and a refusal doesn't change the treatment.",
+    opts:[["self","Given by the patient"],["guard","Given by a guardian or relative; patient a minor, unconscious or of unsound mind"],["refused","Refused; the refusal recorded and signed"]]},
+  {id:"consent_by",type:"text",label:"Name and relation of the person giving consent",cond:s=>s.consent==="guard"},
+  {id:"vname",type:"text",label:"Name (Sh./Smt./Miss)"},
+  {id:"vrel",type:"text",label:"S/o, D/o, W/o"},
+  {id:"age",type:"num",label:"Age (approximate)",unit:"years"},
+  {id:"sex",type:"one",label:"Gender",opts:[["Male","Male"],["Female","Female"],["Unknown","Unknown"]]},
+  {id:"occ",type:"text",label:"Occupation",plain:"Record it as stated. A farmer or pesticide sprayer raises accidental exposure, which the investigation has to weigh."},
+  {id:"ps",type:"text",label:"Police station"},
+  {id:"t_arr",type:"dt",label:"Arrival"},
+  {id:"t_exam",type:"dt",label:"Examination start"},
+  {id:"place",type:"text",label:"Place of examination"},
+  {id:"fir",type:"text",label:"FIR / DDR number, date and section"},
+  {id:"police_p",type:"text",label:"Police person (name, rank, belt number)"},
+  {id:"accomp",type:"text",label:"Person accompanying (name, relation)"},
+  {id:"lady",type:"text",label:"Lady accompanying (name, relation)",cond:s=>s.sex==="Female",plain:"A female patient is examined in the presence of a female attendant."},
+  {id:"idmarks",type:"area",label:"Marks of identification",plain:"Two marks, each with its site measured from a fixed point. They tie the report to the person examined."},
+  {id:"opd",type:"text",label:"OPD number; referred to"},
+  {id:"ipd",type:"text",label:"C.R. / Emergency number, date and ward (if admitted)"}
+]},
+{ id:"history", t:"Gist of incident",
+  note:"What the injured or the accompanying person says. Record it as theirs, not as your finding.",
+  f:[
+  {id:"gist_by",type:"one",label:"Stated by",opts:[["self","The injured"],["acc","The accompanying person"]]},
+  {id:"t_taken",type:"dt",label:"Alleged time of taking the poison",term:"Time of ingestion, as alleged",plain:"Written as the informant states it. Examination can't date the taking of a poison."},
+  {id:"gist",type:"area",label:"Gist of incident",plain:"In the informant's words, as an allegation: \"As stated by the patient, he is alleged to have...\""}
+]},
+{ id:"precaution", prec:true, t:"Precaution: treatment before examination",
+  note:"A precaution for you, not part of Form II. It is not printed in the report.",
+  f:[
+{id:"rx",type:"many",label:"Treatment given before this examination",why:"Treatment changes what you see. Atropine widens the pupils and dries the secretions. A stomach wash empties the stomach. Record what was given, so the findings are read against it.",
+    opts:[["atro","atropine"],["oxime","oxime (pralidoxime)"],["lav","stomach wash (gastric lavage)"],["vent","breathing tube and ventilator"],["nil","none before examination"]],excl:"nil"}
+]},
+{ id:"general", t:"General condition and clothing",
+  note:"Form II asks for the general condition of the person and the clothing. In a living patient the signs of the poison are still there to see.",
+  f:[
+  {id:"consc",type:"one",label:"Level of consciousness",opts:[["alert","Conscious, oriented and alert"],["drowsy","Drowsy; responds to voice"],["pain","Responds to pain only"],["unresp","Unresponsive"]]},
+  {id:"gcs",type:"num",label:"Glasgow Coma Scale",unit:"/ 15"},
+  {id:"pulse",type:"num",label:"Pulse",unit:"per minute"},
+  {id:"bp",type:"text",label:"Blood pressure (mm Hg)"},
+  {id:"rr",type:"num",label:"Respiratory rate",unit:"per minute"},
+  {id:"spo2",type:"num",label:"Oxygen saturation",unit:"%"},
+  {id:"pupils",type:"one",label:"Pupils",term:"Miosis",plain:"Constricted pupils. In a living patient this is a real sign of the poison, unless atropine has already widened them.",
+    opts:[["pin","Pinpoint (miosis)"],["con","Constricted"],["norm","Normal in size"],["dil","Dilated (mydriasis)"]]},
+  {id:"react",type:"one",label:"Reaction to light",opts:[["yes","Reacting"],["slug","Sluggish"],["no","Not reacting"]]},
+  {id:"signs",type:"many",label:"Signs of the poison",term:"Cholinergic crisis",plain:"The poison blocks the enzyme that clears acetylcholine. The glands pour out secretions and the muscles twitch, then weaken.",
+    opts:[["sal","excess saliva and froth at the mouth"],["sweat","sweating"],["lac","tears (lacrimation)"],["bronch","secretions or wheeze in the chest (bronchorrhoea)"],["vom","vomiting"],["incont","passing urine or stools involuntarily"],["brady","slow pulse (bradycardia)"],["tachy","fast pulse (tachycardia)"],["fasc","twitching of muscles (fasciculations)"],["weak","weakness of the limbs"],["fits","fits (convulsions)"],["ims","weakness of the neck and limbs with failing breathing after the first day (intermediate syndrome)","md"],["none","none of these"]],excl:"none"},
+  {id:"smell",type:"many",label:"Smell of the breath",why:"Some solvents carry no smell, and alcohol masks it. A missing smell excludes nothing.",opts:[["ker","kerosene-like"],["gar","garlic-like"],["alc","alcohol"],["none","no smell"]],excl:"none"},
+  {id:"clothes",type:"area",label:"Clothes",plain:"Describe each item. Encircle stained areas and hand stained clothes to the police, sealed."},
+  {id:"cloth_m",type:"many",label:"Stains and smell on the clothes",opts:[["vomit","stained with vomit"],["smell","stained with fluid smelling of kerosene or garlic"],["froth","stained with froth or saliva"],["urine","stained with urine"],["faeces","stained with faecal matter"],["blood","stained with blood"],["mud","soiled with mud or soil"],["other","other stain, described above"],["none","no stain or smell"]],excl:"none",
+    why:"Handle soiled clothes with gloves. The compound passes through skin."},
+  {id:"che",type:"one",label:"Serum cholinesterase",term:"Pseudocholinesterase",plain:"The enzyme the poison blocks. A low level is strong support; a pending result keeps the opinion open.",
+    opts:[["low","Reported low"],["normal","Reported normal"],["await","Sent; result awaited"],["nd","Not done"]]}
+]},
+{ id:"injuries", t:"Injury details",
+  note:"Look over the whole body, the back included. In a poisoning, injuries of restraint (fingertip bruises in a row on the upper arm, marks at the wrists) or of forced swallowing (lips crushed against the teeth, a torn frenulum) separate a poison taken from a poison given. Marks of a cannula or drip are not injuries.",
+  f:[
+  {id:"inj",type:"one",label:"Injuries",opts:[["none","No injury seen anywhere on the body"],["other","Injuries present"]]},
+  ...injSlot(1),...injSlot(2),...injSlot(3),...injSlot(4),
+  {id:"marks",type:"chart",label:"Pictorial depiction",cond:s=>s.inj==="other",plain:"Tap the outline where each injury lies. Marks are numbered in the order you place them, so place them in the order of your injury numbers."}
+]},
+{ id:"dying", t:"Dying declaration",
+  note:"Form II asks whether the magistrate was informed. In a poisoning that may turn, the statement has to be taken while the patient can still give it.",
+  f:[
+  {id:"fit",type:"one",label:"Fitness to make a statement",term:"Compos mentis",plain:"Of sound mind at the time: conscious, oriented, able to understand and answer. Certify it again just before the statement is taken.",
+    opts:[["fit","Fit to make a statement"],["unfit","Not fit to make a statement"]]},
+  {id:"dd",type:"one",label:"Information sent to the magistrate",why:"Where life is in danger, inform early. A statement lost to a worsening patient can't be recovered.",opts:[["sent","Yes, sent"],["nr","Not required at the time of examination"]]},
+  {id:"dd_by",type:"text",label:"Name of the person carrying the information",cond:s=>s.dd==="sent"},
+  {id:"dd_time",type:"dt",label:"Date and time sent",cond:s=>s.dd==="sent"},
+  {id:"dd_ps",type:"text",label:"Police station / police post",cond:s=>s.dd==="sent"},
+  {id:"dd_rec",type:"one",label:"Statement",cond:s=>s.dd==="sent",opts:[["mag","Recorded by the magistrate"],["doc","Magistrate not available; recorded by the doctor before witnesses"],["no","Not recorded"]]},
+  {id:"dd_wit",type:"area",label:"Witnesses (name, address, relation)",cond:s=>s.dd_rec==="doc"},
+  {id:"dd_pol",type:"text",label:"Handed over to (police official, belt number)",cond:s=>s.dd_rec==="mag"||s.dd_rec==="doc"}
+]},
+{ id:"samples", t:"Material collected",
+  note:"Material collected, preserved and handed over to the police. In a poisoning, the opinion rests on it.",
+  f:[
+  {id:"mat",type:"many",label:"Material collected",why:"Treatment comes first. The first stomach wash is collected as part of it, never by delaying it.",
+    opts:[["wash","the whole of the first stomach wash"],["vomit","vomit"],["blood","blood"],["blood_h","blood in heparin, kept cold (not frozen), for cholinesterase","md"],["urine","urine"],["bottle","the container or bottle brought with the patient"],["clothes","stained clothes"]]},
+  {id:"seals",type:"text",label:"Number of seals, and sample seal"},
+  {id:"ask",type:"many",label:"Analysis requested for",plain:"The questions the laboratory answers. Ask for alcohol too where it's in the history.",opts:[["op","organophosphorus compounds"],["alc","ethyl alcohol"],["any","any other poison"]]},
+  {id:"fwd_no",type:"text",label:"Forwarding letter number"},
+  {sub:"Fee details"},
+  {id:"fee",type:"text",label:"Fee paid (Rs), paid to, vide number"}
+]},
+{ id:"final", t:"Chemical analysis report",
+  note:"Fill this when the report arrives. The final opinion is written from it, on the same record.",
+  f:[
+  {id:"ca",type:"one",label:"Report of chemical analysis",opts:[["await","Awaited"],["det","Received: organophosphorus compound detected"],["neg","Received: no poison detected","md"]]},
+  {id:"ca_ref",type:"text",label:"Report number and date",cond:s=>s.ca&&s.ca!=="await"},
+  {id:"ca_what",type:"text",label:"Compound named in the report",cond:s=>s.ca==="det"},
+  {id:"ca_match",type:"one",label:"Sample numbers matched",cond:s=>s.ca&&s.ca!=="await",plain:"Check the report against your sample numbers and seals, not just the name.",
+    opts:[["yes","Matched to the sample numbers and seals"],["no","Not yet checked"]]}
+]}
+];
+HEADS.forEach(h=>h.f.forEach(f=>{ if(f.optsFn) f.opts=[...AB_AGE,...BR_AGE]; }));
+
+const allFields = () => HEADS.flatMap(h=>h.f.filter(x=>x.id).map(x=>Object.assign({head:h.id},x)));
+const FMAP = {}; allFields().forEach(x=>FMAP[x.id]=x);
+const visibleHeads = () => HEADS.filter(h=>!h.cond||h.cond(S));
+const visibleFields = h => h.f.filter(x=>(!x.cond||x.cond(S))&&!(x.md&&LEVEL!=="MD"));
+const optsOf = f => f.optsFn ? f.optsFn(S) : f.opts;
+
+function valText(id){
+  const f=FMAP[id]; if(!f) return ""; const v=S[id];
+  if(v==null||v===""||(Array.isArray(v)&&!v.length)) return "";
+  if(f.type==="one"){ const o=optsOf(f).find(o=>o[0]===v); return o?o[1]:""; }
+  if(f.type==="many"){ const t=f.opts.filter(o=>v.includes(o[0])).map(o=>o[1]);
+    if(!t.length) return ""; const s=t.length>1? t.slice(0,-1).join(", ")+" and "+t[t.length-1] : t[0];
+    return s.charAt(0).toUpperCase()+s.slice(1)+"."; }
+  if(f.type==="dt") return fmtDT(v);
+  if(f.type==="num") return v+" "+(f.unit||"");
+  return String(v);
+}
+
+/* ---------- injuries ---------- */
+function injuries(){
+  if(S.inj!=="other") return [];
+  const out=[];
+  for(let k=1;k<=4;k++){ const t=S[`inj${k}_t`]; if(!t) break;
+    out.push({k,t,d:S[`inj${k}_d`]||"",a:S[`inj${k}_a`]||""}); }
+  return out;
+}
+function injOpinion(j){
+  const name={ab:"Abrasion",br:"Bruise",lac:"Laceration",oth:"Injury"}[j.t];
+  let nature, weapon, age;
+  if(j.t==="ab"||j.t==="br"){ nature="Simple"; weapon="Blunt"; age=j.a?AGE_BAND[j.a]:"give from the colour or scab"; }
+  else if(j.t==="lac"){ nature="Simple, if no clause of grievous hurt is engaged; reserved where an X-ray is awaited"; weapon="Blunt"; age="give from the healing changes"; }
+  else { nature="Reserved; form it from the full description of the injury"; weapon="give as a class (blunt, sharp, firearm, fire), never a named object"; age="give from the healing changes"; }
+  return {name,nature,weapon,age};
+}
+
+/* ---------- opinions ---------- */
+const need = () => { const m=[]; if(!S.consc) m.push("level of consciousness"); if(!S.pupils) m.push("pupils"); if(!S.inj) m.push("injuries"); if(!(S.mat||[]).length) m.push("material collected"); return m; };
+const CHOL=["sal","sweat","lac","bronch","vom","incont","brady","fasc"];
+function opinions(){
+  const O={}, G=[]; const miss=need();
+  if(has(S.pupils?[S.pupils]:[],"pin")||S.pupils==="con") G.push(["Constricted pupils","A real sign in a living patient, before atropine. One of the commonest signs of the poison."]);
+  if(has(S.signs,"fasc")) G.push(["Twitching of muscles (fasciculations)","The nicotinic effect of the poison on the muscles."]);
+  if(has(S.signs,"sal")||has(S.signs,"bronch")||has(S.signs,"sweat")) G.push(["Excess saliva, sweating or chest secretions","The muscarinic effect: the glands over-secrete."]);
+  if(has(S.smell,"ker")||has(S.smell,"gar")) G.push(["Kerosene-like or garlic-like smell","The solvent, or the compound itself. Supports, but never identifies, the substance."]);
+  if(S.che==="low") G.push(["Low serum cholinesterase","The enzyme the poison blocks. The strongest clinical support there is."]);
+  if(S.inj==="none") G.push(["No injury on the body","No injury of restraint or forced swallowing."]);
+  if(miss.length){ O.withheld=miss; return {O,G}; }
+  const nChol=CHOL.filter(x=>has(S.signs,x)).length + ((S.pupils==="pin"||S.pupils==="con")?1:0);
+  const cholText = nChol>=3 ? " The clinical features recorded are those of a cholinesterase-inhibiting compound." : "";
+  const inj=injuries();
+  // nature
+  let nat;
+  if(S.ca==="det") nat="Poisoning by an organophosphorus compound"+(S.ca_what?` (${S.ca_what})`:"")+", as detected on chemical analysis"+(S.ca_ref?`, report ${S.ca_ref}`:"")+".";
+  else if(S.ca==="neg") nat = (S.che==="low"&&nChol>=3) ? "The compound was not detected on chemical analysis. The clinical features and the low cholinesterase recorded are those of organophosphorus poisoning; the samples may have been taken after treatment had cleared it." : "No poison detected on chemical analysis, and the clinical record doesn't make up for it. Poisoning is not established on this record.";
+  else nat="Nature of the poisoning reserved till receipt of the report of chemical analysis. Kept under observation.";
+  if(S.che==="await"&&S.ca!=="det") nat+=" The serum cholinesterase result is awaited; a pending investigation closes no opinion.";
+  O.nature=nat+(inj.length?" "+inj.map(j=>`Injury No. ${j.k}: ${injOpinion(j).nature.toLowerCase()}.`).join(" "):"");
+  // duration
+  O.duration="Time since taking the poison cannot be ascertained on examination."+(S.t_taken&&S.t_exam&&hrs(S.t_taken,S.t_exam)>0?` As alleged, about ${round(hrs(S.t_taken,S.t_exam))} hours before the examination.`:"")+(inj.length?" "+inj.map(j=>`Injury No. ${j.k}: ${injOpinion(j).age}.`).join(" "):"");
+  // weapon
+  O.weapon="Poison. Nature of the substance reserved till receipt of the report of chemical analysis."+cholText+(inj.length?" "+inj.map(j=>`Injury No. ${j.k}: ${injOpinion(j).weapon.toLowerCase()}.`).join(" "):"");
+  if(S.ca==="det") O.weapon="Poison: organophosphorus compound"+(S.ca_what?` (${S.ca_what})`:"")+", on chemical analysis."+(inj.length?" "+inj.map(j=>`Injury No. ${j.k}: ${injOpinion(j).weapon.toLowerCase()}.`).join(" "):"");
+  return {O,G};
+}
+
+/* ---------- checks ---------- */
+function checks(){
+  const C=[]; const c=(l,h,t)=>C.push({l,h,t});
+  const t1=hrs(S.t_arr,S.t_exam); if(t1!=null&&t1<0) c("conflict","papers","The examination is recorded as starting before the patient arrived.");
+  const t2=hrs(S.t_taken,S.t_arr); if(t2!=null&&t2<0) c("conflict","history","Arrival is recorded before the alleged time of taking.");
+  if(S.age&&+S.age<18&&S.consent==="self") c("conflict","papers","The patient is under 18. Consent for a medico-legal examination comes from a guardian; record who gave it.");
+  if(S.consent==="self"&&(S.consc==="pain"||S.consc==="unresp")) c("conflict","papers","Consent recorded as given by the patient, who responds to pain only or not at all. Take it from a relative or guardian.");
+  if(S.consent==="refused") c("prompt","papers","Refusal recorded. Treatment goes on exactly as before; the refusal limits only the medico-legal examination.");
+  if(S.sex==="Female"&&!S.lady) c("prompt","papers","A female patient: record the lady attendant present during the examination.");
+  if(S.idmarks!=null&&S.idmarks!==""&&S.idmarks.split(/\n|;|\. /).filter(x=>x.trim()).length<2) c("prompt","papers","Two marks of identification are expected, each with its site measured from a fixed point.");
+  if(S.gist){
+    if(/suicid|homicid|murder|killed/i.test(S.gist)) c("prompt","history","The gist names a manner. That is for the investigation. Keep it as the informant's allegation.");
+    if(!/alleg|as per|as stated|stated|reported|according/i.test(S.gist)) c("prompt","history","Write the gist as an allegation (\"as stated by\", \"alleged to have\"). As written, it reads as your finding.");
+    if(/monocrotophos|chlorpyrifos|dichlorvos|parathion|malathion|quinalphos|profenofos|phorate|tik-?20|nuvan/i.test(S.gist)) c("prompt","history","A compound named in the gist is what the informant says. Keep it inside the allegation; the report names no substance until the analysis does.");
+  }
+  if(S.gist_by==="self"&&(S.consc==="pain"||S.consc==="unresp")) c("conflict","history","Gist recorded as stated by the injured, who can't speak. Record it from the accompanying person.");
+  // pupils
+  if((S.pupils==="dil"||S.pupils==="norm")&&has(S.rx,"atro")) c("prompt","general","Pupils not constricted, after atropine. That's expected: atropine widens them. Record what you see, and that atropine was given first.");
+  else if(S.pupils==="dil"&&!has(S.rx,"atro")) c("prompt","general","Dilated pupils with no atropine on record. The poison now and then dilates them through its nicotinic effect. Record it as seen, and ask whether atropine was given anywhere before arrival.");
+  if(S.gcs&&+S.gcs<=8&&S.consc==="alert") c("conflict","general","GCS of 8 or less, yet recorded as conscious and alert.");
+  if(S.gcs&&+S.gcs===15&&(S.consc==="pain"||S.consc==="unresp")) c("conflict","general","GCS 15 doesn't fit a patient responding to pain only or not at all.");
+  if(has(S.signs,"brady")&&S.pulse&&+S.pulse>100) c("conflict","general","Slow pulse ticked, but the pulse is recorded above 100.");
+  if(has(S.signs,"tachy")&&S.pulse&&+S.pulse<60) c("conflict","general","Fast pulse ticked, but the pulse is recorded below 60.");
+  if(S.che==="await") c("prompt","general","Cholinesterase awaited. The opinion stays open until it is back.");
+  // injuries
+  injuries().forEach(j=>{
+    if(!j.d) c("prompt","injuries",`Injury No. ${j.k} has a type but no description.`);
+    if(j.d&&/\b(anterior|posterior|medial|lateral)\b/i.test(j.d)) c("prompt","injuries",`Injury No. ${j.k} uses anterior, posterior, medial or lateral. The report is read by a judge, a lawyer and a police officer: front, back, inner side, outer side.`);
+    if(j.d&&/homicid|suicid|assault|forced|beaten/i.test(j.d)) c("prompt","injuries",`Injury No. ${j.k} names how it happened. Describe what you see; the cause goes in the opinion.`);
+    if((j.t==="ab"||j.t==="br")&&!j.a) c("prompt","injuries",`Injury No. ${j.k}: record the colour or scab. The age of the injury is read from it.`);
+  });
+  if(S.inj==="other"){ const n=injuries().length, m=(S.marks||[]).length; if(n&&m&&n!==m) c("prompt","injuries",`${n} injuries described, ${m} marked on the chart. Each injury needs its own mark.`); }
+  if(injuries().length>=2) c("prompt","injuries","Form II asks whether several injuries, each simple, are together dangerous to life. Answer it in the nature column.");
+  // dying declaration
+  const serious = S.consc==="pain"||S.consc==="unresp"||(S.gcs&&+S.gcs<=12)||has(S.rx,"vent")||(S.spo2&&+S.spo2<90);
+  if(serious&&S.dd==="nr") c("conflict","dying","The patient's life is in danger on what you recorded, yet the magistrate was not informed. Inform early; the chance to record a statement can pass.");
+  if(S.fit==="fit"&&(S.consc==="pain"||S.consc==="unresp"||(S.gcs&&+S.gcs<15))) c("conflict","dying","Certified fit to make a statement, but the patient isn't fully conscious on your own record. Fitness means conscious, oriented and able to answer.");
+  if((S.dd_rec==="mag"||S.dd_rec==="doc")&&S.fit==="unfit") c("conflict","dying","A statement recorded from a patient certified not fit. It will not stand.");
+  if(S.dd_rec==="doc"&&!S.dd_wit) c("prompt","dying","Recorded by the doctor: name the witnesses present.");
+  // samples
+  const m=S.mat||[];
+  if(m.length){
+    if(has(S.rx,"lav")&&!has(m,"wash")) c("conflict","samples","A stomach wash was done but the first wash isn't in the material collected. It holds the poison before treatment diluted it.");
+    if(!has(m,"blood")) c("conflict","samples","Blood not collected. It carries the compound the stomach may have lost to vomiting or a wash.");
+    if((has(S.smell,"alc")||/liquor|alcohol|daru|sharab/i.test(S.gist||""))&&!has(S.ask,"alc")) c("prompt","samples","Alcohol in the history or on the breath. Ask the laboratory to test for it too.");
+    if(!(S.ask||[]).length) c("prompt","samples","Name what the laboratory should analyse for.");
+  }
+  if(S.ca&&S.ca!=="await"&&S.ca_match!=="yes") c("conflict","final","Match the report to your sample numbers and seals before writing the final opinion.");
+  return C;
+}
+/* ---------- rendering: write ---------- */
+let cur = HEADS[0].id;
+function progress(h){ const fs=visibleFields(h).filter(x=>x.id); const done=fs.filter(x=>{const v=S[x.id];return !(v==null||v===""||(Array.isArray(v)&&!v.length));}).length; return [done,fs.length]; }
+function renderRail(){
+  const hs=visibleHeads(); if(!hs.find(h=>h.id===cur)) cur=hs[0].id;
+  $("#rail").innerHTML=hs.map((h,i)=>{const [d,t]=progress(h);
+    const num = h.prec ? "!" : (hs.slice(0,i).filter(x=>!x.prec).length+1);
+    return `<button type="button" data-h="${h.id}" aria-current="${h.id===cur}"><span><span class="n">${num}</span>${esc(h.t)}</span><span class="p ${d===t?"done":""}">${d}/${t}</span></button>`;}).join("");
+}
+function fieldHTML(f){
+  if(f.sub) return `<h3 class="sub-h">${esc(f.sub)}</h3>`;
+  const v=S[f.id]; let ctl="";
+  if(f.type==="text") ctl=`<input type="text" id="i_${f.id}" data-id="${f.id}" value="${esc(v||"")}">`;
+  else if(f.type==="area") ctl=`<textarea id="i_${f.id}" data-id="${f.id}">${esc(v||"")}</textarea>`;
+  else if(f.type==="dt") ctl=`<input type="datetime-local" id="i_${f.id}" data-id="${f.id}" value="${esc(v||"")}">`;
+  else if(f.type==="num") ctl=`<div class="num"><input type="number" inputmode="decimal" id="i_${f.id}" data-id="${f.id}" value="${esc(v||"")}"><span>${esc(f.unit||"")}</span></div>`;
+  else if(f.type==="chart") ctl=chartSVG(true)+`<div class="chart-btns"><button type="button" class="btn ghost sm" data-chart="undo">Undo last mark</button><button type="button" class="btn ghost sm" data-chart="clear">Clear marks</button></div>`;
+  else if(f.type==="one"||f.type==="many") ctl=`<div class="chips" role="group" aria-label="${esc(f.label)}">`+optsOf(f).filter(okLvl).map(o=>{
+      const on=f.type==="one"?v===o[0]:has(v,o[0]);
+      return `<button type="button" class="chip" data-id="${f.id}" data-v="${o[0]}" aria-pressed="${on}">${esc(o[1])}</button>`;}).join("")+`</div>`;
+  const lab = (f.type==="one"||f.type==="many"||f.type==="chart")?`<span class="lab">${esc(f.label)}</span>`:`<label class="lab" for="i_${f.id}">${esc(f.label)}</label>`;
+  const term = f.term?`<p class="term"><b>${esc(f.term)}.</b> ${esc(f.plain||"")}</p>`:(f.plain?`<p class="term">${esc(f.plain)}</p>`:"");
+  const why = f.why?`<p class="why">${esc(f.why)}</p>`:"";
+  return `<div class="field">${lab}${term}<div class="ctl">${ctl}</div>${why}</div>`;
+}
+function renderHead(){
+  renderCaseBar();
+  const hs=visibleHeads(); const h=hs.find(x=>x.id===cur)||hs[0]; const i=hs.indexOf(h);
+  const msgs=checks().filter(c=>c.h===h.id);
+  $("#headArea").innerHTML=`<h2 class="head-title">${esc(h.t)}</h2><p class="head-note">${esc(h.note||"")}</p>`+
+    visibleFields(h).map(fieldHTML).join("")+
+    `<div class="live" aria-live="polite">${msgs.map(m=>`<div class="msg ${m.l}"><b>${m.l==="conflict"?"Doesn't fit":"Worth a look"}.</b> ${esc(m.t)}</div>`).join("")}</div>`+
+    `<div class="nav-bottom">${i>0?`<button class="btn ghost" type="button" data-go="${hs[i-1].id}">Back: ${esc(hs[i-1].t)}</button>`:"<span></span>"}${i<hs.length-1?`<button class="btn" type="button" data-go="${hs[i+1].id}">Next: ${esc(hs[i+1].t)}</button>`:`<button class="btn" type="button" data-tab-go="report">See the report and opinion</button>`}</div>`;
+}
+function refreshLive(){
+  const h=cur; const msgs=checks().filter(c=>c.h===h);
+  const live=$("#headArea .live"); if(live) live.innerHTML=msgs.map(m=>`<div class="msg ${m.l}"><b>${m.l==="conflict"?"Doesn't fit":"Worth a look"}.</b> ${esc(m.t)}</div>`).join("");
+  renderRail(); updateBadge();
+}
+function updateBadge(){ const n=checks().filter(c=>c.l==="conflict").length; const b=$("#checkBadge"); b.hidden=!n; b.textContent=n; }
+
+/* ---------- rendering: report ---------- */
+function row(k,v){ return `<div class="row"><div class="k">${esc(k)}</div><div class="v ${v?"":"blank"}">${v?esc(v):"not recorded"}</div></div>`; }
+function renderReport(){
+  let h=`<div class="mast"><div class="t1">FORM II</div><div class="t2">Medico-legal report: injury</div></div>`;
+  const sec=(t,ids)=>{h+=`<h3>${esc(t)}</h3>`; ids.forEach(id=>{ if(Array.isArray(id)) h+=row(id[0],id[1]); else { const f=FMAP[id]; if(f&&(!f.cond||f.cond(S))&&!(f.md&&LEVEL!=="MD")) h+=row(f.label,valText(id)); } });};
+  sec("Doctors and consent",["mlr","doctors",["Consent",[valText("consent"),S.consent==="guard"&&S.consent_by?"("+S.consent_by+")":""].filter(Boolean).join(" ")]]);
+  sec("Victim details",["vname","vrel","age","sex","occ","ps"]);
+  sec("Timings and place",["t_arr","t_exam","place"]);
+  sec("Police and persons accompanying",["fir","police_p","accomp","lady"]);
+  sec("Marks of identification",[["Identification details",S.idmarks||""]]);
+  sec("OPD and IPD",["opd","ipd"]);
+  sec("Dying declaration",["fit","dd","dd_by","dd_time","dd_ps","dd_rec","dd_wit","dd_pol"]);
+  sec("Gist of incident",[["Stated by",valText("gist_by")],"t_taken",["Gist of incident",S.gist||""]]);
+  sec("General condition, clothing etc.",["consc","gcs","pulse","bp","rr","spo2",["Pupils",[valText("pupils"),valText("react")].filter(Boolean).join("; ")],"signs",["Smell of the breath",valText("smell")],["Clothes",[S.clothes||"",valText("cloth_m")].filter(Boolean).join(" ")],"che"]);
+  h+=`<h3>Injury details</h3>`;
+  if(S.inj==="none") h+=row("Injuries","No injury seen anywhere on the body.");
+  else if(S.inj==="other"){ injuries().forEach(j=>{ const t=INJ_T.find(x=>x[0]===j.t)[1]; const a=j.a?(optsOf(FMAP[`inj${j.k}_a`]).find(o=>o[0]===j.a)||[])[1]:""; h+=row(`Injury No. ${j.k}`,[t+".",j.d,a?a+".":""].filter(Boolean).join(" ")); });
+    const n=(S.marks||[]).length; h+=row("Pictorial depiction",n?`Yes. ${n} injur${n>1?"ies":"y"} marked on the body chart.`:"No"); if(n) h+=`<div style="margin:8px 0">${chartSVG(false)}</div>`; }
+  else h+=row("Injuries","");
+  const {O}=opinions();
+  h+=`<div class="opinion-block"><h3>Opinion</h3>`;
+  if(O.withheld) h+=`<p style="font-family:var(--sans);font-size:.92rem">Withheld until these are recorded: ${esc(O.withheld.join(", "))}. An opinion from an empty record means nothing, because nobody has looked.</p>`;
+  else h+=row("Nature of injuries (simple, grievous, dangerous or pending for observation)",O.nature)+row("Probable duration of injury",O.duration)+row("Kind of weapon used (sharp, blunt, firearm, fire, poison etc.)",O.weapon);
+  h+=`</div>`;
+  sec("Material collected, preserved and handed over to police",[["Material collected",valText("mat")],"seals","ask","fwd_no"]);
+  sec("Fee details",["fee"]);
+  if(S.ca&&S.ca!=="await") sec("Final opinion after chemical analysis",["ca","ca_ref","ca_what","ca_match",["Final opinion",O.nature||""]]);
+  $("#sheet").innerHTML=h;
+  const C=checks(), {G}=opinions();
+  const con=C.filter(c=>c.l==="conflict"), pr=C.filter(c=>c.l==="prompt");
+  const name=id=>{const x=HEADS.find(h=>h.id===id);return x?x.t:"";};
+  let s=`<div class="card"><h4>Doesn't fit (${con.length})</h4>${con.length?`<ul>${con.map(c=>`<li><b>${esc(name(c.h))}.</b> ${esc(c.t)}</li>`).join("")}</ul>`:`<p style="margin:0;font-size:.9rem">Nothing contradicts itself on the record as it stands.</p>`}</div>`;
+  s+=`<div class="card"><h4>Worth a look (${pr.length})</h4>${pr.length?`<ul>${pr.map(c=>`<li><b>${esc(name(c.h))}.</b> ${esc(c.t)}</li>`).join("")}</ul>`:`<p style="margin:0;font-size:.9rem">No prompts.</p>`}</div>`;
+  if(G.length) s+=`<div class="card"><h4>What the opinion rests on</h4><div class="tbl-wrap"><table class="grounds"><tr><th>Finding</th><th>What it supports</th></tr>${G.map(g=>`<tr><td>${esc(g[0])}</td><td>${esc(g[1])}</td></tr>`).join("")}</table></div><p style="font-size:.85rem;color:var(--muted);margin:8px 0 0">None of these alone proves the poison. Together they support the chemical analysis; they never replace it.</p></div>`;
+  $("#side").innerHTML=s;
+}
+function reportText(){
+  const out=[]; document.querySelectorAll("#sheet h3, #sheet .row").forEach(el=>{
+    if(el.tagName==="H3") out.push("\n"+el.textContent.toUpperCase());
+    else out.push(el.querySelector(".k").textContent+": "+el.querySelector(".v").textContent);
+  });
+  return "FORM II  MEDICO-LEGAL REPORT: INJURY\n"+out.join("\n");
+}
+
+/* ---------- spot the defect ---------- */
+const SPOT=[
+ {k:"Timings",t:"Arrived 14:30 hrs. Examination started 14:10 hrs.",bad:true,ex:"The examination can't begin before the patient arrives. Times are the first thing a defence lawyer checks."},
+ {k:"Consent",t:"Consent not taken as the patient was serious.",bad:true,ex:"Treatment never waits for consent. The medico-legal examination does need it, and when the patient can't give it, a relative or guardian can."},
+ {k:"Gist of incident",t:"Patient consumed insecticide after a quarrel with his wife.",bad:true,ex:"An act and a motive stated as fact. Record who said it, as an allegation: \"As stated by the accompanying brother, he is alleged to have...\""},
+ {k:"Pupils",t:"Pinpoint on both sides; reacting sluggishly to light.",bad:false,ex:"Sound. In a living patient, before atropine, miosis is a real sign of the poison."},
+ {k:"Breath",t:"Kerosene-like smell from the breath.",bad:false,ex:"Sound. Recorded early, before it fades."},
+ {k:"Injury No. 1",t:"Bruise 3 cm x 2 cm on the inner side of the right wrist, bluish in colour.",bad:false,ex:"Sound. Type, site, size and colour; the age is read from the colour."},
+ {k:"Dying declaration",t:"Not required. (Patient drowsy, GCS 10, on oxygen.)",bad:true,ex:"Life is in danger on the doctor's own record. Inform the magistrate early, while the patient can still give a statement."},
+ {k:"Material collected",t:"Stomach wash: the fifth wash collected and sealed.",bad:true,ex:"The first wash holds the poison before treatment diluted it. Collect the whole of it."},
+ {k:"Nature of injuries",t:"Dangerous to life.",bad:true,ex:"In a poisoning the nature is reserved till the report of chemical analysis, and the patient is kept under observation. The clinical course is recorded alongside."},
+ {k:"Probable duration",t:"About 3 hours.",bad:true,ex:"Examination can't date the taking of a poison. Say it can't be ascertained, and give the alleged time as the informant's."},
+ {k:"Kind of weapon",t:"Organophosphorus insecticide (monocrotophos).",bad:true,ex:"No substance is named before the analysis names it. Write poison, nature of the substance reserved till receipt of the report of chemical analysis."}
+];
+let spotSel=new Set(), spotDone=false;
+function renderSpot(){
+  $("#spotSheet").innerHTML=SPOT.map((l,i)=>{
+    let cls=""; if(spotDone){ const sel=spotSel.has(i); cls=(sel===l.bad)?"right":"wrong"; }
+    return `<button type="button" class="line ${cls}" data-spot="${i}" aria-pressed="${spotSel.has(i)}"><span class="lk">${esc(l.k)}</span>${esc(l.t)}${spotDone?`<span class="ex">${l.bad?"Faulty. ":"Sound. "}${esc(l.ex)}</span>`:""}</button>`;
+  }).join("");
+  if(spotDone){ const right=SPOT.filter((l,i)=>spotSel.has(i)===l.bad).length; $("#spotScore").textContent=`${right} of ${SPOT.length} lines judged correctly. ${SPOT.filter(l=>l.bad).length} lines were faulty.`; }
+  else $("#spotScore").textContent="";
+}
+
+/* ---------- key points ---------- */
+const KEY=[
+ ["Consent and treatment",[["Informed consent.","The examinee is told the findings may go for or against them. A guardian or relative consents for a minor, an unconscious patient or one of unsound mind."],["Treatment first.","It never waits for consent, for the police or for the samples. A refusal changes nothing about the treatment."]]],
+ ["Signs in the living",[["Muscarinic effects.","Too much secretion: saliva, sweat, tears, chest secretions, vomiting, involuntary urine and stools, a slow pulse, constricted pupils."],["Nicotinic effects.","Twitching of muscles, then weakness. Now and then a fast pulse and dilated pupils."],["Central effects.","Confusion, fits, coma and failing breathing."],["Atropine.","It widens the pupils and dries the secretions. Record what was given before you examined."]]],
+ ["Smell",[["Kerosene-like or garlic-like smell.","The solvent, or the compound. Record it early."],["No smell.","Some solvents carry none, and alcohol masks it. A missing smell excludes nothing."]]],
+ ["The dying declaration",[["Fitness.","Conscious, oriented and able to answer. Certify it again just before the statement."],["Inform early.","Where life is in danger, send for the magistrate. If none is available, the doctor records it before witnesses."]]],
+ ["Material collected",[["First stomach wash.","The whole of it, collected as part of treatment."],["Also.","Vomit, blood, urine, the container brought with the patient, and stained clothes, each sealed."],["Cholinesterase.","Blood in heparin, kept cold but not frozen. A low level is strong support for the poison."]]],
+ ["The three opinions",[["Nature.","Reserved till receipt of the report of chemical analysis. Kept under observation."],["Probable duration.","Time since taking cannot be ascertained on examination."],["Kind of weapon.","Poison. Nature of the substance reserved till the report of chemical analysis."]]],
+ ["Injuries in a poisoning",[["Restraint.","Fingertip bruises in a row on the upper arm, marks at the wrists."],["Forced swallowing.","Lips crushed against the teeth, a torn frenulum, marks on the nose from pinching."],["Why they matter.","They separate a poison taken from a poison given."]]],
+ ["Your safety",[["Skin contact.","The compound passes through skin. Wear gloves, and handle soiled clothes and vomit with care."]]]
+];
+function renderKey(){ $("#keyArea").innerHTML=`<h2 class="head-title">Key points</h2>`+KEY.map(s=>`<section><h3>${esc(s[0])}</h3>${s[1].map(p=>`<p><span class="t">${esc(p[0])}</span> ${esc(p[1])}</p>`).join("")}</section>`).join(""); }
+
+/* ---------- sample case ---------- */
+const SAMPLE={mlr:"MLR/1042/2026",doctors:"Dr A. Sharma, Assistant Professor, Forensic Medicine (Reg. PMC 12345)",consent:"self",vname:"Harjit Singh",vrel:"S/o Kartar Singh",age:"38",sex:"Male",occ:"Farmer",ps:"Sadar, Faridkot",
+ t_arr:"2026-09-11T19:10",t_exam:"2026-09-11T19:40",place:"Emergency, GGS Medical College Hospital, Faridkot",fir:"DDR No. 14 dated 11/09/2026",police_p:"ASI Gurdev Singh, No. 512/FDK",accomp:"Kulwinder Kaur (wife)",
+ idmarks:"1. A black mole 0.5 cm across on the front of the right forearm, 6 cm above the wrist.\n2. A healed scar 3 cm long on the back of the left hand.",opd:"OPD 88412",ipd:"EM/2026/5517, 11/09/2026, Toxicology ward",
+ gist_by:"acc",t_taken:"2026-09-11T18:00",gist:"As stated by his wife, he is alleged to have taken an insecticide kept for the cotton crop at about 6 pm at their home.",rx:["nil"],
+ consc:"drowsy",gcs:"13",pulse:"52",bp:"100/60",rr:"26",spo2:"91",pupils:"pin",react:"slug",signs:["sal","sweat","bronch","vom","brady","fasc"],smell:["ker"],
+ clothes:"A white cotton kurta and a blue pyjama.",cloth_m:["vomit","smell"],che:"await",inj:"none",
+ fit:"unfit",dd:"sent",dd_by:"HC Balwinder Singh",dd_time:"2026-09-11T19:55",dd_ps:"PS Sadar, Faridkot",dd_rec:"no",
+ mat:["wash","vomit","blood","urine","bottle","clothes"],seals:"6 seals of the Department of Forensic Medicine; sample seal enclosed",ask:["op","any"],fwd_no:"FMT/CA/415",fee:"",ca:"await"};
+
+/* ---------- body chart ---------- */
+function figure(cx,front){
+  const limb=(pts)=>`<polyline points="${pts}" fill="none" stroke="var(--muted)" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><polyline points="${pts}" fill="none" stroke="var(--chip)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>`;
+  let g=limb(`${cx-28},78 ${cx-44},135 ${cx-50},195`)+limb(`${cx+28},78 ${cx+44},135 ${cx+50},195`)+limb(`${cx-14},185 ${cx-18},285 ${cx-20},372`)+limb(`${cx+14},185 ${cx+18},285 ${cx+20},372`);
+  g+=`<path d="M${cx-32},72 Q${cx},64 ${cx+32},72 L${cx+27},195 Q${cx},202 ${cx-27},195 Z" fill="var(--chip)" stroke="var(--muted)" stroke-width="1.5"/>`;
+  g+=`<rect x="${cx-7}" y="54" width="14" height="16" fill="var(--chip)" stroke="var(--muted)" stroke-width="1.5"/>`;
+  g+=`<circle cx="${cx}" cy="38" r="19" fill="var(--chip)" stroke="var(--muted)" stroke-width="1.5"/>`;
+  if(front) g+=`<circle cx="${cx}" cy="150" r="1.8" fill="var(--muted)"/><line x1="${cx-3}" y1="40" x2="${cx}" y2="44" stroke="var(--muted)"/>`;
+  else g+=`<line x1="${cx}" y1="76" x2="${cx}" y2="188" stroke="var(--muted)" stroke-dasharray="3 4"/>`;
+  g+=`<text x="${cx}" y="398" text-anchor="middle">${front?"Front":"Back"}</text>`;
+  g+=`<text x="${cx-74}" y="120">${front?"Right":"Left"}</text><text x="${cx+52}" y="120">${front?"Left":"Right"}</text>`;
+  return g;
+}
+function chartSVG(inter){
+  const m=(S.marks||[]).map((p,i)=>`<g class="mk"><circle cx="${p.x}" cy="${p.y}" r="9"/><text x="${p.x}" y="${p.y+3.5}" text-anchor="middle">${i+1}</text></g>`).join("");
+  return `<svg class="bodychart" ${inter?'data-int="1"':''} viewBox="0 0 400 405" role="img" aria-label="Body chart, front and back, with ${(S.marks||[]).length} injuries marked">${figure(100,true)}${figure(300,false)}${m}</svg>`;
+}
+
+/* ---------- letters ---------- */
+const lst = a => a.length>1 ? a.slice(0,-1).join(", ")+" and "+a[a.length-1] : (a[0]||"");
+const labs = id => { const f=FMAP[id]; return (S[id]||[]).map(v=>{const o=f.opts.find(o=>o[0]===v);return o?o[1]:"";}).filter(Boolean); };
+const dateOf = v => { const t=fmtDT(v); return t?t.split(",")[0]:""; };
+function letterCA(){
+  const L=[], items=labs("mat").map(x=>x.charAt(0).toUpperCase()+x.slice(1)+", sealed.");
+  items.push("A copy of the medico-legal report and a sample of the seal.");
+  L.push("To","The Chemical Examiner / Director, State Forensic Science Laboratory","");
+  L.push(`Forwarding letter No. ${S.fwd_no||"________"}          Dated: ${dateOf(S.t_exam)||"________"}`,"");
+  L.push(`Subject: Chemical analysis of material collected. MLR No. ${S.mlr||"________"}; ${S.fir||"FIR/DDR ________"}; Police Station ${S.ps||"________"}.`,"");
+  L.push("Sir / Madam,","");
+  L.push(`${S.vname||"________"}${S.vrel?", "+S.vrel:""}, aged about ${S.age||"__"} years, ${(S.sex||"________").toLowerCase()}, was examined at ${fmtDT(S.t_exam)||"________"}. The following are sent for chemical analysis, under ${S.seals||"____ seals"}:`,"");
+  items.forEach((t,i)=>L.push(`${i+1}. ${t}`));
+  L.push("");
+  if(S.gist) L.push("Gist of incident, as stated: "+S.gist);
+  if((S.rx||[]).length&&!has(S.rx,"nil")) L.push("Treatment before the material was collected: "+lst(labs("rx"))+".");
+  const f=[...(S.pupils?[valText("pupils").toLowerCase()+" pupils"]:[]),...labs("signs").filter(x=>x!=="none of these"),...labs("smell").filter(x=>x!=="no smell").map(x=>x+" smell of the breath")];
+  if(f.length) L.push("Relevant findings on examination: "+lst(f)+".");
+  L.push("");
+  const ask=labs("ask");
+  L.push(`Kindly analyse the material for ${ask.length?lst(ask):"________"}, and report the nature and, where possible, the quantity of any poison detected.`,"");
+  L.push("Yours faithfully,","","(Signature)",S.doctors||"________");
+  return L.join("\n");
+}
+function letterFinal(){
+  if(!S.ca||S.ca==="await") return null;
+  const {O}=opinions(), L=[];
+  L.push("FINAL OPINION","");
+  L.push(`MLR No. ${S.mlr||"________"}; ${S.fir||"FIR/DDR ________"}; Police Station ${S.ps||"________"}.`,"");
+  L.push(`${S.vname||"________"}${S.vrel?", "+S.vrel:""}, aged about ${S.age||"__"} years, was examined at ${fmtDT(S.t_exam)||"________"}.`);
+  L.push(`Report of chemical analysis No. ${S.ca_ref||"________"} has been received.`);
+  L.push(S.ca_match==="yes"?`It has been matched to the sample numbers and seals sent with forwarding letter No. ${S.fwd_no||"________"}.`:"It has NOT yet been matched to the sample numbers and seals. Do this before the opinion is signed.");
+  L.push(`Result: ${valText("ca")}${S.ca==="det"&&S.ca_what?" ("+S.ca_what+")":""}.`,"");
+  L.push("Opinion","");
+  L.push("Nature: "+(O.nature||"withheld until the record is complete ("+(O.withheld||[]).join(", ")+")."));
+  if(O.weapon) L.push("Kind of weapon: "+O.weapon);
+  L.push("","(Signature)",S.doctors||"________");
+  return L.join("\n");
+}
+function renderLetters(){
+  const a=letterCA(), b=letterFinal();
+  $("#lettersArea").innerHTML=`<h2 class="head-title">Letters</h2><p class="head-note">Written from what you recorded. Blanks show what is still missing on the form.</p>
+  <h3 class="sub-h">Forwarding letter to the chemical examiner</h3><div class="sheet"><div class="letter">${esc(a)}</div></div>
+  <div class="dl-row"><button class="btn" type="button" data-copy="ca">Copy</button><button class="btn ghost dlb" type="button" data-dl="ca" data-fmt="docx">Download Word</button><button class="btn ghost dlb" type="button" data-dl="ca" data-fmt="pdf">Download PDF</button></div>
+  <h3 class="sub-h">Final opinion</h3>${b?`<div class="sheet"><div class="letter">${esc(b)}</div></div>
+  <div class="dl-row"><button class="btn" type="button" data-copy="final">Copy</button><button class="btn ghost dlb" type="button" data-dl="final" data-fmt="docx">Download Word</button><button class="btn ghost dlb" type="button" data-dl="final" data-fmt="pdf">Download PDF</button></div>`:`<p class="head-note">Written once the chemical analysis report is received. Fill the last head, Chemical analysis report.</p>`}`;
+}
+
+/* ---------- export (Word / PDF) ---------- */
+const libs={};
+function loadScript(src){ if(!libs[src]) libs[src]=new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=()=>rej(new Error("load"));document.head.appendChild(s);}); return libs[src]; }
+function reportBlocks(){
+  renderReport(); const B=[{t:"title",x:"FORM II: Medico-legal report, injury"}];
+  document.querySelectorAll("#sheet h3, #sheet .row").forEach(el=>{
+    if(el.tagName==="H3") B.push({t:"h",x:el.textContent});
+    else B.push({t:"kv",k:el.querySelector(".k").textContent,v:el.querySelector(".v").textContent});
+  });
+  return B;
+}
+const textBlocks = (title,txt) => [{t:"title",x:title},...txt.split("\n").map(x=>({t:"p",x}))];
+const xe = t => String(t).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+async function makeDocx(B){
+  await loadScript("https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js");
+  const rp=(b,sz)=>`<w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>${b?"<w:b/>":""}<w:sz w:val="${sz||22}"/></w:rPr>`;
+  const P=(x,b,sz)=>`<w:p><w:r>${rp(b,sz)}<w:t xml:space="preserve">${xe(x)}</w:t></w:r></w:p>`;
+  const bd=`<w:tblBorders>${["top","left","bottom","right","insideH","insideV"].map(s=>`<w:${s} w:val="single" w:sz="4" w:space="0" w:color="999999"/>`).join("")}</w:tblBorders>`;
+  let body="", rows=[];
+  const flush=()=>{ if(!rows.length) return; body+=`<w:tbl><w:tblPr><w:tblW w:w="9638" w:type="dxa"/>${bd}</w:tblPr><w:tblGrid><w:gridCol w:w="3400"/><w:gridCol w:w="6238"/></w:tblGrid>`+rows.map(r=>`<w:tr><w:tc><w:tcPr><w:tcW w:w="3400" w:type="dxa"/></w:tcPr>${P(r.k,true,20)}</w:tc><w:tc><w:tcPr><w:tcW w:w="6238" w:type="dxa"/></w:tcPr>${P(r.v,false,20)}</w:tc></w:tr>`).join("")+`</w:tbl>`; rows=[]; };
+  B.forEach(b=>{ if(b.t==="kv"){rows.push(b);return;} flush();
+    if(b.t==="title") body+=P(b.x,true,28); else if(b.t==="h") body+=P("",false)+P(b.x,true,24); else body+=P(b.x,false); });
+  flush();
+  const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const z=new JSZip();
+  z.file("[Content_Types].xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`);
+  z.file("_rels/.rels",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`);
+  z.file("word/document.xml",doc);
+  return z.generateAsync({type:"blob"});
+}
+async function makePdf(B){
+  await loadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+  const pdf=new window.jspdf.jsPDF({unit:"mm",format:"a4"}); const M=18, W=210-2*M; let y=M;
+  const need=hgt=>{ if(y+hgt>297-M){ pdf.addPage(); y=M; } };
+  B.forEach(b=>{
+    if(b.t==="title"){ pdf.setFont("times","bold"); pdf.setFontSize(14); const l=pdf.splitTextToSize(b.x,W); need(l.length*6); pdf.text(l,M,y); y+=l.length*6+3; }
+    else if(b.t==="h"){ y+=2; pdf.setFont("times","bold"); pdf.setFontSize(11.5); need(7); pdf.text(b.x,M,y); y+=1.5; pdf.setDrawColor(150); pdf.line(M,y,M+W,y); y+=5; }
+    else if(b.t==="kv"){ pdf.setFontSize(10); pdf.setFont("times","bold"); const k=pdf.splitTextToSize(b.k,58); pdf.setFont("times","normal"); const v=pdf.splitTextToSize(b.v,W-62);
+      const n=Math.max(k.length,v.length); need(n*4.6+1.5); pdf.setFont("times","bold"); pdf.text(k,M,y); pdf.setFont("times","normal"); pdf.text(v,M+62,y); y+=n*4.6+1.8; }
+    else { pdf.setFont("times","normal"); pdf.setFontSize(11); if(!b.x){ y+=3; return; } const l=pdf.splitTextToSize(b.x,W); need(l.length*5.2); pdf.text(l,M,y); y+=l.length*5.2+0.8; }
+  });
+  return pdf.output("blob");
+}
+let DL=null;
+async function getDL(){ if(!DL) DL={save:async o=>{ const u=URL.createObjectURL(o.data),a=document.createElement("a"); a.href=u; a.download=o.filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),10000); }}; return DL; }
+setTimeout(()=>{ getDL(); },0);
+async function doDownload(which,fmt){
+  const d=await getDL(); if(!d){ toast("Downloads aren't available in this view"); return; }
+  const stem=(S.mlr||"report").replace(/[^\w-]+/g,"-");
+  let B, name;
+  if(which==="report"){ B=reportBlocks(); name=`MLR-${stem}`; }
+  else if(which==="ca"){ B=textBlocks("Forwarding letter to the chemical examiner",letterCA()); name=`CA-forwarding-letter-${stem}`; }
+  else { const t=letterFinal(); if(!t) return; B=textBlocks("Final opinion",t); name=`Final-opinion-${stem}`; }
+  toast("Preparing the file");
+  try{ const blob = fmt==="docx"? await makeDocx(B) : await makePdf(B); await d.save({filename:`${name}.${fmt}`,data:blob}); toast("Saved"); }
+  catch(e){ if(e&&e.code==="declined") return; toast("Couldn't save the file"+(e&&e.message?": "+e.message:"")); }
+}
+async function copyText(t){ try{ await navigator.clipboard.writeText(t); toast("Copied"); }catch(e){ toast("Copy blocked here; select the text instead"); } }
+
+/* ---------- practice cases ---------- */
+const opO = () => opinions().O;
+const CASES=[
+{id:"talk",title:"The farmer who can still talk",tag:"MBBS and MD",brief:[
+ "A farmer, 45, brought by his son at 16:20 on 4 March. Examination begins 16:35 in the emergency. No treatment yet.",
+ "He says himself that he drank an insecticide in his field at about 15:00. He is conscious and oriented, GCS 15.",
+ "Pulse 54, BP 110/70, respiratory rate 24, SpO2 94%. Pinpoint pupils, sluggish to light. Sweating, saliva pouring from the mouth, wheeze in the chest, twitching of the calf muscles.",
+ "Kerosene-like smell from the breath. Clothes stained with vomit. No injury anywhere.",
+ "His breathing is getting worse. A stomach wash is started; the first wash, vomit, blood, urine and the bottle he brought are collected."],
+ crit:[
+ ["Consent from the patient himself",S=>S.consent==="self","He is an adult, conscious and oriented."],
+ ["Gist from the injured, as an allegation",S=>S.gist_by==="self"&&/alleg|as stated|stated/i.test(S.gist||""),""],
+ ["Pinpoint pupils recorded",S=>S.pupils==="pin","Before atropine, a real sign in the living."],
+ ["Fasciculations and secretions recorded",S=>has(S.signs,"fasc")&&(has(S.signs,"sal")||has(S.signs,"bronch")),""],
+ ["Slow pulse recorded",S=>has(S.signs,"brady"),""],
+ ["Certified fit to make a statement",S=>S.fit==="fit",""],
+ ["Magistrate informed",S=>S.dd==="sent","His breathing is failing. The statement has to be taken while he can give it."],
+ ["First stomach wash, blood and bottle collected",S=>has(S.mat,"wash")&&has(S.mat,"blood")&&has(S.mat,"bottle"),""],
+ ["Nature reserved; kept under observation",S=>{const o=opO();return !!o.nature&&o.nature.indexOf("reserved")>=0;},""],
+ ["Kind of weapon: poison, substance reserved",S=>{const o=opO();return !!o.weapon&&o.weapon.indexOf("reserved")>=0;},"No substance is named before the analysis."]]},
+{id:"unc",title:"Brought unconscious",tag:"MBBS and MD",brief:[
+ "A man, 30, brought by his brother at 02:10 on 18 June. Examination begins 02:30.",
+ "The brother says he was found in his room with an empty pesticide bottle. Unresponsive, GCS 6. Intubated and on a ventilator in the emergency.",
+ "Pinpoint pupils. Froth at the mouth, chest full of secretions, pulse 48. No injury anywhere.",
+ "The first stomach wash, blood and the bottle are collected."],
+ crit:[
+ ["Consent from a relative",S=>S.consent==="guard"&&!!S.consent_by,"He can't consent; his brother can."],
+ ["Gist from the accompanying person",S=>S.gist_by==="acc",""],
+ ["Unresponsive, GCS 6",S=>S.consc==="unresp"&&+S.gcs===6,""],
+ ["Ventilator recorded",S=>has(S.rx,"vent"),""],
+ ["Certified not fit to make a statement",S=>S.fit==="unfit",""],
+ ["Magistrate informed all the same",S=>S.dd==="sent","He may recover enough to speak; the magistrate should know early."],
+ ["First stomach wash and blood collected",S=>has(S.mat,"wash")&&has(S.mat,"blood"),""],
+ ["Nature reserved",S=>{const o=opO();return !!o.nature&&o.nature.indexOf("reserved")>=0;},""]]},
+{id:"atro",title:"Atropine before you arrive",tag:"MBBS and MD",brief:[
+ "A woman, 34, treated for three hours in a district hospital before referral. Arrives 11:00 on 7 July with her husband; examination 11:20.",
+ "The referral note: atropine and oxime given, stomach wash done there. The first wash wasn't kept.",
+ "Drowsy, GCS 13. Pulse 124. Pupils dilated, reacting. Skin and mouth dry. No smell from the breath. No injury.",
+ "Serum cholinesterase sent; result awaited. Blood and urine collected."],
+ crit:[
+ ["Lady attendant recorded",S=>!!S.lady,""],
+ ["Treatment before examination recorded",S=>has(S.rx,"atro")&&has(S.rx,"lav"),"It explains the dilated pupils and the dry mouth."],
+ ["Dilated pupils recorded as seen",S=>S.pupils==="dil",""],
+ ["Fast pulse recorded",S=>+S.pulse>100,""],
+ ["Cholinesterase awaited",S=>S.che==="await","A pending result keeps the opinion open."],
+ ["Blood and urine collected",S=>has(S.mat,"blood")&&has(S.mat,"urine"),""],
+ ["Analysis requested",S=>has(S.ask,"op"),""],
+ ["Nature reserved",S=>{const o=opO();return !!o.nature&&o.nature.indexOf("reserved")>=0;},""]]},
+{id:"wrists",title:"Marks on her wrists",tag:"MBBS and MD",brief:[
+ "A married woman, 24. Her mother alleges the in-laws held her and poured an insecticide into her mouth on 9 August. Arrives 21:00; examination 21:15.",
+ "Conscious and oriented, GCS 15. Pinpoint pupils, sweating, vomiting. Kerosene-like smell from the breath.",
+ "Injury 1: a bluish bruise 3 cm x 2 cm on the inner side of the right wrist. Injury 2: a bluish bruise 3 cm x 2.5 cm on the inner side of the left wrist.",
+ "Injury 3: a red bruise 1.5 cm x 1 cm on the inner side of the upper lip, with a tear of the frenulum.",
+ "The first stomach wash, vomit, blood and her stained clothes are collected."],
+ crit:[
+ ["Lady attendant recorded",S=>!!S.lady,""],
+ ["Gist as the mother's allegation",S=>S.gist_by==="acc"&&/alleg|as stated|stated/i.test(S.gist||""),""],
+ ["Three injuries, each typed as a bruise",S=>injuries().length===3&&injuries().every(j=>j.t==="br"),""],
+ ["Colour recorded for each bruise",S=>injuries().length>=3&&injuries().every(j=>!!j.a),"The age is read from the colour."],
+ ["Wrists described on the inner side",S=>/wrist/i.test((S.inj1_d||"")+(S.inj2_d||""))&&/inner/i.test((S.inj1_d||"")+(S.inj2_d||"")),"Plain words: inner side, not medial."],
+ ["Lip and frenulum described",S=>/lip|frenul/i.test(S.inj3_d||""),"Lips crushed against the teeth are the mark of forced swallowing."],
+ ["No manner named in the descriptions",S=>!/homicid|suicid|forced|assault|held/i.test((S.inj1_d||"")+(S.inj2_d||"")+(S.inj3_d||"")),"Describe what you see; how it came about goes in the opinion."],
+ ["Injuries marked on the chart",S=>(S.marks||[]).length>=3,""],
+ ["Certified fit; magistrate informed",S=>S.fit==="fit"&&S.dd==="sent","An allegation of forced poisoning and a patient who can speak: the statement matters."],
+ ["Stained clothes collected",S=>has(S.mat,"clothes"),""]]}
+];
+const caseList = () => CASES.filter(c=>!c.md||LEVEL==="MD");
+let lastScore=null;
+function scoreHTML(c){
+  const r=c.crit.map(k=>({t:k[0],ok:!!k[1](S),w:k[2]}));
+  const n=r.filter(x=>x.ok).length;
+  return `<p class="score">${n} of ${r.length} points.</p><ul class="crit">${r.map(x=>`<li><span class="${x.ok?"ok":"no"}">${x.ok?"✓":"✗"}</span>${esc(x.t)}${x.w?`<span class="w">${esc(x.w)}</span>`:""}</li>`).join("")}</ul>`;
+}
+function renderCases(){
+  const active=S._case;
+  $("#casesArea").innerHTML=`<h2 class="head-title">Practice cases</h2><p class="head-note">Each case clears the form and gives you the papers and what you find. Write the report in the Write tab, then score it here. Each case tests a different trap.</p>`+
+  caseList().map(c=>`<div class="case"><div class="tag">${esc(c.tag)}</div><h3>${esc(c.title)}</h3>
+   <div class="nav-bottom" style="justify-content:flex-start">${active===c.id?`<button class="btn" type="button" data-score="${c.id}">Score my report</button><button class="btn ghost" type="button" data-write="1">Back to writing</button>`:`<button class="btn ghost" type="button" data-start="${c.id}">Start this case</button>`}</div>
+   ${active===c.id&&lastScore===c.id?scoreHTML(c):""}</div>`).join("");
+}
+function renderCaseBar(){
+  const c=CASES.find(x=>x.id===S._case);
+  $("#caseBar").innerHTML = c? `<div class="casebar"><h3>Practice case: ${esc(c.title)}</h3><ul>${c.brief.map(b=>`<li>${esc(b)}</li>`).join("")}</ul><div class="chart-btns"><button class="btn sm" type="button" data-score="${c.id}">Score my report</button><button class="btn ghost sm" type="button" data-endcase="1">Leave the case</button></div></div>` : "";
+}
+
+/* ---------- events ---------- */
+function showTab(t){
+  document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id==="p-"+t));
+  if(t==="report") renderReport(); if(t==="spot") renderSpot(); if(t==="key") renderKey(); if(t==="letters") renderLetters(); if(t==="cases") renderCases();
+  window.scrollTo(0,0);
+}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
+
+$("#rail").addEventListener("click",e=>{const b=e.target.closest("button[data-h]"); if(!b) return; cur=b.dataset.h; renderRail(); renderHead(); $("#headArea").scrollIntoView({block:"start"}); });
+
+$("#headArea").addEventListener("click",e=>{
+  const go=e.target.closest("[data-go]"); if(go){ cur=go.dataset.go; renderRail(); renderHead(); window.scrollTo(0,0); return; }
+  const tg=e.target.closest("[data-tab-go]"); if(tg){ showTab(tg.dataset.tabGo); return; }
+  const cb=e.target.closest("[data-chart]"); if(cb){ const m=(S.marks||[]).slice(); if(cb.dataset.chart==="undo") m.pop(); else m.length=0; S.marks=m; save(); const y=window.scrollY; renderRail(); renderHead(); window.scrollTo(0,y); updateBadge(); return; }
+  const svg=e.target.closest("svg.bodychart[data-int]"); if(svg){ const pt=svg.createSVGPoint(); pt.x=e.clientX; pt.y=e.clientY; const q=pt.matrixTransform(svg.getScreenCTM().inverse());
+    S.marks=(S.marks||[]).concat([{x:Math.round(q.x),y:Math.round(q.y)}]); save(); const y=window.scrollY; renderRail(); renderHead(); window.scrollTo(0,y); updateBadge(); return; }
+  const c=e.target.closest(".chip"); if(!c) return;
+  const f=FMAP[c.dataset.id], v=c.dataset.v;
+  if(f.type==="one"){ S[f.id] = S[f.id]===v ? "" : v; const mm=f.id.match(/^inj(\d)_t$/); if(mm) delete S[`inj${mm[1]}_a`]; }
+  else { let a=Array.isArray(S[f.id])?S[f.id].slice():[];
+    if(a.includes(v)) a=a.filter(x=>x!==v);
+    else { if(f.excl&&v===f.excl) a=[v]; else { a=a.filter(x=>x!==f.excl); a.push(v); } }
+    S[f.id]=a; }
+  save();
+  // re-render whole head (conditions may open fields)
+  const y=window.scrollY; renderRail(); renderHead(); window.scrollTo(0,y); updateBadge();
+});
+$("#headArea").addEventListener("input",e=>{
+  const el=e.target; if(!el.dataset||!el.dataset.id) return;
+  S[el.dataset.id]=el.value; save(); refreshLive();
+});
+
+$("#spotSheet").addEventListener("click",e=>{ if(spotDone) return; const b=e.target.closest("[data-spot]"); if(!b) return; const i=+b.dataset.spot; spotSel.has(i)?spotSel.delete(i):spotSel.add(i); renderSpot(); });
+$("#spotCheck").addEventListener("click",()=>{spotDone=true;renderSpot();});
+$("#spotReset").addEventListener("click",()=>{spotDone=false;spotSel=new Set();renderSpot();});
+
+$("#loadSample").addEventListener("click",()=>{ S=JSON.parse(JSON.stringify(SAMPLE)); save(); cur=HEADS[0].id; renderRail(); renderHead(); updateBadge(); if($("#p-report").classList.contains("on")) renderReport(); toast("Sample case loaded"); });
+$("#clearAll").addEventListener("click",()=>{ if(!confirm("Clear everything on the form?")) return; S={}; save(); cur=HEADS[0].id; renderRail(); renderHead(); updateBadge(); if($("#p-report").classList.contains("on")) renderReport(); toast("Form cleared"); });
+$("#themeBtn").addEventListener("click",()=>{ const r=document.documentElement; const dark = r.dataset.theme ? r.dataset.theme==="dark" : matchMedia("(prefers-color-scheme: dark)").matches; r.dataset.theme = dark?"light":"dark"; try{localStorage.setItem("op-mlr-theme",r.dataset.theme);}catch(e){} });
+try{ const th=localStorage.getItem("op-mlr-theme"); if(th) document.documentElement.dataset.theme=th; }catch(e){}
+$("#copyBtn").addEventListener("click",async()=>{ const t=reportText(); try{ await navigator.clipboard.writeText(t); toast("Report text copied"); }catch(e){ const ta=document.createElement("textarea"); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");toast("Report text copied");}catch(_){toast("Copy blocked here; select the text on the sheet instead");} ta.remove(); } });
+
+document.addEventListener("click",e=>{
+  const d=e.target.closest("[data-dl]"); if(d){ doDownload(d.dataset.dl,d.dataset.fmt); return; }
+  const cp=e.target.closest("[data-copy]"); if(cp){ copyText(cp.dataset.copy==="ca"?letterCA():letterFinal()); return; }
+  const st=e.target.closest("[data-start]"); if(st){ if(Object.keys(S).length&&!confirm("Starting a case clears the form. Go ahead?")) return; S={_case:st.dataset.start}; lastScore=null; save(); cur=HEADS[0].id; showTab("write"); renderRail(); renderHead(); updateBadge(); return; }
+  const sc=e.target.closest("[data-score]"); if(sc){ lastScore=sc.dataset.score; showTab("cases"); return; }
+  const wr=e.target.closest("[data-write]"); if(wr){ showTab("write"); return; }
+  const ec=e.target.closest("[data-endcase]"); if(ec){ delete S._case; lastScore=null; save(); renderHead(); return; }
+  const lv=e.target.closest("[data-lvl]"); if(lv){ LEVEL=lv.dataset.lvl; try{localStorage.setItem("op-mlr-level",LEVEL);}catch(_){} setLvlButtons(); renderRail(); renderHead(); updateBadge();
+    const on=document.querySelector(".panel.on"); if(on) showTab(on.id.slice(2)); return; }
+});
+function setLvlButtons(){ document.querySelectorAll("[data-lvl]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lvl===LEVEL)); }
+setLvlButtons();
+renderRail(); renderHead(); updateBadge();
+})();
+</script>
+<p class="fw-credit" style="max-width:900px;margin:28px auto 0;padding:14px 18px;font-size:13.5px;line-height:1.6;opacity:.85;text-align:center">© 2026 Dr Harvinder Singh Chhabra · <a href="mailto:dr.fmt.hsc@gmail.com" style="color:inherit">dr.fmt.hsc@gmail.com</a> · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license" style="color:inherit">CC BY-NC-ND 4.0</a>. A teaching aid. The opinion in any report belongs to the doctor who signs it.</p>
+<div id="fw-visits" class="fw-visits" hidden aria-hidden="true">
+  <div class="fw-dial"><span class="fw-lab">This page</span><span class="fw-reels" id="fw-page"></span></div>
+  <span class="fw-sep"></span>
+  <div class="fw-dial"><span class="fw-lab">The Workbench</span><span class="fw-reels" id="fw-site"></span></div>
+</div>
+<style>
+.fw-visits{
+  display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;
+  margin:0;padding:22px 20px 30px;
+  font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+.fw-dial{display:flex;align-items:center;gap:9px}
+.fw-lab{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.55}
+.fw-reels{display:inline-flex;gap:2px}
+.fw-reel{
+  position:relative;overflow:hidden;width:1.05em;height:1.55em;border-radius:3px;
+  font-size:16px;line-height:1.55em;text-align:center;
+}
+.fw-reel::before{content:"";position:absolute;inset:0;background:currentColor;opacity:.07;border-radius:3px}
+.fw-reel .fw-strip{position:absolute;left:0;right:0;top:0;z-index:1;transition:transform 1.05s cubic-bezier(.16,.84,.26,1)}
+.fw-reel .fw-strip i{display:block;height:1.55em;font-style:normal;opacity:.85}
+.fw-reel:nth-child(2) .fw-strip{transition-duration:1.18s}
+.fw-reel:nth-child(3) .fw-strip{transition-duration:1.31s}
+.fw-reel:nth-child(4) .fw-strip{transition-duration:1.44s}
+.fw-reel:nth-child(5) .fw-strip{transition-duration:1.57s}
+.fw-reel:nth-child(6) .fw-strip{transition-duration:1.7s}
+.fw-sep{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.3}
+@media (max-width:480px){ .fw-visits{gap:14px} .fw-reel{font-size:15px} .fw-lab{font-size:9.5px} }
+@media (prefers-reduced-motion: reduce){ .fw-reel .fw-strip{transition:none} }
+@media print{ .fw-visits{display:none} }
+</style>
+<script>
+(function(){
+  var PROJECT="ospe-runner", KEY="AIzaSyAy_9SKkCaNTR1rYFZYF_6JLYtmwnk0MfM";
+  var base="https://firestore.googleapis.com/v1/projects/"+PROJECT+"/databases/(default)/documents";
+  var page=(location.pathname.replace(/^\/|\/$|index\.html$/g,"")||"home").replace(/[^A-Za-z0-9_-]+/g,"-").slice(0,80);
+  var box=document.getElementById("fw-visits");
+  var got={};
+
+  function docPath(k){ return "projects/"+PROJECT+"/databases/(default)/documents/counters/"+k; }
+  function post(body){
+    return fetch(base+":commit?key="+KEY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})
+      .then(function(r){ return r.ok?r.json():Promise.reject(r.status); });
+  }
+  function bump(k){
+    return post({writes:[{transform:{document:docPath(k),fieldTransforms:[{fieldPath:"hits",increment:{integerValue:"1"}}]},currentDocument:{exists:true}}]})
+      .then(function(o){ var t=o.writeResults&&o.writeResults[0]&&o.writeResults[0].transformResults; return t&&t[0]?Number(t[0].integerValue):0; })
+      .catch(function(){
+        return post({writes:[{update:{name:docPath(k),fields:{hits:{integerValue:"1"}}},currentDocument:{exists:false}}]}).then(function(){ return 1; });
+      });
+  }
+  function read(k){
+    return fetch(base+"/counters/"+k+"?key="+KEY).then(function(r){ return r.ok?r.json():null; })
+      .then(function(o){ return o&&o.fields&&o.fields.hits?Number(o.fields.hits.integerValue):0; });
+  }
+  function seen(){ try{ return sessionStorage.getItem("fw-counted:"+page)==="1"; }catch(e){ return false; } }
+  function mark(){ try{ sessionStorage.setItem("fw-counted:"+page,"1"); }catch(e){} }
+
+  // Each digit is a reel of 0 to 9 that rolls to its place.
+  function roll(el,n){
+    var s=String(Math.max(0,Math.round(n)));
+    el.innerHTML=s.split("").map(function(){
+      return '<span class="fw-reel"><span class="fw-strip">'+
+        "0123456789".split("").map(function(d){ return "<i>"+d+"</i>"; }).join("")+"</span></span>";
+    }).join("");
+    var strips=el.querySelectorAll(".fw-strip");
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        s.split("").forEach(function(d,i){ strips[i].style.transform="translateY(-"+(Number(d)*1.55)+"em)"; });
+      });
+    });
+  }
+  function show(k,n){
+    got[k]=n;
+    if(got.page>0||got.site>0) box.hidden=false;
+    if(k==="page") roll(document.getElementById("fw-page"),n);
+    if(k==="site") roll(document.getElementById("fw-site"),n);
+  }
+  function fail(){ if(!(got.page>0||got.site>0)) box.hidden=true; }
+
+  if(seen()){
+    read(page).then(function(n){ show("page",n); }).catch(fail);
+    read("_site").then(function(n){ show("site",n); }).catch(fail);
+    return;
+  }
+  bump(page).then(function(n){ mark(); show("page",n); }).catch(fail);
+  bump("_site").then(function(n){ show("site",n); }).catch(fail);
+})();
+</script>
+</body>
+</html>

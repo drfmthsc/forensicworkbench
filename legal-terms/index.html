@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --c1:#2F6BF2;--c2:#E0457B;--c3:#E08A00;--c4:#D6342F;--c5:#7B4AE2;--c6:#0C9DAE;--c7:#3341A8;--c8:#13A36E;
+  --paper:#F5F6FB;--card:#FFFFFF;--ink:#161A2E;--ink2:#454B66;--muted:#6E7490;--line:#E1E4F0;--soft:#EEF0F8;
+  --shadow:0 1px 2px rgba(22,26,46,.05),0 8px 24px rgba(22,26,46,.07);
+  --serif:"Newsreader","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:"Atkinson Hyperlegible","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --c1:#6E9BFF;--c2:#FF6FA0;--c3:#FFB23E;--c4:#FF6A63;--c5:#A98BFF;--c6:#3FD3E0;--c7:#8C98FF;--c8:#3DDC9C;
+  --paper:#0D0F22;--card:#161936;--ink:#ECEEFA;--ink2:#BCC1DC;--muted:#8C92B3;--line:#262A52;--soft:#1C2044;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3);}}
+:root[data-theme="dark"]{
+  --c1:#6E9BFF;--c2:#FF6FA0;--c3:#FFB23E;--c4:#FF6A63;--c5:#A98BFF;--c6:#3FD3E0;--c7:#8C98FF;--c8:#3DDC9C;
+  --paper:#0D0F22;--card:#161936;--ink:#ECEEFA;--ink2:#BCC1DC;--muted:#8C92B3;--line:#262A52;--soft:#1C2044;}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+.hero{background:linear-gradient(135deg,#3341A8,#2F6BF2 60%,#0C9DAE);color:#fff;border-radius:22px;padding:26px 24px;box-shadow:var(--shadow)}
+.hero h1{font-family:var(--serif);font-size:clamp(30px,5vw,46px);margin:0 0 6px;line-height:1.05}
+.hero p{margin:0;max-width:640px;opacity:.93}
+.hero .micro{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.8;margin-bottom:6px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 10px}
+.mode{display:flex;gap:6px;margin-left:auto}
+button{font-family:var(--sans)}
+.btn{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:14px}
+.btn[aria-pressed="true"]{background:var(--c7);border-color:var(--c7);color:#fff}
+input[type=search]{flex:1 1 260px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:11px 14px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink2);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--k)}
+.chip[aria-pressed="true"]{background:var(--k);border-color:var(--k);color:#fff}
+.chip[aria-pressed="true"] i{background:#fff}
+.count{font-family:var(--mono);font-size:12px;color:var(--muted);margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.term{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--k);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.term h3{font-family:var(--serif);font-size:22px;margin:0 0 2px}
+.term .cat{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--k)}
+.term p{margin:6px 0 0}
+.term .law{margin-top:8px;padding:8px 10px;background:var(--soft);border-radius:10px;font-size:14px;color:var(--ink2)}
+.term .eg{margin-top:8px;font-size:14px;color:var(--ink2);font-style:italic}
+.term .fix{margin-top:8px;font-size:13px;color:var(--c4)}
+.flash{max-width:560px;margin:10px auto;text-align:center}
+.card3{background:var(--card);border:1px solid var(--line);border-radius:20px;min-height:230px;padding:26px;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:center;cursor:pointer}
+.card3 h3{font-family:var(--serif);font-size:32px;margin:0}
+.card3 .back{font-size:17px}
+.fnav{display:flex;justify-content:center;gap:8px;margin-top:12px}
+.quiz{max-width:640px;margin:10px auto}
+.q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.q h3{font-family:var(--serif);font-size:24px;margin:0 0 12px}
+.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:11px 14px;margin:6px 0;cursor:pointer;font-size:15px}
+.opt.ok{border-color:var(--c8);background:color-mix(in srgb,var(--c8) 14%,var(--card))}
+.opt.bad{border-color:var(--c4);background:color-mix(in srgb,var(--c4) 12%,var(--card))}
+.score{font-family:var(--mono);font-size:13px;color:var(--muted);margin-bottom:8px}
+.note{margin-top:22px;padding:14px 16px;border-radius:14px;background:var(--soft);color:var(--ink2);font-size:14px}
+.hide{display:none}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+<title>Legal Terms for Doctors: Medico-legal Glossary (BNS, BNSS, BSA)</title>
+<meta name="description" content="Legal terms doctors meet in a summons, a courtroom or a judgment, in plain words with the BNS, BNSS and BSA sections. Searchable glossary, flashcards and quiz.">
+<meta name="author" content="Dr Harvinder Singh Chhabra">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://forensicworkbench.com/legal-terms/">
+<link rel="alternate" hreflang="en" href="https://forensicworkbench.com/legal-terms/">
+<link rel="alternate" hreflang="hi" href="https://forensicworkbench.com/legal-terms/hi/">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
+<link rel="icon" href="/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Forensic Medicine Workbench">
+<meta property="og:title" content="Legal Terms for Doctors">
+<meta property="og:description" content="Legal terms doctors meet in a summons, a courtroom or a judgment, in plain words with the BNS, BNSS and BSA sections. Searchable glossary, flashcards and quiz.">
+<meta property="og:url" content="https://forensicworkbench.com/legal-terms/">
+<meta property="og:image" content="https://forensicworkbench.com/seal-card.jpg">
+<meta property="og:image:alt" content="Forensic Medicine Workbench">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "Legal Terms for Doctors",
+ "alternateName": "FMT-26",
+ "description": "Legal terms doctors meet in a summons, a courtroom or a judgment, in plain words with the BNS, BNSS and BSA sections. Searchable glossary, flashcards and quiz.",
+ "url": "https://forensicworkbench.com/legal-terms/",
+ "inLanguage": "en-IN",
+ "learningResourceType": [
+  "Glossary",
+  "Flashcards",
+  "Quiz"
+ ],
+ "isAccessibleForFree": true,
+ "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+ "dateModified": "2026-12-27",
+ "author": {
+  "@type": "Person",
+  "name": "Dr Harvinder Singh Chhabra"
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "name": "Forensic Medicine Workbench",
+  "url": "https://forensicworkbench.com/"
+ }
+}
+</script>
+</head>
+<body>
+<style>.fw-top{display:flex;gap:8px 16px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:9px 16px;font:500 13px/1.4 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;background:#fff;color:#1b2333;border-bottom:1px solid #d9dde6;position:relative;z-index:3}.fw-top a{color:inherit;text-decoration:none}.fw-top a:hover,.fw-top a:focus-visible{text-decoration:underline}@media print{.fw-top{display:none}}body.playing .fw-top{display:none}</style>
+<nav class="fw-top" aria-label="Forensic Workbench"><a href="/">&larr; Forensic Workbench</a><a href="/legal-terms/hi/" lang="hi" hreflang="hi">हिन्दी में पढ़ें</a></nav>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="micro">For doctors · updated for BNS, BNSS and BSA</div>
+    <h1>Legal terms for doctors</h1>
+    <p>The words you’ll meet in a summons, a courtroom or a judgment. Each entry gives the term, a plain meaning, and where the current Indian law uses it.</p>
+  </header>
+
+  <div class="bar">
+    <input type="search" id="q" placeholder="Search a term or meaning…" aria-label="Search the glossary">
+    <div class="mode" role="group" aria-label="Mode">
+      <button class="btn" data-m="list" aria-pressed="true">Glossary</button>
+      <button class="btn" data-m="flash" aria-pressed="false">Flashcards</button>
+      <button class="btn" data-m="quiz" aria-pressed="false">Quiz</button>
+    </div>
+  </div>
+  <div class="chips" id="chips"></div>
+
+  <section id="list"><p class="count" id="count"></p><div class="grid" id="grid"></div></section>
+
+  <section id="flash" class="flash hide">
+    <div class="card3" id="fc" tabindex="0" role="button" aria-label="Flip card"></div>
+    <div class="fnav"><button class="btn" id="fprev">Previous</button><button class="btn" id="fflip">Flip</button><button class="btn" id="fnext">Next</button><button class="btn" id="fshuf">Shuffle</button></div>
+    <p class="count" id="fcount" style="margin-top:8px"></p>
+  </section>
+
+  <section id="quiz" class="quiz hide"><div class="q" id="qz"></div></section>
+
+  <div class="note">
+    Based on the glossary in Reddy’s <i>Essentials of Forensic Medicine and Toxicology</i>, rewritten in plain words. Entries marked “Corrected” differ from the textbook. Section numbers follow the Bharatiya Nyaya Sanhita (BNS), Bharatiya Nagarik Suraksha Sanhita (BNSS) and Bharatiya Sakshya Adhiniyam (BSA), all in force from 1 July 2024; check them against the bare Acts before you rely on them.
+  </div>
+</div>
+
+<script>
+const CATS={latin:["Latin phrases","var(--c5)"],court:["Courts and procedure","var(--c1)"],crim:["Criminal law","var(--c4)"],civil:["Civil law","var(--c3)"],evid:["Evidence and witnesses","var(--c6)"]};
+/* [term, category, meaning, Indian law, example, correction] */
+const T=[
+["Ab initio","latin","From the beginning.","","The marriage was void ab initio.",""],
+["Actus reus","latin","The guilty act: the physical conduct that makes up an offence.","Together with mens rea, the two elements of most crimes.","Firing the gun is the actus reus of the shooting.","Corrected: Reddy limits it to ‘the act causing death’; it covers the act element of any offence."],
+["Ad hoc","latin","For this particular purpose only.","","An ad hoc medical board was formed to assess age.",""],
+["Ad valorem","latin","According to value.","","Court fees ad valorem.",""],
+["Amicus curiae","latin","‘Friend of the court’: someone, often a senior advocate, asked to assist the court on a point of law.","","The Supreme Court appointed an amicus curiae in the acid-sale case.",""],
+["Bona fide","latin","In good faith; genuine.","Acts done in good faith are protected in several BNS general exceptions, such as S 26 to S 30.","A bona fide error of clinical judgement.",""],
+["Caveat","latin","‘Let him beware’: a warning or a formal request to be heard before an order is passed.","","A caveat filed in the High Court.",""],
+["Corpus delicti","latin","‘The body of the crime’: the facts proving that an offence took place, not merely the corpse.","","Finding heroin in the seized powder establishes the corpus delicti.","Corrected: Reddy prints it as ‘corpus deficti’ and ‘corpus delict’."],
+["De facto","latin","In fact, whatever the legal position.","","He was the de facto head of the hospital.",""],
+["De jure","latin","By right; in law.","","The de jure owner of the land.",""],
+["Ex gratia","latin","As a favour, without admitting liability.","","An ex gratia payment to the victim’s family.",""],
+["Ex officio","latin","By virtue of one’s office.","","The Dean is ex officio chair of the committee.",""],
+["Ex parte","latin","On behalf of, or in the presence of, one side only.","","An ex parte interim order.",""],
+["Ibid","latin","In the same place; used in citations.","","",""],
+["In camera","latin","In private, with the public excluded.","Trials of rape and certain sexual offences are held in camera, BNSS S 366.","The survivor’s evidence was recorded in camera.",""],
+["Inter alia","latin","Among other things.","","The report noted, inter alia, fractured ribs.",""],
+["Ipso facto","latin","By that very fact.","","",""],
+["Mala fide","latin","In bad faith.","","A mala fide complaint against the doctor.",""],
+["Mens rea","latin","The guilty mind: intention, knowledge or recklessness required for an offence.","Unsoundness of mind (BNS S 22) or involuntary intoxication (S 23) can remove it.","Proof that he knew the drink was poisoned established mens rea.",""],
+["Mutatis mutandis","latin","With the necessary changes made.","","",""],
+["Obiter dictum","latin","A remark made by a judge in passing, not essential to the decision and not binding as precedent.","Contrast ratio decidendi, the binding reason for a decision.","The comment on hospital funding was obiter.","Corrected: Reddy calls it ‘a generally accepted view’."],
+["Pari passu","latin","Side by side; on an equal footing.","","",""],
+["Per se","latin","By itself; in itself.","","Delay per se isn’t negligence.",""],
+["Prima facie","latin","At first sight; enough to be accepted unless disproved.","","A prima facie case of negligence.",""],
+["Ratio decidendi","latin","The legal reasoning on which a decision rests; binding on lower courts.","","The ratio of Jacob Mathew governs criminal negligence prosecutions of doctors.",""],
+["Res gestae","latin","‘Things done’: statements so closely part of an event that they are admitted as evidence of it.","BSA S 4 (Evidence Act S 6).","The victim’s cry of ‘he stabbed me’ as she ran out.",""],
+["Res ipsa loquitur","latin","‘The thing speaks for itself’: negligence inferred where the harm wouldn’t ordinarily happen without it.","Used in civil negligence claims.","A swab left in the abdomen.",""],
+["Res judicata","latin","A matter already finally decided by a competent court, which can’t be reopened between the same parties.","","",""],
+["Sine die","latin","Without a fixed date; indefinitely.","","The hearing was adjourned sine die.",""],
+["Status quo","latin","The existing state of affairs.","","The court ordered status quo on the land.",""],
+["Sub judice","latin","Under judicial consideration; not to be publicly prejudged.","","The case is sub judice.",""],
+["Suo motu","latin","On its own motion, without a petition.","","The High Court took suo motu notice of the sewer deaths.",""],
+["Ultra vires","latin","Beyond the powers conferred by law, and so invalid.","","The rule was struck down as ultra vires.",""],
+["Viva voce","latin","By word of mouth; oral evidence.","","",""],
+["Voir dire","latin","A preliminary examination of a witness to test competence, before evidence proper.","","",""],
+["Affidavit","court","A written statement of facts sworn or affirmed before an authorised officer.","","A doctor’s affidavit in a compensation claim.",""],
+["Appellant and respondent","court","The appellant brings the appeal; the respondent answers it.","","",""],
+["Bailable and non-bailable offence","court","In a bailable offence bail is a right; in a non-bailable one it is at the court’s discretion.","Listed in the First Schedule of the BNSS.","",""],
+["Cognisable offence","court","One in which police may arrest without a warrant and investigate without a magistrate’s order.","Defined in BNSS S 2.","Murder, rape and robbery are cognisable.",""],
+["Compoundable offence","court","One the victim may settle with the accused, with or without the court’s permission.","BNSS S 359.","Simple hurt is compoundable.",""],
+["Contempt of court","court","Wilful disobedience of a court’s order, or conduct that undermines its authority.","Contempt of Courts Act 1971.","A doctor who ignores a summons repeatedly risks contempt.",""],
+["Decree","court","The formal order of a civil court deciding the rights of the parties.","","",""],
+["FIR (first information report)","court","The first report of a cognisable offence to the police, recorded in writing.","BNSS S 173 (CrPC S 154); can be registered as a zero FIR at any station, or electronically.","",""],
+["Inquest","court","An inquiry into the cause of an unnatural or suspicious death.","Police inquest BNSS S 194; magistrate’s inquest BNSS S 196.","A custodial death requires a magistrate’s inquest.",""],
+["Injunction","court","A court order to do, or stop doing, something.","","",""],
+["Plaintiff and defendant","court","In a civil suit, the one who sues and the one who is sued.","","",""],
+["Summons","court","A written order to appear in court on a given date.","A doctor summoned as a witness must attend; BNSS S 63 onwards.","",""],
+["Summons case and warrant case","court","A warrant case concerns an offence punishable with death, life imprisonment or more than two years; every other is a summons case.","Defined in BNSS S 2.","",""],
+["Subpoena duces tecum","court","An order to appear and bring a named document or thing.","In India, a summons to produce a document, BNSS S 94 (CrPC S 91).","A hospital told to produce the original bed-head ticket.",""],
+["Warrant","court","A written order for arrest, search, or forcible production of a person.","","",""],
+["Writ","court","A formal order of a High Court or the Supreme Court, such as habeas corpus or mandamus.","Articles 32 and 226 of the Constitution.","",""],
+["Accomplice","crim","A person who takes part in, helps or encourages a crime.","An accomplice is a competent witness against the accused, BSA S 138.","",""],
+["Abetment","crim","Instigating, conspiring in, or intentionally aiding an offence.","BNS S 45 onwards.","Abetment of suicide, BNS S 108.",""],
+["Culpable","crim","Blameworthy; at fault.","Culpable homicide, BNS S 100.","",""],
+["Culpable homicide","crim","Causing death with the intention or knowledge described in the BNS; murder is its most serious form.","BNS S 100 and S 101.","",""],
+["Crime (offence)","crim","An act or omission made punishable by law.","","",""],
+["Malice aforethought","crim","The premeditated intention to kill in English law.","Indian law uses the BNS definitions of murder instead.","",""],
+["Manslaughter","crim","English term for unlawful killing that isn’t murder.","The Indian equivalent is culpable homicide not amounting to murder, BNS S 105.","","Note: English term; not used in Indian statutes."],
+["Felony and misdemeanour","crim","English and American categories of serious and lesser crimes.","Not used in Indian law, which classifies offences as cognisable or not, bailable or not.","","Note: Reddy lists these without saying they aren’t Indian categories."],
+["Misadventure","crim","An accident arising from a lawful act done with care.","Accident in doing a lawful act, BNS S 18.","",""],
+["Perjury","crim","Giving false evidence on oath.","BNS S 229 (IPC S 193).","A doctor who knowingly signs a false injury report.",""],
+["Moral turpitude","crim","Conduct that is inherently base or depraved.","Conviction for such offences can lead to removal from the medical register.","",""],
+["Battery","civil","Touching a person without consent; in medicine, treatment without consent.","In India, usually pursued as a civil wrong or as hurt under the BNS.","An operation extended beyond what the patient agreed to.",""],
+["Damages","civil","Money awarded as compensation for loss or injury. ‘Damage’ is the injury itself.","","",""],
+["Defamation","civil","Harming a person’s reputation by false statements; slander if spoken, libel if written.","Also an offence, BNS S 356.","",""],
+["Estoppel","civil","A rule preventing a person from denying what he earlier represented as true, when another relied on it.","BSA S 121 (Evidence Act S 115).","",""],
+["Indemnity","civil","A promise to make good another’s loss.","Professional indemnity insurance for doctors.","",""],
+["Malfeasance","civil","Doing an unlawful act.","Compare misfeasance (a lawful act done badly) and nonfeasance (failing to act).","","Corrected: Reddy prints ‘a civil or unlawful act’."],
+["Power of attorney","civil","A document authorising one person to act for another.","","",""],
+["Statute of limitation","civil","The law fixing time limits for bringing a case.","Limitation Act 1963; consumer complaints within two years, Consumer Protection Act 2019.","",""],
+["Tort","civil","A civil wrong, other than breach of contract, for which damages can be claimed.","Medical negligence is a tort.","",""],
+["Testator","civil","A person who makes a will.","Must be of sound mind, Indian Succession Act S 59.","",""],
+["Will","civil","A document by which a person directs how his property is to pass after death.","","",""],
+["Burden of proof","evid","The duty to prove a fact; generally on the person who asserts it.","BSA S 104 (Evidence Act S 101).","The prosecution must prove guilt beyond reasonable doubt.",""],
+["Cross-examination","evid","Questioning of a witness by the opposing side.","BSA S 142 onwards.","Leading questions are allowed.",""],
+["Deposition","evid","Evidence given on oath and recorded in court.","A medical witness’s deposition before a magistrate can be used at trial without recalling him, under the BNSS.","",""],
+["Document","evid","Any matter recorded on any substance, including electronic records, for use as evidence.","Defined in BSA S 2.","The post-mortem report is a document.",""],
+["Dying declaration","evid","A statement by a person about the cause or circumstances of his death, admissible after he dies.","BSA S 26 (Evidence Act S 32).","",""],
+["Examination-in-chief","evid","The first questioning of a witness by the side that called him.","Leading questions aren’t allowed without permission.","",""],
+["Exhibit","evid","A document or object produced in court and marked for identification.","","The knife was marked Exhibit P-4.",""],
+["Expert witness","evid","A witness whose opinion is admissible because of special skill.","BSA S 39 (Evidence Act S 45).","",""],
+["Hostile witness","evid","A witness who turns against the side that called him; the court may allow cross-examination by that side.","BSA S 157.","",""],
+["Leading question","evid","A question that suggests the answer wanted.","Allowed in cross-examination, not ordinarily in chief.","‘You saw a stab wound, didn’t you?’",""],
+["Material evidence","evid","Evidence that could affect the outcome.","","",""],
+["Oath and affirmation","evid","A solemn promise to tell the truth, sworn religiously or affirmed without religion.","Oaths Act 1969.","",""],
+["Rebuttal","evid","Evidence offered to contradict the other side’s evidence.","","",""],
+["Re-examination","evid","Questioning by the calling side after cross-examination, to clear up points raised.","","",""],
+["Testimony","evid","A witness’s evidence given in court.","","",""],
+["Precognition","evid","A preliminary statement of what a witness is expected to say.","","",""]
+];
+let cat=null,mode="list",fi=0,forder=[];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+function filtered(){const q=$("#q").value.trim().toLowerCase();return T.filter(t=>(!cat||t[1]===cat)&&(!q||(t[0]+" "+t[2]+" "+t[3]).toLowerCase().includes(q)))}
+function drawList(){
+  const L=filtered();$("#count").textContent=L.length+" of "+T.length+" terms";
+  $("#grid").innerHTML=L.map(t=>'<article class="term" style="--k:'+CATS[t[1]][1]+'"><div class="cat">'+esc(CATS[t[1]][0])+'</div><h3>'+esc(t[0])+'</h3><p>'+esc(t[2])+'</p>'+(t[3]?'<div class="law">'+esc(t[3])+'</div>':'')+(t[4]?'<div class="eg">'+esc(t[4])+'</div>':'')+(t[5]?'<div class="fix">'+esc(t[5])+'</div>':'')+'</article>').join("")||'<p>No matching terms.</p>';
+}
+let flipped=false;
+function drawFlash(){const L=filtered();if(!L.length){$("#fc").innerHTML="<p>No cards.</p>";return}
+  if(forder.length!==L.length)forder=L.map((_,i)=>i);fi=(fi+L.length)%L.length;const t=L[forder[fi]];
+  $("#fc").innerHTML=flipped?'<div class="back"><p style="margin:0 0 8px">'+esc(t[2])+'</p>'+(t[3]?'<p style="margin:0;color:var(--muted);font-size:14px">'+esc(t[3])+'</p>':'')+'</div>':'<div class="cat" style="font-family:var(--mono);font-size:12px;color:'+CATS[t[1]][1]+'">'+esc(CATS[t[1]][0])+'</div><h3>'+esc(t[0])+'</h3>';
+  $("#fcount").textContent=(fi+1)+" / "+L.length+" · tap the card to flip";}
+let qs={n:0,right:0,cur:null};
+function newQ(){const L=filtered().length>=4?filtered():T;const t=L[Math.floor(Math.random()*L.length)];
+  const others=T.filter(x=>x!==t).sort(()=>Math.random()-.5).slice(0,3);const opts=[t,...others].sort(()=>Math.random()-.5);qs.cur=t;
+  $("#qz").innerHTML='<div class="score">'+qs.right+' right out of '+qs.n+'</div><h3>'+esc(t[0])+'</h3>'+opts.map(o=>'<button class="opt" data-ok="'+(o===t?1:0)+'">'+esc(o[2])+'</button>').join("")+'<button class="btn" id="qnext" style="margin-top:10px">Next term</button>';
+  document.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.done)return;document.querySelectorAll(".opt").forEach(x=>{x.dataset.done=1;if(x.dataset.ok==="1")x.classList.add("ok")});qs.n++;if(b.dataset.ok==="1")qs.right++;else b.classList.add("bad");$(".score").textContent=qs.right+" right out of "+qs.n}));
+  $("#qnext").addEventListener("click",newQ);}
+function draw(){["list","flash","quiz"].forEach(m=>$("#"+m).classList.toggle("hide",m!==mode));if(mode==="list")drawList();else if(mode==="flash")drawFlash();else if(!qs.cur)newQ()}
+const chips=$("#chips");
+[[null,"All","var(--c7)"],...Object.entries(CATS).map(([k,v])=>[k,v[0],v[1]])].forEach(([k,l,c])=>{const b=document.createElement("button");b.className="chip";b.style.setProperty("--k",c);b.setAttribute("aria-pressed",k===null?"true":"false");b.innerHTML='<i></i>'+esc(l);
+  b.addEventListener("click",()=>{cat=k;chips.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");forder=[];fi=0;qs.cur=null;draw()});chips.appendChild(b)});
+document.querySelectorAll(".mode .btn").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.m;document.querySelectorAll(".mode .btn").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));draw()}));
+$("#q").addEventListener("input",()=>{forder=[];fi=0;draw()});
+$("#fc").addEventListener("click",()=>{flipped=!flipped;drawFlash()});
+$("#fc").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flipped=!flipped;drawFlash()}});
+$("#fflip").addEventListener("click",()=>{flipped=!flipped;drawFlash()});
+$("#fnext").addEventListener("click",()=>{fi++;flipped=false;drawFlash()});
+$("#fprev").addEventListener("click",()=>{fi--;flipped=false;drawFlash()});
+$("#fshuf").addEventListener("click",()=>{forder=forder.sort(()=>Math.random()-.5);fi=0;flipped=false;drawFlash()});
+draw();
+</script>
+<p class="fw-credit" style="max-width:900px;margin:28px auto 0;padding:14px 18px;font-size:13.5px;line-height:1.6;opacity:.85;text-align:center">© 2026 Dr Harvinder Singh Chhabra · <a href="mailto:dr.fmt.hsc@gmail.com" style="color:inherit">dr.fmt.hsc@gmail.com</a> · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license" style="color:inherit">CC BY-NC-ND 4.0</a>. A teaching aid. The opinion in any report belongs to the doctor who signs it.</p>
+<div id="fw-visits" class="fw-visits" hidden aria-hidden="true">
+  <div class="fw-dial"><span class="fw-lab">This page</span><span class="fw-reels" id="fw-page"></span></div>
+  <span class="fw-sep"></span>
+  <div class="fw-dial"><span class="fw-lab">The Workbench</span><span class="fw-reels" id="fw-site"></span></div>
+</div>
+<style>
+.fw-visits{
+  display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;
+  margin:0;padding:22px 20px 30px;
+  font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+.fw-dial{display:flex;align-items:center;gap:9px}
+.fw-lab{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.55}
+.fw-reels{display:inline-flex;gap:2px}
+.fw-reel{
+  position:relative;overflow:hidden;width:1.05em;height:1.55em;border-radius:3px;
+  font-size:16px;line-height:1.55em;text-align:center;
+}
+.fw-reel::before{content:"";position:absolute;inset:0;background:currentColor;opacity:.07;border-radius:3px}
+.fw-reel .fw-strip{position:absolute;left:0;right:0;top:0;z-index:1;transition:transform 1.05s cubic-bezier(.16,.84,.26,1)}
+.fw-reel .fw-strip i{display:block;height:1.55em;font-style:normal;opacity:.85}
+.fw-reel:nth-child(2) .fw-strip{transition-duration:1.18s}
+.fw-reel:nth-child(3) .fw-strip{transition-duration:1.31s}
+.fw-reel:nth-child(4) .fw-strip{transition-duration:1.44s}
+.fw-reel:nth-child(5) .fw-strip{transition-duration:1.57s}
+.fw-reel:nth-child(6) .fw-strip{transition-duration:1.7s}
+.fw-sep{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.3}
+@media (max-width:480px){ .fw-visits{gap:14px} .fw-reel{font-size:15px} .fw-lab{font-size:9.5px} }
+@media (prefers-reduced-motion: reduce){ .fw-reel .fw-strip{transition:none} }
+@media print{ .fw-visits{display:none} }
+</style>
+<script>
+(function(){
+  var PROJECT="ospe-runner", KEY="AIzaSyAy_9SKkCaNTR1rYFZYF_6JLYtmwnk0MfM";
+  var base="https://firestore.googleapis.com/v1/projects/"+PROJECT+"/databases/(default)/documents";
+  var page=(location.pathname.replace(/^\/|\/$|index\.html$/g,"")||"home").replace(/[^A-Za-z0-9_-]+/g,"-").slice(0,80);
+  var box=document.getElementById("fw-visits");
+  var got={};
+
+  function docPath(k){ return "projects/"+PROJECT+"/databases/(default)/documents/counters/"+k; }
+  function post(body){
+    return fetch(base+":commit?key="+KEY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})
+      .then(function(r){ return r.ok?r.json():Promise.reject(r.status); });
+  }
+  function bump(k){
+    return post({writes:[{transform:{document:docPath(k),fieldTransforms:[{fieldPath:"hits",increment:{integerValue:"1"}}]},currentDocument:{exists:true}}]})
+      .then(function(o){ var t=o.writeResults&&o.writeResults[0]&&o.writeResults[0].transformResults; return t&&t[0]?Number(t[0].integerValue):0; })
+      .catch(function(){
+        return post({writes:[{update:{name:docPath(k),fields:{hits:{integerValue:"1"}}},currentDocument:{exists:false}}]}).then(function(){ return 1; });
+      });
+  }
+  function read(k){
+    return fetch(base+"/counters/"+k+"?key="+KEY).then(function(r){ return r.ok?r.json():null; })
+      .then(function(o){ return o&&o.fields&&o.fields.hits?Number(o.fields.hits.integerValue):0; });
+  }
+  function seen(){ try{ return sessionStorage.getItem("fw-counted:"+page)==="1"; }catch(e){ return false; } }
+  function mark(){ try{ sessionStorage.setItem("fw-counted:"+page,"1"); }catch(e){} }
+
+  // Each digit is a reel of 0 to 9 that rolls to its place.
+  function roll(el,n){
+    var s=String(Math.max(0,Math.round(n)));
+    el.innerHTML=s.split("").map(function(){
+      return '<span class="fw-reel"><span class="fw-strip">'+
+        "0123456789".split("").map(function(d){ return "<i>"+d+"</i>"; }).join("")+"</span></span>";
+    }).join("");
+    var strips=el.querySelectorAll(".fw-strip");
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        s.split("").forEach(function(d,i){ strips[i].style.transform="translateY(-"+(Number(d)*1.55)+"em)"; });
+      });
+    });
+  }
+  function show(k,n){
+    got[k]=n;
+    if(got.page>0||got.site>0) box.hidden=false;
+    if(k==="page") roll(document.getElementById("fw-page"),n);
+    if(k==="site") roll(document.getElementById("fw-site"),n);
+  }
+  function fail(){ if(!(got.page>0||got.site>0)) box.hidden=true; }
+
+  if(seen()){
+    read(page).then(function(n){ show("page",n); }).catch(fail);
+    read("_site").then(function(n){ show("site",n); }).catch(fail);
+    return;
+  }
+  bump(page).then(function(n){ mark(); show("page",n); }).catch(fail);
+  bump("_site").then(function(n){ show("site",n); }).catch(fail);
+})();
+</script>
+</body>
+</html>

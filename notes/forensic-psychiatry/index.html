@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* one colour per part of the chapter */
+  --c1:#2F6BF2;  /* basics: oxygen blue */
+  --c2:#E0457B;  /* signs: petechial pink */
+  --c3:#E08A00;  /* hanging: rope amber */
+  --c4:#D6342F;  /* strangulation: crimson */
+  --c5:#7B4AE2;  /* suffocation: violet */
+  --c6:#0C9DAE;  /* drowning: aqua */
+  --c7:#3341A8;  /* law: indigo */
+  --c8:#13A36E;  /* success: oxygenated green */
+  --paper:#F5F6FB; --card:#FFFFFF; --ink:#161A2E; --ink2:#454B66; --muted:#6E7490;
+  --line:#E1E4F0; --soft:#EEF0F8;
+  --night:#0F1230; --night2:#1B1F4B;
+  --shadow:0 1px 2px rgba(22,26,46,.05),0 8px 24px rgba(22,26,46,.07);
+  --lift:0 2px 4px rgba(22,26,46,.06),0 16px 36px rgba(22,26,46,.12);
+  --serif:"Newsreader","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:"Atkinson Hyperlegible","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --c1:#6E9BFF;--c2:#FF6FA0;--c3:#FFB23E;--c4:#FF6A63;--c5:#A98BFF;--c6:#3FD3E0;--c7:#8C98FF;--c8:#3DDC9C;
+    --paper:#0D0F22; --card:#161936; --ink:#ECEEFA; --ink2:#BCC1DC; --muted:#8C92B3; --line:#262A52; --soft:#1C2044;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3); --lift:0 16px 36px rgba(0,0,0,.45);
+  }
+}
+:root[data-theme="dark"]{
+  --c1:#6E9BFF;--c2:#FF6FA0;--c3:#FFB23E;--c4:#FF6A63;--c5:#A98BFF;--c6:#3FD3E0;--c7:#8C98FF;--c8:#3DDC9C;
+  --paper:#0D0F22; --card:#161936; --ink:#ECEEFA; --ink2:#BCC1DC; --muted:#8C92B3; --line:#262A52; --soft:#1C2044;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3); --lift:0 16px 36px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.58;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+svg{max-width:100%}
+a{color:var(--c1)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--c1);outline-offset:2px;border-radius:8px}
+.wm{position:fixed;inset:0;pointer-events:none;z-index:0;display:flex;align-items:center;justify-content:center;opacity:.03;font-family:var(--serif);font-size:7vw;transform:rotate(-24deg);white-space:nowrap;color:var(--ink)}
+.ico{width:1.1em;height:1.1em;vertical-align:-.18em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.tint{background:color-mix(in srgb,var(--k) 12%,var(--card))}
+
+/* ---------- masthead ---------- */
+header.mast{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.mastin{max-width:1200px;margin:0 auto;padding:10px 20px 0;display:flex;align-items:center;gap:12px}
+.logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;background:conic-gradient(from 200deg,var(--c1),var(--c6),var(--c3),var(--c4),var(--c2),var(--c1))}
+.brand{font-family:var(--serif);font-weight:700;font-size:20px;white-space:nowrap}
+.brand small{font-family:var(--sans);font-weight:400;color:var(--muted);font-size:13px;margin-left:8px}
+.mastright{margin-left:auto;display:flex;gap:10px;align-items:center}
+.meter{display:flex;gap:6px}
+.meter span{font-family:var(--mono);font-size:12px;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--ink2);white-space:nowrap}
+.iconbtn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;font-size:13px;display:inline-flex;gap:6px;align-items:center}
+nav.tabs{max-width:1200px;margin:0 auto;padding:10px 14px 12px;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{--k:var(--c1);flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px 6px 10px;font-size:14.5px;color:var(--ink2);transition:background .25s,color .25s,border-color .25s,transform .15s}
+nav.tabs button .ico{color:var(--k)}
+nav.tabs button:hover{transform:translateY(-1px);border-color:var(--k)}
+nav.tabs button[aria-selected="true"]{background:var(--k);border-color:var(--k);color:#fff;box-shadow:0 6px 16px color-mix(in srgb,var(--k) 40%,transparent)}
+nav.tabs button[aria-selected="true"] .ico{color:#fff}
+nav.tabs button .dot{width:7px;height:7px;border-radius:50%;background:var(--c2);display:none}
+nav.tabs button.fresh .dot{display:inline-block}
+
+main{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:28px 20px 60px}
+section.tab{display:none}
+section.tab.on{display:block;animation:tabin .4s ease}
+@keyframes tabin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.18;margin:0}
+.pagehero{--k:var(--c1);position:relative;border-radius:24px;padding:26px 28px 24px;margin-bottom:24px;overflow:hidden;color:#fff;background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--k) 100%,#fff 0%) 0%,color-mix(in srgb,var(--k) 70%,#101333) 60%,#101333 100%)}
+.pagehero:after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),rgba(255,255,255,0) 70%)}
+.pagehero h2{font-size:clamp(30px,3.6vw,42px);display:flex;align-items:center;gap:12px}
+.pagehero h2 .ico{width:.9em;height:.9em;opacity:.9}
+.pagehero p{margin:8px 0 0;max-width:66ch;color:rgba(255,255,255,.88)}
+.micro{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.2px}
+.src{font-size:13.5px;color:var(--muted);margin-top:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.note{border-radius:14px;padding:14px 16px;margin:14px 0;background:var(--soft);border:1px solid var(--line)}
+.note h4{font-size:17px;margin-bottom:4px;display:flex;gap:8px;align-items:center}
+.note.warn{background:color-mix(in srgb,var(--c3) 13%,var(--card));border-color:color-mix(in srgb,var(--c3) 40%,var(--line))}
+.note.warn h4{color:color-mix(in srgb,var(--c3) 70%,var(--ink))}
+.note.ok{background:color-mix(in srgb,var(--c8) 12%,var(--card));border-color:color-mix(in srgb,var(--c8) 40%,var(--line))}
+.note.ok h4{color:color-mix(in srgb,var(--c8) 70%,var(--ink))}
+.note.bad{background:color-mix(in srgb,var(--c4) 11%,var(--card));border-color:color-mix(in srgb,var(--c4) 40%,var(--line))}
+.btn{--k:var(--c1);border:1px solid var(--k);background:var(--k);color:#fff;border-radius:999px;padding:8px 18px;font-size:15px;display:inline-flex;gap:8px;align-items:center;transition:transform .15s,box-shadow .2s;text-decoration:none}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px color-mix(in srgb,var(--k) 35%,transparent)}
+.btn.ghost{background:var(--card);color:var(--k)}
+.btn.done{--k:var(--c8);background:var(--k);color:#fff}
+.chip{--k:var(--c1);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--ink2);display:inline-flex;gap:7px;align-items:center;transition:all .2s}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--k)}
+.chip[aria-pressed="true"]{background:var(--k);border-color:var(--k);color:#fff}
+.chip[aria-pressed="true"] i{background:#fff}
+
+/* ---------- start ---------- */
+.hero{position:relative;border-radius:28px;overflow:hidden;color:#fff;padding:44px 40px 36px;margin-bottom:22px;
+  background:
+   radial-gradient(60% 80% at 10% 10%,rgba(123,74,226,.75),transparent 60%),
+   radial-gradient(50% 70% at 90% 20%,rgba(12,157,174,.6),transparent 60%),
+   radial-gradient(60% 70% at 70% 100%,rgba(224,69,123,.55),transparent 60%),
+   radial-gradient(50% 60% at 20% 100%,rgba(47,107,242,.55),transparent 60%),
+   var(--night)}
+.hero .bubbles{position:absolute;inset:0;pointer-events:none;transition:opacity 1.6s ease}
+.hero .bubbles span{position:absolute;bottom:-30px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.9),rgba(255,255,255,.25) 45%,rgba(255,255,255,.05) 70%);border:1px solid rgba(255,255,255,.35);animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0) translateX(0);opacity:0}10%{opacity:.9}100%{transform:translateY(-520px) translateX(24px);opacity:0}}
+.hero.still .bubbles{opacity:0}
+.herogrid{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:center}
+.hero h1{font-size:clamp(46px,7vw,92px);letter-spacing:-1px;line-height:.98;font-weight:700}
+.hero h1 em{font-style:italic;font-weight:500;background:linear-gradient(90deg,#FFD28A,#FF8FB7,#B9A6FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .ety{margin:18px 0 0;font-size:18px;color:rgba(255,255,255,.88);max-width:46ch}
+.hero .ety b{font-family:var(--serif);font-weight:700;color:#fff;font-size:20px}
+.wavebox{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:18px 18px 10px;backdrop-filter:blur(6px)}
+.wavebox svg:not(.ico){display:block;width:100%;height:auto;overflow:visible}
+.wavebox path.trace{fill:none;stroke:url(#wg);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(255,160,200,.55))}
+.wavebox.play path.trace{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 4.2s ease-in-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.wavecap{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 2px 4px}
+.wavecap .micro{color:rgba(255,255,255,.7)}
+.wavecap .iconbtn{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-bottom:22px}
+.stat{--k:var(--c1);grid-column:span 3;border-radius:20px;padding:18px 18px 16px;color:#fff;background:linear-gradient(145deg,var(--k),color-mix(in srgb,var(--k) 55%,#101333));box-shadow:0 10px 24px color-mix(in srgb,var(--k) 25%,transparent);position:relative;overflow:hidden}
+.stat:after{content:"";position:absolute;right:-30px;bottom:-30px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.12)}
+.stat .n{font-family:var(--serif);font-size:44px;font-weight:700;line-height:1}
+.stat .l{font-size:14.5px;margin-top:8px;color:rgba(255,255,255,.9)}
+.stat .s{font-size:12px;margin-top:6px;color:rgba(255,255,255,.7)}
+.route{--k:var(--c1);grid-column:span 3;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px;transition:transform .2s,box-shadow .2s,border-color .2s}
+.route:hover{transform:translateY(-3px);box-shadow:var(--lift);border-color:var(--k)}
+.route .badge{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--k),color-mix(in srgb,var(--k) 60%,#101333));margin-bottom:4px}
+.route .badge .ico{width:22px;height:22px}
+.route h3{font-size:20px}
+.route p{margin:0;color:var(--ink2);font-size:15px}
+.carry{padding:22px 24px}
+.carry h3{font-size:24px;margin-bottom:12px}
+.carrylist{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;counter-reset:c}
+.carrylist div{--k:var(--c1);border-radius:14px;padding:12px 14px 12px 52px;position:relative;background:color-mix(in srgb,var(--k) 9%,var(--card));font-size:15.5px}
+.carrylist div:before{counter-increment:c;content:counter(c);position:absolute;left:12px;top:12px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--k);color:#fff;font-family:var(--serif);font-weight:700}
+.care{margin-top:16px;font-size:14.5px;color:var(--ink2)}
+
+/* ---------- mind maps ---------- */
+.mapsw{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.mapstage{border-radius:24px;padding:10px;background:radial-gradient(80% 90% at 50% 45%,color-mix(in srgb,var(--c5) 10%,var(--card)),var(--card) 70%);border:1px solid var(--line)}
+.map{position:relative;display:grid;grid-template-columns:1fr minmax(190px,240px) 1fr;gap:26px 76px;align-items:center;padding:22px 14px}
+.map svg.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.map svg.wires path{fill:none;stroke-width:3;stroke-linecap:round;opacity:.8;stroke-dasharray:var(--l);stroke-dashoffset:var(--l);transition:stroke-dashoffset 1s ease}
+.map.drawn svg.wires path{stroke-dashoffset:0}
+.mcol{display:flex;flex-direction:column;gap:16px}
+.mcenter{position:relative;z-index:1;border-radius:50%;aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;color:#fff;background:radial-gradient(circle at 32% 28%,#8E7BFF,var(--c5) 45%,#2A1C6E);box-shadow:0 0 0 10px color-mix(in srgb,var(--c5) 14%,transparent),0 18px 40px color-mix(in srgb,var(--c5) 40%,transparent);animation:pulse 3.2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 18px color-mix(in srgb,var(--c5) 8%,transparent),0 18px 40px color-mix(in srgb,var(--c5) 40%,transparent)}}
+.mcenter .ico{width:34px;height:34px;margin-bottom:6px}
+.mcenter h3{font-size:25px}
+.mcenter span{font-size:13.5px;opacity:.9;margin-top:4px}
+.mnode{--k:var(--c1);position:relative;z-index:1;text-align:left;background:var(--card);border:1px solid color-mix(in srgb,var(--k) 30%,var(--line));border-radius:16px;padding:0;box-shadow:var(--shadow);overflow:hidden;transition:transform .2s,box-shadow .2s}
+.mnode:hover{transform:translateY(-2px);box-shadow:var(--lift)}
+.mnode .mh{display:flex;align-items:center;gap:10px;padding:10px 14px;background:color-mix(in srgb,var(--k) 14%,var(--card))}
+.mnode .mh .b{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--k);color:#fff}
+.mnode h4{font-size:17.5px;flex:1}
+.mnode .go{font-size:12.5px;color:var(--k);white-space:nowrap}
+.mnode ul{margin:0;padding:8px 14px 12px 32px;font-size:14.5px;color:var(--ink2)}
+.map .mnode{opacity:0;transform:translateY(8px) scale(.98);transition:opacity .45s ease,transform .45s ease,box-shadow .2s}
+.map.drawn .mnode{opacity:1;transform:none}
+
+/* ---------- learn ---------- */
+.learnwrap{display:grid;grid-template-columns:240px 1fr;gap:26px;align-items:start}
+.learnwrap > *{min-width:0}
+.toc{position:sticky;top:128px;display:flex;flex-direction:column;gap:6px}
+.toc button{--k:var(--c1);display:flex;align-items:center;gap:10px;text-align:left;border:1px solid transparent;background:none;padding:8px 10px;border-radius:12px;color:var(--ink2);font-size:15px;transition:background .2s}
+.toc button .n{width:26px;height:26px;flex:0 0 26px;border-radius:8px;display:grid;place-items:center;background:color-mix(in srgb,var(--k) 16%,var(--card));color:var(--k);font-family:var(--serif);font-weight:700}
+.toc button[aria-current="true"]{background:color-mix(in srgb,var(--k) 12%,var(--card));color:var(--ink);border-color:color-mix(in srgb,var(--k) 30%,var(--line))}
+.toc button.isread .n{background:var(--c8);color:#fff}
+.chapter{--k:var(--c1);margin-bottom:24px;scroll-margin-top:136px;overflow:hidden}
+.chhead{position:relative;padding:22px 24px 20px;color:#fff;background:linear-gradient(120deg,var(--k),color-mix(in srgb,var(--k) 55%,#101333));overflow:hidden}
+.chhead .big{position:absolute;right:18px;top:-14px;font-family:var(--serif);font-weight:700;font-size:150px;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.28)}
+.chhead .ico{position:absolute;right:120px;bottom:16px;width:54px;height:54px;opacity:.25}
+.chhead .micro{color:rgba(255,255,255,.75)}
+.chhead h3{font-size:clamp(25px,2.8vw,32px);margin:2px 0 6px;max-width:80%}
+.chhead p{margin:0;max-width:66ch;color:rgba(255,255,255,.9);position:relative}
+.chbody{padding:6px 24px 22px}
+.group{margin-top:18px}
+.group > h4{font-size:19.5px;margin-bottom:8px;color:color-mix(in srgb,var(--k) 75%,var(--ink));display:flex;align-items:center;gap:10px}
+.group > h4:before{content:"";width:22px;height:4px;border-radius:4px;background:var(--k)}
+.item{display:grid;grid-template-columns:16px 1fr;gap:8px;padding:9px 0;border-top:1px dashed var(--line)}
+.group h4 + .item{border-top:0}
+.item .bul{width:9px;height:9px;border-radius:50%;background:var(--k);margin-top:8px;box-shadow:0 0 0 4px color-mix(in srgb,var(--k) 18%,transparent)}
+.item .t{font-weight:700}
+.item .s{font-size:12.5px;color:var(--k);margin-left:6px;white-space:nowrap;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--k) 11%,var(--card))}
+.gotit{margin-top:18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tablewrap{overflow-x:auto;margin-top:10px;border-radius:14px;border:1px solid var(--line)}
+table.cmp{border-collapse:collapse;width:100%;min-width:620px;font-size:15.5px}
+table.cmp th,table.cmp td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+table.cmp thead th{font-family:var(--mono);font-size:12px;font-weight:500;color:#fff;background:var(--night2)}
+table.cmp thead th.h{background:var(--c3)} table.cmp thead th.s{background:var(--c4)}
+table.cmp tr.grp td{font-family:var(--serif);font-weight:600;font-size:16.5px;background:var(--soft)}
+table.cmp td:first-child{font-weight:700;width:28%}
+table.cmp td.h{background:color-mix(in srgb,var(--c3) 6%,var(--card))} table.cmp td.s{background:color-mix(in srgb,var(--c4) 5%,var(--card))}
+
+/* ---------- neck lab ---------- */
+.lab{display:grid;grid-template-columns:minmax(270px,430px) 1fr;gap:26px;align-items:start}
+.lab > *{min-width:0}
+.neckcard{padding:16px;background:linear-gradient(160deg,color-mix(in srgb,var(--c3) 10%,var(--card)),var(--card) 55%,color-mix(in srgb,var(--c4) 8%,var(--card)))}
+.neckcard svg:not(.ico){display:block;width:100%;height:auto}
+.neck .skin{fill:url(#skin);stroke:var(--ink2);stroke-width:2}
+.neck .feat{fill:none;stroke:var(--ink2);stroke-width:2;stroke-linecap:round}
+.neck .ear{fill:color-mix(in srgb,var(--c2) 18%,var(--card));stroke:var(--ink2);stroke-width:2}
+.neck .rope{stroke:#A0702C;stroke-width:6;fill:none;stroke-linecap:round;stroke-dasharray:2 7}
+.neck .rope2{stroke:#C98E3C;stroke-width:6;fill:none;stroke-linecap:round}
+.neck .mark{fill:none;stroke-width:8;stroke-linecap:round;filter:drop-shadow(0 0 5px rgba(214,52,47,.45))}
+.neck #m-hang .mark{stroke:var(--c3)} .neck #m-strang .mark{stroke:var(--c4)}
+.neck .knot{fill:#8A5A1F}
+.neck .lbl{font-family:var(--sans);font-size:12.5px;fill:var(--ink);font-weight:700}
+.neck .lblline{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+.neck g.mode{opacity:0;transition:opacity .4s ease}
+.neck g.mode.on{opacity:1}
+.neck g.mode.on .mark{stroke-dasharray:260;stroke-dashoffset:260;animation:draw 1.1s .15s ease forwards}
+.labtoggle{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.labinfo{padding:22px 24px}
+.labinfo h3{font-size:26px;margin-bottom:8px;color:var(--k)}
+.sorter{margin-top:30px}
+.sorthead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.sorthead h3{font-size:28px}
+.ring{display:flex;align-items:center;gap:12px}
+.ring svg:not(.ico){width:64px;height:64px}
+.ring circle{fill:none;stroke-width:8}
+.ring .bg{stroke:var(--soft)} .ring .fg{stroke:var(--c8);stroke-linecap:round;transition:stroke-dashoffset .6s ease;transform:rotate(-90deg);transform-origin:50% 50%}
+.ring b{font-family:var(--serif);font-size:22px}
+.sortgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin-top:14px}
+.sortcard{padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);transition:transform .25s,background .3s,border-color .3s}
+.sortcard p{margin:0 0 12px;font-weight:700}
+.sortcard .row{display:flex;gap:8px}
+.sortcard .row button{flex:1;border:0;border-radius:999px;padding:7px 8px;font-size:14px;color:#fff;background:var(--c3);transition:transform .15s,opacity .2s}
+.sortcard .row button[data-v="S"]{background:var(--c4)}
+.sortcard .row button:hover:not([disabled]){transform:translateY(-1px)}
+.sortcard .row button[disabled]{opacity:.35}
+.sortcard.right{border-color:var(--c8);background:color-mix(in srgb,var(--c8) 10%,var(--card));animation:pop .35s}
+.sortcard.wrong{border-color:var(--c4);background:color-mix(in srgb,var(--c4) 9%,var(--card));animation:shake .35s}
+@keyframes pop{50%{transform:scale(1.03)}}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.sortcard .why{font-size:14px;color:var(--ink2);margin-top:10px;display:none}
+.sortcard.right .why,.sortcard.wrong .why{display:block}
+
+/* ---------- tricks ---------- */
+.trickgrid{columns:3 300px;column-gap:16px}
+.trick{--k:var(--c1);break-inside:avoid;margin-bottom:16px;overflow:hidden}
+.trick .th{padding:16px 18px 14px;background:linear-gradient(135deg,color-mix(in srgb,var(--k) 16%,var(--card)),var(--card));position:relative}
+.trick .tag{position:absolute;top:14px;right:14px;color:var(--k)}
+.trick h3{font-size:20px;margin:0 90px 8px 0}
+.trick .hook{font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.3;color:color-mix(in srgb,var(--k) 80%,var(--ink))}
+.trick .tb{padding:4px 18px 16px}
+.letters{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 10px}
+.letters span{display:inline-flex;flex-direction:column;align-items:center;min-width:48px;padding:6px 7px 5px;border-radius:12px;background:var(--k);color:rgba(255,255,255,.92);font-size:11.5px;line-height:1.2;text-align:center;box-shadow:0 4px 10px color-mix(in srgb,var(--k) 30%,transparent);transition:transform .2s}
+.letters span:hover{transform:translateY(-3px) rotate(-3deg)}
+.letters span b{font-family:var(--serif);font-size:23px;color:#fff;font-weight:700}
+.trick p{margin:8px 0 4px;font-size:15.5px}
+
+/* ---------- flashcards ---------- */
+.fcbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.deck{position:relative;max-width:640px;margin:0 auto}
+.deck:before,.deck:after{content:"";position:absolute;left:14px;right:14px;height:100%;border-radius:22px;background:var(--card);border:1px solid var(--line);z-index:0}
+.deck:before{top:10px;transform:rotate(-2deg);opacity:.7}
+.deck:after{top:18px;left:28px;right:28px;transform:rotate(1.5deg);opacity:.45}
+.flip{position:relative;z-index:1;perspective:1400px}
+.flipin{position:relative;height:320px;transition:transform .7s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d;cursor:pointer}
+.flip.turned .flipin{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px}
+.face.front{--k:var(--c1);color:#fff;background:radial-gradient(90% 90% at 20% 10%,color-mix(in srgb,var(--k) 80%,#fff 20%),var(--k) 45%,color-mix(in srgb,var(--k) 50%,#101333));box-shadow:0 20px 40px color-mix(in srgb,var(--k) 30%,transparent)}
+.face.back{transform:rotateY(180deg);background:var(--card);border:2px solid var(--k,var(--c1));box-shadow:var(--lift)}
+.face .q{font-family:var(--serif);font-size:clamp(23px,3vw,30px);line-height:1.25}
+.face .big{font-family:var(--serif);font-size:clamp(26px,3.4vw,38px);line-height:1.18;font-weight:700;color:var(--k,var(--c1))}
+.face .line{margin-top:10px;color:var(--ink2);font-size:16.5px}
+.face .fsrc{position:absolute;bottom:16px;left:0;right:0;font-size:13px}
+.face.front .fsrc{color:rgba(255,255,255,.75)}
+.face.back .fsrc{color:var(--muted)}
+.face .ftop{position:absolute;top:16px;left:20px;right:20px;display:flex;justify-content:space-between}
+.face.front .micro{color:rgba(255,255,255,.8)}
+.fcnav{display:flex;justify-content:center;gap:10px;margin-top:30px;align-items:center;flex-wrap:wrap}
+.star{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;display:inline-flex;gap:6px;align-items:center}
+.star[aria-pressed="true"]{background:#FFC53D;border-color:#FFC53D;color:#3A2A00}
+
+/* ---------- quiz ---------- */
+.quizbox{max-width:780px;padding:24px 26px;position:relative;overflow:visible}
+.qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.qprog{height:10px;border-radius:10px;background:var(--soft);overflow:hidden;margin-bottom:18px}
+.qprog i{display:block;height:100%;background:linear-gradient(90deg,var(--c1),var(--c5),var(--c2));width:0;transition:width .5s;border-radius:10px}
+.qtext{font-family:var(--serif);font-size:clamp(22px,2.5vw,26px);line-height:1.3;margin-bottom:16px}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{position:relative;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:11px 14px 11px 52px;transition:background .2s,border-color .2s,transform .15s}
+.opt .L{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-family:var(--serif);font-weight:700;background:var(--soft);color:var(--ink2);transition:all .2s}
+.opt:hover:not([disabled]){border-color:var(--c1);transform:translateX(3px)}
+.opt:hover:not([disabled]) .L{background:var(--c1);color:#fff}
+.opt.right{background:color-mix(in srgb,var(--c8) 13%,var(--card));border-color:var(--c8)}
+.opt.right .L{background:var(--c8);color:#fff}
+.opt.wrong{background:color-mix(in srgb,var(--c4) 11%,var(--card));border-color:var(--c4);animation:shake .35s}
+.opt.wrong .L{background:var(--c4);color:#fff}
+.expl{display:none}
+.expl.on{display:block;animation:tabin .3s}
+.qfoot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px;flex-wrap:wrap}
+.final{text-align:center;padding:10px 0}
+.final .ringbig{width:170px;height:170px;margin:6px auto 4px;position:relative}
+.final .ringbig svg{width:100%;height:100%}
+.final .ringbig circle{fill:none;stroke-width:14}
+.final .ringbig .bg{stroke:var(--soft)}
+.final .ringbig .fg{stroke:url(#rg);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset 1.2s ease}
+.final .ringbig b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:40px}
+.reviewlist{text-align:left;margin-top:18px}
+.reviewlist div{padding:10px 0;border-top:1px dashed var(--line);font-size:15px}
+.spark{position:fixed;width:9px;height:9px;border-radius:50%;pointer-events:none;z-index:50;animation:spark .8s ease-out forwards}
+@keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
+
+/* ---------- cases ---------- */
+.casegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:30px 20px;padding-top:18px}
+.case{--k:var(--c3);position:relative;padding:22px 22px 20px;border-radius:4px 18px 18px 18px;background:color-mix(in srgb,var(--k) 8%,var(--card));border:1px solid color-mix(in srgb,var(--k) 30%,var(--line))}
+.case .ftab{position:absolute;top:-17px;left:-1px;padding:3px 16px 2px;border-radius:10px 12px 0 0;background:var(--k);color:#fff;font-family:var(--mono);font-size:12px}
+.case h3{font-size:22px;margin:0 0 8px}
+.case ul.find{margin:6px 0 14px;padding:10px 14px 10px 30px;background:var(--card);border-radius:12px;border:1px dashed color-mix(in srgb,var(--k) 40%,var(--line))}
+.case ul.find li{margin:3px 0}
+.case .opt{padding-left:14px;font-size:15.5px}
+
+/* ---------- history ---------- */
+.factbox{position:relative;padding:34px 28px 28px;text-align:center;max-width:780px;margin:0 auto 10px;color:#fff;border:0;overflow:hidden;background:
+  radial-gradient(60% 90% at 0% 0%,rgba(224,69,123,.85),transparent 60%),
+  radial-gradient(60% 90% at 100% 100%,rgba(12,157,174,.8),transparent 60%),
+  linear-gradient(135deg,#3B2A9E,#1B1F4B)}
+.factbox .qm{position:absolute;left:18px;top:-24px;font-family:var(--serif);font-size:150px;opacity:.18;line-height:1}
+.factbox .micro{color:rgba(255,255,255,.8)}
+.factbox .fact{font-family:var(--serif);font-size:clamp(21px,2.6vw,28px);line-height:1.35;min-height:3.4em;margin-top:8px;transition:opacity .3s,transform .3s}
+.factbox .fact.fade{opacity:0;transform:translateY(8px)}
+.factbox .src{color:rgba(255,255,255,.75)}
+.factbox .btn{--k:#fff;color:#1B1F4B;background:#fff;border-color:#fff}
+.timeline{position:relative;margin:14px 0 30px;padding-left:34px}
+.timeline:before{content:"";position:absolute;left:21px;top:10px;bottom:10px;width:3px;border-radius:3px;background:linear-gradient(var(--c5),var(--c2),var(--c3),var(--c6))}
+.tl{--k:var(--c5);position:relative;display:grid;grid-template-columns:54px 1fr;gap:14px;padding:14px 16px;margin-bottom:14px;margin-left:10px;transition:transform .2s}
+.tl:hover{transform:translateX(4px)}
+.tl .av{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:var(--serif);font-weight:700;font-size:19px;background:linear-gradient(135deg,var(--k),color-mix(in srgb,var(--k) 50%,#101333));box-shadow:0 0 0 4px var(--paper)}
+.tl .yr{font-family:var(--mono);font-size:12.5px;color:var(--k)}
+.tl h3{font-size:20px;margin:2px 0 4px}
+.tl p{margin:0;font-size:15.5px}
+
+/* ---------- watch ---------- */
+.vidgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.vid{--k:var(--c4);display:flex;flex-direction:column;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.vid:hover{transform:translateY(-3px);box-shadow:var(--lift)}
+.vid .thumb{position:relative;height:140px;display:grid;place-items:center;color:#fff;background:
+  radial-gradient(70% 90% at 20% 20%,color-mix(in srgb,var(--k) 70%,#fff 30%),transparent 60%),
+  linear-gradient(135deg,var(--k),color-mix(in srgb,var(--k) 45%,#101333))}
+.vid .thumb .play{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.7);backdrop-filter:blur(4px);transition:transform .2s}
+.vid:hover .thumb .play{transform:scale(1.1)}
+.vid .thumb .play .ico{width:26px;height:26px;fill:#fff;stroke:none}
+.vid .thumb .kind{position:absolute;left:14px;top:12px;font-family:var(--mono);font-size:12px;padding:2px 9px;border-radius:999px;background:rgba(0,0,0,.25)}
+.vid .vb{padding:14px 18px 18px;display:flex;flex-direction:column;flex:1}
+.vid h3{font-size:19px;margin:0 0 6px}
+.vid p{margin:0 0 12px;font-size:15px;color:var(--ink2);flex:1}
+.vid .btn{align-self:flex-start}
+
+
+/* ---------- post-mortem ---------- */
+.pmorder{padding:22px 24px;margin-bottom:20px}
+.pmorder h3{font-size:24px;margin-bottom:14px}
+.pmsteps{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:14px}
+.pmtrack{position:absolute;left:8%;right:8%;top:19px;height:4px;border-radius:4px;background:var(--soft);z-index:0}
+.pmtrack i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#8A3B12,var(--c4),var(--c2));width:0;transition:width .5s ease}
+.pmstep{position:relative;z-index:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:0 2px}
+.pmstep .dotn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:18px;background:var(--card);border:2px solid var(--line);color:var(--ink2);transition:all .3s}
+.pmstep .lab{font-size:13.5px;color:var(--ink2);line-height:1.25}
+.pmstep.past .dotn{border-color:#8A3B12;color:#8A3B12}
+.pmstep.on .dotn{background:#8A3B12;border-color:#8A3B12;color:#fff;transform:scale(1.12);box-shadow:0 6px 16px rgba(138,59,18,.35)}
+.pmstep.on .lab{color:var(--ink);font-weight:700}
+.pmstepbody{border-radius:14px;padding:14px 16px;background:color-mix(in srgb,#8A3B12 8%,var(--card));border:1px solid color-mix(in srgb,#8A3B12 25%,var(--line));animation:tabin .3s}
+.pmstepbody h4{font-size:19px;margin:2px 0 4px}
+.pmstepbody p{margin:0}
+.pmstepbody .s,.art .s{font-size:12.5px;color:var(--muted)}
+.pmbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+#pmbody{--k:var(--c3);scroll-margin-top:136px}
+.note.pointer{background:color-mix(in srgb,#8A3B12 8%,var(--card));border-color:color-mix(in srgb,#8A3B12 30%,var(--line))}
+.pmhead{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-radius:20px;padding:18px 22px;margin-bottom:14px;color:#fff;background:linear-gradient(120deg,var(--k),color-mix(in srgb,var(--k) 50%,#101333))}
+.pmhead h3{font-size:clamp(26px,3vw,34px)}
+.pmhead .micro{color:rgba(255,255,255,.75)}
+.glance{display:flex;gap:8px;flex-wrap:wrap}
+.glance span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 12px;font-size:14px}
+.pmgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pmcol{padding:16px 18px;--k2:var(--k)}
+.pmcol h4{font-size:20px;display:flex;gap:9px;align-items:center;margin-bottom:6px;color:color-mix(in srgb,var(--k2) 80%,var(--ink))}
+.pmcol h4 .ico{color:var(--k2)}
+.pmcol .item .bul{background:var(--k2);box-shadow:0 0 0 4px color-mix(in srgb,var(--k2) 18%,transparent)}
+.pmcol.life{--k2:var(--c8);background:color-mix(in srgb,var(--c8) 7%,var(--card))}
+.pmcol.trap{--k2:#C2410C;background:color-mix(in srgb,#C2410C 6%,var(--card))}
+.pmcol .item:first-of-type{border-top:0}
+#pmbody.recall .pmi .x{filter:blur(6px);opacity:.55;transition:filter .3s,opacity .3s;cursor:pointer}
+#pmbody.recall .pmi.shown .x{filter:none;opacity:1}
+.pmhandle{padding:16px 18px;margin-top:16px;background:color-mix(in srgb,var(--c3) 8%,var(--card))}
+.pmhandle h4{font-size:20px;display:flex;gap:9px;align-items:center;margin-bottom:8px}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 18px;font-size:15.5px}
+.pmartwrap{padding:20px 22px;margin-top:22px}
+.pmartwrap h3{font-size:24px}
+.artgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.art{border-radius:14px;padding:14px 16px;background:color-mix(in srgb,#C2410C 7%,var(--card));border:1px dashed color-mix(in srgb,#C2410C 40%,var(--line))}
+.art h4{font-size:18px;margin-bottom:4px}
+.art p{margin:0 0 6px;font-size:15px}
+@media (max-width:900px){.pmgrid{grid-template-columns:1fr}}
+@media (max-width:700px){.pmsteps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}.pmtrack{display:none}}
+
+
+/* ---------- thermal additions ---------- */
+.hero .embers span{background:radial-gradient(circle at 40% 40%,#FFE08A,#FF8A3D 45%,rgba(214,52,47,.2) 75%);border:0;box-shadow:0 0 10px rgba(255,140,60,.7)}
+.hero{background:
+   radial-gradient(60% 80% at 10% 10%,rgba(47,107,242,.55),transparent 60%),
+   radial-gradient(50% 70% at 90% 15%,rgba(214,52,47,.65),transparent 60%),
+   radial-gradient(60% 70% at 75% 100%,rgba(224,138,0,.6),transparent 60%),
+   radial-gradient(50% 60% at 15% 100%,rgba(12,157,174,.45),transparent 60%),
+   var(--night)}
+#ladder .tick{opacity:0;transform:translateY(6px);transition:opacity .4s ease,transform .4s ease}
+#ladder.play .tick{opacity:1;transform:none}
+#ladder .lt{font-family:var(--sans);font-size:11.5px;fill:#fff}
+#ladder .lv{font-family:var(--serif);font-weight:700;font-size:15px;fill:#fff}
+#ladder .mer{transition:width 3.2s cubic-bezier(.4,.1,.2,1)}
+.labblock{padding:20px 22px;margin-bottom:22px}
+.labhead{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start;margin-bottom:10px}
+.labhead h3{font-size:26px}
+.labhead p{margin:4px 0 0;color:var(--ink2)}
+.nines{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:start}
+.nines > *{min-width:0}
+.bodies{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bodies figure{margin:0;text-align:center}
+.bodies figcaption{font-family:var(--mono);font-size:12px;color:var(--muted)}
+svg.body{width:100%;max-width:220px;height:auto}
+svg.body .rg{fill:color-mix(in srgb,var(--c3) 10%,var(--card));stroke:var(--ink2);stroke-width:1.5;cursor:pointer;transition:fill .25s}
+svg.body .rg:hover{fill:color-mix(in srgb,var(--c3) 30%,var(--card))}
+svg.body .rg.on{fill:var(--c4)}
+svg.body .rg:focus-visible{outline:none;stroke:var(--c1);stroke-width:3}
+.bigpct{font-family:var(--serif);font-weight:700;font-size:72px;line-height:1;color:var(--c4)}
+.bigpct small{font-size:32px}
+.gauge{position:relative;height:14px;border-radius:14px;background:var(--soft);overflow:hidden;margin-top:12px}
+.gauge i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--c3),var(--c4));border-radius:14px;transition:width .5s ease}
+.gauge span{position:absolute;top:0;bottom:0;width:2px;background:var(--ink)}
+.gauge .t15{left:15%}.gauge .t50{left:50%}
+.gaugelbl{position:relative;height:16px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.gaugelbl span{position:absolute;transform:translateX(-50%)}
+.gaugelbl span:nth-child(1){left:0;transform:none}.gaugelbl span:nth-child(2){left:15%}.gaugelbl span:nth-child(3){left:50%}.gaugelbl span:nth-child(4){right:0;left:auto;transform:none}
+.ninesbtns{display:flex;gap:8px;flex-wrap:wrap}
+.nineslist{margin-top:10px;font-size:14.5px;color:var(--ink2)}
+.depth{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;align-items:center}
+.depth > *{min-width:0}
+#skinsec{width:100%;height:auto;border-radius:14px;background:var(--soft)}
+#skinsec .lay{transition:fill .5s ease,opacity .5s ease}
+#skinsec .dead{fill:#3A2A22}
+#skinsec .lname{font-family:var(--sans);font-size:12px;fill:var(--ink);font-weight:700}
+#skinsec .band{transition:height .7s cubic-bezier(.3,.7,.3,1)}
+#depthtext h4{font-size:21px;margin:10px 0 4px}
+#depthtext p{margin:0 0 8px}
+.sortcard .row button[data-v="A"]{background:var(--c8)}
+.sortcard .row button[data-v="D"]{background:var(--c4)}
+.sortcard .row button[data-v="N"]{background:#6B7288}
+@media (max-width:900px){.nines,.depth{grid-template-columns:1fr}}
+
+
+/* ---------- infanticide additions ---------- */
+.hero .motes span{background:radial-gradient(circle at 40% 40%,#fff,rgba(255,220,240,.6) 45%,rgba(255,255,255,0) 75%);border:0;box-shadow:0 0 8px rgba(255,210,235,.6)}
+.hero{background:
+   radial-gradient(60% 80% at 10% 10%,rgba(168,85,247,.6),transparent 60%),
+   radial-gradient(50% 70% at 90% 15%,rgba(224,69,123,.55),transparent 60%),
+   radial-gradient(60% 70% at 75% 100%,rgba(12,157,174,.5),transparent 60%),
+   radial-gradient(50% 60% at 15% 100%,rgba(47,107,242,.5),transparent 60%),
+   var(--night)}
+.hydro{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;align-items:start;margin-top:12px}
+.hydro > *{min-width:0}
+#beaker{width:100%;height:auto;border-radius:14px;background:var(--soft)}
+#beaker .pc{transition:transform 1.1s cubic-bezier(.3,.7,.3,1)}
+#beaker .lbl{font-family:var(--sans);font-size:12px;fill:var(--ink);font-weight:700}
+.hysteps{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.hysteps span{font-family:var(--mono);font-size:12px;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--muted)}
+.hysteps span.on{background:var(--c1);color:#fff}
+.hysteps span.done{background:color-mix(in srgb,var(--c1) 18%,var(--card));color:var(--ink2)}
+#hytext h4{font-size:20px;margin:4px 0}
+#hytext p{margin:0 0 8px}
+.haase{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
+.haase > *{min-width:0}
+#baby{width:100%;height:auto;border-radius:14px;background:var(--soft)}
+#hlen{width:100%;accent-color:var(--c1)}
+.hout{display:flex;align-items:baseline;gap:14px;margin:8px 0}
+.hout .bigpct{color:var(--c1);font-size:60px}
+.harrow{font-size:28px;color:var(--muted)}
+.sortcard .row button[data-v="A"]{background:var(--c8)}
+.sortcard .row button[data-v="D"]{background:#64748B}
+.sortcard .row button[data-v="N"]{background:var(--c5)}
+@media (max-width:900px){.hydro,.haase{grid-template-columns:1fr}}
+
+
+/* ---------- starvation additions ---------- */
+.hero{background:
+   radial-gradient(60% 80% at 10% 10%,rgba(224,138,0,.55),transparent 60%),
+   radial-gradient(50% 70% at 90% 15%,rgba(214,52,47,.5),transparent 60%),
+   radial-gradient(60% 70% at 75% 100%,rgba(123,74,226,.45),transparent 60%),
+   radial-gradient(50% 60% at 15% 100%,rgba(12,157,174,.4),transparent 60%),
+   var(--night)}
+#w0,#w1{width:100%;accent-color:var(--c4);margin:4px 0 12px}
+.gauge .t40{position:absolute;top:0;bottom:0;width:2px;background:var(--ink)}
+.fpbar{position:relative;height:22px;border-radius:22px;background:var(--soft);overflow:hidden;margin:14px 0 4px}
+.fpbar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:22px;background:linear-gradient(90deg,var(--c3),var(--c4));transition:width 1.6s cubic-bezier(.3,.7,.3,1)}
+.fpbar b{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,rgba(0,0,0,.18) 0 6px,transparent 6px 12px)}
+.fpscale{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.sortcard .row button[data-v="S"]{background:var(--c4)}
+.sortcard .row button[data-v="D"]{background:var(--c1)}
+.sortcard .row button[data-v="N"]{background:#6B7288}
+
+
+/* ---------- anaesthetic additions ---------- */
+@media (max-width:760px){.brand{white-space:normal;font-size:16px;line-height:1.15;min-width:0}.mastin{gap:8px}}
+.hero{background:
+   radial-gradient(60% 80% at 10% 10%,rgba(12,157,174,.6),transparent 60%),
+   radial-gradient(50% 70% at 90% 15%,rgba(47,107,242,.55),transparent 60%),
+   radial-gradient(60% 70% at 75% 100%,rgba(19,163,110,.45),transparent 60%),
+   radial-gradient(50% 60% at 15% 100%,rgba(123,74,226,.4),transparent 60%),
+   var(--night)}
+#donut{width:100%;max-width:260px;height:auto;margin:0 auto;display:block}
+#donut circle.seg{fill:none;stroke-width:28;transition:stroke-dasharray 1s ease}
+#guess{width:100%;accent-color:var(--c1)}
+.dlegend{margin-top:12px;display:grid;gap:6px;font-size:15px}
+.dlegend div{display:flex;gap:8px;align-items:center}
+.dlegend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.asagrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.asacard{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;transition:all .2s}
+.asacard:hover{border-color:var(--c6)}
+.asacard b.g{display:none;font-family:var(--serif);font-size:26px;color:var(--c6)}
+.asacard .d{display:none;font-size:14px;color:var(--ink2);margin-top:4px}
+.asacard.open{background:color-mix(in srgb,var(--c6) 10%,var(--card));border-color:var(--c6)}
+.asacard.open b.g,.asacard.open .d{display:block}
+.sortcard .row button[data-v="D"]{background:var(--c6)}
+.sortcard .row button[data-v="S"]{background:var(--c4)}
+.sortcard .row button[data-v="A"]{background:var(--c1)}
+
+/* ---------- footer ---------- */
+footer{position:relative;z-index:1;margin-top:30px;background:var(--night);color:rgba(255,255,255,.82)}
+footer:before{content:"";display:block;height:5px;background:linear-gradient(90deg,var(--c1),var(--c5),var(--c2),var(--c3),var(--c6))}
+.footin{max-width:1200px;margin:0 auto;padding:26px 20px 40px;display:grid;grid-template-columns:1.2fr 1fr;gap:26px;font-size:14.5px}
+.footin h4{font-size:18px;color:#fff;margin-bottom:6px}
+.footin .iconbtn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff}
+.footin a{color:#B9C6FF}
+
+@media (max-width:980px){
+  .route,.stat{grid-column:span 6}
+}
+@media (max-width:900px){
+  .herogrid{grid-template-columns:1fr}
+  .learnwrap{grid-template-columns:1fr}
+  .toc{position:static;flex-direction:row;overflow-x:auto}
+  .toc button{white-space:nowrap}
+  .lab{grid-template-columns:1fr}
+  .footin{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .map{grid-template-columns:1fr;gap:14px}
+  .map svg.wires{display:none}
+  .mcenter{aspect-ratio:auto;border-radius:18px;order:-1;animation:none}
+  .meter{display:none}
+  .brand small{display:none}
+  body{font-size:16.5px}
+  .hero{padding:30px 22px 26px;border-radius:22px}
+  nav.tabs{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  .chhead .big{font-size:110px}
+}
+@media (max-width:520px){
+  .route,.stat{grid-column:span 12}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important}
+  .wavebox.play path.trace{stroke-dashoffset:0}
+  .map svg.wires path{stroke-dashoffset:0}
+  .map .mnode{opacity:1;transform:none}
+  .hero .bubbles{display:none}
+}
+@media print{
+  header.mast,nav.tabs,.wm,.hero .bubbles{display:none}
+  section.tab{display:block!important}
+}
+
+/* clinic lab */
+.whorow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+#whosvg .wl{font-family:var(--mono);font-size:10.5px;fill:var(--ink2)}
+#whosvg .wpulse{transform-box:fill-box;transform-origin:center}
+#whosvg .wpulse.go{animation:wpop .5s ease both;animation-delay:var(--d)}
+@keyframes wpop{0%{transform:scale(.6);opacity:.2}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+.asacard b.g{font-size:21px}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+header.mast{top:env(safe-area-inset-top,0px)}
+@media (prefers-reduced-motion: reduce){#whosvg .wpulse.go{animation:none}}
+</style>
+<title>Forensic Psychiatry: Forensic Medicine Notes for MBBS</title>
+<meta name="description" content="Forensic Psychiatry: The language of the mind; disorders the law meets; examining and certifying, and feigned illness. Study notes, flashcards, quiz and cases for MBBS.">
+<meta name="author" content="Dr Harvinder Singh Chhabra">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://forensicworkbench.com/notes/forensic-psychiatry/">
+<link rel="alternate" hreflang="en" href="https://forensicworkbench.com/notes/forensic-psychiatry/">
+<link rel="alternate" hreflang="hi" href="https://forensicworkbench.com/notes/forensic-psychiatry/hi/">
+<link rel="alternate" hreflang="x-default" href="https://forensicworkbench.com/notes/forensic-psychiatry/">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
+<link rel="icon" href="/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Forensic Medicine Workbench">
+<meta property="og:title" content="Forensic Psychiatry: a study companion for MBBS">
+<meta property="og:description" content="Forensic Psychiatry: The language of the mind; disorders the law meets; examining and certifying, and feigned illness. Study notes, flashcards, quiz and cases for MBBS.">
+<meta property="og:url" content="https://forensicworkbench.com/notes/forensic-psychiatry/">
+<meta property="og:image" content="https://forensicworkbench.com/seal-card.jpg">
+<meta property="og:image:alt" content="Forensic Medicine Workbench">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "Forensic Psychiatry: a study companion for MBBS",
+ "alternateName": "FMT-09",
+ "description": "Forensic Psychiatry: The language of the mind; disorders the law meets; examining and certifying, and feigned illness. Study notes, flashcards, quiz and cases for MBBS.",
+ "url": "https://forensicworkbench.com/notes/forensic-psychiatry/",
+ "inLanguage": "en-IN",
+ "learningResourceType": [
+  "Study notes",
+  "Flashcards",
+  "Quiz"
+ ],
+ "isAccessibleForFree": true,
+ "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+ "dateModified": "2026-12-27",
+ "author": {
+  "@type": "Person",
+  "name": "Dr Harvinder Singh Chhabra"
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "name": "Forensic Medicine Workbench",
+  "url": "https://forensicworkbench.com/"
+ }
+}
+</script>
+</head>
+<body>
+<style>.fw-top{display:flex;gap:8px 16px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:9px 16px;font:500 13px/1.4 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;background:#fff;color:#1b2333;border-bottom:1px solid #d9dde6;position:relative;z-index:3}.fw-top a{color:inherit;text-decoration:none}.fw-top a:hover,.fw-top a:focus-visible{text-decoration:underline}@media print{.fw-top{display:none}}body.playing .fw-top{display:none}</style>
+<nav class="fw-top" aria-label="Forensic Workbench"><a href="/">&larr; Forensic Workbench</a><span><a href="/notes/">All chapters</a> &nbsp; <a href="/notes/forensic-psychiatry/hi/" hreflang="hi" lang="hi">हिन्दी में पढ़ें</a></span></nav>
+
+<div class="wm" aria-hidden="true">Dr H S Chhabra</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="wg" x1="0" x2="1"><stop offset="0" stop-color="#8FB3FF"/><stop offset=".45" stop-color="#B9A6FF"/><stop offset=".7" stop-color="#FF8FB7"/><stop offset="1" stop-color="#FF5A5A"/></linearGradient>
+    <linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#2F6BF2"/><stop offset=".5" stop-color="#7B4AE2"/><stop offset="1" stop-color="#E0457B"/></linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBE3D3"/><stop offset="1" stop-color="#F1C7AE"/></linearGradient>
+  </defs>
+</svg>
+
+<header class="mast">
+  <div class="mastin">
+    <div class="logo" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20l6-6M10 14l8-8a2 2 0 013 3l-8 8M14 6l4 4"/></svg></div>
+    <div class="brand">Forensic Psychiatry <small>a study companion for MBBS</small></div>
+    <div class="mastright">
+      <span class="meter" id="meter"></span>
+      <button class="iconbtn" id="themeBtn" aria-label="Switch light or dark"><svg class="ico" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg><span>Theme</span></button>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Sections" id="tabs"></nav>
+</header>
+
+<main id="main">
+
+<!-- START -->
+<section class="tab" id="t-start" role="tabpanel">
+  <div class="hero" id="hero">
+    <div class="bubbles motes" id="bubbles" aria-hidden="true"></div>
+    <div class="herogrid">
+      <div>
+        <h1>Forensic<br><em>Psychiatry</em></h1>
+        <p class="ety">The law doesn’t ask what illness a person has. It asks <b>what he could understand, and when</b>: at the crime, at the trial, at the signing of a will.</p>
+      </div>
+      <div class="wavebox" id="wave">
+        <div class="micro" style="color:rgba(255,255,255,.75);margin-bottom:6px">where the law asks about the mind</div>
+        <svg viewBox="0 0 520 196" role="img" aria-label="The places the law asks about a person’s mind: crime, trial, sentence, will, contract, marriage and treatment" id="ladder"></svg>
+        <div class="wavecap">
+          <span class="micro">capacity is always for something</span>
+          <button class="iconbtn" id="replay"><svg class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 109-9 9 9 0 00-6.4 2.6L3 8M3 3v5h5"/></svg>Replay</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bento" id="bento"></div>
+
+  <div class="card carry">
+    <h3>Five ideas to carry out of this chapter</h3>
+    <div class="carrylist">
+      <div style="--k:var(--c6)">India follows McNaughten (BNS S 22): not responsible only if unsound mind left him unable to know the nature of the act or that it was wrong.</div>
+      <div style="--k:var(--c2)">A diagnosis isn’t a defence. Legal insanity is narrower than medical illness.</div>
+      <div style="--k:var(--c3)">Never certify on one interview. Examine repeatedly, observe unobserved, and watch for the signs of feigned illness.</div>
+      <div style="--k:var(--c5)">Capacity is decision-specific: to contract, marry, testify or make a will, each judged on its own test.</div>
+      <div style="--k:var(--c4)">The Mental Healthcare Act 2017 replaced the 1987 Act: capacity, advance directives, supported admission, and no punishment for attempted suicide.</div>
+    </div>
+  </div>
+</section>
+
+<!-- MAPS -->
+<section class="tab" id="t-maps" role="tabpanel">
+  <div class="pagehero" style="--k:var(--c5)"><h2 data-ico="maps">Mind maps</h2><p>See the whole shape first, then fill it in. Each branch opens the matching part of the notes.</p></div>
+  <div class="mapsw" id="mapsw"></div>
+  <div class="mapstage"><div class="map" id="map"><svg class="wires" id="wires" aria-hidden="true"></svg></div></div>
+</section>
+
+<!-- LEARN -->
+<section class="tab" id="t-learn" role="tabpanel">
+  <div class="pagehero" style="--k:var(--c6)"><h2 data-ico="learn">Study notes</h2><p>Each point gives the term first, then one plain sentence on what it means. The source sits beside it so you can go back to the book.</p></div>
+  <div class="learnwrap">
+    <div class="toc" id="toc"></div>
+    <div id="chapters"></div>
+  </div>
+</section>
+
+<!-- POST-MORTEM -->
+<section class="tab" id="t-pm" role="tabpanel">
+  <div class="pagehero" style="--k:#8A3B12"><h2 data-ico="pm">The examination</h2><p>The practical core of the chapter. Six steps to a psychiatric opinion for the court, then what to look for in each kind of question.</p></div>
+  <div class="card pmorder">
+    <h3>Examine in order</h3>
+    <div class="pmsteps" id="pmsteps"></div>
+    <div class="pmstepbody" id="pmstepbody"></div>
+  </div>
+  <div class="pmbar"><div class="mapsw" id="pmchips" style="margin:0"></div><button class="btn ghost" id="pmrecall" style="--k:#8A3B12" aria-pressed="false">Hide the details and test yourself</button></div>
+  <div id="pmbody"></div>
+  <div class="card pmartwrap">
+    <h3>Things that mislead</h3>
+    <p style="margin:4px 0 12px;color:var(--ink2)">Four points on which a sound examination can still lead to a wrong opinion.</p>
+    <div class="artgrid" id="pmart"></div>
+  </div>
+</section>
+
+<!-- MIND LAB -->
+<section class="tab" id="t-lab" role="tabpanel">
+  <div class="pagehero" style="--k:var(--c1)"><h2 data-ico="lab">Mind lab</h2><p>Weigh the signs of feigned illness, find the right admission route under the MHCA, then decide 14 cases under BNS S 22.</p></div>
+
+  <div class="card labblock">
+    <div class="labhead"><div><h3>Real or feigned?</h3><p>For each pair, choose what you observe.</p></div></div>
+    <div id="fgrows"></div>
+    <div id="fgout"></div>
+    <p class="src">Features after Reddy. A guide to reasoning, not a scoring system.</p>
+  </div>
+
+  <div class="card labblock">
+    <div class="labhead"><div><h3>Which route under the MHCA?</h3><p>Choose the situation.</p></div></div>
+    <div class="whorow" id="routerows"></div>
+    <div id="routeout"></div>
+    <p class="src">Mental Healthcare Act 2017. Check the Act and rules before acting.</p>
+  </div>
+
+  <div class="sorter">
+    <div class="sorthead">
+      <div>
+        <h3>Excused or responsible?</h3>
+        <p style="margin:6px 0 0;color:var(--ink2);max-width:62ch">Each card is an accused and his state of mind. Does BNS S 22, S 23 or S 24 excuse him?</p>
+      </div>
+      <div class="ring"><svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="26"/><circle class="fg" id="sortring" cx="32" cy="32" r="26"/></svg><div><b id="sortnum">0/14</b><div class="micro" id="sortscore"></div></div></div>
+    </div>
+    <div style="margin-top:10px"><button class="btn ghost" id="sortreset" style="--k:var(--c1)">Shuffle and start again</button></div>
+    <div class="sortgrid" id="sortgrid"></div>
+  </div>
+</section>
+
+<!-- TRICKS -->
+<section class="tab" id="t-tricks" role="tabpanel">
+  <div class="pagehero" style="--k:var(--c2)"><h2 data-ico="tricks">Memory tricks</h2><p>These are memory devices made for this page, not statements from the books. Each one carries the fact it helps you hold, with its source.</p></div>
+  <div class="trickgrid" id="trickgrid"></div>
+</section>
+
+<!-- CARDS -->
+<section class="tab" id="t-cards" role="tabpanel">
+  <div class="pagehero" style="--k:var(--c8)"><h2 data-ico="cards">Flashcards</h2><p>Say the answer out loud before you turn the card. Star the ones that slip away, then study only the starred pile.</p></div>
+  <div class="fcbar" id="fcbar"></div>
+  <div class="deck">
+    <div class="flip" id="flip" tabindex="0" aria-live="polite">
+      <div class="flipin">
+        <div class="face front"><div class="ftop"><span class="micro" id="fcTopic"></span><span class="micro" id="fcCount"></span></div><div class="q" id="fcQ"></div><div class="fsrc">Tap or press space to turn</div></div>
+        <div class="face back"><div class="big" id="fcA"></div><div class="line" id="fcL"></div><div class="fsrc" id="fcS"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="fcnav">
+    <button class="btn ghost" id="fcPrev"><svg class="ico" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>Previous</button>
+    <button class="star" id="fcStar" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></svg><span>Star</span></button>
+    <button class="btn" id="fcNext">Next<svg class="ico" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="tab" id="t-quiz" role="tabpanel">
+  <div class="pagehero" style="--k:var(--c4)"><h2 data-ico="quiz">Test yourself</h2><p>Pick an answer and read the reason, whether you were right or not. The reason is where the learning sits. Keys 1 to 4 work too.</p></div>
+  <div class="card quizbox" id="quiz"></div>
+</section>
+
+<!-- CASES -->
+<section class="tab" id="t-cases" role="tabpanel">
+  <div class="pagehero" style="--k:#B7791F"><h2 data-ico="cases">Case files</h2><p>Short scenes, the kind you’ll meet in a viva or in your first year of medicolegal work. Read the findings, then decide.</p></div>
+  <div class="casegrid" id="casegrid"></div>
+</section>
+
+<!-- HISTORY -->
+<section class="tab" id="t-history" role="tabpanel">
+  <div class="pagehero" style="--k:var(--c7)"><h2 data-ico="history">People and fun facts</h2><p>The insanity defence was shaped by one trial in 1843. Knowing it, and what came after, makes the rules stick.</p></div>
+  <div class="card factbox">
+    <div class="qm" aria-hidden="true">“</div>
+    <div class="micro">Did you know?</div>
+    <div class="fact" id="fact"></div>
+    <div class="src" id="factsrc"></div>
+    <div style="margin-top:16px"><button class="btn" id="factNext">Another one</button></div>
+  </div>
+  <h3 style="font-size:28px;margin:34px 0 6px">A timeline of names</h3>
+  <div class="timeline" id="timeline"></div>
+</section>
+
+<!-- WATCH -->
+<section class="tab" id="t-watch" role="tabpanel">
+  <div class="pagehero" style="--k:#C026D3"><h2 data-ico="watch">Watch and read</h2><p>Links open in a new tab. These videos are by other people, chosen as starting points and not checked line by line. Where one disagrees with your textbook, go with the textbook and bring the question to class.</p></div>
+  <div class="vidgrid" id="vidgrid"></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footin">
+    <div>
+      <h4>Please read</h4>
+      <p>This page guides your study. It doesn’t replace your textbook, your teachers or your own judgement, and any opinion you give in a report or in court is yours alone. The legal sections follow the BNS, BNSS and BSA of 2023, the Hindu Marriage Act 1955, the Indian Contract Act 1872, the Indian Succession Act 1925 and the Mental Healthcare Act 2017; check them against the bare Acts and current rules before you rely on them. For guidance, write to Dr Harvinder Singh Chhabra at <a href="mailto:dr.fmt.hsc@gmail.com">dr.fmt.hsc@gmail.com</a>.</p>
+      <p>Sources: Reddy KSN, The Essentials of Forensic Medicine and Toxicology; Vij K, Textbook of Forensic Medicine and Toxicology, 5th ed. Facts are restated in our own words; no text or figure is reproduced.</p>
+    </div>
+    <div>
+      <h4>Credits and licence</h4>
+      <p>Prepared by Dr Harvinder Singh Chhabra.</p>
+      <p>Licensed CC BY-NC-ND 4.0. You may copy and share it for teaching, with credit, unchanged and not for sale.</p>
+      <button class="iconbtn" id="resetAll">Clear my progress on this device</button>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ================= DATA: FORENSIC PSYCHIATRY ================= */
+const TABS=[
+ ["start","Start"],["maps","Mind maps"],["learn","Study notes"],["pm","The examination"],["lab","Mind lab"],["tricks","Memory tricks"],
+ ["cards","Flashcards"],["quiz","Quiz"],["cases","Case files"],["history","People and facts"],["watch","Watch and read"]
+];
+
+const CH=[
+ {id:"c1",title:"The language of the mind",lede:"Courts don’t ask for a diagnosis; they ask what a person could understand and control. The signs below are the evidence for that.",
+  groups:[
+   {h:"Forensic psychiatry",items:[
+    ["What it is","Psychiatry applied to law: criminal responsibility, fitness to stand trial, capacity to consent, contract, marry or make a will, competence as a witness, and malingering.","Reddy"],
+    ["Unsoundness of mind","A legal, not a medical, term. The law hasn’t defined it; different legal questions need different kinds and degrees of impairment.","Reddy"],
+    ["Words that have changed","‘Lunatic’, ‘insane’ and ‘mentally retarded’ are no longer used in law or medicine. Current terms are ‘person with mental illness’ and ‘intellectual disability’.","Reddy; Statute"]]},
+   {h:"Disorders of perception",items:[
+    ["Hallucination","A perception with no external stimulus: hearing voices when no one speaks. Visual hallucinations suggest an organic cause; auditory ones, a functional psychosis such as schizophrenia.","Reddy"],
+    ["Command hallucinations","Voices ordering the person to act, sometimes to harm himself or others. They matter most in court.","Reddy"],
+    ["Tactile hallucinations","Insects crawling on or under the skin, typical of cocaine use and alcohol withdrawal.","Reddy"],
+    ["Illusion","A real stimulus misinterpreted: a rope taken for a snake. A healthy person corrects it; a person with psychosis may not.","Reddy"]]},
+   {h:"Disorders of thought",items:[
+    ["Delusion","A fixed false belief, out of keeping with the person’s background, that persists despite clear proof. A sign of disease, never an isolated oddity.","Reddy"],
+    ["Common types","Persecution (being poisoned or followed), grandeur, reference (strangers are talking about him), influence (thoughts controlled from outside), infidelity, guilt, nihilistic and hypochondriacal.","Reddy"],
+    ["Morbid jealousy","A delusion of infidelity, often with alcoholism, is a recognised motive for killing a spouse.","Reddy"],
+    ["Erotomania","The belief that someone, often of higher status, is secretly in love with him or her. Leads to stalking.","Reddy"],
+    ["Obsession","A recurrent thought the person recognises as irrational but can’t dismiss; compulsions are the repeated acts that relieve it. Insight is kept.","Reddy"]]},
+   {h:"Disorders of action and awareness",items:[
+    ["Impulse","A sudden urge to act without forethought. Kleptomania (stealing things of little value), pyromania (fire-setting) and dipsomania (bouts of drinking).","Reddy"],
+    ["Phobia","An irrational, excessive fear of an object or situation: heights, open spaces, closed spaces.","Reddy"],
+    ["Delirium","Clouded consciousness with disorientation, often hallucinations, from fever, drugs or withdrawal. Acts done in delirium aren’t punishable.","Reddy"],
+    ["Fugue","Wandering away with loss of memory for part or all of one’s life.","Reddy"],
+    ["Twilight state","Brief narrowed awareness with automatic acts and no memory afterwards, usually in epilepsy.","Reddy"],
+    ["Lucid interval","A period in which symptoms clear completely and the person is legally responsible. Its start and end are hard to fix, which matters in court.","Reddy"]]}
+  ],
+  tables:["psyneu"]},
+ {id:"c2",title:"Disorders the law meets",lede:"Diagnosis alone decides nothing in law. But knowing how each disorder affects understanding and control tells you what to look for.",
+  groups:[
+   {h:"Classification",items:[
+    ["ICD","The WHO’s International Classification of Diseases. Reddy follows ICD-10; ICD-11 is now in force.","Reddy; General practice"],
+    ["Psychosis and neurosis","In psychosis, contact with reality and insight are lost; in neurosis, both are kept.","Reddy"]]},
+   {h:"Intellectual disability",items:[
+    ["What it is","Significantly below-average intellectual function with poor adaptive skills, beginning before 18. IQ below 70.","Reddy"],
+    ["Degrees","Mild (IQ about 50 to 69), moderate (35 to 49), severe (20 to 34), profound (below 20). The old terms moron, imbecile and idiot are obsolete.","Reddy; General practice"],
+    ["In law","The Mental Healthcare Act 2017 excludes intellectual disability from ‘mental illness’; the Rights of Persons with Disabilities Act 2016 covers it.","Statute"]]},
+   {h:"Organic disorders",items:[
+    ["Dementia","Loss of memory, intellect and judgement after full development: Alzheimer’s, vascular, frontotemporal (Pick’s), Huntington’s.","Reddy"],
+    ["Epilepsy","Violence can occur before a seizure, in confusion after it (post-ictal automatism), or in temporal lobe seizures. The acts are unplanned, often habitual, and not concealed at the time.","Reddy"],
+    ["Others","Brain tumour and injury, drug-induced psychosis, heavy metals, vitamin B12 and niacin deficiency, hypoglycaemia, neurosyphilis (general paralysis of the insane).","Reddy"],
+    ["Alcohol","Blackouts, delirium tremens, alcoholic hallucinosis, Korsakoff’s psychosis, delusional jealousy.","Reddy"]]},
+   {h:"Functional psychoses",items:[
+    ["Schizophrenia","A disorder of thinking: disorganised speech, delusions (persecution, influence), mainly auditory hallucinations, blunted or inappropriate emotion, withdrawal.","Reddy"],
+    ["Schizophrenia and homicide","The commonest psychosis behind killings of strangers. The act is often preceded by complaints and planning driven by delusions.","Reddy"],
+    ["Paranoid type","Begins in the thirties or forties with suspiciousness, fixed persecutory delusions and hallucinations; memory and orientation are kept, so the person can seem well.","Reddy"],
+    ["Bipolar disorder","Mania: elation or irritability, racing ideas, overactivity; fraud and indecency in hypomania. Depression: guilt, hopelessness and a high risk of suicide.","Reddy"],
+    ["Depression and homicide","A depressed parent may kill the children and then attempt suicide, believing he is sparing them suffering.","Reddy"]]},
+   {h:"Neuroses and personality",items:[
+    ["Neuroses","Anxiety, obsessive-compulsive disorder, phobias, dissociative (conversion) disorder, depressive neurosis. Insight is kept; rarely a defence.","Reddy"],
+    ["Antisocial personality (psychopathy)","No conscience or remorse, shallow feelings, impulsive antisocial acts, failure to learn from punishment, with normal intellect and no psychosis. Not a ground for the insanity defence.","Reddy"]]}
+  ]},
+ {id:"c3",title:"Examining and certifying, and feigned illness",lede:"A single interview can mislead either way. The opinion rests on history, repeated examination and observation over time.",
+  groups:[
+   {h:"The examination",items:[
+    ["Preliminaries","Name, age, identity; who asked for the examination and why; start and end times of each session.","Reddy"],
+    ["History","Family history of mental illness or epilepsy; personal history; head injury, fits, fevers; alcohol and drugs; stresses.","Reddy"],
+    ["Physical examination","To exclude organic causes: pulse, temperature, neurological signs, signs of drug use.","Reddy"],
+    ["Mental state","Appearance and behaviour; speech; mood; thought form and content (delusions); perception (hallucinations); orientation, memory and attention; insight and judgement.","Reddy"],
+    ["Investigations","Blood, urine, CSF, imaging and EEG where indicated.","Reddy"]]},
+   {h:"Observation and certification",items:[
+    ["Observe","At different times, alone and in company, working, eating and writing, including when the person doesn’t know he is watched.","Reddy"],
+    ["Never on one examination","Drugs, fever or delirium can distort a single session. Examine at least three times, on different days and at different hours.","Reddy"],
+    ["The certificate","A clinical description with the reasons for the diagnosis, not just a label.","Reddy"]]},
+   {h:"Feigned illness (malingering)",items:[
+    ["Who feigns","An accused facing death or a long sentence; a soldier or policeman wanting discharge; a businessman escaping a contract.","Reddy"],
+    ["Onset and motive","Real illness usually starts gradually without an obvious gain; feigned illness starts suddenly, with a clear motive such as a pending trial.","Reddy"],
+    ["The symptoms","Real symptoms are consistent whether or not the person is watched and fit a recognised disorder. Feigned ones appear when observed, are exaggerated and changeable, and match no known pattern.","Reddy"],
+    ["Endurance","A person with real illness may go without sleep or food for days; a malingerer can’t keep it up and soon sleeps soundly.","Reddy"],
+    ["Attitude","A malingerer resents repeated examination for fear of being found out.","Reddy"]]}
+  ],
+  tables:["feign"]},
+ {id:"c4",title:"The Mental Healthcare Act 2017",lede:"Reddy describes the Mental Health Act 1987, with reception orders from magistrates. The 2017 Act replaced it with a rights-based law built on capacity and consent.",
+  groups:[
+   {h:"Principles",items:[
+    ["Mental illness, MHCA S 2(s)","A substantial disorder of thinking, mood, perception, orientation or memory that grossly impairs judgement, behaviour, capacity to recognise reality or to meet the ordinary demands of life. It excludes intellectual disability.","Statute"],
+    ["Capacity","Every person is presumed to have capacity to make treatment decisions. Capacity is about a particular decision at a particular time: understanding the information, appreciating the consequences, and communicating a choice.","Statute"],
+    ["Advance directive, MHCA S 5","An adult can state in advance how he wishes, or doesn’t wish, to be treated, and name a nominated representative.","Statute"],
+    ["Rights","Community living, protection from cruel treatment, confidentiality, access to records, legal aid, and treatment equal to physical illness.","Statute"]]},
+   {h:"Admission",items:[
+    ["Independent admission, MHCA S 85 and 86","An adult with capacity who seeks admission. Discharged on request, subject to a short review if he now lacks capacity.","Statute"],
+    ["Admission of a minor, MHCA S 87","On application by the nominated representative, after assessment by two psychiatrists.","Statute"],
+    ["Supported admission up to 30 days, MHCA S 89","For a person with high support needs who lacks capacity and poses a risk to himself or others, on the nominated representative’s application and two professionals’ assessments. Reported to the Mental Health Review Board.","Statute"],
+    ["Beyond 30 days, MHCA S 90","Needs the permission of the Mental Health Review Board, for periods of up to 90, then 120, then 180 days.","Statute"],
+    ["Emergency treatment, MHCA S 94","Up to 72 hours by a registered medical practitioner, to prevent death or serious harm.","Statute"]]},
+   {h:"Safeguards",items:[
+    ["Prohibited, MHCA S 95","Electroconvulsive therapy without anaesthesia and muscle relaxant; ECT in minors; sterilisation as treatment; chaining.","Statute"],
+    ["Wandering persons, MHCA S 100","Police must take a person with apparent mental illness who can’t care for himself to a public mental health establishment.","Statute"],
+    ["Attempted suicide, MHCA S 115","A person who attempts suicide is presumed to be under severe stress and isn’t tried or punished; the government must provide care. The BNS has no general offence of attempted suicide.","Statute"],
+    ["Oversight","Central and State Mental Health Authorities register establishments; Mental Health Review Boards hear appeals against admission and treatment.","Statute"]]}
+  ],
+  notes:[["Check before you quote","This part comes from the Mental Healthcare Act 2017, not the textbook. Confirm sections and time limits against the bare Act and its rules.","warn"]]},
+ {id:"c5",title:"Civil capacity",lede:"Capacity is always capacity for something. A person too unwell to manage his property may still be able to marry, testify or make a will.",
+  groups:[
+   {h:"Property and contracts",items:[
+    ["Managing property","When relatives say a person can no longer look after his affairs, a court holds an inquiry and may put a manager or guardian in charge of his property. Where the evidence is doubtful, the doctor leans towards capacity.","Reddy"],
+    ["Contract, Indian Contract Act S 11 and 12","A contract needs a person of sound mind: able to understand it and judge its effect on his interests. A person usually unsound but occasionally sound may contract when sound, and vice versa.","Statute; Reddy"],
+    ["Necessaries","Even a person without capacity must pay a fair price for food, clothing, shelter and medical care supplied to him.","Reddy"],
+    ["Illness after contracting","Doesn’t void the contract unless performance becomes impossible.","Reddy"]]},
+   {h:"Marriage",items:[
+    ["Conditions, Hindu Marriage Act S 5(ii)","Neither party may be incapable of valid consent from unsoundness of mind, or suffer mental disorder that makes them unfit for marriage and procreation, or have recurrent attacks of insanity.","Statute; Reddy"],
+    ["Consequences","Such a marriage is voidable (HMA S 12(1)(b)); incurable unsoundness of mind or continuous mental disorder is a ground for divorce (HMA S 13(1)(iii)).","Statute"]]},
+   {h:"Witness and consent",items:[
+    ["Competence as witness, BSA S 124 (Evidence Act S 118)","A person of unsound mind can testify unless the illness prevents him understanding questions and giving rational answers. He may testify in a lucid interval.","Statute; Reddy"],
+    ["Consent, BNS S 28 (IPC S 90)","Consent given by a person who, from unsoundness of mind, can’t understand its nature and consequences isn’t valid consent.","Statute; Reddy"]]},
+   {h:"Making a will (testamentary capacity)",items:[
+    ["Who can make a will, Indian Succession Act S 59","An adult of sound mind. The will must be written, signed and witnessed, made without force or undue influence.","Statute; Reddy"],
+    ["Sound disposing mind","Understands that he is making a will; knows the nature and extent of his property; remembers those with a claim on him; and isn’t driven by a delusion affecting the gifts.","Reddy"],
+    ["Testing it","Ask about his family and property, test orientation and concentration, ask how he wishes to divide the property and why, and speak to him alone about any pressure.","Reddy"],
+    ["Valid despite","A delusion unrelated to the property or heirs; a lucid interval; old age with poor memory if understanding is kept; aphasia, deafness or blindness if he can communicate; eccentricity; suicide soon after.","Reddy"],
+    ["Suspect or invalid","Made in extremis; in delirium; when drunk enough to lose reasoning. Loss of memory is the commonest sign of incapacity.","Reddy"],
+    ["Dislike isn’t delusion","Unreasonable dislike of relatives isn’t in itself proof of incapacity.","Reddy"]]}
+  ]},
+ {id:"c6",title:"Criminal responsibility",lede:"The law presumes sanity. To escape liability, the accused must show that at the time of the act, a defect of reason left him unable to know what he was doing or that it was wrong.",
+  groups:[
+   {h:"The foundations",items:[
+    ["Actus reus and mens rea","A crime needs a guilty act and a guilty mind. Unsoundness of mind removes the guilty mind.","Reddy"],
+    ["Presumption of sanity","Everyone is presumed sane. The accused must prove unsoundness of mind, on the balance of probabilities (BSA S 108, Evidence Act S 105).","Reddy; Statute"],
+    ["At the time of the act","Only the mental state when the offence was committed matters, not before or after.","Reddy"]]},
+   {h:"The McNaughten rule",items:[
+    ["The case (1843)","Daniel McNaughten, with persecutory delusions, shot Edward Drummond, mistaking him for the Prime Minister Robert Peel. He was acquitted as insane, and after public outcry the House of Lords put questions to the judges.","Reddy"],
+    ["The rule","An accused isn’t responsible if, from a defect of reason due to disease of the mind, he didn’t know the nature and quality of his act, or didn’t know that it was wrong.","Reddy"],
+    ["Act of a person of unsound mind, BNS S 22 (IPC S 84)","Nothing is an offence done by a person who, at the time, by reason of unsoundness of mind, is incapable of knowing the nature of the act or that it is wrong or contrary to law.","Statute; Reddy"],
+    ["Delusions","A person acting on a delusion is judged as if the delusion were true. Killing a man believed to be attacking him is excused; killing a man believed to have ruined his fortune is not, because revenge isn’t lawful.","Reddy"],
+    ["Its weakness","It looks only at knowledge (cognition), not at emotion or the ability to control behaviour.","Reddy"]]},
+   {h:"Legal and medical insanity",items:[
+    ["Not every mental illness excuses","Only legal insanity, the incapacity S 22 describes, is a defence (Surendra Mishra v State of Jharkhand, 2011).","Case law"],
+    ["Pointers to real illness","No motive, no planning, no accomplice; victims may include loved ones; no attempt to hide evidence or escape; sometimes the person reports the crime himself.","Reddy"],
+    ["Opinion is inference","The psychiatrist sees the accused after the act; the longer the gap, the less reliable the opinion about the mind at the time. The court decides.","Reddy"]]},
+   {h:"Other tests abroad",items:[
+    ["Irresistible impulse","Knew the act was wrong but couldn’t resist it because of mental disease. Not accepted in India.","Reddy"],
+    ["Durham rule (1954)","Not responsible if the act was the product of mental disease or defect. Too broad, and abandoned.","Reddy"],
+    ["Currens rule (1961)","Lacked capacity to conform conduct to the law because of mental disease.","Reddy"],
+    ["ALI test","Lacked substantial capacity either to appreciate the criminality of the conduct or to conform to the law. Excludes disorder shown only by repeated antisocial conduct.","Reddy"],
+    ["Diminished responsibility","In English law it reduces murder to manslaughter. Indian law has no such defence; a lesser disorder may count only towards sentence.","Reddy; General practice"]]},
+   {h:"Special states",items:[
+    ["Automatism","Complex acts without conscious control and with amnesia: epilepsy, concussion, hypoglycaemia, sleepwalking. No special provision in Indian law; judged under BNS S 22.","Reddy"],
+    ["Somnambulism and sleep drunkenness","Acts during sleepwalking, or on sudden waking from deep sleep in confusion, are not wilful.","Reddy"],
+    ["Hypnosis","A hypnotised person usually can’t be made to do something immoral or criminal.","Reddy"],
+    ["Involuntary intoxication, BNS S 23 (IPC S 85)","Not an offence if the intoxicant was given without his knowledge or against his will and he couldn’t know the nature of the act.","Statute; Reddy"],
+    ["Voluntary intoxication, BNS S 24 (IPC S 86)","He is treated as having the knowledge he would have had if sober. If too drunk to form a specific intent, the offence may be reduced.","Statute; Reddy"],
+    ["Disease from drink","Delirium tremens and alcoholic psychosis are illnesses, and can excuse.","Reddy"]]},
+   {h:"Before and after trial",items:[
+    ["Fitness to stand trial, BNSS S 367 to 378 (CrPC S 328 to 339)","An accused who can’t understand the proceedings, instruct a lawyer or follow the evidence isn’t tried until fit; he is treated and the case resumes when he recovers.","Statute; Reddy"],
+    ["Acquittal on grounds of unsoundness","The court orders safe custody or care.","Statute; Reddy"],
+    ["Mental illness after a death sentence","A ground for commuting the sentence (Shatrughan Chauhan v Union of India, 2014).","Case law"]]}
+  ],
+  notes:[["Check before you quote","BNS, BNSS, BSA and case citations come from the statutes and judgments, not the textbook. Confirm them before citing.","warn"]]}
+];
+
+const TABLES={
+ psyneu:{title:"Psychosis and neurosis",head:["Feature","Psychosis","Neurosis"],rows:[
+  ["Severity","Major","Minor"],
+  ["Contact with reality","Lost","Kept"],
+  ["Insight","Absent","Present"],
+  ["Delusions and hallucinations","Common","Absent"],
+  ["Legal defence","Possible","Rarely"]],
+  note:"After Reddy."},
+ feign:{title:"Real or feigned mental illness",head:["Feature","Real","Feigned"],rows:[
+  ["Onset","Gradual","Sudden"],
+  ["Motive","None apparent","Present, such as a pending trial"],
+  ["Predisposing factors","Often present","Absent"],
+  ["Symptoms","Consistent, watched or not; fit a disorder","Only when watched; exaggerated; fit no disorder"],
+  ["Sleep","Insomnia persists","Sleeps soundly after a day or two"],
+  ["Endurance","Can go without food or sleep for days","Soon breaks down"],
+  ["Habits","Often neglected","Clean"],
+  ["Repeated examination","Doesn’t mind","Resents it"]],
+  note:"Restated from Reddy."}
+};
+
+const SORT=[
+ ["Believing a man is about to kill him, he kills him in ‘self-defence’","A","Judged as if the delusion were true: self-defence."],
+ ["Believing his neighbour is a wild animal, he kills him","A","He doesn’t know the nature of the act."],
+ ["Believing he is the state executioner, he hangs a stranger","A","Under the delusion the act was lawful."],
+ ["His drink was spiked; he stabs a man without knowing what he does","A","Involuntary intoxication, BNS S 23."],
+ ["In post-epileptic confusion he attacks with the knife he was holding","A","Automatism from disease of the mind."],
+ ["In delirium tremens he kills a man he sees as a demon","A","Disease caused by drink can excuse."],
+ ["A man with severe intellectual disability sets fire to a house without understanding fire","A","Incapable of knowing the nature of the act."],
+ ["Believing a man ruined his fortune, he kills him for revenge","B","Even if true, revenge isn’t lawful."],
+ ["He knew it was wrong but says he couldn’t resist","B","Irresistible impulse isn’t a defence in India."],
+ ["He gets drunk and stabs a friend in a brawl","B","Voluntary intoxication, BNS S 24."],
+ ["A man with schizophrenia plans a killing for property and hides the body","B","Medical illness isn’t legal insanity (Surendra Mishra, 2011)."],
+ ["A man with antisocial personality kills a rival and flees","B","Personality disorder isn’t unsoundness of mind."],
+ ["He kills in sudden rage after an insult","B","Impulse without disease; provocation may reduce the offence."],
+ ["He hears voices, but knew the act was a crime and planned to avoid capture","B","Knowledge of wrongfulness defeats the defence."]
+];
+
+const TRICKS=[
+ {t:"Hallucination and illusion",col:"var(--c1)",hook:"Hallucination: nothing there. Illusion: something misread.",p:"",src:"Reddy"},
+ {t:"Which hallucination?",col:"var(--c1)",hook:"Seeing is organic, hearing is functional, crawling is cocaine.",p:"Visual in organic disorders, auditory in schizophrenia, tactile in cocaine use and withdrawal.",src:"Reddy"},
+ {t:"Delusion",col:"var(--c1)",hook:"Fixed, false, and proof doesn’t move it.",p:"",src:"Reddy"},
+ {t:"Psychosis and neurosis",col:"var(--c2)",hook:"Psychosis loses reality; neurosis keeps insight.",p:"",src:"Reddy"},
+ {t:"McNaughten",col:"var(--c6)",hook:"Didn’t know what, or didn’t know wrong.",p:"The two limbs of BNS S 22: nature of the act, or that it was wrong or contrary to law.",src:"Reddy; Statute"},
+ {t:"Delusions in court",col:"var(--c6)",hook:"Treat the delusion as true, then ask if the act would be lawful.",p:"Self-defence against an imagined attacker is excused; revenge for an imagined wrong isn’t.",src:"Reddy"},
+ {t:"Intoxication",col:"var(--c6)",hook:"Spiked excuses; chosen doesn’t.",p:"BNS S 23 and S 24.",src:"Statute"},
+ {t:"Insane crime",col:"var(--c6)",hook:"No motive, no plan, no helper, no hiding.",p:"Pointers, not proof.",src:"Reddy"},
+ {t:"Certification",col:"var(--c3)",hook:"Three times, different days, different hours.",p:"Never certify after one examination.",src:"Reddy"},
+ {t:"Malingering",col:"var(--c3)",hook:"Sudden, motivated, watched, exaggerated.",p:"And he sleeps well after a day or two.",src:"Reddy"},
+ {t:"MHCA admissions",col:"var(--c4)",hook:"Independent, supported 30, Board beyond, emergency 72.",letters:[["S 85","independent"],["S 89","supported, 30 days"],["S 90","beyond 30, with the Board"],["S 94","emergency, 72 hours"]],p:"",src:"Statute"},
+ {t:"Sound disposing mind",col:"var(--c5)",hook:"The act, the assets, the heirs, no delusion.",p:"Knows he’s making a will, what he owns, who has a claim, and isn’t steered by delusion.",src:"Reddy"}
+];
+
+const CARDS=[
+ ["Terms","Hallucination","Perception without a stimulus","","Reddy"],
+ ["Terms","Illusion","Misinterpretation of a real stimulus","","Reddy"],
+ ["Terms","Delusion","Fixed false belief despite proof","","Reddy"],
+ ["Terms","Visual hallucinations suggest","Organic disorder","","Reddy"],
+ ["Terms","Auditory hallucinations suggest","Functional psychosis","","Reddy"],
+ ["Terms","Formication","Tactile: cocaine, alcohol withdrawal","","Reddy"],
+ ["Terms","Kleptomania","Impulse to steal things of little value","","Reddy"],
+ ["Terms","Lucid interval","Symptoms clear; legally responsible","","Reddy"],
+ ["Terms","Erotomania","Delusion of being loved by someone","","Reddy"],
+ ["Disorders","Intellectual disability IQ","Below 70","","Reddy"],
+ ["Disorders","Commonest psychosis in stranger homicide","Schizophrenia","","Reddy"],
+ ["Disorders","Morbid jealousy often linked with","Alcoholism","","Reddy"],
+ ["Disorders","Antisocial personality","Not a ground for the insanity defence","","Reddy"],
+ ["Disorders","Post-ictal automatism","Unplanned, habitual, not concealed","","Reddy"],
+ ["Examination","Examinations before certifying","At least three, different days","","Reddy"],
+ ["Examination","Feigned illness onset","Sudden, with motive","","Reddy"],
+ ["MHCA","Act replacing the Mental Health Act 1987","Mental Healthcare Act 2017","","Statute"],
+ ["MHCA","Advance directive","S 5","","Statute"],
+ ["MHCA","Supported admission","S 89, up to 30 days","","Statute"],
+ ["MHCA","Emergency treatment","S 94, up to 72 hours","","Statute"],
+ ["MHCA","Attempted suicide presumed","Severe stress, S 115","","Statute"],
+ ["MHCA","Banned treatments","Unmodified ECT, ECT in minors, chaining, sterilisation","S 95","Statute"],
+ ["Civil","Sound mind for contracts","Contract Act S 12","","Statute"],
+ ["Civil","Competence as witness","BSA S 124","Evidence Act S 118","Statute"],
+ ["Civil","Mental disorder at marriage","HMA S 5(ii): voidable","","Statute"],
+ ["Civil","Commonest sign of testamentary incapacity","Loss of memory","","Reddy"],
+ ["Criminal","McNaughten rule","1843","","Reddy"],
+ ["Criminal","Act of a person of unsound mind","BNS S 22","IPC S 84","Statute"],
+ ["Criminal","Involuntary intoxication","BNS S 23","IPC S 85","Statute"],
+ ["Criminal","Voluntary intoxication","BNS S 24","IPC S 86","Statute"],
+ ["Criminal","Irresistible impulse in India","Not a defence","","Reddy"],
+ ["Criminal","Legal vs medical insanity","Surendra Mishra, 2011","","Case law"],
+ ["Criminal","Fitness to stand trial","BNSS S 367–378","CrPC S 328–339","Statute"],
+ ["Criminal","Mental illness after death sentence","Ground to commute: Shatrughan Chauhan, 2014","","Case law"]
+];
+
+const QUIZ=[
+ {q:"A man hears his dead mother’s voice when no one is speaking. This is:",o:["An illusion","A hallucination","A delusion","An obsession"],a:1,e:"A perception with no external stimulus.",s:"Reddy"},
+ {q:"A person who mistakes a rope for a snake in dim light has:",o:["A hallucination","An illusion","A delusion","A phobia"],a:1,e:"A real stimulus misinterpreted.",s:"Reddy"},
+ {q:"The legal test of criminal responsibility in India derives from:",o:["The Durham rule","The McNaughten rule","The irresistible impulse test","The ALI test"],a:1,e:"Embodied in BNS S 22 (IPC S 84).",s:"Reddy"},
+ {q:"Under BNS S 22, a person isn’t liable if, because of unsoundness of mind, he was incapable of knowing:",o:["The punishment","The nature of the act, or that it was wrong or contrary to law","The victim’s identity","The time of day"],a:1,e:"",s:"Statute"},
+ {q:"A man kills another under a delusion that the victim had ruined his business. He is:",o:["Excused","Responsible, since revenge isn’t lawful even if the delusion were true","Excused if a psychiatrist agrees","Not fit to plead"],a:1,e:"The act is judged as if the delusion were true.",s:"Reddy"},
+ {q:"Voluntary drunkenness under BNS S 24 means the accused:",o:["Is always excused","Is treated as having the knowledge he would have had if sober","Is excused if he has no memory","Is tried as a juvenile"],a:1,e:"Involuntary intoxication (S 23) can excuse.",s:"Statute"},
+ {q:"Which suggests feigned rather than real mental illness?",o:["Gradual onset","Symptoms only when observed","Persistent insomnia","A family history"],a:1,e:"Also sudden onset and a clear motive.",s:"Reddy"},
+ {q:"Before certifying someone as mentally ill, the doctor should examine him:",o:["Once, thoroughly","At least three times on different days","Only under sedation","Only in the presence of police"],a:1,e:"A single session can be distorted by drugs or fever.",s:"Reddy"},
+ {q:"Under the Mental Healthcare Act 2017, emergency treatment without consent is allowed for up to:",o:["24 hours","72 hours","7 days","30 days"],a:1,e:"MHCA S 94.",s:"Statute"},
+ {q:"Under MHCA S 115, a person who attempts suicide is:",o:["Prosecuted","Presumed to be under severe stress and not punished","Admitted for 30 days","Fined"],a:1,e:"The government must provide care and rehabilitation.",s:"Statute"},
+ {q:"Which is prohibited by MHCA S 95?",o:["Antidepressants","ECT with anaesthesia in adults","ECT in minors","Psychotherapy"],a:2,e:"Also unmodified ECT, sterilisation as treatment and chaining.",s:"Statute"},
+ {q:"A person with delusions of persecution about his neighbours makes a will fairly dividing property among his children. The will is:",o:["Invalid, as he has delusions","Valid if the delusion doesn’t affect the gifts","Valid only if a psychiatrist witnesses it","Invalid unless registered"],a:1,e:"",s:"Reddy"},
+ {q:"A person of unsound mind can give evidence under BSA S 124 if:",o:["Never","He understands the questions and gives rational answers","Only in a lucid interval certified by a psychiatrist","Only in civil cases"],a:1,e:"Formerly Evidence Act S 118.",s:"Statute; Reddy"},
+ {q:"Antisocial personality disorder:",o:["Is a complete defence","Doesn’t in itself satisfy BNS S 22","Is a psychosis","Always involves delusions"],a:1,e:"Intellect and understanding are intact.",s:"Reddy"},
+ {q:"The irresistible impulse test in India:",o:["Is part of BNS S 22","Isn’t accepted as a defence","Applies only to children","Replaced McNaughten in 2023"],a:1,e:"Indian law looks at cognition, not control.",s:"Reddy"},
+ {q:"In Surendra Mishra v State of Jharkhand (2011), the Supreme Court held that:",o:["Any mental illness excuses","Only legal insanity, not every medical illness, excuses","Intoxication always excuses","Psychiatrists decide guilt"],a:1,e:"",s:"Case law"}
+];
+
+const CASES=[
+ {t:"The voices",f:["A 28-year-old kills his neighbour with an axe","For months he said the neighbour was poisoning his water","He made no attempt to hide and waited for the police","Psychiatrists find paranoid schizophrenia with command hallucinations"],
+  q:"How is responsibility judged?",o:["He is guilty: he knew it was an axe","Excused if the court finds that, under his delusion, he couldn’t know the act was wrong or was acting in imagined self-defence","Excused because he has schizophrenia","He can’t be tried at all"],a:1,
+  e:"Diagnosis alone isn’t enough (Surendra Mishra). Treat the delusion as true: defending oneself from a poisoner can be excused under BNS S 22."},
+ {t:"The sudden madness",f:["A man charged with murder begins behaving oddly on the eve of trial","He talks nonsense only when the doctor is present","He sleeps soundly each night","He objects to repeated examination"],
+  q:"What is most likely?",o:["Schizophrenia","Malingering","Delirium","Dementia"],a:1,
+  e:"Sudden onset with motive, symptoms only when watched, good sleep and resentment of examination."},
+ {t:"The will",f:["A 90-year-old widow makes a will leaving everything to her carer","She is frail and forgets recent events","She knows her children, what she owns, and says they neglected her","She insists the carer did not pressure her, speaking alone to the doctor"],
+  q:"What is the likely view of her capacity?",o:["No capacity: she is 90 and forgetful","Probably capable: she understands the will, her property and her heirs","Invalid because she disinherits her children","Invalid unless a psychiatrist signs"],a:1,
+  e:"Old age and poor memory don’t remove capacity if understanding is kept. Unfair isn’t the same as incapable."},
+ {t:"The spiked drink",f:["A student’s drink is secretly laced with a sedative at a party","In a confused state he breaks a car window and injures its owner","He remembers nothing","Toxicology confirms a benzodiazepine"],
+  q:"Is he liable?",o:["Yes, drunkenness is no excuse","Not if he was incapable of knowing the nature of the act, under BNS S 23","Yes, but only for damage","Only if he apologises"],a:1,
+  e:"Involuntary intoxication is treated like unsoundness of mind. Voluntary intoxication would fall under S 24."}
+];
+
+const PEOPLE=[
+ {y:"1843",n:"Daniel McNaughten",p:"Shot Edward Drummond believing him to be Robert Peel; the judges’ answers after his acquittal became the McNaughten rules.",s:"Reddy"},
+ {y:"1860",n:"Indian Penal Code S 84",p:"Adopted the McNaughten test, now carried into BNS S 22.",s:"Reddy; Statute"},
+ {y:"1899",n:"Emil Kraepelin",p:"Separated dementia praecox from manic-depressive illness.",s:"General history"},
+ {y:"1911",n:"Eugen Bleuler",p:"Coined the word schizophrenia.",s:"General history"},
+ {y:"1954",n:"Durham v United States",p:"Tried a broad ‘product of mental disease’ test, later abandoned.",s:"Reddy"},
+ {y:"1962",n:"American Law Institute",p:"Proposed the substantial-capacity test, adopted by US courts in 1972.",s:"Reddy; general history"},
+ {y:"2011",n:"Surendra Mishra v State of Jharkhand",p:"The Supreme Court distinguished legal from medical insanity.",s:"Case law"},
+ {y:"2014",n:"Shatrughan Chauhan v Union of India",p:"Mental illness after sentence became a ground to commute the death penalty.",s:"Case law"},
+ {y:"2017",n:"Mental Healthcare Act",p:"Replaced the 1987 Act with a rights-based law and decriminalised attempted suicide in effect.",s:"Statute"}
+];
+
+const FACTS=[
+ ["McNaughten was found insane by ten physicians, nine for the defence and one for the prosecution.","Reddy"],
+ ["Queen Victoria, who had herself been shot at, pressed for the law to be clarified after the verdict.","Reddy; general history"],
+ ["A person who commits a crime in post-epileptic automatism never tries to hide it at the time, but may once he comes round.","Reddy"],
+ ["A will can be valid even if the testator killed himself soon after making it.","Reddy"],
+ ["Hypnotised people usually can’t be made to do something they find immoral.","Reddy"],
+ ["An opinion about someone’s present mental state is the most reliable; one about the past is less so; a prediction about the future least of all.","Reddy"],
+ ["Unfair isn’t the same as incapable: a will can disinherit children and still be valid.","Reddy"],
+ ["About 10% of people dependent on drugs have antisocial personality disorder.","Reddy"]
+];
+
+const VIDEOS=[
+ {t:"Forensic medicine lectures by Dr J. Magendran",w:"A YouTube channel of FMT lectures. Search it for forensic psychiatry or McNaughten.",u:"https://www.youtube.com/channel/UC6GUO9kblfbGmihYJKfad8Q",k:"Channel"}
+];
+
+const MAPS={
+ whole:{label:"The whole chapter",center:["Forensic psychiatry","what could he understand?"],
+  L:[{h:"The language",b:["Delusion, hallucination","Lucid interval"],go:"c1"},{h:"The disorders",b:["Organic, schizophrenia","Personality"],go:"c2"},{h:"Examining",b:["Three sessions","Feigned illness"],go:"c3"}],
+  R:[{h:"MHCA 2017",b:["Capacity, directives","S 89, 94, 115"],go:"c4"},{h:"Civil capacity",b:["Contract, marriage","Witness, will"],go:"c5"},{h:"Criminal responsibility",b:["McNaughten, BNS S 22","Intoxication, fitness"],go:"c6"}]},
+ pm:{label:"The examination at a glance",center:["The examination","history, state, time"],
+  L:[{h:"Criminal responsibility",b:["Mind at the time","Motive, planning"],go:"pm:resp"},{h:"Fitness to stand trial",b:["Understands, instructs","Now, not then"],go:"pm:trial"},{h:"Suspected malingering",b:["Watch unobserved","Consistency"],go:"pm:feign"}],
+  R:[{h:"Testamentary capacity",b:["Act, assets, heirs","Alone, no pressure"],go:"pm:will"},{h:"Admission under MHCA",b:["Capacity first","Least restrictive"],go:"pm:adm"}]}
+};
+
+/* ================= THE EXAMINATION TAB ================= */
+const PM_STEPS=[
+ ["The question","Clarify exactly what is asked: responsibility at the time, fitness now, capacity for a will, need for admission.","Reddy"],
+ ["Consent and warning","Explain who asked, that the report isn’t confidential, and record the times.","General practice"],
+ ["History","From the person, relatives, records and police papers: illness, fits, injury, drugs, alcohol, stresses, the event.","Reddy"],
+ ["Physical examination","Exclude organic causes: neurological signs, intoxication, infection.","Reddy"],
+ ["Mental state and observation","Appearance, speech, mood, thought, perception, cognition, insight; on at least three occasions, including unobserved.","Reddy"],
+ ["Opinion","Answer the legal question asked, give reasons, and state the limits of inference.","Reddy"]
+];
+
+const PM=[
+ {id:"resp",name:"Criminal responsibility",col:"var(--c6)",glance:["The mind at the time of the act","Did he know what, or that it was wrong?","Inference, not certainty"],
+  out:[
+   ["Before the act","Previous illness and treatment, recent changes in behaviour, complaints, threats, delusional talk.","Reddy"],
+   ["The act","Motive, planning, accomplices, choice of victim, weapon.","Reddy"],
+   ["After the act","Concealment, flight, or calm surrender and reporting.","Reddy"]],
+  inn:[
+   ["Present mental state","Delusions, hallucinations, especially command hallucinations; cognition; insight.","Reddy"],
+   ["Organic causes","Epilepsy, head injury, intoxication, delirium.","Reddy"]],
+  life:[
+   ["Investigations","EEG, imaging, toxicology where relevant; collateral from relatives and records.","Reddy"]],
+  traps:[
+   ["Diagnosis isn’t the answer","Schizophrenia doesn’t by itself satisfy BNS S 22.","Case law"],
+   ["Time gap","The longer after the act, the weaker the opinion.","Reddy"]]},
+ {id:"trial",name:"Fitness to stand trial",col:"var(--c2)",glance:["Now, not then","Understands, instructs, follows","Treat and review"],
+  out:[
+   ["Background","Current treatment and recent course of illness.","General practice"]],
+  inn:[
+   ["Understanding","The charge, the plea of guilty or not guilty, the roles of judge, prosecutor and defence.","Reddy"],
+   ["Participation","Can instruct a lawyer, follow evidence, and challenge a witness.","Reddy"]],
+  life:[
+   ["Review","If unfit, treat and reassess; the trial resumes on recovery.","Statute; Reddy"]],
+  traps:[
+   ["Separate question","A person can be fit to stand trial yet have been of unsound mind at the time of the act, or vice versa.","Reddy"]]},
+ {id:"feign",name:"Suspected malingering",col:"var(--c3)",glance:["Sudden onset, clear motive","Watch unobserved","Fits no disorder"],
+  out:[
+   ["Timing","Onset just after arrest or before trial.","Reddy"],
+   ["Predisposition","Family and past history usually absent.","Reddy"]],
+  inn:[
+   ["Consistency","Symptoms present only when watched, exaggerated and changing.","Reddy"],
+   ["Endurance","Sleeps and eats normally after a day or two.","Reddy"]],
+  life:[
+   ["Observation","In hospital over days, by several staff, at different times.","Reddy"]],
+  traps:[
+   ["Real illness can co-exist","Some people exaggerate a genuine illness.","General practice"]]},
+ {id:"will",name:"Testamentary capacity",col:"var(--c5)",glance:["The act, the assets, the heirs","No delusion affecting gifts","Speak to him alone"],
+  out:[
+   ["Health","Illness, drugs, alcohol, pain and their effect on thinking.","Reddy"]],
+  inn:[
+   ["Understanding","Knows he is making a will and what it does.","Reddy"],
+   ["Property and family","Knows what he owns and who might expect to benefit.","Reddy"],
+   ["Freedom","Asked alone about pressure or influence.","Reddy"]],
+  life:[
+   ["Tests","Orientation, memory, simple arithmetic; repeat back the main provisions.","Reddy"]],
+  traps:[
+   ["Unfair isn’t incapable","Dislike of relatives isn’t a delusion.","Reddy"],
+   ["In extremis","Wills made at the point of death deserve suspicion.","Reddy"]]},
+ {id:"adm",name:"Admission under the MHCA",col:"var(--c4)",glance:["Capacity first","Least restrictive option","Board oversight"],
+  out:[
+   ["Advance directive","Check whether he has one and who his nominated representative is.","Statute"]],
+  inn:[
+   ["Capacity","Can he understand, weigh and communicate a decision about admission?","Statute"],
+   ["Risk","Recent threat or attempt of harm to self or others; inability to care for himself.","Statute"]],
+  life:[
+   ["Route","Independent if capable; supported (S 89) if not; emergency treatment (S 94) for up to 72 hours.","Statute"]],
+  traps:[
+   ["Prohibited treatment","No unmodified ECT, no chaining, no ECT in minors.","Statute"]]}
+];
+
+const PM_ART=[
+ ["The label","A diagnosis doesn’t answer a legal question on its own.","Case law; Reddy"],
+ ["The single interview","Drugs, fever or fear can mislead; examine repeatedly.","Reddy"],
+ ["The time gap","The mind at trial isn’t the mind at the time of the act.","Reddy"],
+ ["The lucid interval","Its boundaries can’t be fixed with certainty.","Reddy"]
+];
+
+let pmSel="resp",pmRecall=false,pmStep=0;
+function buildPM(){
+  const st=$("#pmsteps");
+  st.innerHTML='<div class="pmtrack"><i id="pmfill"></i></div>'+PM_STEPS.map((s,i)=>'<button class="pmstep" data-i="'+i+'"><span class="dotn">'+(i+1)+'</span><span class="lab">'+esc(s[0])+'</span></button>').join("");
+  st.querySelectorAll(".pmstep").forEach(b=>b.addEventListener("click",()=>setStep(+b.dataset.i)));
+  setStep(0);
+  const ch=$("#pmchips");
+  PM.forEach(p=>{const b=el("button",{class:"chip","data-k":p.id,"aria-pressed":"false",style:"--k:"+p.col},'<i></i>'+esc(p.name));b.addEventListener("click",()=>{pmSel=p.id;drawPM()});ch.appendChild(b)});
+  $("#pmrecall").addEventListener("click",()=>{pmRecall=!pmRecall;drawPM()});
+  $("#pmart").innerHTML=PM_ART.map(([t,x,s])=>'<div class="art"><h4>'+esc(t)+'</h4><p>'+esc(x)+'</p><span class="s">'+esc(s)+'</span></div>').join("");
+  drawPM();
+}
+function setStep(i){
+  pmStep=i;
+  document.querySelectorAll("#pmsteps .pmstep").forEach((b,j)=>{b.classList.toggle("on",j===i);b.classList.toggle("past",j<i)});
+  $("#pmfill").style.width=(i/(PM_STEPS.length-1)*100)+"%";
+  const s=PM_STEPS[i];
+  $("#pmstepbody").innerHTML='<span class="micro">Step '+(i+1)+' of '+PM_STEPS.length+'</span><h4>'+esc(s[0])+'</h4><p>'+esc(s[1])+'</p><span class="s">'+esc(s[2])+'</span>';
+}
+function pmList(arr){return arr.map(([t,x,s])=>'<div class="item pmi" tabindex="0"><span class="bul"></span><div><span class="t">'+esc(t)+'.</span> <span class="x">'+esc(x)+'</span>'+(s?'<span class="s">'+esc(s)+'</span>':'')+'</div></div>').join("")}
+function drawPM(){
+  const p=PM.find(x=>x.id===pmSel);
+  document.querySelectorAll("#pmchips .chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.k===pmSel?"true":"false"));
+  const b=$("#pmrecall");b.setAttribute("aria-pressed",pmRecall?"true":"false");b.textContent=pmRecall?"Show everything":"Hide the details and test yourself";
+  const box=$("#pmbody");
+  box.style.setProperty("--k",p.col);
+  box.classList.toggle("recall",pmRecall);
+  let h='<div class="pmhead"><div><span class="micro">What to look for</span><h3>'+esc(p.name)+'</h3></div><div class="glance">'+p.glance.map(g=>'<span>'+esc(g)+'</span>').join("")+'</div></div>';
+  h+='<div class="pmgrid">';
+  h+='<div class="card pmcol"><h4>'+ico("learn")+'History</h4>'+pmList(p.out)+'</div>';
+  h+='<div class="card pmcol"><h4>'+ico("lab")+'Examination</h4>'+pmList(p.inn)+'</div>';
+  h+='<div class="card pmcol life"><h4>'+ico("quiz")+'Tests</h4>'+pmList(p.life)+'</div>';
+  h+='<div class="card pmcol trap"><h4>'+ico("warn")+'Traps</h4>'+pmList(p.traps)+'</div>';
+  h+='</div>';
+  h+='<p class="src">Mainly Reddy and Vij; lines marked General practice describe standard practice not set out in these books. Restated and arranged for this page.</p>';
+  box.innerHTML=h;
+  box.querySelectorAll(".pmi").forEach(it=>{const f=()=>{if(box.classList.contains("recall"))it.classList.toggle("shown")};it.addEventListener("click",f);it.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f()}})});
+}
+
+/* ================= LOOK: icons and colours ================= */
+const IC={
+ start:"M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z",
+ maps:"M9 12a3 3 0 106 0 3 3 0 10-6 0M3 5a2 2 0 104 0 2 2 0 10-4 0M17 5a2 2 0 104 0 2 2 0 10-4 0M3 19a2 2 0 104 0 2 2 0 10-4 0M17 19a2 2 0 104 0 2 2 0 10-4 0M6.5 6.5l3.2 3.2M17.5 6.5l-3.2 3.2M6.5 17.5l3.2-3.2M17.5 17.5l-3.2-3.2",
+ learn:"M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5zM4 20.5V5.5M8 7h8M8 11h6",
+ lab:"M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3M7.5 14h9",
+ tricks:"M9 18h6M10 21h4M12 3a6 6 0 00-3.8 10.6c.6.5.8 1.2.8 1.9V16h6v-.5c0-.7.2-1.4.8-1.9A6 6 0 0012 3z",
+ cards:"M4 7h12a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V9a2 2 0 012-2zM7 3h13a2 2 0 012 2v11",
+ quiz:"M3 12a9 9 0 1018 0 9 9 0 10-18 0M8 12l3 3 5-6",
+ cases:"M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z",
+ history:"M3 12a9 9 0 1018 0 9 9 0 10-18 0M12 7v5l3 3",
+ watch:"M3 12a9 9 0 1018 0 9 9 0 10-18 0M10 8.5l5 3.5-5 3.5z",
+ c1:"M12 3a7 7 0 00-4 12.7V19h8v-3.3A7 7 0 0012 3zM10 22h4",
+ c2:"M4 6h16M4 12h16M4 18h10",
+ c3:"M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5",
+ c4:"M3 21h18M5 21V10l7-5 7 5v11M10 21v-6h4v6",
+ c5:"M6 3h9l4 4v14H6zM9 12h7M9 16h5",
+ c6:"M12 3v18M5 7h14M7 7l-3 7a3 3 0 006 0zM17 7l-3 7a3 3 0 006 0zM8 21h8",
+ warn:"M12 3l10 18H2zM12 10v5M12 18v.01",
+ play:"M8 5l12 7-12 7z",
+ pm:"M9 3h6v3H9zM7 4.5H5V21h14V4.5h-2M8 11h8M8 15h5"
+};
+const ico=(k,cls="ico")=>'<svg class="'+cls+'" viewBox="0 0 24 24" aria-hidden="true"><path d="'+IC[k]+'"/></svg>';
+const TABCOL={start:"var(--c6)",maps:"var(--c5)",learn:"var(--c6)",pm:"#8A3B12",lab:"var(--c1)",tricks:"var(--c2)",cards:"var(--c8)",quiz:"var(--c4)",cases:"#B7791F",history:"var(--c7)",watch:"#C026D3"};
+const CHCOL={c1:"var(--c1)",c2:"var(--c2)",c3:"var(--c3)",c4:"var(--c4)",c5:"var(--c5)",c6:"var(--c6)"};
+const TOPICCOL={Terms:"var(--c1)",Disorders:"var(--c2)",Examination:"var(--c3)",MHCA:"var(--c4)",Civil:"var(--c5)",Criminal:"var(--c6)",All:"var(--c1)",Starred:"#E0A800"};
+const TRICKCOL=["var(--c1)","var(--c6)","var(--c2)","var(--c3)","var(--c4)","var(--c5)","var(--c7)"];
+const CASECOL=["var(--c3)","var(--c2)","var(--c4)","var(--c5)"];
+const PEOPLECOL=["var(--c5)","var(--c2)","var(--c3)","var(--c4)","var(--c1)","var(--c6)","var(--c5)","var(--c7)","var(--c8)"];
+const VIDCOL={Lecture:"var(--c1)",Short:"var(--c3)",Channel:"var(--c4)",Explainer:"var(--c6)",History:"var(--c5)",Reading:"var(--c7)"};
+
+/* ================= STATE ================= */
+const KEY="psychiatry.study.v1";
+let S={seen:[],read:[],stars:[],quizBest:null,sortBest:null};
+function load(){try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);S=Object.assign(S,o)}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function meter(){
+  const q=S.quizBest==null?"–":S.quizBest+"/"+QUIZ.length;
+  $("#meter").innerHTML='<span>read '+S.read.length+'/'+CH.length+'</span><span>quiz '+q+'</span><span>★ '+S.stars.length+'</span>';
+}
+const $=s=>document.querySelector(s);
+const el=(t,a={},h="")=>{const e=document.createElement(t);for(const k in a){if(k==="class")e.className=a[k];else if(k==="style")e.style.cssText=a[k];else e.setAttribute(k,a[k])}if(h)e.innerHTML=h;return e};
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const reduced=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ================= TABS ================= */
+let current="start";
+function buildTabs(){
+  const nav=$("#tabs");
+  TABS.forEach(([id,label])=>{
+    const b=el("button",{role:"tab","aria-selected":"false","aria-controls":"t-"+id,id:"tb-"+id,style:"--k:"+TABCOL[id]},ico(id)+"<span>"+esc(label)+'</span><span class="dot"></span>');
+    if(!S.seen.includes(id)&&id!=="start")b.classList.add("fresh");
+    b.addEventListener("click",()=>show(id));
+    nav.appendChild(b);
+  });
+  document.querySelectorAll(".pagehero h2[data-ico]").forEach(h=>h.insertAdjacentHTML("afterbegin",ico(h.dataset.ico)));
+}
+function show(id,opts={}){
+  current=id;
+  document.querySelectorAll("section.tab").forEach(s=>s.classList.toggle("on",s.id==="t-"+id));
+  document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-selected",b.id==="tb-"+id?"true":"false"));
+  const tb=$("#tb-"+id);tb.classList.remove("fresh");
+  tb.scrollIntoView({block:"nearest",inline:"nearest"});
+  if(!S.seen.includes(id)){S.seen.push(id);save()}
+  if(id==="maps")drawMap();
+  if(id==="start")playWave();
+  if(!opts.keepScroll)window.scrollTo(0,0);
+  try{history.replaceState(null,"","#"+id)}catch(e){}
+}
+
+/* ================= START ================= */
+const LADDER=[["Crime","BNS S 22","a"],["Trial","fit to plead?","b1"],["Sentence","commute?","a"],["Will","disposing mind","b1"],["Contract","Contract Act S 12","a"],["Marriage","HMA S 5(ii)","b1"],["Treatment","MHCA 2017","a"]];
+function tx(i){return 55+i*68}
+function buildLadder(){
+  const s=$("#ladder");
+  let h='<defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#C4B5FD"/><stop offset=".5" stop-color="#93C5FD"/><stop offset="1" stop-color="#5EEAD4"/></linearGradient></defs>';
+  h+='<rect x="20" y="95" width="480" height="16" rx="8" fill="url(#lg)" opacity=".95"/>';
+  h+='<rect class="mer" id="mer" x="20" y="99" width="0" height="8" rx="4" fill="rgba(0,0,0,.3)"/>';
+  LADDER.forEach(([t,l,row],i)=>{
+    const x=tx(i).toFixed(1),d=(0.25+i*0.35).toFixed(2);
+    let g='<g class="tick" style="transition-delay:'+d+'s">';
+    if(row==="a"){g+='<line x1="'+x+'" y1="72" x2="'+x+'" y2="95" stroke="rgba(255,255,255,.7)"/><text class="lv" x="'+x+'" y="48" text-anchor="middle">'+t+'</text><text class="lt" x="'+x+'" y="64" text-anchor="middle">'+l+'</text>';}
+    else {g+='<line x1="'+x+'" y1="111" x2="'+x+'" y2="124" stroke="rgba(255,255,255,.7)"/><text class="lv" x="'+x+'" y="140" text-anchor="middle">'+t+'</text><text class="lt" x="'+x+'" y="155" text-anchor="middle">'+l+'</text>';}
+    g+='</g>';h+=g;
+  });
+  s.innerHTML=h;
+}
+function playWave(){
+  const s=$("#ladder"),m=$("#mer");
+  s.classList.remove("play");m.style.transition="none";m.setAttribute("width","0");void s.getBoundingClientRect();
+  m.style.transition="";
+  requestAnimationFrame(()=>{s.classList.add("play");m.setAttribute("width","480")});
+}
+function buildBubbles(){
+  const b=$("#bubbles");let h="";
+  for(let i=0;i<18;i++){
+    const sz=3+Math.random()*6,left=Math.random()*100,dur=8+Math.random()*7,del=-Math.random()*dur;
+    h+='<span style="left:'+left.toFixed(1)+'%;width:'+sz.toFixed(0)+'px;height:'+sz.toFixed(0)+'px;animation-duration:'+dur.toFixed(1)+'s;animation-delay:'+del.toFixed(1)+'s"></span>';
+  }
+  b.innerHTML=h;
+}
+function buildStart(){
+  buildBubbles();buildLadder();
+  const stats=[
+   ["1843","McNaughten: the test India still uses","Reddy","var(--c6)"],
+   ["3","examinations, on different days, before certifying","Reddy","var(--c3)"],
+   ["72 h","emergency treatment limit under the MHCA","Statute","var(--c4)"],
+   ["30 d","supported admission before the Board must approve","Statute","var(--c2)"]
+  ];
+  const routes=[
+   ["maps","New to the chapter?","Start with the whole-chapter map, then read the notes one part at a time."],
+   ["lab","Excused or responsible?","Weigh signs of feigned illness, find the right admission route, then judge 14 cases under BNS S 22."],
+   ["pm","Asked for an opinion?","Six steps, and what to look for in responsibility, fitness, malingering, wills and admission."],
+   ["cases","Facing a viva?","Work through the case files and say your reasoning aloud."]
+  ];
+  const g=$("#bento");
+  stats.forEach(([n,l,s,k])=>g.appendChild(el("div",{class:"stat",style:"--k:"+k},'<div class="n">'+esc(n)+'</div><div class="l">'+esc(l)+'</div><div class="s">'+esc(s)+'</div>')));
+  routes.forEach(([id,h,p])=>{const b=el("button",{class:"route",style:"--k:"+TABCOL[id]},'<span class="badge">'+ico(id)+'</span><span class="micro">'+esc(TABS.find(t=>t[0]===id)[1])+'</span><h3>'+esc(h)+'</h3><p>'+esc(p)+'</p>');b.addEventListener("click",()=>show(id));g.appendChild(b)});
+  $("#replay").addEventListener("click",playWave);
+}
+
+/* ================= MIND LAB ================= */
+const FG=[
+ ["Onset gradual","Onset sudden"],
+ ["No obvious gain","Clear motive, such as a pending trial"],
+ ["Same whether watched or not","Only when watched"],
+ ["Fits a known disorder","Fits no recognised pattern"],
+ ["Insomnia persists","Sleeps soundly after a day or two"],
+ ["Doesn’t mind repeated examination","Resents repeated examination"]
+];
+let fg=FG.map(()=>null);
+function buildFG(){
+  const box=$("#fgrows");
+  FG.forEach(([a,b],i)=>{
+    const r=el("div",{class:"whorow"});
+    [[0,a],[1,b]].forEach(([v,l],k)=>{const c=el("button",{class:"chip","aria-pressed":"false",style:"--k:"+(v?"var(--c4)":"var(--c6)")},'<i></i>'+esc(l));
+      c.addEventListener("click",()=>{fg[i]=fg[i]===v?null:v;r.querySelectorAll(".chip").forEach((x,kk)=>x.setAttribute("aria-pressed",fg[i]!==null&&fg[i]===kk?"true":"false"));drawFG()});r.appendChild(c)});
+    box.appendChild(r);
+  });
+  drawFG();
+}
+function drawFG(){
+  const f=fg.filter(v=>v===1).length,r=fg.filter(v=>v===0).length;
+  let cls="",h,b;
+  if(!f&&!r){h="Choose what you observe";b="Mark each pair. The pattern matters more than any one sign.";}
+  else if(f>=3&&f>r){cls="warn";h="Suggests feigned illness";b=f+" features point to malingering. Observe longer, in hospital, by several staff, before concluding.";}
+  else if(r>=3&&r>f){cls="ok";h="Suggests genuine illness";b="The features fit real disorder. Proceed with diagnosis and the legal question asked.";}
+  else{cls="warn";h="Mixed picture";b="Some people exaggerate a real illness. Keep observing and gather collateral history.";}
+  $("#fgout").innerHTML='<div class="note '+cls+'"><h4>'+h+'</h4><div>'+b+'</div></div>';
+}
+const ROUTES=[
+ ["Adult with capacity who wants admission","Independent admission, MHCA S 85","Admitted on his own request; he can ask to leave."],
+ ["A minor who needs inpatient care","Admission of a minor, MHCA S 87","On the nominated representative’s application, after two psychiatrists’ assessment; kept with a parent or guardian where possible."],
+ ["Adult lacking capacity, at risk to self or others","Supported admission, MHCA S 89","Up to 30 days, on the nominated representative’s application with two assessments; reported to the Review Board."],
+ ["Still needs admission after 30 days","MHCA S 90","Needs the Mental Health Review Board’s permission, for up to 90, then 120, then 180 days."],
+ ["Acute danger right now","Emergency treatment, MHCA S 94","By a registered medical practitioner, for up to 72 hours, to prevent death or serious harm."],
+ ["Found wandering, unable to care for himself","Police duty, MHCA S 100","Police take him to a public mental health establishment for assessment."],
+ ["Has just attempted suicide","MHCA S 115","Presumed to be under severe stress; not prosecuted; offered care."]
+];
+function buildRoutes(){
+  const r=$("#routerows");
+  ROUTES.forEach(([s],i)=>{const b=el("button",{class:"chip","aria-pressed":i===0?"true":"false",style:"--k:var(--c4)"},'<i></i>'+esc(s));
+    b.addEventListener("click",()=>{r.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");drawRoute(i)});r.appendChild(b)});
+  drawRoute(0);
+}
+function drawRoute(i){const [,h,b]=ROUTES[i];$("#routeout").innerHTML='<div class="note ok"><h4>'+esc(h)+'</h4><div>'+esc(b)+'</div></div>'}
+function buildLab(){buildFG();buildRoutes();buildSort();$("#sortreset").addEventListener("click",buildSort)}
+const SORTLBL={A:"Excused",B:"Responsible"};
+let sortDone=0,sortRight=0;
+function buildSort(){
+  const g=$("#sortgrid");g.innerHTML="";sortDone=0;sortRight=0;
+  shuffle(SORT).forEach(([f,ans,why])=>{
+    const c=el("div",{class:"sortcard"},'<p>'+esc(f)+'</p><div class="row">'+Object.keys(SORTLBL).map(v=>'<button data-v="'+v+'">'+esc(SORTLBL[v])+'</button>').join("")+'</div><div class="why"></div>');
+    c.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+      if(c.dataset.done)return;c.dataset.done=1;sortDone++;
+      const ok=b.dataset.v===ans;if(ok){sortRight++;burst(b)}
+      c.classList.add(ok?"right":"wrong");
+      c.querySelector(".why").textContent=(ok?"Right. ":"Better: "+SORTLBL[ans].toLowerCase()+". ")+why;
+      c.querySelectorAll("button").forEach(x=>{if(x.dataset.v!==ans)x.disabled=true;else x.style.pointerEvents="none"});
+      sortScore();
+    }));
+    g.appendChild(c);
+  });
+  sortScore();
+}
+function sortScore(){
+  const C=2*Math.PI*26,r=$("#sortring");
+  r.style.strokeDasharray=C;r.style.strokeDashoffset=C*(1-(sortDone?sortRight/SORT.length:0));
+  $("#sortnum").textContent=sortRight+"/"+SORT.length;
+  let t=(SORT.length-sortDone)+" left to sort";
+  if(sortDone===SORT.length){if(S.sortBest==null||sortRight>S.sortBest){S.sortBest=sortRight;save()}t="best so far "+S.sortBest+"/"+SORT.length}
+  $("#sortscore").textContent=t;
+}
+
+/* ================= MAPS ================= */
+let mapKey="whole";
+function buildMapSwitch(){
+  const sw=$("#mapsw");
+  Object.entries(MAPS).forEach(([k,m])=>{
+    const b=el("button",{class:"chip","aria-pressed":k===mapKey?"true":"false",style:"--k:var(--c5)"},'<i></i>'+esc(m.label));
+    b.addEventListener("click",()=>{mapKey=k;sw.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");drawMap()});
+    sw.appendChild(b);
+  });
+}
+function nodeEl(n,i){
+  const isPM=n.go.startsWith("pm");
+  const pmType=isPM&&n.go.includes(":")?n.go.split(":")[1]:null;
+  const k=isPM?(pmType?PM.find(x=>x.id===pmType).col:"#8A3B12"):CHCOL[n.go];
+  const icon=isPM?"pm":mapKey==="whole"?n.go:"c1";
+  const b=el("button",{class:"mnode",style:"--k:"+(mapKey==="whole"||mapKey==="pm"?k:["var(--c4)","var(--c3)","var(--c5)","var(--c6)","var(--c2)","var(--c1)","var(--c7)"][i%7])},
+   '<div class="mh"><span class="b">'+ico(icon)+'</span><h4>'+esc(n.h)+'</h4><span class="go">open notes</span></div><ul>'+n.b.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>");
+  b.addEventListener("click",()=>{if(isPM)openPM(pmType);else{show("learn");openChapter(n.go)}});
+  return b;
+}
+function drawMap(){
+  const m=MAPS[mapKey],map=$("#map");
+  map.classList.remove("drawn");
+  map.querySelectorAll(".mcol,.mcenter").forEach(e=>e.remove());
+  const L=el("div",{class:"mcol"}),R=el("div",{class:"mcol"});
+  const C=el("div",{class:"mcenter"},ico(mapKey==="pm"?"pm":"c1")+"<h3>"+esc(m.center[0])+"</h3><span>"+esc(m.center[1])+"</span>");
+  let i=0;m.L.forEach(n=>L.appendChild(nodeEl(n,i++)));m.R.forEach(n=>R.appendChild(nodeEl(n,i++)));
+  map.append(L,C,R);
+  map.querySelectorAll(".mnode").forEach((n,j)=>n.style.transitionDelay=(0.2+j*0.08)+"s");
+  requestAnimationFrame(()=>{wire();requestAnimationFrame(()=>map.classList.add("drawn"))});
+}
+function wire(){
+  const map=$("#map"),svg=$("#wires");
+  if(!map.offsetParent)return;
+  const mr=map.getBoundingClientRect(),c=map.querySelector(".mcenter");if(!c)return;
+  const cr=c.getBoundingClientRect(),cx=cr.left+cr.width/2-mr.left,cy=cr.top+cr.height/2-mr.top,rad=cr.width/2;
+  svg.setAttribute("viewBox","0 0 "+mr.width+" "+mr.height);
+  let html="";
+  map.querySelectorAll(".mcol").forEach((col,ci)=>{
+    col.querySelectorAll(".mnode").forEach(n=>{
+      const r=n.getBoundingClientRect(),left=ci===0;
+      const nx=left?r.right-mr.left:r.left-mr.left,ny=r.top+r.height/2-mr.top;
+      const ang=Math.atan2(ny-cy,nx-cx),sx=cx+Math.cos(ang)*rad,sy=cy+Math.sin(ang)*rad,dx=(nx-sx)*.5;
+      const k=getComputedStyle(n).getPropertyValue("--k").trim();
+      html+='<path style="stroke:'+k+'" d="M'+sx.toFixed(1)+' '+sy.toFixed(1)+' C'+(sx+dx).toFixed(1)+' '+sy.toFixed(1)+' '+(nx-dx).toFixed(1)+' '+ny.toFixed(1)+' '+nx.toFixed(1)+' '+ny.toFixed(1)+'"/>';
+    });
+  });
+  svg.innerHTML=html;
+  svg.querySelectorAll("path").forEach(p=>p.style.setProperty("--l",p.getTotalLength()));
+}
+window.addEventListener("resize",()=>{if(current==="maps")wire()});
+
+/* ================= LEARN ================= */
+function buildLearn(){
+  const toc=$("#toc"),box=$("#chapters");
+  CH.forEach((c,i)=>{
+    const k=CHCOL[c.id];
+    const tb=el("button",{"data-go":c.id,style:"--k:"+k},'<span class="n">'+(i+1)+'</span><span>'+esc(c.title)+'</span>');
+    tb.addEventListener("click",()=>openChapter(c.id));
+    toc.appendChild(tb);
+    const art=el("article",{class:"card chapter",id:c.id,style:"--k:"+k});
+    let h='<div class="chhead"><span class="big" aria-hidden="true">'+(i+1)+'</span>'+ico(c.id)+'<span class="micro">Part '+(i+1)+' of '+CH.length+'</span><h3>'+esc(c.title)+'</h3><p>'+esc(c.lede)+'</p></div><div class="chbody">';
+    c.groups.forEach(g=>{
+      if(g.pointer){h+='<div class="group"><h4>'+esc(g.h)+'</h4><div class="note pointer"><div>'+esc(g.text)+'</div><button class="btn" style="--k:#8A3B12;margin-top:10px" data-pm="'+g.pointer+'">'+ico("pm")+'Open the examination guide</button></div></div>';return}
+      h+='<div class="group"><h4>'+esc(g.h)+'</h4>';
+      g.items.forEach(([t,x,s])=>{h+='<div class="item"><span class="bul"></span><div><span class="t">'+esc(t)+'.</span> <span class="x">'+esc(x)+'</span>'+(s?'<span class="s">'+esc(s)+'</span>':'')+'</div></div>'});
+      h+='</div>';
+    });
+    (c.tables||[]).forEach(tk=>{const T=TABLES[tk];const n=T.head.length;
+      h+='<div class="group"><h4>'+esc(T.title)+'</h4><div class="tablewrap"><table class="cmp"><thead><tr>'+T.head.map((x,j)=>'<th'+(j===1?' class="h"':j===2?' class="s"':'')+'>'+esc(x)+'</th>').join("")+'</tr></thead><tbody>';
+      T.rows.forEach(r=>{h+=r[1]===null?'<tr class="grp"><td colspan="'+n+'">'+esc(r[0])+'</td></tr>':'<tr>'+r.map((x,j)=>'<td'+(j===1?' class="h"':j===2?' class="s"':'')+'>'+esc(x)+'</td>').join("")+'</tr>'});
+      h+='</tbody></table></div><p class="src">'+esc(T.note)+'</p></div>';});
+    (c.notes||[]).forEach(([t,x,kk])=>{h+='<div class="note '+(kk||"")+'"><h4>'+esc(t)+'</h4><div>'+esc(x)+'</div></div>'});
+    h+='<div class="gotit"><button class="btn ghost" style="--k:'+k+'" data-read="'+c.id+'">Mark as read</button>'+(i<CH.length-1?'<button class="btn ghost" style="--k:'+CHCOL[CH[i+1].id]+'" data-next="'+CH[i+1].id+'">Next: '+esc(CH[i+1].title)+'</button>':'<button class="btn" style="--k:var(--c4)" data-quiz="1">Go to the quiz</button>')+'</div></div>';
+    art.innerHTML=h;box.appendChild(art);
+  });
+  box.addEventListener("click",e=>{
+    const r=e.target.closest("[data-read]");if(r){toggleRead(r.dataset.read);return}
+    const n=e.target.closest("[data-next]");if(n){openChapter(n.dataset.next);return}
+    const pm=e.target.closest("[data-pm]");if(pm){openPM(pm.dataset.pm);return}
+    if(e.target.closest("[data-quiz]"))show("quiz");
+  });
+  paintRead();
+  const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)toc.querySelectorAll("button").forEach(b=>b.setAttribute("aria-current",b.dataset.go===en.target.id?"true":"false"))})},{rootMargin:"-40% 0px -55% 0px"});
+  CH.forEach(c=>io.observe(document.getElementById(c.id)));
+}
+function openPM(t){show("pm");if(t){pmSel=t;drawPM();setTimeout(()=>{const b=document.getElementById("pmbody");if(b)b.scrollIntoView({behavior:reduced()?"auto":"smooth",block:"start"})},60)}}
+function openChapter(id){const t=document.getElementById(id);if(t)setTimeout(()=>t.scrollIntoView({behavior:reduced()?"auto":"smooth",block:"start"}),40)}
+function toggleRead(id){const i=S.read.indexOf(id);if(i<0)S.read.push(id);else S.read.splice(i,1);save();paintRead();meter()}
+function paintRead(){
+  document.querySelectorAll("[data-read]").forEach(b=>{const on=S.read.includes(b.dataset.read);b.classList.toggle("done",on);b.classList.toggle("ghost",!on);b.textContent=on?"✓ Read":"Mark as read"});
+  document.querySelectorAll("#toc button").forEach(b=>b.classList.toggle("isread",S.read.includes(b.dataset.go)));
+}
+
+/* ================= CELEBRATION ================= */
+function burst(from){
+  if(reduced())return;
+  const r=from.getBoundingClientRect(),cols=["#2F6BF2","#E0457B","#E08A00","#7B4AE2","#0C9DAE","#13A36E","#FFC53D"];
+  for(let i=0;i<16;i++){
+    const s=el("span",{class:"spark"});const a=Math.random()*Math.PI*2,d=40+Math.random()*60;
+    s.style.left=(r.left+r.width/2)+"px";s.style.top=(r.top+r.height/2)+"px";s.style.background=cols[i%cols.length];
+    s.style.setProperty("--dx",(Math.cos(a)*d).toFixed(0)+"px");s.style.setProperty("--dy",(Math.sin(a)*d-20).toFixed(0)+"px");
+    document.body.appendChild(s);setTimeout(()=>s.remove(),850);
+  }
+}
+
+/* ================= TRICKS ================= */
+function buildTricks(){
+  const g=$("#trickgrid");
+  TRICKS.forEach((k,i)=>{
+    let h='<div class="th"><span class="micro tag">memory device</span><h3>'+esc(k.t)+'</h3><div class="hook">'+esc(k.hook)+'</div></div><div class="tb">';
+    if(k.letters)h+='<div class="letters">'+k.letters.map(([a,b])=>'<span><b>'+esc(a)+'</b>'+esc(b)+'</span>').join("")+'</div>';
+    if(k.p)h+='<p>'+esc(k.p)+'</p>';
+    h+='<div class="src">Fact from: '+esc(k.src)+'</div></div>';
+    g.appendChild(el("div",{class:"card trick",style:"--k:"+(k.col||TRICKCOL[i%TRICKCOL.length])},h));
+  });
+}
+
+/* ================= FLASHCARDS ================= */
+let fcTopic="All",fcList=[],fcI=0;
+function fcTopics(){return ["All","Starred"].concat([...new Set(CARDS.map(c=>c[0]))])}
+function buildCards(){
+  const bar=$("#fcbar");
+  fcTopics().forEach(t=>{const b=el("button",{class:"chip","aria-pressed":t===fcTopic?"true":"false","data-t":t,style:"--k:"+(TOPICCOL[t]||"var(--c1)")},'<i></i>'+esc(t));b.addEventListener("click",()=>{fcTopic=t;bar.querySelectorAll(".chip[data-t]").forEach(c=>c.setAttribute("aria-pressed",c.dataset.t===t?"true":"false"));fcFilter()});bar.appendChild(b)});
+  const sh=el("button",{class:"btn ghost",style:"--k:var(--c8)"},"Shuffle");sh.addEventListener("click",()=>{fcList=shuffle(fcList);fcI=0;fcShow()});bar.appendChild(sh);
+  const flip=$("#flip");
+  flip.addEventListener("click",()=>flip.classList.toggle("turned"));
+  flip.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();flip.classList.toggle("turned")}else if(e.key==="ArrowRight")fcMove(1);else if(e.key==="ArrowLeft")fcMove(-1)});
+  $("#fcNext").addEventListener("click",()=>fcMove(1));$("#fcPrev").addEventListener("click",()=>fcMove(-1));
+  $("#fcStar").addEventListener("click",e=>{if(!fcList.length)return;const id=fcList[fcI];const i=S.stars.indexOf(id);if(i<0){S.stars.push(id);burst(e.currentTarget)}else S.stars.splice(i,1);save();meter();fcShow()});
+  fcFilter();
+}
+function fcFilter(){fcList=CARDS.map((c,i)=>i).filter(i=>fcTopic==="All"||(fcTopic==="Starred"?S.stars.includes(i):CARDS[i][0]===fcTopic));fcI=0;fcShow()}
+function fcMove(d){if(!fcList.length)return;fcI=(fcI+d+fcList.length)%fcList.length;$("#flip").classList.remove("turned");setTimeout(fcShow,180)}
+function fcShow(){
+  const st=$("#fcStar"),flip=$("#flip");
+  if(!fcList.length){flip.style.setProperty("--k","#E0A800");$("#fcQ").textContent=fcTopic==="Starred"?"No starred cards yet. Star a card you find hard and it will wait for you here.":"No cards.";["#fcA","#fcL","#fcS","#fcCount"].forEach(s=>$(s).textContent="");$("#fcTopic").textContent=fcTopic;st.setAttribute("aria-pressed","false");return}
+  const i=fcList[fcI],c=CARDS[i];
+  flip.style.setProperty("--k",TOPICCOL[c[0]]||"var(--c1)");
+  flip.querySelectorAll(".face").forEach(f=>f.style.setProperty("--k",TOPICCOL[c[0]]||"var(--c1)"));
+  $("#fcTopic").textContent=c[0];$("#fcCount").textContent=(fcI+1)+" of "+fcList.length;
+  $("#fcQ").textContent=c[1];$("#fcA").textContent=c[2];$("#fcL").textContent=c[3];$("#fcS").textContent=c[4];
+  const on=S.stars.includes(i);st.setAttribute("aria-pressed",on?"true":"false");st.querySelector("span").textContent=on?"Starred":"Star";
+}
+
+/* ================= QUIZ ================= */
+let qOrder=[],qI=0,qScore=0,qWrong=[],qLocked=false;
+function quizStart(){qOrder=shuffle(QUIZ.map((_,i)=>i));qI=0;qScore=0;qWrong=[];quizShow()}
+function quizShow(){
+  const box=$("#quiz");qLocked=false;
+  if(qI>=qOrder.length){
+    if(S.quizBest==null||qScore>S.quizBest){S.quizBest=qScore;save()}meter();
+    const pct=qScore/QUIZ.length,C=2*Math.PI*70;
+    const msg=pct>=.8?"Strong. Now try the case files.":pct>=.6?"Good base. Go back over the ones below, then try again.":"Worth another pass through the notes first, then come back.";
+    box.innerHTML='<div class="final"><div class="micro">Your score</div><div class="ringbig"><svg viewBox="0 0 170 170"><circle class="bg" cx="85" cy="85" r="70"/><circle class="fg" id="qring" cx="85" cy="85" r="70" style="stroke-dasharray:'+C+';stroke-dashoffset:'+C+'"/></svg><b>'+qScore+'/'+QUIZ.length+'</b></div><p>'+esc(msg)+'</p><button class="btn" id="qAgain" style="--k:var(--c4)">Try again</button></div>'+(qWrong.length?'<div class="reviewlist"><h4 style="font-size:20px">Look again at these</h4>'+qWrong.map(i=>'<div><b>'+esc(QUIZ[i].q)+'</b><br>'+esc(QUIZ[i].o[QUIZ[i].a])+'. '+esc(QUIZ[i].e)+'</div>').join("")+'</div>':'');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{$("#qring").style.strokeDashoffset=C*(1-pct)}));
+    $("#qAgain").addEventListener("click",quizStart);return;
+  }
+  const Q=QUIZ[qOrder[qI]],order=shuffle(Q.o.map((_,i)=>i));
+  box.innerHTML='<div class="qhead"><span class="micro">Question '+(qI+1)+' of '+QUIZ.length+'</span><span class="micro">Score '+qScore+'</span></div><div class="qprog"><i style="width:'+(qI/QUIZ.length*100)+'%"></i></div><div class="qtext">'+esc(Q.q)+'</div><div class="opts">'+order.map((i,j)=>'<button class="opt" data-i="'+i+'"><span class="L">'+"ABCD"[j]+'</span>'+esc(Q.o[i])+'</button>').join("")+'</div><div class="expl note"></div><div class="qfoot"><span class="src">Source: '+esc(Q.s)+'</span><button class="btn" id="qNext" style="--k:var(--c4);visibility:hidden">Next question</button></div>';
+  box.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>answer(b,Q)));
+  $("#qNext").addEventListener("click",()=>{qI++;quizShow()});
+}
+function answer(b,Q){
+  if(qLocked)return;qLocked=true;
+  const box=$("#quiz"),ok=+b.dataset.i===Q.a;
+  box.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.i===Q.a)x.classList.add("right")});
+  if(ok){qScore++;burst(b)}else{b.classList.add("wrong");qWrong.push(qOrder[qI])}
+  const ex=box.querySelector(".expl");ex.classList.add("on",ok?"ok":"bad");ex.innerHTML='<h4>'+(ok?"Right.":"Not quite.")+'</h4><div>'+esc(Q.e)+'</div>';
+  const n=$("#qNext");n.style.visibility="visible";n.focus();
+}
+document.addEventListener("keydown",e=>{
+  if(current!=="quiz"||e.target.closest("input,textarea"))return;
+  const n="1234".indexOf(e.key);if(n<0)return;
+  const b=document.querySelectorAll("#quiz .opt")[n];if(b&&!b.disabled)b.click();
+});
+
+/* ================= CASES ================= */
+function buildCases(){
+  const g=$("#casegrid");
+  CASES.forEach((c,ci)=>{
+    const d=el("div",{class:"case",style:"--k:"+CASECOL[ci%CASECOL.length]});
+    d.innerHTML='<span class="ftab">CASE FILE '+(ci+1)+'</span><h3>'+esc(c.t)+'</h3><ul class="find">'+c.f.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul><p><b>'+esc(c.q)+'</b></p><div class="opts">'+c.o.map((o,i)=>'<button class="opt" data-i="'+i+'">'+esc(o)+'</button>').join("")+'</div><div class="expl note"></div>';
+    d.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{
+      if(d.dataset.done)return;d.dataset.done=1;
+      const ok=+b.dataset.i===c.a;
+      d.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.i===c.a)x.classList.add("right")});
+      if(ok)burst(b);else b.classList.add("wrong");
+      const ex=d.querySelector(".expl");ex.classList.add("on",ok?"ok":"bad");ex.innerHTML='<h4>'+(ok?"Right.":"Think again.")+'</h4><div>'+esc(c.e)+'</div>';
+    }));
+    g.appendChild(d);
+  });
+}
+
+/* ================= HISTORY ================= */
+let factOrder=[],factI=0;
+function nextFact(){
+  const f=$("#fact");f.classList.add("fade");
+  setTimeout(()=>{if(factI>=factOrder.length){factOrder=shuffle(FACTS.map((_,i)=>i));factI=0}const x=FACTS[factOrder[factI++]];f.textContent=x[0];$("#factsrc").textContent="Source: "+x[1];f.classList.remove("fade")},260);
+}
+function initials(n){return n.split(/\s+/).filter(w=>/^[A-Z]/.test(w)&&w!=="and").slice(0,2).map(w=>w[0]).join("")}
+function buildHistory(){
+  const tl=$("#timeline");
+  PEOPLE.forEach((p,i)=>tl.appendChild(el("div",{class:"card tl",style:"--k:"+PEOPLECOL[i%PEOPLECOL.length]},'<div class="av" aria-hidden="true">'+esc(initials(p.n))+'</div><div><div class="yr">'+esc(p.y)+'</div><h3>'+esc(p.n)+'</h3><p>'+esc(p.p)+'</p><div class="src">'+esc(p.s)+'</div></div>')));
+  factOrder=shuffle(FACTS.map((_,i)=>i));nextFact();
+  $("#factNext").addEventListener("click",nextFact);
+}
+
+/* ================= WATCH ================= */
+function buildWatch(){
+  const g=$("#vidgrid");
+  VIDEOS.forEach(v=>{
+    const read=v.k==="Reading";
+    g.appendChild(el("div",{class:"card vid",style:"--k:"+(VIDCOL[v.k]||"var(--c4)")},'<div class="thumb"><span class="kind">'+esc(v.k)+'</span><span class="play">'+(read?ico("learn"):'<svg class="ico" viewBox="0 0 24 24"><path d="'+IC.play+'"/></svg>')+'</span></div><div class="vb"><h3>'+esc(v.t)+'</h3><p>'+esc(v.w)+'</p><a class="btn" style="--k:'+(VIDCOL[v.k]||"var(--c4)")+'" href="'+esc(v.u)+'" target="_blank" rel="noopener noreferrer">'+(read?"Open the page":"Watch on YouTube")+'</a></div>'));
+  });
+}
+
+/* ================= THEME, RESET ================= */
+function buildTheme(){
+  let t=null;try{t=localStorage.getItem(KEY+".theme")}catch(e){}
+  if(t)document.documentElement.setAttribute("data-theme",t);
+  $("#themeBtn").addEventListener("click",()=>{
+    const cur=document.documentElement.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+    const nx=cur==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",nx);
+    try{localStorage.setItem(KEY+".theme",nx)}catch(e){}
+    if(current==="maps")setTimeout(wire,50);
+  });
+  $("#resetAll").addEventListener("click",()=>{if(!confirm("Clear your read marks, stars and best scores on this device?"))return;S={seen:[],read:[],stars:[],quizBest:null,sortBest:null};save();paintRead();fcFilter();meter()});
+}
+
+/* ================= BOOT (kept last so every declaration above exists) ================= */
+load();
+buildTabs();buildStart();buildMapSwitch();buildLearn();buildPM();buildLab();buildTricks();buildCards();quizStart();buildCases();buildHistory();buildWatch();buildTheme();meter();
+const start=(location.hash||"").slice(1);
+show(TABS.some(t=>t[0]===start)?start:"start");
+</script>
+<div id="fw-visits" class="fw-visits" hidden aria-hidden="true">
+  <div class="fw-dial"><span class="fw-lab">This page</span><span class="fw-reels" id="fw-page"></span></div>
+  <span class="fw-sep"></span>
+  <div class="fw-dial"><span class="fw-lab">The Workbench</span><span class="fw-reels" id="fw-site"></span></div>
+</div>
+<style>
+.fw-visits{
+  display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;
+  margin:0;padding:22px 20px 30px;
+  font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+.fw-dial{display:flex;align-items:center;gap:9px}
+.fw-lab{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.55}
+.fw-reels{display:inline-flex;gap:2px}
+.fw-reel{
+  position:relative;overflow:hidden;width:1.05em;height:1.55em;border-radius:3px;
+  font-size:16px;line-height:1.55em;text-align:center;
+}
+.fw-reel::before{content:"";position:absolute;inset:0;background:currentColor;opacity:.07;border-radius:3px}
+.fw-reel .fw-strip{position:absolute;left:0;right:0;top:0;z-index:1;transition:transform 1.05s cubic-bezier(.16,.84,.26,1)}
+.fw-reel .fw-strip i{display:block;height:1.55em;font-style:normal;opacity:.85}
+.fw-reel:nth-child(2) .fw-strip{transition-duration:1.18s}
+.fw-reel:nth-child(3) .fw-strip{transition-duration:1.31s}
+.fw-reel:nth-child(4) .fw-strip{transition-duration:1.44s}
+.fw-reel:nth-child(5) .fw-strip{transition-duration:1.57s}
+.fw-reel:nth-child(6) .fw-strip{transition-duration:1.7s}
+.fw-sep{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.3}
+@media (max-width:480px){ .fw-visits{gap:14px} .fw-reel{font-size:15px} .fw-lab{font-size:9.5px} }
+@media (prefers-reduced-motion: reduce){ .fw-reel .fw-strip{transition:none} }
+@media print{ .fw-visits{display:none} }
+</style>
+<script>
+(function(){
+  var PROJECT="ospe-runner", KEY="AIzaSyAy_9SKkCaNTR1rYFZYF_6JLYtmwnk0MfM";
+  var base="https://firestore.googleapis.com/v1/projects/"+PROJECT+"/databases/(default)/documents";
+  var page=(location.pathname.replace(/^\/|\/$|index\.html$/g,"")||"home").replace(/[^A-Za-z0-9_-]+/g,"-").slice(0,80);
+  var box=document.getElementById("fw-visits");
+  var got={};
+
+  function docPath(k){ return "projects/"+PROJECT+"/databases/(default)/documents/counters/"+k; }
+  function post(body){
+    return fetch(base+":commit?key="+KEY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})
+      .then(function(r){ return r.ok?r.json():Promise.reject(r.status); });
+  }
+  function bump(k){
+    return post({writes:[{transform:{document:docPath(k),fieldTransforms:[{fieldPath:"hits",increment:{integerValue:"1"}}]},currentDocument:{exists:true}}]})
+      .then(function(o){ var t=o.writeResults&&o.writeResults[0]&&o.writeResults[0].transformResults; return t&&t[0]?Number(t[0].integerValue):0; })
+      .catch(function(){
+        return post({writes:[{update:{name:docPath(k),fields:{hits:{integerValue:"1"}}},currentDocument:{exists:false}}]}).then(function(){ return 1; });
+      });
+  }
+  function read(k){
+    return fetch(base+"/counters/"+k+"?key="+KEY).then(function(r){ return r.ok?r.json():null; })
+      .then(function(o){ return o&&o.fields&&o.fields.hits?Number(o.fields.hits.integerValue):0; });
+  }
+  function seen(){ try{ return sessionStorage.getItem("fw-counted:"+page)==="1"; }catch(e){ return false; } }
+  function mark(){ try{ sessionStorage.setItem("fw-counted:"+page,"1"); }catch(e){} }
+
+  // Each digit is a reel of 0 to 9 that rolls to its place.
+  function roll(el,n){
+    var s=String(Math.max(0,Math.round(n)));
+    el.innerHTML=s.split("").map(function(){
+      return '<span class="fw-reel"><span class="fw-strip">'+
+        "0123456789".split("").map(function(d){ return "<i>"+d+"</i>"; }).join("")+"</span></span>";
+    }).join("");
+    var strips=el.querySelectorAll(".fw-strip");
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        s.split("").forEach(function(d,i){ strips[i].style.transform="translateY(-"+(Number(d)*1.55)+"em)"; });
+      });
+    });
+  }
+  function show(k,n){
+    got[k]=n;
+    if(got.page>0||got.site>0) box.hidden=false;
+    if(k==="page") roll(document.getElementById("fw-page"),n);
+    if(k==="site") roll(document.getElementById("fw-site"),n);
+  }
+  function fail(){ if(!(got.page>0||got.site>0)) box.hidden=true; }
+
+  if(seen()){
+    read(page).then(function(n){ show("page",n); }).catch(fail);
+    read("_site").then(function(n){ show("site",n); }).catch(fail);
+    return;
+  }
+  bump(page).then(function(n){ mark(); show("page",n); }).catch(fail);
+  bump("_site").then(function(n){ show("site",n); }).catch(fail);
+})();
+</script>
+</body>
+</html>

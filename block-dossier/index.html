@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   THE BLOCK DOSSIER
+   Palette derived from the vernacular of the subject itself:
+   the ultrasound console (near-black screen, hyperechoic white)
+   and the universal illustration key of regional anaesthesia —
+   nerve yellow, artery red, vein blue, muscle green.
+   Red is reserved for one meaning only: danger.
+   ============================================================ */
+:root{
+  --console:#0A0D10;
+  --panel:#12171C;
+  --panel-2:#192027;
+  --rule:#28323C;
+  --rule-soft:#1E262E;
+  --echo:#E9EDF1;
+  --echo-dim:#93A0AC;
+  --echo-faint:#65727E;
+
+  --nerve:#F5C518;      /* upper limb  */
+  --vein:#4FA8CC;       /* lower limb  */
+  --muscle:#8FBF6A;     /* trunk & chest wall */
+  --neuraxis:#C285D8;   /* neuraxial   */
+  --artery:#E4574B;     /* DANGER ONLY */
+  --good:#6FBF73;
+
+  --fs-display:'Barlow Condensed',"Arial Narrow",sans-serif;
+  --fs-body:'IBM Plex Sans',system-ui,-apple-system,Segoe UI,sans-serif;
+  --fs-data:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+
+  --maxw:1120px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--console);
+  color:var(--echo);
+  font-family:var(--fs-body);
+  font-size:15px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  position:relative;
+  overflow-x:hidden;
+}
+/* faint ownership watermark, non-interactive */
+body::before{
+  content:"Dr Sheetal · HIMS · SRHU";
+  position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
+  font-family:var(--fs-display); font-size:clamp(28px,7vw,74px); font-weight:600;
+  letter-spacing:.06em; color:#FFFFFF; opacity:.022; transform:rotate(-24deg);
+  pointer-events:none; z-index:0; white-space:nowrap; text-align:center;
+}
+.wrap{position:relative; z-index:1; max-width:var(--maxw); margin:0 auto; padding:0 20px 80px}
+
+/* ---------- header ---------- */
+header.top{border-bottom:1px solid var(--rule); margin-bottom:22px; padding:26px 0 18px}
+.eyebrow{
+  font-family:var(--fs-data); font-size:11px; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--echo-faint); margin:0 0 6px
+}
+h1{
+  font-family:var(--fs-display); font-weight:700; font-size:clamp(34px,6.2vw,58px);
+  line-height:.95; letter-spacing:-.01em; margin:0 0 8px; text-transform:uppercase;
+}
+h1 .thin{font-weight:400; color:var(--echo-dim)}
+.byline{font-size:13.5px; color:var(--echo-dim); margin:0; max-width:62ch}
+.byline b{color:var(--echo); font-weight:600}
+
+/* ---------- legend / region key (the signature element) ---------- */
+.legend{
+  display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+  margin:18px 0 0; padding:10px 12px;
+  background:var(--panel); border:1px solid var(--rule-soft); border-radius:4px;
+}
+.legend .lbl{
+  font-family:var(--fs-data); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--echo-faint); margin-right:4px
+}
+.key{
+  display:inline-flex; align-items:center; gap:7px; padding:4px 10px 4px 8px;
+  border:1px solid var(--rule); border-radius:3px; background:transparent;
+  font-family:var(--fs-data); font-size:11px; letter-spacing:.05em; text-transform:uppercase;
+  color:var(--echo-dim); cursor:pointer; transition:border-color .15s,color .15s,background .15s;
+}
+.key:hover{color:var(--echo); border-color:var(--echo-faint)}
+.key .dot{width:9px; height:9px; border-radius:50%; flex:none}
+.key[aria-pressed="true"]{background:var(--panel-2); color:var(--echo); border-color:currentColor}
+
+/* ---------- tabs ---------- */
+nav.tabs{display:flex; gap:0; margin:20px 0 26px; border-bottom:1px solid var(--rule); overflow-x:auto; scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+.tab{
+  appearance:none; background:none; border:0; border-bottom:2px solid transparent;
+  color:var(--echo-faint); font-family:var(--fs-display); font-size:17px; font-weight:600;
+  letter-spacing:.06em; text-transform:uppercase; padding:10px 18px; cursor:pointer; white-space:nowrap;
+  transition:color .15s, border-color .15s;
+}
+.tab:hover{color:var(--echo-dim)}
+.tab[aria-selected="true"]{color:var(--nerve); border-bottom-color:var(--nerve)}
+.tab:focus-visible,.key:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{
+  outline:2px solid var(--nerve); outline-offset:2px
+}
+.panel[hidden]{display:none}
+
+/* ---------- generic bits ---------- */
+h2.sect{font-family:var(--fs-display); font-size:26px; font-weight:600; letter-spacing:.03em; text-transform:uppercase; margin:0 0 4px}
+p.lede{color:var(--echo-dim); margin:0 0 20px; max-width:70ch; font-size:14px}
+.mono{font-family:var(--fs-data)}
+.pill{
+  display:inline-block; font-family:var(--fs-data); font-size:10px; letter-spacing:.12em;
+  text-transform:uppercase; padding:2px 7px; border-radius:2px; border:1px solid currentColor
+}
+.toolbar{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:18px}
+input[type=search],input[type=number],select{
+  background:var(--panel); border:1px solid var(--rule); color:var(--echo);
+  font-family:var(--fs-body); font-size:14px; padding:8px 11px; border-radius:3px;
+}
+input[type=search]{min-width:220px; flex:1}
+.btn{
+  appearance:none; background:var(--panel-2); border:1px solid var(--rule); color:var(--echo);
+  font-family:var(--fs-display); font-size:15px; font-weight:600; letter-spacing:.06em;
+  text-transform:uppercase; padding:9px 18px; border-radius:3px; cursor:pointer;
+  transition:background .15s,border-color .15s,color .15s;
+}
+.btn:hover{border-color:var(--echo-faint)}
+.btn.primary{background:var(--nerve); color:#141414; border-color:var(--nerve)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent}
+.count{font-family:var(--fs-data); font-size:11.5px; color:var(--echo-faint); letter-spacing:.06em}
+
+/* ---------- block grid ---------- */
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(258px,1fr)); gap:12px}
+.card{
+  position:relative; text-align:left; background:var(--panel); border:1px solid var(--rule-soft);
+  border-left:3px solid var(--accent,var(--rule)); border-radius:3px; padding:14px 15px 13px;
+  cursor:pointer; color:inherit; font:inherit; transition:border-color .15s, background .15s, transform .15s;
+}
+.card:hover{background:var(--panel-2); border-color:var(--rule); border-left-color:var(--accent); transform:translateY(-1px)}
+.card h3{font-family:var(--fs-display); font-size:20px; font-weight:600; letter-spacing:.02em; margin:0 0 3px; line-height:1.1}
+.card .sub{font-size:12.5px; color:var(--echo-dim); margin:0 0 10px}
+.card .meta{display:flex; gap:6px; flex-wrap:wrap; align-items:center}
+.card .meta .pill{color:var(--accent)}
+.star{
+  position:absolute; top:10px; right:10px; background:none; border:0; cursor:pointer;
+  color:var(--echo-faint); font-size:16px; line-height:1; padding:4px; border-radius:3px;
+}
+.star[aria-pressed="true"]{color:var(--nerve)}
+.star:hover{color:var(--echo)}
+
+/* ---------- block detail ---------- */
+.detail{background:var(--panel); border:1px solid var(--rule); border-radius:4px; padding:22px 22px 26px}
+.detail-head{display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; align-items:flex-start; border-bottom:1px solid var(--rule-soft); padding-bottom:16px; margin-bottom:18px}
+.detail-head h3{font-family:var(--fs-display); font-size:clamp(26px,4vw,38px); font-weight:700; text-transform:uppercase; letter-spacing:.01em; margin:0 0 5px; line-height:1}
+.detail-head .sub{color:var(--echo-dim); font-size:14px; margin:0}
+.detail-cols{display:grid; grid-template-columns:minmax(0,1fr) 250px; gap:26px}
+@media(max-width:800px){.detail-cols{grid-template-columns:1fr}}
+.field{margin:0 0 15px}
+.field dt{
+  font-family:var(--fs-data); font-size:10.5px; letter-spacing:.15em; text-transform:uppercase;
+  color:var(--echo-faint); margin-bottom:4px
+}
+.field dd{margin:0; font-size:14.2px}
+.field.danger dt{color:var(--artery)}
+.field.danger dd{color:#F3C7C2}
+.field.pearl{background:var(--panel-2); border-left:2px solid var(--nerve); padding:11px 13px; border-radius:0 3px 3px 0}
+.field.pearl dt{color:var(--nerve)}
+.field ul{margin:0; padding-left:17px}
+.field li{margin-bottom:3px}
+.data-row{display:flex; flex-wrap:wrap; gap:18px; margin:0 0 18px; padding:12px 14px; background:var(--panel-2); border-radius:3px}
+.data-row div{min-width:96px}
+.data-row .k{font-family:var(--fs-data); font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--echo-faint); display:block}
+.data-row .v{font-family:var(--fs-data); font-size:15px; color:var(--echo)}
+
+/* ---------- coverage figure ---------- */
+.figbox{background:var(--panel-2); border:1px solid var(--rule-soft); border-radius:3px; padding:14px; text-align:center}
+.figbox svg{width:100%; max-width:190px; height:auto; display:block; margin:0 auto}
+.figbox figcaption{font-family:var(--fs-data); font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--echo-faint); margin-top:10px; line-height:1.7}
+.zone{fill:#1F272F; stroke:#2E3841; stroke-width:1}
+.zone.cov{fill:var(--accent); stroke:var(--accent); fill-opacity:.85}
+.zone.part{fill:var(--accent); stroke:var(--accent); fill-opacity:.28}
+.figkey{display:flex; justify-content:center; gap:12px; margin-top:9px; font-family:var(--fs-data); font-size:9.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--echo-faint)}
+.figkey i{display:inline-block; width:9px; height:9px; margin-right:4px; vertical-align:-1px; background:var(--accent)}
+.figkey i.p{opacity:.3}
+
+/* ---------- flashcards ---------- */
+.deck{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:12px}
+.flip{display:block; width:100%; background:none; border:0; padding:0; perspective:1000px; cursor:pointer; font:inherit; color:inherit; text-align:left}
+.flip-in{display:block; position:relative; width:100%; height:210px; transition:transform .5s; transform-style:preserve-3d}
+.flip[aria-pressed="true"] .flip-in{transform:rotateY(180deg)}
+.face{
+  position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden;
+  background:var(--panel); border:1px solid var(--rule-soft); border-top:3px solid var(--accent);
+  border-radius:3px; padding:15px; display:flex; flex-direction:column; justify-content:center; overflow:auto
+}
+.face.back{transform:rotateY(180deg); background:var(--panel-2)}
+.face .tag{font-family:var(--fs-data); font-size:9.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:8px}
+.face .q{font-family:var(--fs-display); font-size:19px; font-weight:600; line-height:1.15; letter-spacing:.01em}
+.face .a{font-size:13.5px; line-height:1.5}
+.face .hint{font-family:var(--fs-data); font-size:9.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--echo-faint); margin-top:auto; padding-top:10px}
+@media(prefers-reduced-motion:reduce){.flip-in{transition:none}.card{transition:none}}
+
+/* ---------- quiz ---------- */
+.q-card{background:var(--panel); border:1px solid var(--rule-soft); border-radius:3px; padding:18px 20px; margin-bottom:12px}
+.q-stem{font-size:15px; margin:0 0 13px}
+.q-num{font-family:var(--fs-data); font-size:10.5px; letter-spacing:.14em; color:var(--echo-faint); text-transform:uppercase; display:block; margin-bottom:7px}
+.opt{
+  display:block; width:100%; text-align:left; background:var(--panel-2); border:1px solid var(--rule-soft);
+  color:var(--echo); font:inherit; font-size:14px; padding:10px 13px; border-radius:3px; margin-bottom:7px; cursor:pointer;
+  transition:border-color .12s, background .12s;
+}
+.opt:hover:not(:disabled){border-color:var(--echo-faint)}
+.opt:disabled{cursor:default}
+.opt .ltr{font-family:var(--fs-data); color:var(--echo-faint); margin-right:9px}
+.opt.right{border-color:var(--good); background:rgba(111,191,115,.10)}
+.opt.right .ltr{color:var(--good)}
+.opt.wrong{border-color:var(--artery); background:rgba(228,87,75,.10)}
+.opt.wrong .ltr{color:var(--artery)}
+.explain{margin:10px 0 0; padding:11px 13px; background:var(--panel-2); border-left:2px solid var(--nerve); border-radius:0 3px 3px 0; font-size:13.5px}
+.explain b{color:var(--nerve); font-weight:600}
+.scorebar{
+  position:sticky; top:0; z-index:5; background:var(--console); border-bottom:1px solid var(--rule);
+  padding:11px 0; margin-bottom:16px; display:flex; gap:20px; align-items:center; flex-wrap:wrap
+}
+.scorebar .n{font-family:var(--fs-data); font-size:13px}
+.scorebar .n b{color:var(--nerve); font-size:18px}
+
+/* ---------- sequencer ---------- */
+.seq-cols{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+@media(max-width:820px){.seq-cols{grid-template-columns:1fr}}
+.bank,.tray{background:var(--panel); border:1px solid var(--rule-soft); border-radius:3px; padding:14px; min-height:120px}
+.bank h4,.tray h4{font-family:var(--fs-data); font-size:10.5px; letter-spacing:.15em; text-transform:uppercase; color:var(--echo-faint); margin:0 0 11px; font-weight:500}
+.step{
+  display:block; width:100%; text-align:left; background:var(--panel-2); border:1px solid var(--rule-soft);
+  color:var(--echo); font:inherit; font-size:13.6px; padding:9px 12px; border-radius:3px; margin-bottom:7px; cursor:pointer;
+  transition:border-color .12s,background .12s;
+}
+.step:hover{border-color:var(--echo-faint)}
+.step .idx{font-family:var(--fs-data); font-size:11px; color:var(--nerve); margin-right:9px}
+.step.ok{border-color:var(--good); background:rgba(111,191,115,.09)}
+.step.bad{border-color:var(--artery); background:rgba(228,87,75,.10)}
+.step .why{display:block; font-size:12px; color:var(--echo-dim); margin-top:4px}
+.phasechip{font-family:var(--fs-data); font-size:9.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--echo-faint)}
+
+/* ---------- dose calculator ---------- */
+.calc{display:grid; grid-template-columns:280px minmax(0,1fr); gap:22px}
+@media(max-width:820px){.calc{grid-template-columns:1fr}}
+.calc-form{background:var(--panel); border:1px solid var(--rule-soft); border-radius:3px; padding:18px}
+.calc-form label{display:block; font-family:var(--fs-data); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--echo-faint); margin:0 0 5px}
+.calc-form .row{margin-bottom:15px}
+.calc-form input,.calc-form select{width:100%}
+.chk{display:flex; align-items:center; gap:9px; font-family:var(--fs-body); font-size:14px; color:var(--echo); text-transform:none; letter-spacing:0}
+.readout{background:var(--panel); border:1px solid var(--rule); border-radius:3px; padding:20px}
+.big{font-family:var(--fs-data); font-size:clamp(30px,7vw,52px); font-weight:600; color:var(--nerve); line-height:1; margin:0}
+.big small{font-size:18px; color:var(--echo-dim); font-weight:400}
+.conc-table{width:100%; border-collapse:collapse; margin-top:18px; font-family:var(--fs-data); font-size:13.5px}
+.conc-table th{text-align:left; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--echo-faint); font-weight:500; padding:6px 8px; border-bottom:1px solid var(--rule)}
+.conc-table td{padding:8px; border-bottom:1px solid var(--rule-soft)}
+.conc-table td:last-child{color:var(--nerve)}
+.warn{
+  margin-top:18px; padding:13px 15px; border:1px solid var(--artery); border-radius:3px;
+  background:rgba(228,87,75,.08); font-size:13.5px; color:#F3C7C2
+}
+.warn b{color:var(--artery)}
+
+/* ---------- misc ---------- */
+.empty{color:var(--echo-faint); font-size:14px; padding:40px 0; text-align:center}
+footer.foot{border-top:1px solid var(--rule); margin-top:46px; padding-top:20px; font-size:12.5px; color:var(--echo-faint); line-height:1.7}
+footer.foot b{color:var(--echo-dim)}
+footer.foot a{color:var(--echo-dim)}
+footer.foot .licence{border:1px solid var(--rule); border-left:3px solid var(--nerve); background:var(--panel); padding:12px 15px; border-radius:0 3px 3px 0; margin-top:16px}
+.disclaimer{border:1px solid var(--rule); border-left:3px solid var(--artery); background:var(--panel); padding:13px 15px; border-radius:0 3px 3px 0; font-size:13px; color:var(--echo-dim); margin-bottom:22px}
+.disclaimer b{color:var(--artery)}
+.srcnote{font-size:12.5px; color:var(--echo-faint); margin-top:16px}
+</style>
+<title>Regional Anaesthesia Blocks for MD Anaesthesia: The Block Dossier</title>
+<meta name="description" content="Seventeen nerve blocks for MD Anaesthesia: target, sonoanatomy, coverage and what each misses, with flashcards, MCQs, a safe-conduct drill and a dose calculator.">
+<meta name="author" content="Dr Sheetal">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://forensicworkbench.com/block-dossier/">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">
+<link rel="icon" href="/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Forensic Medicine Workbench">
+<meta property="og:title" content="The Block Dossier: Regional Anaesthesia">
+<meta property="og:description" content="Seventeen nerve blocks for MD Anaesthesia: target, sonoanatomy, coverage and what each misses, with flashcards, MCQs, a safe-conduct drill and a dose calculator.">
+<meta property="og:url" content="https://forensicworkbench.com/block-dossier/">
+<meta property="og:image" content="https://forensicworkbench.com/seal-card.jpg">
+<meta property="og:image:alt" content="Forensic Medicine Workbench">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "The Block Dossier: Regional Anaesthesia",
+ "alternateName": "FMT-30",
+ "description": "Seventeen nerve blocks for MD Anaesthesia: target, sonoanatomy, coverage and what each misses, with flashcards, MCQs, a safe-conduct drill and a dose calculator.",
+ "url": "https://forensicworkbench.com/block-dossier/",
+ "inLanguage": "en-IN",
+ "learningResourceType": [
+  "Study notes",
+  "Flashcards",
+  "Quiz"
+ ],
+ "isAccessibleForFree": true,
+ "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+ "dateModified": "2026-12-27",
+ "author": {
+  "@type": "Person",
+  "name": "Dr Sheetal"
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "name": "Forensic Medicine Workbench",
+  "url": "https://forensicworkbench.com/"
+ }
+}
+</script>
+</head>
+<body>
+<style>.fw-top{display:flex;gap:8px 16px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:9px 16px;font:500 13px/1.4 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;background:#fff;color:#1b2333;border-bottom:1px solid #d9dde6;position:relative;z-index:3}.fw-top a{color:inherit;text-decoration:none}.fw-top a:hover,.fw-top a:focus-visible{text-decoration:underline}@media print{.fw-top{display:none}}body.playing .fw-top{display:none}</style>
+<nav class="fw-top" aria-label="Forensic Workbench"><a href="/">&larr; Forensic Workbench</a></nav>
+
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow">Postgraduate teaching resource · MD Anaesthesia</p>
+  <h1>The Block <span class="thin">Dossier</span></h1>
+  <p class="byline">A working reference and self-test for regional anaesthesia. Built by <b>Dr Sheetal</b>, Assistant Professor, Department of Anesthesia, Himalayan Institute of Medical Sciences, Swami Rama Himalayan University, Dehradun.</p>
+  <div class="legend" role="group" aria-label="Filter by anatomical region">
+    <span class="lbl">Region key</span>
+    <button class="key" data-region="Upper limb" aria-pressed="false"><span class="dot" style="background:var(--nerve)"></span>Upper limb</button>
+    <button class="key" data-region="Lower limb" aria-pressed="false"><span class="dot" style="background:var(--vein)"></span>Lower limb</button>
+    <button class="key" data-region="Trunk &amp; chest wall" aria-pressed="false"><span class="dot" style="background:var(--muscle)"></span>Trunk &amp; chest wall</button>
+    <button class="key" data-region="Neuraxial" aria-pressed="false"><span class="dot" style="background:var(--neuraxis)"></span>Neuraxial</button>
+    <button class="key" data-region="__starred" aria-pressed="false"><span class="dot" style="background:var(--echo)"></span>★ Starred</button>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Study modes">
+  <button class="tab" role="tab" id="tab-blocks"  aria-controls="p-blocks"  aria-selected="true">Blocks</button>
+  <button class="tab" role="tab" id="tab-cards"   aria-controls="p-cards"   aria-selected="false">Flashcards</button>
+  <button class="tab" role="tab" id="tab-quiz"    aria-controls="p-quiz"    aria-selected="false">MCQ</button>
+  <button class="tab" role="tab" id="tab-seq"     aria-controls="p-seq"     aria-selected="false">Safe conduct</button>
+  <button class="tab" role="tab" id="tab-dose"    aria-controls="p-dose"    aria-selected="false">LA dose</button>
+</nav>
+
+<!-- ============ BLOCKS ============ -->
+<section class="panel" id="p-blocks" role="tabpanel" aria-labelledby="tab-blocks">
+  <div id="blocks-list">
+    <h2 class="sect">Block reference</h2>
+    <p class="lede">Seventeen blocks, each with its target, sonoanatomy, working volume, and — most examinable of all — what it fails to cover. Tap a card to open it. Star what you want to come back to.</p>
+    <div class="toolbar">
+      <input type="search" id="blk-search" placeholder="Search block, nerve, indication…" aria-label="Search blocks">
+      <span class="count" id="blk-count"></span>
+    </div>
+    <div class="grid" id="blk-grid"></div>
+  </div>
+  <div id="blocks-detail" hidden></div>
+</section>
+
+<!-- ============ FLASHCARDS ============ -->
+<section class="panel" id="p-cards" role="tabpanel" aria-labelledby="tab-cards" hidden>
+  <h2 class="sect">Flashcards</h2>
+  <p class="lede">Tap to flip. Filter by region using the key above, or shuffle for spaced recall.</p>
+  <div class="toolbar">
+    <button class="btn" id="shuffle">Shuffle</button>
+    <button class="btn ghost" id="flipall">Flip all</button>
+    <span class="count" id="card-count"></span>
+  </div>
+  <div class="deck" id="deck"></div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section class="panel" id="p-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+  <h2 class="sect">MCQ</h2>
+  <p class="lede">Single best answer. Every question explains itself once answered — read the explanation whether you got it right or not.</p>
+  <div class="scorebar">
+    <span class="n">Answered <b id="q-done">0</b> / <span id="q-total">0</span></span>
+    <span class="n">Correct <b id="q-right">0</b></span>
+    <span class="n" id="q-pct"></span>
+    <button class="btn ghost" id="q-reset">Reset</button>
+    <button class="btn ghost" id="q-shuffle">Shuffle</button>
+  </div>
+  <div id="quiz"></div>
+</section>
+
+<!-- ============ SEQUENCER ============ -->
+<section class="panel" id="p-seq" role="tabpanel" aria-labelledby="tab-seq" hidden>
+  <h2 class="sect">Safe conduct of a peripheral nerve block</h2>
+  <p class="lede">Build the sequence. Tap steps in the order you would actually perform them — from consent through to follow-up. Some of the items on the left should never be tapped at all: they are unsafe or outdated practice, and selecting one costs you. Submit when the tray is complete.</p>
+  <div class="toolbar">
+    <button class="btn primary" id="seq-submit">Mark my sequence</button>
+    <button class="btn ghost" id="seq-reset">Start again</button>
+    <span class="count" id="seq-count"></span>
+  </div>
+  <div class="seq-cols">
+    <div class="bank"><h4>Available actions</h4><div id="seq-bank"></div></div>
+    <div class="tray"><h4>Your sequence</h4><div id="seq-tray"></div><p class="empty" id="seq-empty">Tap an action to add it here.</p></div>
+  </div>
+  <div id="seq-result"></div>
+</section>
+
+<!-- ============ DOSE ============ -->
+<section class="panel" id="p-dose" role="tabpanel" aria-labelledby="tab-dose" hidden>
+  <h2 class="sect">Maximum local anaesthetic dose</h2>
+  <p class="lede">Work this out before you scrub, not after the block. Enter the patient's weight and the agent; the table converts the ceiling into a volume for each concentration you are likely to have on the trolley.</p>
+  <div class="disclaimer"><b>Teaching tool.</b> Maximum safe doses vary between countries, rest on a weak evidence base, and are modified by the patient's comorbidities and the injection site. Reduce the dose in severe renal impairment, cardiac disease, hepatic impairment, pregnancy and at the extremes of age. Your institutional protocol always takes precedence over this calculator.</div>
+  <div class="calc">
+    <div class="calc-form">
+      <div class="row">
+        <label for="d-weight">Body weight (kg)</label>
+        <input type="number" id="d-weight" value="70" min="1" max="200" step="0.5">
+      </div>
+      <div class="row">
+        <label for="d-drug">Agent</label>
+        <select id="d-drug">
+          <option value="lido">Lidocaine</option>
+          <option value="bupi">Bupivacaine</option>
+          <option value="levo">Levobupivacaine</option>
+          <option value="ropi">Ropivacaine</option>
+        </select>
+      </div>
+      <div class="row">
+        <label class="chk"><input type="checkbox" id="d-adr"> With adrenaline</label>
+      </div>
+      <p class="count" id="d-note"></p>
+    </div>
+    <div class="readout">
+      <p class="eyebrow" style="margin-bottom:8px">Ceiling dose for this patient</p>
+      <p class="big" id="d-mg">—</p>
+      <table class="conc-table">
+        <thead><tr><th>Concentration</th><th>mg / ml</th><th>Maximum volume</th></tr></thead>
+        <tbody id="d-rows"></tbody>
+      </table>
+      <div class="warn"><b>If toxicity occurs:</b> stop injecting, call for help, manage airway with 100% oxygen, control seizures, and give lipid emulsion 20% by the Association of Anaesthetists algorithm. Lipid emulsion and a printed copy of the algorithm must be immediately available wherever these doses are given. Remember that severe toxicity can present late — 30 to 60 minutes — or with cardiovascular signs alone and no preceding neurological warning.</div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <p><b>The Block Dossier</b> · A learning resource for postgraduate students of MD Anaesthesia.<br>
+  Created by <b>Dr Sheetal</b>, Assistant Professor, Department of Anesthesia, Himalayan Institute of Medical Sciences, Swami Rama Himalayan University, Dehradun, Uttarakhand.</p>
+  <p>Content is aligned to the RCoA <i>Guidelines for the Provision of Anaesthesia Services</i>, Chapter 8 (Regional Anaesthesia Services, 2025); the RCoA 2021 anaesthetics curriculum Plan A blocks; Topor B, Oldman M, Nicholls B, <i>Best practices for safety and quality in peripheral regional anaesthesia</i>, BJA Educ 2020;20(10):341–347; Association of Anaesthetists guidance on the management of severe local anaesthetic toxicity and on regional anaesthesia in patients with abnormalities of coagulation; and RA-UK <i>Stop Before You Block</i>.</p>
+  <p><b>Educational use only.</b> Doses, volumes and techniques are typical adult values for teaching. They are not a prescription and do not replace local protocol, senior supervision or the manufacturer's information.</p>
+  <p><b>Feedback and corrections</b> are welcome — please write to <a href="mailto:dr.fmt.hsc@gmail.com">dr.fmt.hsc@gmail.com</a>.</p>
+
+  <p class="licence">© 2026 <b>Dr Sheetal</b>. This work is licensed under a <b>Creative Commons Attribution-NonCommercial 4.0 International Licence (CC BY-NC 4.0)</b>. You are free to share and adapt this material for non-commercial purposes, provided you give appropriate credit to Dr Sheetal, Assistant Professor, Department of Anesthesia, Himalayan Institute of Medical Sciences, Swami Rama Himalayan University, Dehradun, and indicate if changes were made. <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">creativecommons.org/licenses/by-nc/4.0</a></p>
+</footer>
+
+</div>
+
+<script>
+"use strict";
+
+/* ============================================================
+   DATA
+   ============================================================ */
+
+const REGION_COLOR = {
+  "Upper limb":"var(--nerve)",
+  "Lower limb":"var(--vein)",
+  "Trunk & chest wall":"var(--muscle)",
+  "Neuraxial":"var(--neuraxis)"
+};
+
+/* Coverage zones available on the schematic figure */
+const BLOCKS = [
+{
+  id:"interscalene", name:"Interscalene", region:"Upper limb", planA:true,
+  sub:"Brachial plexus at the roots — C5, C6 (± C7)",
+  indication:"Shoulder and proximal humerus surgery. Combined with a superficial cervical plexus block for clavicle surgery.",
+  position:"Supine or semi-sitting, head turned to the opposite side.",
+  kit:"High-frequency linear probe (10–15 MHz). 50 mm short-bevel needle, in-plane, lateral to medial.",
+  sono:"Scan transversely at the level of the cricoid (C6). Identify anterior and middle scalene muscles with the roots stacked between them — the <i>traffic light</i> or <i>stoplight</i> appearance of C5, C6 (often bifid) and C7. If lost, find the plexus in the supraclavicular fossa and trace it cephalad.",
+  target:"Interscalene groove, periplexus — never intraneural. Deposit between the roots and the middle scalene.",
+  volume:"10–20 ml", depth:"1–3 cm", needlesz:"50 mm",
+  covers:["shoulder","upper-arm"], partial:["forearm"],
+  coverText:"C5–C6: shoulder joint, deltoid, lateral arm, proximal humerus.",
+  misses:["<b>C8–T1 — inferior trunk sparing.</b> The ulnar nerve territory, medial forearm and much of the hand are unreliable.","Intercostobrachial nerve (T2) — medial upper arm and tourniquet pain.","Medial cutaneous nerves of arm and forearm."],
+  cx:["<b>Phrenic nerve palsy approaches 100%</b> at conventional volumes — contraindicated in severe respiratory disease and never performed bilaterally.","Horner syndrome from stellate ganglion spread.","Recurrent laryngeal nerve palsy causing hoarseness.","Vertebral artery injection — immediate seizure with a tiny volume.","Inadvertent epidural, subdural or total spinal spread.","Pneumothorax (uncommon at this level)."],
+  pearl:"This block carries the highest reported nerve-injury risk of the common peripheral blocks. Reducing the volume to 5–10 ml lessens phrenic palsy while retaining useful shoulder analgesia."
+},
+{
+  id:"supraclavicular", name:"Supraclavicular", region:"Upper limb", planA:false,
+  sub:"Brachial plexus at the trunks and divisions",
+  indication:"Any surgery on the arm below the shoulder — elbow, forearm and hand. Often called the spinal of the arm.",
+  position:"Supine, head turned away, shoulders slightly elevated; semi-sitting improves the view.",
+  kit:"Linear probe in a coronal-oblique plane in the supraclavicular fossa. 50 mm short-bevel needle, in-plane, lateral to medial.",
+  sono:"Identify the pulsating subclavian artery sitting on the hyperechoic first rib, with the pleura deep and medial. The plexus lies posterolateral and superolateral to the artery as a cluster of hypoechoic nodules — the <i>bunch of grapes</i>.",
+  target:"The corner pocket, where artery, first rib and plexus meet, plus the superolateral cluster.",
+  volume:"20–25 ml", depth:"1–3 cm", needlesz:"50 mm",
+  covers:["upper-arm","forearm","hand"], partial:["shoulder"],
+  coverText:"Dense block of the whole limb from mid-humerus distally.",
+  misses:["Shoulder — needs an interscalene approach.","Ulnar territory if the corner pocket is not reached (lower trunk lies deepest).","Intercostobrachial nerve (T2) — tourniquet pain persists."],
+  cx:["<b>Pneumothorax</b> — the pleura sits immediately deep and medial to the target.","Phrenic palsy in roughly a third to a half of patients.","Horner syndrome.","Subclavian artery puncture."],
+  pearl:"Keep the needle tip in view at every moment and never advance towards the pleura. If you lose the tip, stop and reacquire before moving."
+},
+{
+  id:"infraclavicular", name:"Infraclavicular", region:"Upper limb", planA:false,
+  sub:"Brachial plexus at the cords",
+  indication:"Elbow, forearm and hand surgery. The most stable site for a continuous catheter.",
+  position:"Supine, arm abducted to 90° if the injury allows — this brings the cords closer to the surface.",
+  kit:"Linear probe parasagittal below the clavicle, just medial to the coracoid process. Steep in-plane approach, cephalad to caudad, 80–100 mm needle.",
+  sono:"Beneath pectoralis major and minor lie the axillary artery and vein. The lateral, posterior and medial cords surround the artery. Colour Doppler distinguishes the vein.",
+  target:"Posterior to the axillary artery, at the 6 o'clock position — aim for a U-shaped spread of local anaesthetic around the artery.",
+  volume:"20–30 ml", depth:"3–6 cm", needlesz:"80–100 mm",
+  covers:["upper-arm","forearm","hand"], partial:[],
+  coverText:"Elbow, forearm and hand, with more reliable ulnar coverage than the axillary approach.",
+  misses:["Shoulder.","Intercostobrachial nerve (T2)."],
+  cx:["Vascular puncture at a deep, <b>non-compressible</b> site — a poor choice in the anticoagulated patient.","Pneumothorax if the needle is directed too medially.","Poor needle visibility from the steep angle."],
+  pearl:"An echogenic needle earns its cost here. The steep insertion angle is exactly the situation where needle visualisation fails and inexperienced operators lose the tip."
+},
+{
+  id:"axillary", name:"Axillary", region:"Upper limb", planA:true,
+  sub:"Brachial plexus at the terminal branches",
+  indication:"Surgery below the elbow — forearm, wrist and hand.",
+  position:"Supine, arm abducted to 90° with the elbow flexed, hand behind the head.",
+  kit:"Linear probe transverse high in the axilla. Short-bevel 50 mm needle, in-plane, with multiple injections.",
+  sono:"Axillary artery in the centre. The <b>median</b> nerve lies superficial and lateral, the <b>ulnar</b> superficial and medial, and the <b>radial</b> posterior and deep to the artery. The <b>musculocutaneous</b> nerve sits apart, in the fascial plane between biceps and coracobrachialis.",
+  target:"Perineural deposition around each of the four nerves separately.",
+  volume:"20–30 ml divided", depth:"1–3 cm", needlesz:"50 mm",
+  covers:["forearm","hand"], partial:["upper-arm"],
+  coverText:"Forearm and hand. Reliable when all four nerves are addressed.",
+  misses:["<b>The musculocutaneous nerve is missed unless deliberately sought</b> — the lateral forearm remains sensate.","Intercostobrachial nerve (T2) — inject subcutaneously along the medial arm for tourniquet tolerance.","Shoulder and upper arm."],
+  cx:["Vascular puncture — but the site is superficial and <b>compressible</b>.","Intravascular injection if the artery is not tracked."],
+  pearl:"The safest brachial plexus approach: no pneumothorax risk, no phrenic palsy, and a compressible site. The trade-off is that it is a four-injection block."
+},
+{
+  id:"fascia-iliaca", name:"Fascia iliaca", region:"Lower limb", planA:true,
+  sub:"Suprainguinal fascial plane block",
+  indication:"Analgesia for fractured neck of femur in the emergency department, femoral shaft fractures, and hip or knee surgery.",
+  position:"Supine.",
+  kit:"Linear probe parasagittal just above the inguinal ligament, medial to the anterior superior iliac spine. Curvilinear probe if the patient is obese. In-plane, caudad to cephalad, 80–100 mm needle.",
+  sono:"Look for the <i>bow-tie</i> — internal oblique above meeting sartorius below. Iliacus muscle lies deep, covered by the hyperechoic fascia iliaca. Identify and avoid the deep circumflex iliac artery.",
+  target:"The plane deep to the fascia iliaca and superficial to iliacus. Correct placement lifts the fascia off the muscle and the local anaesthetic tracks cephalad.",
+  volume:"30–40 ml", depth:"2–5 cm", needlesz:"80–100 mm",
+  covers:["thigh-ant","thigh-med"], partial:["knee","leg-med"],
+  coverText:"Femoral and lateral femoral cutaneous nerves; obturator involvement is variable.",
+  misses:["Obturator nerve is unreliable despite the volume.","Posterior hip capsule and the sciatic contribution.","Posterior thigh."],
+  cx:["<b>Large volume means a real LAST risk</b> — calculate the maximum dose against body weight first.","Quadriceps weakness and a consequent <b>falls risk</b> — warn the ward.","Femoral vessel or peritoneal puncture if the needle strays medially."],
+  pearl:"GPAS Chapter 8 requires hospitals treating hip fractures to have a formal pathway including prompt regional analgesia in the emergency department, performed only by clinicians who have passed a competency assessment in the technique."
+},
+{
+  id:"femoral", name:"Femoral nerve", region:"Lower limb", planA:false,
+  sub:"L2–L4 anterior division",
+  indication:"Analgesia for femoral shaft and hip fracture, knee surgery, and anterior thigh procedures.",
+  position:"Supine, leg slightly abducted and externally rotated.",
+  kit:"Linear probe transverse at the inguinal crease. Short-bevel 50 mm needle, in-plane, lateral to medial.",
+  sono:"Femoral artery is the landmark. The nerve lies immediately lateral to it as a hyperechoic triangular or oval structure, deep to the fascia iliaca and superficial to the iliopsoas.",
+  target:"Just lateral to the artery, beneath the fascia iliaca.",
+  volume:"15–20 ml", depth:"2–4 cm", needlesz:"50 mm",
+  covers:["thigh-ant","knee","leg-med"], partial:["thigh-med"],
+  coverText:"Anterior thigh, femur, anterior knee, and the medial leg to the ankle via the saphenous nerve.",
+  misses:["Posterior thigh and posterior knee — sciatic territory.","Obturator nerve, and therefore medial thigh sensation, is inconsistent.","Lateral thigh may escape if the lateral femoral cutaneous nerve is not reached."],
+  cx:["<b>Dense quadriceps motor block and falls.</b>","Femoral vessel puncture.","Intraneural injection — the nerve is broad and flat here."],
+  pearl:"Largely displaced by the adductor canal block for knee surgery, because that block gives comparable analgesia while preserving quadriceps power for early mobilisation."
+},
+{
+  id:"adductor-canal", name:"Adductor canal", region:"Lower limb", planA:true,
+  sub:"Saphenous nerve and nerve to vastus medialis",
+  indication:"Knee surgery analgesia — total knee replacement, ligament reconstruction. Also medial leg and ankle when combined with a sciatic block.",
+  position:"Supine, leg slightly externally rotated with the knee gently flexed.",
+  kit:"Linear probe transverse at the mid-thigh, roughly midway between the anterior superior iliac spine and the patella. In-plane, lateral to medial, 50–80 mm needle.",
+  sono:"Sartorius forms the roof. Beneath it lies the femoral (superficial femoral) artery, with the saphenous nerve anterolateral to the artery and vastus medialis laterally.",
+  target:"The canal beneath sartorius, alongside the artery.",
+  volume:"10–20 ml", depth:"2–5 cm", needlesz:"50–80 mm",
+  covers:["knee","leg-med"], partial:["thigh-med"],
+  coverText:"Medial knee and medial leg — predominantly a sensory block.",
+  misses:["<b>Posterior knee</b> — add an IPACK or a sciatic block for posterior capsular pain.","Lateral leg and foot.","It is not a motor block, which is the point."],
+  cx:["Vascular puncture of the femoral artery.","Proximal spread towards the femoral triangle can still produce some quadriceps weakness — site the block at mid-thigh, not high."],
+  pearl:"Motor-sparing is the whole rationale. If your patient has a weak quadriceps after an adductor canal block, the injection was probably too proximal."
+},
+{
+  id:"popliteal", name:"Popliteal sciatic", region:"Lower limb", planA:true,
+  sub:"Sciatic nerve above its bifurcation",
+  indication:"Foot and ankle surgery; any below-knee procedure when combined with a saphenous block.",
+  position:"Prone is easiest; lateral or supine with the leg elevated on a support also work.",
+  kit:"Linear probe transverse in the popliteal fossa. In-plane, 80–100 mm needle.",
+  sono:"Find the popliteal artery and vein. The tibial nerve is superficial and lateral to the artery. Trace it proximally until the common peroneal nerve joins it — the two lie within a common paraneural sheath at the bifurcation.",
+  target:"Just proximal to the bifurcation, inside the paraneural sheath. Correct placement gives the <i>sciatic sandwich</i>, with local anaesthetic above and below the nerve.",
+  volume:"20–30 ml", depth:"2–5 cm", needlesz:"80–100 mm",
+  covers:["leg-lat","foot"], partial:["knee"],
+  coverText:"Everything below the knee except a medial strip.",
+  misses:["<b>The medial leg, medial malleolus and medial foot</b> — saphenous territory. Add an adductor canal or saphenous block.","Posterior thigh (the block is below the hamstring branches)."],
+  cx:["Common peroneal injury causing foot drop.","Prolonged block — warn the patient, who may be discharged before it resolves.","Vascular puncture."],
+  pearl:"Scan from distal to proximal. The tibial and common peroneal nerves are far easier to recognise separately in the lower fossa and then follow up to where they merge."
+},
+{
+  id:"ankle", name:"Ankle block", region:"Lower limb", planA:false,
+  sub:"Five terminal nerves of the foot",
+  indication:"Forefoot surgery — hallux valgus correction, toe amputation, ingrowing toenail, metatarsal procedures.",
+  position:"Supine with the ankle supported on a bolster.",
+  kit:"Landmark or ultrasound guided. 25G needle for the subcutaneous nerves, 22–25G for the deep ones.",
+  sono:"<b>Deep:</b> posterior tibial nerve behind the medial malleolus, posterior to its artery; deep peroneal nerve lateral to the anterior tibial artery on the dorsum. <b>Subcutaneous:</b> superficial peroneal across the anterolateral ankle; sural between the lateral malleolus and the Achilles tendon; saphenous anterior to the medial malleolus beside the long saphenous vein.",
+  target:"Two deep injections and three subcutaneous bands.",
+  volume:"3–5 ml per nerve, 20–25 ml total", depth:"0.5–2 cm", needlesz:"25 G",
+  covers:["foot"], partial:[],
+  coverText:"The whole foot when all five nerves are blocked.",
+  misses:["Anything above the ankle — this is not a tourniquet block for the calf.","An incomplete block is almost always the sural or the saphenous."],
+  cx:["Circumferential infiltration risks a pressure effect — inject in separate deposits, not a ring.","Traditional teaching cautions against adrenaline in end-artery territory, although modern evidence questions the absolute nature of that rule.","Multiple injections are uncomfortable — sedate or infiltrate the skin first."],
+  pearl:"Remember it as two deep and three superficial. Posterior tibial and deep peroneal need to be sought; the other three are simple subcutaneous bands."
+},
+{
+  id:"esp", name:"Erector spinae plane", region:"Trunk & chest wall", planA:true,
+  sub:"Interfascial plane block at the transverse process",
+  indication:"Multiple rib fractures, thoracic and upper abdominal surgery, breast surgery, spinal surgery. One of the few blocks used as a therapeutic procedure in its own right.",
+  position:"Sitting, lateral or prone.",
+  kit:"Linear probe (curvilinear if deep) parasagittal, 2–3 cm lateral to the midline. T5 for thoracic surgery, T7–T9 for abdominal. In-plane, cranio-caudal, 80–100 mm needle.",
+  sono:"From superficial to deep: trapezius, rhomboid major, erector spinae. Beneath them the <b>transverse process</b> appears as a flat, squared-off hyperechoic line with dense acoustic shadow — quite unlike the rounded rib and the sliding pleura seen if you drift laterally.",
+  target:"The fascial plane deep to erector spinae, directly on the transverse process. Injection lifts the muscle off the bone in a linear spread.",
+  volume:"20–30 ml per side", depth:"3–6 cm", needlesz:"80–100 mm",
+  covers:["chest-lat","chest-up","abdo-up"], partial:["abdo-low"],
+  coverText:"Multi-dermatomal somatic analgesia, with variable visceral contribution.",
+  misses:["Spread is <b>variable and unpredictable</b> — it is not a substitute for an epidural or paravertebral block where dense, reliable blockade is required.","Contralateral side.","Deep visceral pain is inconsistently covered."],
+  cx:["<b>LAST</b> when performed bilaterally or with large volumes — add the two sides together before you draw up.","Pneumothorax if the needle slides laterally off the transverse process onto the pleura.","Local infection or haematoma."],
+  pearl:"When an ESP block is the sole therapeutic procedure — for example for rib fractures with no surgery — GPAS Chapter 8 requires separate formal written consent and clear marking of the laterality, exactly as for an operation."
+},
+{
+  id:"serratus", name:"Serratus anterior plane", region:"Trunk & chest wall", planA:false,
+  sub:"Lateral cutaneous branches of the intercostal nerves",
+  indication:"Rib fractures, thoracotomy and thoracoscopy, chest drain insertion, breast and axillary surgery.",
+  position:"Supine or lateral with the arm abducted.",
+  kit:"Linear probe in the mid-axillary line over the fourth or fifth rib. In-plane, 50–80 mm needle.",
+  sono:"Count down the ribs. Latissimus dorsi lies superficially, serratus anterior over the ribs, and the pleura deep. Identify the thoracodorsal artery.",
+  target:"Either superficial or deep to serratus anterior; the superficial plane is the shallower and safer of the two.",
+  volume:"20–30 ml", depth:"1–4 cm", needlesz:"50–80 mm",
+  covers:["chest-lat"], partial:["chest-up"],
+  coverText:"Lateral chest wall, roughly T2 to T9.",
+  misses:["Anterior and parasternal chest wall.","Posterior chest wall and the paravertebral region.","Visceral and mediastinal pain."],
+  cx:["Pneumothorax.","LAST with large volumes.","Vascular puncture of the thoracodorsal vessels."],
+  pearl:"A shallow, forgiving alternative to the erector spinae plane block for lateral rib fractures — useful when the patient cannot sit forward."
+},
+{
+  id:"rectus-sheath", name:"Rectus sheath", region:"Trunk & chest wall", planA:true,
+  sub:"Anterior cutaneous branches, T9–T11",
+  indication:"Midline abdominal incisions — umbilical and paraumbilical hernia repair, midline laparotomy, laparoscopic port sites.",
+  position:"Supine.",
+  kit:"Linear probe transverse, lateral to the umbilicus. In-plane, lateral to medial, 50–80 mm needle. Bilateral.",
+  sono:"Rectus abdominis appears as a striated muscle bounded by hyperechoic anterior and posterior sheaths. Deep to the posterior sheath lie transversalis fascia, peritoneum and moving bowel — the structures you must not enter.",
+  target:"The plane between the posterior surface of the rectus muscle and the posterior rectus sheath.",
+  volume:"10–20 ml per side", depth:"1–4 cm", needlesz:"50–80 mm",
+  covers:["abdo-up","abdo-low"], partial:[],
+  coverText:"Midline somatic abdominal wall analgesia.",
+  misses:["<b>All visceral pain</b> — this is a purely somatic block.","Lateral abdominal wall — that is TAP territory.","Below the arcuate line the posterior sheath is absent, so the technique differs low down."],
+  cx:["Peritoneal or bowel puncture.","Inferior epigastric artery injury and rectus sheath haematoma.","LAST when bilateral volumes are added together."],
+  pearl:"Never sell this as complete analgesia for a laparotomy. It handles the incision; the viscera need multimodal cover, and often an epidural or opioid."
+},
+{
+  id:"tap", name:"Transversus abdominis plane", region:"Trunk & chest wall", planA:false,
+  sub:"T10–L1 abdominal wall analgesia",
+  indication:"Caesarean section, inguinal hernia repair, appendicectomy, laparoscopic and open lower abdominal surgery. Subcostal approach for upper abdominal incisions.",
+  position:"Supine.",
+  kit:"Linear probe in the mid-axillary line between the costal margin and the iliac crest. In-plane, anterior to posterior, 80–100 mm needle. Bilateral.",
+  sono:"Three muscle layers from superficial to deep: external oblique, internal oblique, transversus abdominis. Peritoneum and bowel lie beneath.",
+  target:"The fascial plane between internal oblique and transversus abdominis. A correct injection produces a lens-shaped hypoechoic spread separating the two muscles.",
+  volume:"20 ml per side", depth:"2–5 cm", needlesz:"80–100 mm",
+  covers:["abdo-low"], partial:["abdo-up"],
+  coverText:"Anterior abdominal wall, mostly below the umbilicus.",
+  misses:["<b>All visceral pain.</b>","Midline coverage can be inadequate — consider adding a rectus sheath block.","Upper abdomen unless the subcostal approach is used."],
+  cx:["<b>High plasma concentrations</b> — this is a vascular plane and bilateral blocks in obstetric patients are a classic setting for LAST.","Peritoneal puncture; liver or spleen injury if placed too high.","Femoral nerve palsy from anterior spread of a large volume."],
+  pearl:"A bilateral TAP block after caesarean section is the textbook LAST scenario in the exam and in real life. Weigh the patient, calculate the total, and split it deliberately between the two sides."
+},
+{
+  id:"pecs", name:"Pectoral plane (PECS I & II)", region:"Trunk & chest wall", planA:false,
+  sub:"Interpectoral and pecto-serratus plane blocks",
+  indication:"Breast surgery including mastectomy and axillary clearance, pacemaker and port insertion, expander or implant reconstruction.",
+  position:"Supine with the arm abducted.",
+  kit:"Linear probe infraclavicular, then angled laterally towards the axilla. In-plane, 50–80 mm needle.",
+  sono:"<b>PECS I (interpectoral):</b> the plane between pectoralis major and pectoralis minor, marked by the pectoral branch of the thoracoacromial artery. <b>PECS II (pecto-serratus):</b> the plane between pectoralis minor and serratus anterior at the third or fourth rib.",
+  target:"Both fascial planes, injected in sequence through a single skin entry.",
+  volume:"10 ml (PECS I) + 20 ml (PECS II)", depth:"1–4 cm", needlesz:"50–80 mm",
+  covers:["chest-up","chest-lat"], partial:[],
+  coverText:"Medial and lateral pectoral nerves; intercostobrachial, lateral cutaneous branches of the intercostals and long thoracic nerve.",
+  misses:["Internal mammary and parasternal region.","Posterior chest wall.","Visceral and mediastinal structures."],
+  cx:["Pneumothorax.","Vascular puncture of the thoracoacromial branch.","LAST with combined volumes."],
+  pearl:"Under the ASRA and ESRA nomenclature these are now the interpectoral plane and pecto-serratus plane blocks. Use both names in the exam — the newer terms describe the anatomy rather than the surgery."
+},
+{
+  id:"spinal", name:"Spinal (subarachnoid)", region:"Neuraxial", planA:false,
+  sub:"Single-shot intrathecal block",
+  indication:"Lower abdominal, pelvic, perineal and lower limb surgery; caesarean section; transurethral resection.",
+  position:"Sitting or lateral, with maximal lumbar flexion.",
+  kit:"25–27G <b>pencil-point</b> needle (Whitacre or Sprotte) through an introducer. Pencil-point tips cause far less post-dural puncture headache than cutting Quincke needles.",
+  sono:"Palpate the intercristal (Tuffier's) line as a guide to L3–L4 or L4–L5. Never go above L2 — the adult conus medullaris ends around L1–L2. Ultrasound helps in obesity or spinal deformity. Layers traversed: skin, subcutaneous tissue, supraspinous ligament, interspinous ligament, ligamentum flavum, dura, arachnoid — then free flow of cerebrospinal fluid.",
+  target:"Subarachnoid space, confirmed by clear cerebrospinal fluid.",
+  volume:"2–3 ml hyperbaric bupivacaine 0.5% ± opioid", depth:"4–6 cm", needlesz:"25–27 G",
+  covers:["abdo-low","thigh-ant","thigh-med","knee","leg-med","leg-lat","foot"], partial:["abdo-up"],
+  coverText:"Dense sensory, motor and sympathetic block below the achieved level.",
+  misses:["Upper abdominal and thoracic surgery — a high block is unsafe and poorly tolerated.","Peritoneal traction and shoulder-tip pain may persist despite an adequate dermatomal level."],
+  cx:["<b>Hypotension and bradycardia</b> from sympathetic blockade — the commonest and most predictable problem.","High or total spinal block with apnoea and cardiovascular collapse.","Post-dural puncture headache.","Urinary retention.","Transient neurological symptoms.","<b>Vertebral canal haematoma or abscess</b> — the reason coagulation guidance exists.","Cauda equina syndrome; meningitis."],
+  pearl:"Skin antisepsis with 0.5% chlorhexidine in alcohol, allowed to dry completely before needling. Both chlorhexidine and alcohol are neurotoxic, and 2% chlorhexidine adds neurotoxic risk without meaningful antibacterial gain. Spray away from the trolley and use NRFit connectors."
+},
+{
+  id:"epidural", name:"Lumbar epidural", region:"Neuraxial", planA:false,
+  sub:"Continuous extradural blockade",
+  indication:"Labour analgesia, major abdominal and thoracic surgery, postoperative analgesia, and analgesia for multiple rib fractures.",
+  position:"Sitting or lateral with lumbar flexion.",
+  kit:"16–18G Tuohy needle with a loss-of-resistance syringe (saline preferred to air) and a catheter. NRFit connectors and yellow-labelled infusion lines throughout.",
+  sono:"Identify the interspace by palpation or ultrasound. The epidural space is reached at a typical depth of 4–6 cm in an adult of average build, recognised by loss of resistance on passing the ligamentum flavum. Aspirate for blood and cerebrospinal fluid, then test dose before loading.",
+  target:"Epidural space, with the catheter threaded 3–5 cm beyond the needle tip.",
+  volume:"Titrated; 10–20 ml initial loading in divided doses", depth:"4–6 cm", needlesz:"16–18 G",
+  covers:["abdo-up","abdo-low","thigh-ant","thigh-med","knee"], partial:["chest-lat","leg-med"],
+  coverText:"Segmental band of analgesia around the catheter tip; extent depends on volume and level.",
+  misses:["Patchy or unilateral blocks are common with catheter malposition.","Sacral segments may be spared with a lumbar catheter.","Missed segments are a recognised failure mode, not necessarily a technical error."],
+  cx:["<b>Vertebral canal haematoma</b> — follow the Association of Anaesthetists coagulation guidance without deviation.","Epidural abscess and meningitis.","Accidental dural puncture and post-dural puncture headache.","High block, hypotension, and total spinal from catheter migration.","LAST from intravascular catheter placement.","Wrong-route administration — the reason NRFit exists."],
+  pearl:"Anyone monitoring an epidural on the ward must be trained to recognise the red flags: a block that is unexpectedly dense, one that is not receding when it should, new back pain, or bladder dysfunction. Escalate immediately — the window for decompressing a haematoma is short."
+},
+{
+  id:"caudal", name:"Caudal epidural", region:"Neuraxial", planA:false,
+  sub:"Sacral hiatus approach — the paediatric workhorse",
+  indication:"Sub-umbilical surgery in children: circumcision, inguinal hernia, hypospadias, orchidopexy, lower limb procedures. Also used in adult chronic pain.",
+  position:"Lateral with hips flexed.",
+  kit:"22–23G short-bevel or dedicated caudal needle at 45° through the sacrococcygeal membrane, then flattened and advanced a few millimetres. Almost always performed under general anaesthesia in children.",
+  sono:"Palpate the two sacral cornua flanking the sacral hiatus. On transverse ultrasound the cornua give the <i>frog eye</i> appearance with the sacrococcygeal membrane between them; a longitudinal view confirms needle entry and injection beneath the membrane.",
+  target:"Caudal (sacral) epidural space beneath the sacrococcygeal membrane.",
+  volume:"Armitage regimen: 0.5 ml/kg sacral, 1 ml/kg lumbar, 1.25 ml/kg mid-thoracic level, using levobupivacaine 0.25%", depth:"1–2 cm", needlesz:"22–23 G",
+  covers:["abdo-low","thigh-ant","thigh-med"], partial:["abdo-up","knee"],
+  coverText:"Sacral and lower lumbar segments, extending higher with volume.",
+  misses:["Upper abdominal surgery at conventional volumes.","Duration is limited in a single-shot technique — plan the oral analgesia for when it wears off."],
+  cx:["<b>Dural puncture</b> — the dural sac ends lower in infants (around S3) than in adults (S2).","Intraosseous injection into the sacrum, giving very rapid systemic absorption.","Intravascular injection and LAST — infants and neonates are at higher risk.","Infection at a site close to the perineum."],
+  pearl:"GPAS Chapter 8 encourages ultrasound for central and peripheral blocks in children, noting that the benefit is inversely proportional to patient size — the smaller the child, the more the image is worth. Remember also that in an anaesthetised child the Prep–Stop–Block confirmation cannot involve the patient, so the surgical mark and consent form carry the whole weight."
+}
+];
+
+/* ---------- flashcards ---------- */
+const CARDS = [
+{r:"Upper limb",q:"Which nerve roots does an interscalene block reliably cover?",a:"C5 and C6, with variable C7 — shoulder, deltoid, lateral arm and proximal humerus. C8 and T1 are spared, so the ulnar territory and hand are unreliable."},
+{r:"Upper limb",q:"What is the incidence of phrenic nerve palsy after a standard-volume interscalene block?",a:"Close to 100%. It is therefore contraindicated in severe respiratory disease and must never be performed bilaterally. Reducing to 5–10 ml lessens the risk."},
+{r:"Upper limb",q:"Describe the sonoanatomy of the supraclavicular block.",a:"Subclavian artery pulsating on the hyperechoic first rib, with pleura deep and medial. The plexus lies posterolateral and superolateral to the artery as a cluster of hypoechoic nodules — the bunch of grapes."},
+{r:"Upper limb",q:"What is the corner pocket, and why does it matter?",a:"The angle between the subclavian artery, the first rib and the plexus in a supraclavicular block. The lower trunk sits deepest here, so failing to reach it is the usual reason for a spared ulnar nerve."},
+{r:"Upper limb",q:"Which single nerve is most often missed in an axillary block?",a:"The musculocutaneous nerve. It has already left the sheath and lies in the fascial plane between biceps and coracobrachialis, so it must be sought and injected separately."},
+{r:"Upper limb",q:"Arrange the median, ulnar and radial nerves around the axillary artery.",a:"Median superficial and lateral; ulnar superficial and medial; radial posterior and deep to the artery."},
+{r:"Upper limb",q:"Why does a brachial plexus block not abolish tourniquet pain?",a:"The intercostobrachial nerve (T2) supplies the medial upper arm and is not part of the brachial plexus. It needs a separate subcutaneous infiltration along the medial arm."},
+{r:"Upper limb",q:"Which brachial plexus approach is safest in a patient with abnormal coagulation, and why?",a:"The axillary approach — it is superficial and the vessels are compressible. The infraclavicular approach is the worst choice, being deep and non-compressible."},
+{r:"Lower limb",q:"What is the bow-tie sign?",a:"The sonographic appearance in a suprainguinal fascia iliaca block, where internal oblique above meets sartorius below, with iliacus and the fascia iliaca deep to them."},
+{r:"Lower limb",q:"Why has the adductor canal block largely replaced the femoral block for knee surgery?",a:"It provides comparable analgesia while sparing quadriceps power, allowing earlier mobilisation and reducing the falls risk that follows a dense femoral motor block."},
+{r:"Lower limb",q:"Your popliteal sciatic block is working but the patient still feels the medial malleolus. Why?",a:"The saphenous nerve, a branch of the femoral nerve, supplies the medial leg and ankle. It is not part of the sciatic distribution and needs an adductor canal or saphenous block."},
+{r:"Lower limb",q:"Where exactly should local anaesthetic be deposited in a popliteal sciatic block?",a:"Just proximal to the bifurcation, within the paraneural sheath, so that local anaesthetic surrounds both tibial and common peroneal components — the sciatic sandwich."},
+{r:"Lower limb",q:"Name the five nerves of an ankle block and which are deep.",a:"Posterior tibial and deep peroneal are the two deep injections. Superficial peroneal, sural and saphenous are subcutaneous bands. Two deep, three superficial."},
+{r:"Lower limb",q:"What must be documented and communicated after any lower limb block producing motor weakness?",a:"The falls risk. The ward must know the limb is weak and insensate, and the patient needs written advice on protecting it until sensation returns."},
+{r:"Trunk & chest wall",q:"How do you distinguish the transverse process from a rib on ultrasound during an ESP block?",a:"The transverse process is flat and squared-off with a dense acoustic shadow beneath it. A rib is rounded and, if you have drifted laterally, sliding pleura appears deep to it."},
+{r:"Trunk & chest wall",q:"Which fascial plane is the target in a TAP block?",a:"The plane between internal oblique and transversus abdominis. A correct injection separates the two muscles as a lens-shaped hypoechoic collection."},
+{r:"Trunk & chest wall",q:"What kind of pain does a rectus sheath or TAP block fail to relieve?",a:"Visceral pain. Both are purely somatic abdominal wall blocks and must be combined with multimodal analgesia."},
+{r:"Trunk & chest wall",q:"Why is a bilateral TAP block after caesarean section a classic LAST scenario?",a:"The plane is highly vascular and produces high plasma concentrations, and the two sides are often prescribed independently. Calculate the total dose by body weight before drawing up."},
+{r:"Trunk & chest wall",q:"When does an ESP block require separate formal written consent?",a:"When it is the sole therapeutic procedure rather than an adjunct to surgery — for example for rib fractures. GPAS Chapter 8 also requires the laterality to be clearly marked."},
+{r:"Trunk & chest wall",q:"What are PECS I and PECS II now called?",a:"The interpectoral plane block and the pecto-serratus plane block, under the ASRA and ESRA anatomical nomenclature."},
+{r:"Neuraxial",q:"Why is a pencil-point needle preferred for spinal anaesthesia?",a:"Whitacre and Sprotte tips spread rather than cut the dural fibres, producing a markedly lower rate of post-dural puncture headache than cutting Quincke needles."},
+{r:"Neuraxial",q:"Why must spinal anaesthesia be performed at or below L3–L4?",a:"The adult conus medullaris ends around L1–L2. Puncture above this level risks direct spinal cord injury. Palpation of the intercristal line is unreliable and tends to overestimate the level."},
+{r:"Neuraxial",q:"Which antiseptic concentration is recommended before neuraxial block, and why not a stronger one?",a:"0.5% chlorhexidine in alcohol, allowed to dry fully. 2% adds no meaningful antibacterial benefit but increases neurotoxic risk; both agents are neurotoxic."},
+{r:"Neuraxial",q:"List the red flags that should trigger urgent imaging in a patient with an epidural.",a:"An unexpectedly dense block, a block that is not receding as expected, new or severe back pain, and bladder or bowel dysfunction — all suggest vertebral canal haematoma or abscess."},
+{r:"Neuraxial",q:"State the Armitage volumes for a caudal block.",a:"0.5 ml/kg for a sacral level, 1 ml/kg for lumbar or lower thoracic, and 1.25 ml/kg for mid-thoracic, using 0.25% levobupivacaine."},
+{r:"Neuraxial",q:"Why is dural puncture a greater risk during a caudal block in an infant?",a:"The dural sac ends lower in infants, at about S3, compared with S2 in adults, so the needle has less margin beyond the sacrococcygeal membrane."},
+{r:"Neuraxial",q:"What is the purpose of the NRFit connector?",a:"An ISO 80369-6 small-bore connector, colour-coded yellow, that is physically incompatible with intravenous Luer fittings — preventing wrong-route administration of neuraxial and regional drugs."},
+{r:"Upper limb",q:"Which peripheral nerve block carries the highest reported risk of nerve injury?",a:"The interscalene block. Upper limb blocks in general are reported more often than lower limb blocks."},
+{r:"Lower limb",q:"Name the risk factors for nerve injury after a peripheral block.",a:"Pre-existing peripheral neuropathy, electrolyte abnormality, hypoxia, hypotension, smoking and obesity. Injury may equally arise from surgery, positioning or the tourniquet."},
+{r:"Trunk & chest wall",q:"What injection pressure suggests intraneural placement and should make you stop?",a:"Above 25 psi. Combine in-line pressure monitoring with slow fractionated injection and immediate cessation if the patient reports pain or paraesthesia."},
+{r:"Upper limb",q:"How should a nerve stimulator be set when used as dual guidance with ultrasound?",a:"At 0.2 mA. A motor response at this current suggests the needle tip is too close to, or within, the nerve — reposition before injecting."},
+{r:"Lower limb",q:"Why is a short-bevel needle preferred, and what is the paradox?",a:"Short-bevel needles are less likely to penetrate a fascicle. The paradox is that if fascicular puncture does occur, the resulting injury tends to be more severe."},
+{r:"Neuraxial",q:"What is the only mark that should appear on the patient before a block?",a:"The surgical mark made by the operating surgeon. Anaesthetists adding their own pen marks or stickers introduces a new source of error and is contrary to national consensus."},
+{r:"Trunk & chest wall",q:"State the UK maximum doses for the common local anaesthetics.",a:"Lidocaine 3 mg/kg, or 7 mg/kg with adrenaline. Bupivacaine and levobupivacaine 2 mg/kg. Ropivacaine 3 mg/kg. These vary between countries and have a weak evidence base."},
+{r:"Neuraxial",q:"How may severe local anaesthetic systemic toxicity present atypically?",a:"With a delayed onset of 30 to 60 minutes, or with cardiovascular collapse alone and no preceding neurological warning signs. Atypical presentations are not uncommon."},
+{r:"Upper limb",q:"Why does negative aspiration not exclude intravascular needle placement?",a:"Strong aspiration can collapse the vessel wall against the needle tip. Slow fractionated injection with observation of local anaesthetic spread is the more reliable safeguard."},
+{r:"Trunk & chest wall",q:"What does absent spread of local anaesthetic on ultrasound during injection suggest?",a:"Intravascular placement. Stop injecting and reassess the needle tip position."},
+{r:"Lower limb",q:"How much adrenaline is needed to serve as an intravascular marker, and what limits it?",a:"About 15 micrograms — 3 ml of a 1:200,000 solution — to raise the heart rate by more than 10 beats per minute. The response is blunted by volatile agents and at the extremes of age."},
+{r:"Upper limb",q:"Which barrier methods for the ultrasound probe are not endorsed?",a:"Adherent film dressings, sterile gloves and plastic bags. They do not cover the whole transducer and cable. A dedicated single-use sterile sleeve covering probe and cable is recommended."},
+{r:"Neuraxial",q:"Who may monitor a patient during awake surgery under peripheral regional anaesthesia?",a:"A suitably trained health care worker, under RA-UK criteria, once the block is tested and effective — but not for shoulder surgery in the deck-chair position. The anaesthetist must be able to attend within two minutes."},
+{r:"Trunk & chest wall",q:"How long must the anaesthetist remain immediately available in a block-room model?",a:"Immediately available for the first 15 minutes after siting the block, then immediately contactable and able to attend within 2 minutes for the rest of the procedure."},
+{r:"Lower limb",q:"What is a never event in the context of regional anaesthesia?",a:"A wrong-sided nerve block, classified by NHS England under wrong-site surgical interventions. Estimated incidence is between 0.5 and 5 per 10,000 blocks."},
+{r:"Upper limb",q:"Why is the WHO checklist alone insufficient to prevent wrong-sided block?",a:"There is a time gap between the checklist and the needle. A separate stop moment immediately before insertion, repeated after repositioning or for a second block, is what closes that gap."}
+];
+
+/* ---------- MCQs ---------- */
+const MCQS = [
+{q:"A 68-year-old with severe COPD is listed for shoulder arthroscopy. Which block is contraindicated?",o:["Supraclavicular block","Interscalene block","Suprascapular and axillary nerve block","Superficial cervical plexus block"],c:1,e:"Interscalene block produces phrenic nerve palsy in close to 100% of patients at conventional volumes, and the resulting hemidiaphragmatic paresis is poorly tolerated in severe respiratory disease. A combined suprascapular and axillary nerve block is the usual diaphragm-sparing alternative for shoulder surgery."},
+{q:"During an axillary block the forearm remains sensate over its lateral aspect. Which nerve was missed?",o:["Radial","Ulnar","Musculocutaneous","Medial cutaneous nerve of forearm"],c:2,e:"The musculocutaneous nerve leaves the sheath proximally and lies between biceps and coracobrachialis. It supplies the lateral forearm as the lateral cutaneous nerve of the forearm, and must be blocked separately."},
+{q:"Which structure lies immediately deep and medial to the target in a supraclavicular block?",o:["Vertebral artery","Pleura","Thyroid gland","Internal jugular vein"],c:1,e:"The pleura sits deep and medial to the plexus at this level, which is why pneumothorax is the characteristic complication and why the needle tip must never be advanced out of view."},
+{q:"A hip fracture patient receives a suprainguinal fascia iliaca block with 40 ml of local anaesthetic. What is the principal immediate hazard?",o:["Pneumothorax","Local anaesthetic systemic toxicity","Total spinal","Recurrent laryngeal nerve palsy"],c:1,e:"The large volume required makes LAST the dominant concern. Calculate the maximum safe dose against actual body weight before drawing up, and reduce it in the frail elderly."},
+{q:"Which block best preserves quadriceps power after total knee replacement?",o:["Femoral nerve block","Adductor canal block","Lumbar plexus block","Fascia iliaca block"],c:1,e:"The adductor canal block targets the saphenous nerve and the nerve to vastus medialis, giving a predominantly sensory block. This motor-sparing property is why it has largely replaced the femoral block in enhanced recovery pathways."},
+{q:"After a popliteal sciatic block for ankle surgery the patient reports pain over the medial malleolus. What is the explanation?",o:["Incomplete tibial nerve block","Common peroneal sparing","Saphenous nerve territory is not covered","Intraneural injection"],c:2,e:"The saphenous nerve is the terminal sensory branch of the femoral nerve and supplies the medial leg and ankle. It lies outside the sciatic distribution and requires an adductor canal or saphenous block."},
+{q:"On ultrasound during an erector spinae plane block, which appearance confirms you are on the transverse process rather than the rib?",o:["A rounded hyperechoic line with sliding pleura beneath","A flat, squared-off hyperechoic line with dense acoustic shadow","A pulsatile anechoic structure","A striated muscular pattern"],c:1,e:"The transverse process is flat and squared with a dense shadow. A rounded contour with sliding pleura deep to it means you have drifted laterally onto a rib and are at risk of pneumothorax."},
+{q:"Which of the following will a rectus sheath block NOT relieve?",o:["Pain from a midline laparotomy incision","Umbilical hernia incisional pain","Visceral pain from bowel handling","Laparoscopic midline port site pain"],c:2,e:"The rectus sheath block is purely somatic, covering the anterior cutaneous branches of T9 to T11. Visceral pain requires separate multimodal cover."},
+{q:"A 60 kg woman is to receive a bilateral TAP block after caesarean section. Using a UK maximum of 2 mg/kg, what is her total bupivacaine ceiling?",o:["60 mg","120 mg","180 mg","240 mg"],c:1,e:"2 mg/kg × 60 kg = 120 mg total, which must be divided between the two sides — not 120 mg per side. This arithmetic error is a recognised cause of LAST in obstetric practice."},
+{q:"At what current should a nerve stimulator be set when used as dual guidance with ultrasound?",o:["0.2 mA","0.5 mA","1.0 mA","1.5 mA"],c:0,e:"A motor response at 0.2 mA suggests the needle tip is intraneural or dangerously close, and the needle should be repositioned before any injection."},
+{q:"Which needle characteristic reduces the likelihood of fascicular penetration?",o:["Long bevel","Short bevel","Large gauge","Non-echogenic tip"],c:1,e:"Short-bevel needles are less likely to penetrate a fascicle and are recommended. Paradoxically, if fascicular puncture does occur with a short-bevel needle, the injury tends to be more severe."},
+{q:"What is the recommended skin antiseptic before a neuraxial block?",o:["2% chlorhexidine in alcohol","0.5% chlorhexidine in alcohol, allowed to dry","Povidone-iodine aqueous solution","70% isopropyl alcohol alone"],c:1,e:"0.5% chlorhexidine in alcohol, fully dried before needling. The 2% preparation offers no substantial extra antibacterial benefit but increases neurotoxic risk; both chlorhexidine and alcohol are neurotoxic."},
+{q:"Regarding the ultrasound transducer, which practice is recommended?",o:["An adherent film dressing over the footplate","A sterile glove stretched over the probe","A dedicated single-use sterile sleeve covering probe and cable","Wiping with alcohol only, with no cover"],c:2,e:"A dedicated single-use sterile cover over both probe and cable is recommended for interventional procedures. Film dressings, gloves and bags do not cover the whole assembly and are endorsed by neither guidelines nor manufacturers. Covers do not remove the need for low-level disinfection between patients."},
+{q:"Wrong-sided nerve block is best prevented by which measure?",o:["The WHO checklist alone","The anaesthetist marking the block site with a pen","A separate stop moment immediately before needle insertion","Performing all blocks in the anaesthetic room"],c:2,e:"Correct use of the WHO checklist alone failed to prevent wrong-sided block because of the time gap before needling. The stop moment closes that gap and must be repeated after repositioning or before a second block. The only mark on the patient should be the surgeon's."},
+{q:"Which presentation of severe local anaesthetic systemic toxicity is described as not uncommon?",o:["Immediate onset with a classic prodrome of tinnitus and perioral tingling","Delayed onset at 30 to 60 minutes, or cardiovascular collapse without neurological warning","Onset only after the block has fully regressed","Onset confined to paediatric patients"],c:1,e:"Atypical presentations are well recognised. Waiting for a textbook prodrome before considering LAST is unsafe, and monitoring should continue well beyond the injection."},
+{q:"Why does a negative aspiration test fail to exclude intravascular needle placement?",o:["The syringe plunger is unreliable","Strong aspiration can collapse the vessel against the needle tip","Local anaesthetic is denser than blood","The needle bevel points away from the lumen"],c:1,e:"Vessel collapse under strong aspiration produces a false negative. Slow fractionated injection with observation of local anaesthetic spread on ultrasound is the more dependable safeguard."},
+{q:"Absent spread of local anaesthetic on ultrasound during injection should raise which suspicion?",o:["Correct perineural placement","Intravascular injection","Intraneural injection","Blocked needle"],c:1,e:"If you cannot see the local anaesthetic going anywhere, suspect that it is going into a vessel. Stop and reassess."},
+{q:"Where is the dural sac situated in a neonate, and why does it matter for caudal block?",o:["S2, the same as an adult","S3, lower than in an adult","L5, higher than in an adult","It is absent below L3"],c:1,e:"The sac ends around S3 in neonates compared with S2 in adults, leaving a smaller safety margin beyond the sacrococcygeal membrane and a correspondingly greater risk of dural puncture."},
+{q:"A child is to receive a caudal block for inguinal hernia repair. Using the Armitage regimen for a lumbar level, what volume is required?",o:["0.5 ml/kg","1 ml/kg","1.25 ml/kg","2 ml/kg"],c:1,e:"Armitage: 0.5 ml/kg for sacral, 1 ml/kg for lumbar or lower thoracic, and 1.25 ml/kg for mid-thoracic, using 0.25% levobupivacaine."},
+{q:"In a block-room parallel processing model, what is the requirement on the anaesthetist after siting a block?",o:["Immediately available throughout the whole procedure","Immediately available for 15 minutes, then contactable and able to attend within 2 minutes","Contactable by telephone only","No specific requirement once the block is sited"],c:1,e:"GPAS Chapter 8 sets exactly this standard: immediately available for the first 15 minutes, then immediately contactable and able to attend within 2 minutes for the duration."},
+{q:"Which patient group is excluded from delegated monitoring by a trained non-anaesthetist during awake surgery under peripheral regional anaesthesia?",o:["Hand surgery under axillary block","Foot surgery under popliteal block","Shoulder surgery in the deck-chair position","Forearm surgery under supraclavicular block"],c:2,e:"RA-UK supervision guidance permits delegated monitoring under strict criteria for awake peripheral regional anaesthesia, but specifically excludes shoulder surgery in the deck-chair position."},
+{q:"A patient is discharged after day-case hand surgery with a residual axillary block. What written advice is essential?",o:["Avoid all oral analgesia until sensation returns","Protect the insensate limb and take analgesia before the block wears off","Return immediately if any sensation returns","Keep the limb elevated for 72 hours"],c:1,e:"Written advice must cover protecting the insensate limb from trauma and burns, the expected duration of the block, pre-emptive analgesia to avoid rebound pain, and who to contact if there is a problem."},
+{q:"When does an erector spinae plane block require separate formal written consent?",o:["Always","Never, if the patient has consented to surgery","When it is the sole therapeutic procedure, such as for rib fractures","Only in patients under 18"],c:2,e:"GPAS Chapter 8 states that separate written consent is not required when a block facilitates surgery, but is required when regional anaesthesia is the sole therapeutic procedure — and in that case the laterality must also be marked."},
+{q:"Which structure is the sonographic landmark for the adductor canal block?",o:["Femoral vein under the inguinal ligament","Sartorius muscle overlying the femoral artery at mid-thigh","Popliteal artery in the fossa","Iliacus muscle beneath the fascia iliaca"],c:1,e:"At mid-thigh, sartorius forms the roof of the canal with the femoral artery beneath and the saphenous nerve anterolateral to it."},
+{q:"Which of the following is the correct sequence of layers traversed by a midline spinal needle?",o:["Skin, ligamentum flavum, interspinous ligament, dura","Skin, supraspinous ligament, interspinous ligament, ligamentum flavum, dura, arachnoid","Skin, interspinous ligament, supraspinous ligament, dura, arachnoid","Skin, ligamentum flavum, supraspinous ligament, arachnoid, dura"],c:1,e:"Skin, subcutaneous tissue, supraspinous ligament, interspinous ligament, ligamentum flavum, dura, arachnoid — then free flow of cerebrospinal fluid."},
+{q:"A patient develops new severe back pain and urinary retention 18 hours after epidural catheter removal. What is the priority?",o:["Reassure and observe overnight","Urgent imaging of the spine and neurosurgical referral","Increase the epidural infusion rate","Perform a bladder scan and re-catheterise only"],c:1,e:"These are red flags for vertebral canal haematoma or abscess. Time to decompression determines outcome, so urgent imaging and surgical referral take absolute priority."},
+{q:"Which brachial plexus approach provides the most reliable ulnar coverage for hand surgery?",o:["Interscalene","Infraclavicular","Superficial cervical plexus","Suprascapular"],c:1,e:"The infraclavicular approach at the level of the cords gives more consistent medial cord and therefore ulnar coverage than the axillary approach, and far more than interscalene, which spares C8 and T1 altogether."},
+{q:"What is the target plane in a TAP block?",o:["Between external and internal oblique","Between internal oblique and transversus abdominis","Deep to transversus abdominis, above peritoneum","Between rectus abdominis and its posterior sheath"],c:1,e:"Between internal oblique and transversus abdominis. Correct injection separates the two muscles into a lens-shaped hypoechoic collection."},
+{q:"Which agents are logical choices when a long-acting local anaesthetic is needed, on cardiotoxicity grounds?",o:["Racemic bupivacaine and lidocaine","Levobupivacaine and ropivacaine","Prilocaine and chloroprocaine","Lidocaine with adrenaline"],c:1,e:"Levo enantiomers inhibit cardiac sodium channels less than racemic bupivacaine and have higher cardiac collapse to CNS ratios, making them the more forgiving long-acting choices."},
+{q:"Which perineural adjuncts are regarded as safe at the doses used in practice?",o:["Dexamethasone, clonidine, buprenorphine and dexmedetomidine","Ketamine and midazolam","Neostigmine and magnesium sulphate","Tramadol and diclofenac"],c:0,e:"These four have an acceptable safety profile perineurally at clinical doses. Others lack the same evidence base for perineural use."},
+{q:"What does the NRFit connector prevent?",o:["Needlestick injury","Air embolism","Wrong-route drug administration","Catheter migration"],c:2,e:"NRFit is the ISO 80369-6 small-bore connector, colour-coded yellow, which is physically incompatible with intravenous Luer fittings — introduced after fatal wrong-route injections."},
+{q:"Adrenaline is added as an intravascular marker. Approximately what dose is needed to raise the heart rate by more than 10 beats per minute?",o:["5 micrograms","15 micrograms","50 micrograms","100 micrograms"],c:1,e:"About 15 micrograms, equivalent to 3 ml of a 1:200,000 solution. The response is attenuated by volatile agents and at the extremes of age, limiting its reliability."},
+{q:"Which injection pressure should prompt you to stop immediately?",o:["Above 5 psi","Above 15 psi","Above 25 psi","Above 50 psi"],c:2,e:"Pressures above 25 psi suggest intraneural or intrafascicular placement. In-line pressure monitoring is one of several complementary strategies to reduce nerve injury."},
+{q:"Which statement about performing blocks in an anaesthetised adult is correct?",o:["It is always safe because the patient cannot move","ASRA advises against it except where the benefits of an immobile patient outweigh the risks of deep sedation","It is mandatory for all deep blocks","Paediatric data show it is unsafe in children"],c:1,e:"ASRA continues to advise against regional anaesthesia in anaesthetised or heavily sedated adults, with that specific exception. Paediatric registry data, where blocks are almost universally performed asleep, form the main counter-argument."},
+{q:"Which factor is NOT listed as contributing to wrong-sided nerve block?",o:["Patient repositioning between checklist and needling","Performing more than one block","Use of an echogenic needle","Time pressure and list order changes"],c:2,e:"Echogenic needles improve tip visibility and have nothing to do with laterality. Repositioning, multiple blocks, distraction, time pressure and list changes are all recognised contributors."},
+{q:"How many supervised attempts with feedback does a novice typically need before achieving competence in ultrasound needle visualisation?",o:["About 8","About 28","About 50","About 100"],c:1,e:"A mean of 28 supervised trials with feedback, with wide individual variation. Competence is now assessed on quality rather than a raw block count."},
+{q:"What is the recommended approach of the needle to the nerve to reduce injury?",o:["Perpendicular","Direct, aiming at the centre of the nerve","Tangential","Through the nerve and withdrawn"],c:2,e:"A tangential approach reduces the incidence of intraneural injection compared with a direct approach, as shown in cadaveric work."},
+{q:"A patient having awake shoulder surgery becomes anxious. Which option is supported as an alternative to sedative drugs?",o:["Converting to general anaesthesia immediately","Audiovisual distraction such as music or a virtual reality headset","Repeating the block","Hyperventilation coaching only"],c:1,e:"Audiovisual distraction can be as effective as pharmacological procedural sedation and avoids the associated adverse effects. Patients can be encouraged to bring their own headphones if local policy permits."},
+{q:"Where must lipid emulsion 20% be kept?",o:["In the hospital pharmacy only","In the main theatre recovery area","Immediately accessible near every clinical location where local anaesthetics are administered","With the cardiac arrest trolley in the emergency department"],c:2,e:"GPAS Chapter 8 makes this a mandatory standard, together with immediate access to the treatment algorithm."},
+{q:"Which is the correct order of the first three actions in the safe conduct of a peripheral nerve block?",o:["Position the patient, obtain consent, calculate the maximum dose","Confirm indication and consent, check coagulation status, calculate the maximum safe dose","Draw up the drug, scan the anatomy, obtain consent","Perform the stop moment, obtain consent, scan"],c:1,e:"Consent and the risk-benefit discussion come first, then the coagulation assessment against guidance, then the dose calculation — all before the patient is positioned or any drug is drawn up."},
+{q:"In a paediatric block performed under general anaesthesia, which element of Prep-Stop-Block is necessarily lost?",o:["Visualising the surgical mark","Confirmation of the side by the patient","Checking the consent form","The team pause"],c:1,e:"An anaesthetised child cannot confirm the side, so the surgical mark and the consent form carry the entire weight of the check. GPAS Chapter 8 flags this explicitly."},
+{q:"Which block would you choose first for analgesia in a patient with multiple unilateral rib fractures who cannot sit forward?",o:["Erector spinae plane block","Thoracic epidural","Serratus anterior plane block","Rectus sheath block"],c:2,e:"The serratus anterior plane block is superficial, performed in the mid-axillary line, and can be done with the patient supine or in the lateral position. ESP usually requires sitting or prone positioning."},
+{q:"Which of the following best describes the coverage of a fascia iliaca block?",o:["Femoral and lateral femoral cutaneous nerves, with variable obturator","Sciatic and femoral nerves","Obturator nerve alone","Lumbar plexus in its entirety"],c:0,e:"Femoral and lateral femoral cutaneous nerves are reliably covered; the obturator is inconsistent despite the large volume, and the posterior hip capsule is not covered."},
+{q:"Which practice regarding ultrasound conductive medium is recommended?",o:["Multidose gel dispensers are preferred for economy","Sterile single-use gel, avoiding needling through the gel","Needling through gel improves visibility and is encouraged","Saline should replace gel entirely"],c:1,e:"Sterile gel is preferred to multidose dispensers, and needling through gel should be avoided because its effects on neural tissue are unknown."},
+{q:"A departmental audit of regional anaesthesia is being designed. Which endpoint is specifically highlighted as commonly overlooked?",o:["Block success rate","Time taken to perform the block","Adequacy of analgesia after block resolution and unplanned medical contact","Number of needle passes"],c:2,e:"Pain on block resolution, unplanned contact with medical services and patient satisfaction are the endpoints most often missed, and both GPAS Chapter 8 and the BJA Education review call for them to be captured."}
+];
+
+/* ---------- sequencer ---------- */
+const SEQ_CORRECT = [
+{t:"Confirm the indication and take consent, covering benefits, risks and alternatives",p:"Preparation"},
+{t:"Check coagulation status and anticoagulant timing against national guidance",p:"Preparation"},
+{t:"Calculate the maximum safe local anaesthetic dose for this patient's weight",p:"Preparation"},
+{t:"Confirm intravenous access, monitoring to standard, and a trained assistant present",p:"Preparation"},
+{t:"Confirm resuscitation drugs, airway equipment and lipid emulsion 20% are immediately available",p:"Preparation"},
+{t:"Position the patient and set up so the ultrasound screen is in your line of sight",p:"Set-up"},
+{t:"Perform aseptic non-touch technique with 0.5% chlorhexidine in alcohol and let it dry fully",p:"Set-up"},
+{t:"Apply a dedicated single-use sterile cover over the probe and cable",p:"Set-up"},
+{t:"Draw up and label the local anaesthetic in NRFit syringes, kept separate from intravenous drugs",p:"Set-up"},
+{t:"Scan and identify the sonoanatomy before any needle is introduced",p:"Set-up"},
+{t:"Visualise the surgical mark made by the operating surgeon",p:"Stop moment"},
+{t:"Ask the conscious patient to confirm the side, or check the consent form if unconscious",p:"Stop moment"},
+{t:"Pause distraction and have the team confirm side and site immediately before insertion",p:"Stop moment"},
+{t:"Insert a short-bevel needle in-plane, keeping the tip in view at all times",p:"Needling"},
+{t:"Approach the nerve tangentially rather than directly",p:"Needling"},
+{t:"Use the nerve stimulator as dual guidance at 0.2 mA and confirm no motor response",p:"Needling"},
+{t:"Aspirate, then inject slowly in fractionated aliquots while watching the spread",p:"Needling"},
+{t:"Stop injecting at once if there is pain, paraesthesia or high injection pressure",p:"Needling"},
+{t:"Repeat the stop moment before a second block or after repositioning the patient",p:"Needling"},
+{t:"Document the block, drug, dose, technique and any complication in the record",p:"After"},
+{t:"Test the block and remain immediately available until it is proven effective",p:"After"},
+{t:"Give written advice on protecting the insensate limb and analgesia before the block resolves",p:"After"},
+{t:"Arrange follow-up for any unexpected or persistent neurological symptoms",p:"After"}
+];
+
+const SEQ_PROHIBITED = [
+{t:"Mark the block site yourself with a pen or a sticker",w:"The only mark on the patient should be the surgical mark made by the operating surgeon. Adding your own introduces a fresh source of error."},
+{t:"Use 2% chlorhexidine instead, to reduce infection risk further",w:"2% offers no substantial extra antibacterial benefit over 0.5% and increases neurotoxic risk. Both chlorhexidine and alcohol are neurotoxic."},
+{t:"Inject rapidly to shorten the time to onset",w:"Slow, fractionated injection with frequent aspiration is one of the principal techniques for reducing systemic toxicity."},
+{t:"Advance the needle while the tip is out of view to save time",w:"If you lose the tip, stop and reacquire it. Advancing blind is how pleura and vessels are punctured."},
+{t:"Rely on a negative aspiration to confirm the needle is not intravascular",w:"Strong aspiration can collapse the vessel against the tip and give a false negative."},
+{t:"Cover the transducer with an adherent film dressing instead of a sterile sleeve",w:"Film dressings, gloves and bags do not cover the whole transducer and cable and are endorsed by neither guidelines nor manufacturers."},
+{t:"Complete the WHO checklist and proceed straight to needling",w:"The checklist alone failed to prevent wrong-sided block. A separate stop moment immediately before insertion is required."},
+{t:"Continue injecting against resistance above 25 psi",w:"High injection pressure suggests intraneural or intrafascicular placement. Stop and reposition."},
+{t:"Use a long-bevel large-gauge needle for easier tissue passage",w:"Short-bevel needles are less likely to penetrate a fascicle, and larger gauges are associated with more severe damage if injury occurs."},
+{t:"Add adrenaline routinely around the sciatic nerve",w:"Caution is advised with adrenaline around poorly vascularised nerves such as the sciatic, and where there is pre-existing nerve injury."},
+{t:"Use gel from a multidose dispenser and needle through it",w:"Sterile single-use gel is preferred, and needling through gel should be avoided because its effects on neural tissue are unknown."},
+{t:"Perform the block on a routinely anaesthetised adult for convenience",w:"ASRA advises against regional anaesthesia in anaesthetised or heavily sedated adults, except where an immobile patient genuinely outweighs the risk of deep sedation."}
+];
+
+/* ---------- dose data ---------- */
+const DRUGS = {
+  lido:{name:"Lidocaine", plain:3, adr:7, concs:[0.5,1,2]},
+  bupi:{name:"Bupivacaine", plain:2, adr:2, concs:[0.125,0.25,0.5]},
+  levo:{name:"Levobupivacaine", plain:2, adr:2, concs:[0.125,0.25,0.5]},
+  ropi:{name:"Ropivacaine", plain:3, adr:3, concs:[0.2,0.5,0.75]}
+};
+
+/* ============================================================
+   BODY SCHEMATIC — one figure, reused, zones lit per block
+   ============================================================ */
+const ZONES = [
+  ["shoulder", "M62,60 h18 v22 h-18 z"], ["shoulder", "M120,60 h18 v22 h-18 z"],
+  ["upper-arm","M52,82 h16 v50 h-16 z"], ["upper-arm","M132,82 h16 v50 h-16 z"],
+  ["forearm",  "M48,132 h15 v48 h-15 z"], ["forearm",  "M137,132 h15 v48 h-15 z"],
+  ["hand",     "M46,180 h17 v22 h-17 z"], ["hand",     "M137,180 h17 v22 h-17 z"],
+  ["chest-up", "M80,60 h40 v30 h-40 z"],
+  ["chest-lat","M70,72 h10 v34 h-10 z"], ["chest-lat","M120,72 h10 v34 h-10 z"],
+  ["abdo-up",  "M80,90 h40 v28 h-40 z"],
+  ["abdo-low", "M78,118 h44 v34 h-44 z"],
+  ["thigh-ant","M80,152 h17 v62 h-17 z"], ["thigh-ant","M103,152 h17 v62 h-17 z"],
+  ["thigh-med","M97,152 h6 v62 h-6 z"],
+  ["knee",     "M80,214 h17 v16 h-17 z"], ["knee",     "M103,214 h17 v16 h-17 z"],
+  ["leg-lat",  "M80,230 h10 v58 h-10 z"], ["leg-lat",  "M110,230 h10 v58 h-10 z"],
+  ["leg-med",  "M90,230 h7 v58 h-7 z"],   ["leg-med",  "M103,230 h7 v58 h-7 z"],
+  ["foot",     "M76,288 h22 v14 h-22 z"], ["foot",     "M102,288 h22 v14 h-22 z"]
+];
+
+function figureSVG(block){
+  const cov=new Set(block.covers||[]), part=new Set(block.partial||[]);
+  let paths=ZONES.map(([z,d])=>{
+    const cls = cov.has(z) ? "zone cov" : part.has(z) ? "zone part" : "zone";
+    return `<path class="${cls}" d="${d}"/>`;
+  }).join("");
+  return `<svg viewBox="0 0 200 320" role="img" aria-label="Schematic showing the body regions covered by this block">
+    <circle cx="100" cy="34" r="18" fill="#1F272F" stroke="#2E3841"/>
+    <rect x="92" y="50" width="16" height="12" fill="#1F272F" stroke="#2E3841"/>
+    ${paths}
+  </svg>`;
+}
+
+/* ============================================================
+   STATE + HELPERS
+   ============================================================ */
+const store = {
+  get(k,f){ try{ const v=localStorage.getItem("blockdossier:"+k); return v?JSON.parse(v):f; }catch(e){ return f; } },
+  set(k,v){ try{ localStorage.setItem("blockdossier:"+k,JSON.stringify(v)); }catch(e){} }
+};
+let starred = new Set(store.get("starred",[]));
+let activeRegions = new Set();
+let showStarredOnly = false;
+
+const $ = s=>document.querySelector(s);
+const $$ = s=>Array.from(document.querySelectorAll(s));
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function regionPass(r){ return activeRegions.size===0 || activeRegions.has(r); }
+
+/* ============================================================
+   TABS
+   ============================================================ */
+$$(".tab").forEach(t=>{
+  t.addEventListener("click",()=>{
+    $$(".tab").forEach(x=>x.setAttribute("aria-selected", x===t ? "true":"false"));
+    $$(".panel").forEach(p=>p.hidden = p.id !== t.getAttribute("aria-controls"));
+  });
+});
+
+/* ============================================================
+   REGION KEY
+   ============================================================ */
+$$(".key").forEach(k=>{
+  k.addEventListener("click",()=>{
+    const r=k.dataset.region;
+    if(r==="__starred"){
+      showStarredOnly=!showStarredOnly;
+      k.setAttribute("aria-pressed", showStarredOnly?"true":"false");
+    } else {
+      if(activeRegions.has(r)){activeRegions.delete(r); k.setAttribute("aria-pressed","false");}
+      else {activeRegions.add(r); k.setAttribute("aria-pressed","true");}
+    }
+    renderBlocks(); renderDeck();
+  });
+});
+
+/* ============================================================
+   BLOCKS
+   ============================================================ */
+function renderBlocks(){
+  const q = ($("#blk-search").value||"").toLowerCase().trim();
+  const list = BLOCKS.filter(b=>{
+    if(!regionPass(b.region)) return false;
+    if(showStarredOnly && !starred.has(b.id)) return false;
+    if(!q) return true;
+    return (b.name+" "+b.sub+" "+b.indication+" "+b.sono+" "+b.coverText).toLowerCase().includes(q);
+  });
+  $("#blk-count").textContent = list.length+" of "+BLOCKS.length+" blocks";
+  const g=$("#blk-grid");
+  if(!list.length){ g.innerHTML='<p class="empty">Nothing matches that filter. Clear the search or deselect a region.</p>'; return; }
+  g.innerHTML = list.map(b=>`
+    <div class="card" style="--accent:${REGION_COLOR[b.region]}" data-id="${b.id}" tabindex="0" role="button" aria-label="Open ${esc(b.name)} block">
+      <button class="star" data-star="${b.id}" aria-pressed="${starred.has(b.id)}" aria-label="Star ${esc(b.name)}">${starred.has(b.id)?"★":"☆"}</button>
+      <h3>${esc(b.name)}</h3>
+      <p class="sub">${esc(b.sub)}</p>
+      <div class="meta">
+        <span class="pill">${esc(b.region)}</span>
+        ${b.planA?'<span class="pill" style="color:var(--echo-dim)">Plan A</span>':""}
+      </div>
+    </div>`).join("");
+}
+
+function openBlock(id){
+  const b = BLOCKS.find(x=>x.id===id); if(!b) return;
+  const c = REGION_COLOR[b.region];
+  $("#blocks-list").hidden = true;
+  const d = $("#blocks-detail");
+  d.hidden = false;
+  d.innerHTML = `
+  <button class="btn ghost" id="back" style="margin-bottom:16px">← All blocks</button>
+  <div class="detail" style="--accent:${c}">
+    <div class="detail-head">
+      <div>
+        <h3 style="color:${c}">${esc(b.name)}</h3>
+        <p class="sub">${esc(b.sub)}</p>
+      </div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center">
+        <span class="pill" style="color:${c}">${esc(b.region)}</span>
+        ${b.planA?'<span class="pill" style="color:var(--echo-dim)">Plan A block</span>':""}
+        <button class="star" style="position:static" data-star="${b.id}" aria-pressed="${starred.has(b.id)}" aria-label="Star this block">${starred.has(b.id)?"★":"☆"}</button>
+      </div>
+    </div>
+
+    <div class="data-row">
+      <div><span class="k">Volume</span><span class="v">${esc(b.volume)}</span></div>
+      <div><span class="k">Depth</span><span class="v">${esc(b.depth)}</span></div>
+      <div><span class="k">Needle</span><span class="v">${esc(b.needlesz)}</span></div>
+    </div>
+
+    <div class="detail-cols">
+      <div>
+        <dl class="field"><dt>Indication</dt><dd>${b.indication}</dd></dl>
+        <dl class="field"><dt>Position</dt><dd>${b.position}</dd></dl>
+        <dl class="field"><dt>Probe &amp; needle</dt><dd>${b.kit}</dd></dl>
+        <dl class="field"><dt>Sonoanatomy &amp; landmarks</dt><dd>${b.sono}</dd></dl>
+        <dl class="field"><dt>Target / endpoint</dt><dd>${b.target}</dd></dl>
+        <dl class="field"><dt>What it covers</dt><dd>${b.coverText}</dd></dl>
+        <dl class="field"><dt>What it misses</dt><dd><ul>${b.misses.map(m=>"<li>"+m+"</li>").join("")}</ul></dd></dl>
+        <dl class="field danger"><dt>Complications &amp; cautions</dt><dd><ul>${b.cx.map(m=>"<li>"+m+"</li>").join("")}</ul></dd></dl>
+        <dl class="field pearl"><dt>Pearl</dt><dd>${b.pearl}</dd></dl>
+      </div>
+      <div>
+        <figure class="figbox" style="--accent:${c};margin:0">
+          ${figureSVG(b)}
+          <div class="figkey"><span><i></i>Covered</span><span><i class="p"></i>Variable</span></div>
+          <figcaption>Schematic only — unilateral block shown bilaterally for clarity. Dermatomal extent varies with volume and technique.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>`;
+  d.querySelector("#back").addEventListener("click",()=>{
+    d.hidden=true; $("#blocks-list").hidden=false; window.scrollTo({top:0,behavior:"smooth"});
+  });
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function toggleStar(id){
+  if(starred.has(id)) starred.delete(id); else starred.add(id);
+  store.set("starred",Array.from(starred));
+  $$('[data-star="'+id+'"]').forEach(btn=>{
+    btn.setAttribute("aria-pressed", starred.has(id));
+    btn.textContent = starred.has(id) ? "★" : "☆";
+  });
+  if(showStarredOnly) renderBlocks();
+}
+
+document.addEventListener("click",e=>{
+  const s=e.target.closest("[data-star]");
+  if(s){ e.stopPropagation(); toggleStar(s.dataset.star); return; }
+  const card=e.target.closest(".card[data-id]");
+  if(card) openBlock(card.dataset.id);
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Enter"||e.key===" "){
+    const card=e.target.closest && e.target.closest(".card[data-id]");
+    if(card){ e.preventDefault(); openBlock(card.dataset.id); }
+  }
+});
+$("#blk-search").addEventListener("input",renderBlocks);
+
+/* ============================================================
+   FLASHCARDS
+   ============================================================ */
+let deckOrder = CARDS.map((_,i)=>i);
+function renderDeck(){
+  const list = deckOrder.map(i=>CARDS[i]).filter(c=>regionPass(c.r));
+  $("#card-count").textContent = list.length+" cards";
+  $("#deck").innerHTML = list.map((c,i)=>`
+    <button class="flip" aria-pressed="false" style="--accent:${REGION_COLOR[c.r]}">
+      <span class="flip-in">
+        <span class="face">
+          <span class="tag">${esc(c.r)}</span>
+          <span class="q">${esc(c.q)}</span>
+          <span class="hint">Tap to reveal</span>
+        </span>
+        <span class="face back">
+          <span class="tag">Answer</span>
+          <span class="a">${esc(c.a)}</span>
+        </span>
+      </span>
+    </button>`).join("");
+}
+$("#deck").addEventListener("click",e=>{
+  const f=e.target.closest(".flip"); if(!f) return;
+  f.setAttribute("aria-pressed", f.getAttribute("aria-pressed")==="true"?"false":"true");
+});
+$("#shuffle").addEventListener("click",()=>{
+  for(let i=deckOrder.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deckOrder[i],deckOrder[j]]=[deckOrder[j],deckOrder[i]];}
+  renderDeck();
+});
+$("#flipall").addEventListener("click",()=>{
+  const any = $$("#deck .flip").some(f=>f.getAttribute("aria-pressed")==="false");
+  $$("#deck .flip").forEach(f=>f.setAttribute("aria-pressed", any?"true":"false"));
+});
+
+/* ============================================================
+   QUIZ
+   ============================================================ */
+let qOrder = MCQS.map((_,i)=>i);
+let answered = {};
+function renderQuiz(){
+  $("#q-total").textContent = MCQS.length;
+  $("#quiz").innerHTML = qOrder.map((qi,n)=>{
+    const q=MCQS[qi]; const a=answered[qi];
+    return `<div class="q-card">
+      <span class="q-num">Question ${n+1}</span>
+      <p class="q-stem">${esc(q.q)}</p>
+      ${q.o.map((opt,oi)=>{
+        let cls="opt";
+        if(a!==undefined){ if(oi===q.c) cls+=" right"; else if(oi===a) cls+=" wrong"; }
+        return `<button class="${cls}" data-q="${qi}" data-o="${oi}" ${a!==undefined?"disabled":""}>
+          <span class="ltr">${"ABCD"[oi]}</span>${esc(opt)}</button>`;
+      }).join("")}
+      ${a!==undefined?`<p class="explain"><b>${a===q.c?"Correct.":"Not quite."}</b> ${esc(q.e)}</p>`:""}
+    </div>`;
+  }).join("");
+  updateScore();
+}
+function updateScore(){
+  const keys=Object.keys(answered);
+  const right=keys.filter(k=>answered[k]===MCQS[k].c).length;
+  $("#q-done").textContent=keys.length;
+  $("#q-right").textContent=right;
+  $("#q-pct").textContent = keys.length ? Math.round(right/keys.length*100)+"%" : "";
+}
+$("#quiz").addEventListener("click",e=>{
+  const b=e.target.closest(".opt"); if(!b||b.disabled) return;
+  answered[b.dataset.q]=Number(b.dataset.o);
+  store.set("quiz",answered);
+  renderQuiz();
+});
+$("#q-reset").addEventListener("click",()=>{ answered={}; store.set("quiz",{}); renderQuiz(); });
+$("#q-shuffle").addEventListener("click",()=>{
+  for(let i=qOrder.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[qOrder[i],qOrder[j]]=[qOrder[j],qOrder[i]];}
+  renderQuiz();
+});
+answered = store.get("quiz",{});
+
+/* ============================================================
+   SEQUENCER
+   ============================================================ */
+let seqBank=[], seqTray=[];
+function seqInit(){
+  seqTray=[];
+  seqBank = SEQ_CORRECT.map((s,i)=>({...s,key:"c"+i,bad:false}))
+    .concat(SEQ_PROHIBITED.map((s,i)=>({...s,key:"x"+i,bad:true})));
+  for(let i=seqBank.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[seqBank[i],seqBank[j]]=[seqBank[j],seqBank[i]];}
+  $("#seq-result").innerHTML="";
+  seqRender();
+}
+function seqRender(){
+  $("#seq-bank").innerHTML = seqBank.map(s=>
+    `<button class="step" data-key="${s.key}">${esc(s.t)}</button>`).join("")
+    || '<p class="empty">Everything has been placed.</p>';
+  $("#seq-tray").innerHTML = seqTray.map((s,i)=>
+    `<button class="step" data-back="${s.key}"><span class="idx">${String(i+1).padStart(2,"0")}</span>${esc(s.t)}</button>`).join("");
+  $("#seq-empty").hidden = seqTray.length>0;
+  $("#seq-count").textContent = seqTray.length+" placed · "+SEQ_CORRECT.length+" correct steps exist";
+}
+$("#seq-bank").addEventListener("click",e=>{
+  const b=e.target.closest("[data-key]"); if(!b) return;
+  const i=seqBank.findIndex(s=>s.key===b.dataset.key);
+  if(i>-1){ seqTray.push(seqBank[i]); seqBank.splice(i,1); seqRender(); }
+});
+$("#seq-tray").addEventListener("click",e=>{
+  const b=e.target.closest("[data-back]"); if(!b) return;
+  const i=seqTray.findIndex(s=>s.key===b.dataset.back);
+  if(i>-1){ seqBank.unshift(seqTray[i]); seqTray.splice(i,1); seqRender(); }
+});
+$("#seq-reset").addEventListener("click",seqInit);
+$("#seq-submit").addEventListener("click",()=>{
+  const good = seqTray.filter(s=>!s.bad);
+  let inOrder=0;
+  good.forEach((s,i)=>{ if(s.key==="c"+i) inOrder++; });
+  const badPicked = seqTray.filter(s=>s.bad);
+  const missed = SEQ_CORRECT.length - good.length;
+
+  $("#seq-tray").innerHTML = seqTray.map((s,i)=>{
+    const rightSlot = !s.bad && s.key==="c"+(good.indexOf(s));
+    const cls = s.bad ? "step bad" : (rightSlot ? "step ok" : "step");
+    return `<button class="${cls}"><span class="idx">${String(i+1).padStart(2,"0")}</span>${esc(s.t)}
+      ${s.bad?`<span class="why">${esc(s.w)}</span>`:`<span class="why phasechip">${esc(s.p)}</span>`}</button>`;
+  }).join("");
+
+  const pct = SEQ_CORRECT.length ? Math.round(inOrder/SEQ_CORRECT.length*100) : 0;
+  $("#seq-result").innerHTML = `
+  <div class="q-card" style="margin-top:18px">
+    <p class="q-num">Result</p>
+    <p style="font-family:var(--fs-data);font-size:15px;margin:0 0 10px">
+      ${inOrder} of ${SEQ_CORRECT.length} steps in the correct position · <b style="color:var(--nerve)">${pct}%</b>
+    </p>
+    <p style="margin:0 0 6px">Unsafe actions selected: <b style="color:${badPicked.length?"var(--artery)":"var(--good)"}">${badPicked.length}</b>${badPicked.length?" — read the red entries carefully, each one is a real failure mode.":" — none. Well done."}</p>
+    <p style="margin:0">Correct steps left unplaced: <b>${missed}</b></p>
+    <p class="explain" style="margin-top:12px"><b>Remember the order that matters most.</b> Consent, coagulation and the dose calculation all come before the patient is positioned. The stop moment sits immediately before needle insertion, not at the WHO checklist — and it is repeated for a second block or after repositioning.</p>
+  </div>`;
+});
+
+/* ============================================================
+   DOSE CALCULATOR
+   ============================================================ */
+function calcDose(){
+  const w = parseFloat($("#d-weight").value)||0;
+  const d = DRUGS[$("#d-drug").value];
+  const adr = $("#d-adr").checked;
+  const perKg = adr ? d.adr : d.plain;
+  const mg = w*perKg;
+  $("#d-mg").innerHTML = mg ? `${mg.toFixed(0)} <small>mg</small>` : "—";
+  $("#d-note").textContent = `${d.name}${adr?" with adrenaline":""} — ${perKg} mg/kg`
+    + (d.plain===d.adr && adr ? " (adrenaline does not raise the ceiling for this agent)" : "");
+  $("#d-rows").innerHTML = d.concs.map(c=>{
+    const mgml = c*10;
+    const ml = mg/mgml;
+    return `<tr><td>${c}%</td><td>${mgml}</td><td>${mg?ml.toFixed(1)+" ml":"—"}</td></tr>`;
+  }).join("");
+}
+["#d-weight","#d-drug","#d-adr"].forEach(s=>$(s).addEventListener("input",calcDose));
+
+/* ============================================================
+   GO
+   ============================================================ */
+renderBlocks();
+renderDeck();
+renderQuiz();
+seqInit();
+calcDose();
+</script>
+<div id="fw-visits" class="fw-visits" hidden aria-hidden="true">
+  <div class="fw-dial"><span class="fw-lab">This page</span><span class="fw-reels" id="fw-page"></span></div>
+  <span class="fw-sep"></span>
+  <div class="fw-dial"><span class="fw-lab">The Workbench</span><span class="fw-reels" id="fw-site"></span></div>
+</div>
+<style>
+.fw-visits{
+  display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;
+  margin:0;padding:22px 20px 30px;
+  font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+.fw-dial{display:flex;align-items:center;gap:9px}
+.fw-lab{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.55}
+.fw-reels{display:inline-flex;gap:2px}
+.fw-reel{
+  position:relative;overflow:hidden;width:1.05em;height:1.55em;border-radius:3px;
+  font-size:16px;line-height:1.55em;text-align:center;
+}
+.fw-reel::before{content:"";position:absolute;inset:0;background:currentColor;opacity:.07;border-radius:3px}
+.fw-reel .fw-strip{position:absolute;left:0;right:0;top:0;z-index:1;transition:transform 1.05s cubic-bezier(.16,.84,.26,1)}
+.fw-reel .fw-strip i{display:block;height:1.55em;font-style:normal;opacity:.85}
+.fw-reel:nth-child(2) .fw-strip{transition-duration:1.18s}
+.fw-reel:nth-child(3) .fw-strip{transition-duration:1.31s}
+.fw-reel:nth-child(4) .fw-strip{transition-duration:1.44s}
+.fw-reel:nth-child(5) .fw-strip{transition-duration:1.57s}
+.fw-reel:nth-child(6) .fw-strip{transition-duration:1.7s}
+.fw-sep{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.3}
+@media (max-width:480px){ .fw-visits{gap:14px} .fw-reel{font-size:15px} .fw-lab{font-size:9.5px} }
+@media (prefers-reduced-motion: reduce){ .fw-reel .fw-strip{transition:none} }
+@media print{ .fw-visits{display:none} }
+</style>
+<script>
+(function(){
+  var PROJECT="ospe-runner", KEY="AIzaSyAy_9SKkCaNTR1rYFZYF_6JLYtmwnk0MfM";
+  var base="https://firestore.googleapis.com/v1/projects/"+PROJECT+"/databases/(default)/documents";
+  var page=(location.pathname.replace(/^\/|\/$|index\.html$/g,"")||"home").replace(/[^A-Za-z0-9_-]+/g,"-").slice(0,80);
+  var box=document.getElementById("fw-visits");
+  var got={};
+
+  function docPath(k){ return "projects/"+PROJECT+"/databases/(default)/documents/counters/"+k; }
+  function post(body){
+    return fetch(base+":commit?key="+KEY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})
+      .then(function(r){ return r.ok?r.json():Promise.reject(r.status); });
+  }
+  function bump(k){
+    return post({writes:[{transform:{document:docPath(k),fieldTransforms:[{fieldPath:"hits",increment:{integerValue:"1"}}]},currentDocument:{exists:true}}]})
+      .then(function(o){ var t=o.writeResults&&o.writeResults[0]&&o.writeResults[0].transformResults; return t&&t[0]?Number(t[0].integerValue):0; })
+      .catch(function(){
+        return post({writes:[{update:{name:docPath(k),fields:{hits:{integerValue:"1"}}},currentDocument:{exists:false}}]}).then(function(){ return 1; });
+      });
+  }
+  function read(k){
+    return fetch(base+"/counters/"+k+"?key="+KEY).then(function(r){ return r.ok?r.json():null; })
+      .then(function(o){ return o&&o.fields&&o.fields.hits?Number(o.fields.hits.integerValue):0; });
+  }
+  function seen(){ try{ return sessionStorage.getItem("fw-counted:"+page)==="1"; }catch(e){ return false; } }
+  function mark(){ try{ sessionStorage.setItem("fw-counted:"+page,"1"); }catch(e){} }
+
+  // Each digit is a reel of 0 to 9 that rolls to its place.
+  function roll(el,n){
+    var s=String(Math.max(0,Math.round(n)));
+    el.innerHTML=s.split("").map(function(){
+      return '<span class="fw-reel"><span class="fw-strip">'+
+        "0123456789".split("").map(function(d){ return "<i>"+d+"</i>"; }).join("")+"</span></span>";
+    }).join("");
+    var strips=el.querySelectorAll(".fw-strip");
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        s.split("").forEach(function(d,i){ strips[i].style.transform="translateY(-"+(Number(d)*1.55)+"em)"; });
+      });
+    });
+  }
+  function show(k,n){
+    got[k]=n;
+    if(got.page>0||got.site>0) box.hidden=false;
+    if(k==="page") roll(document.getElementById("fw-page"),n);
+    if(k==="site") roll(document.getElementById("fw-site"),n);
+  }
+  function fail(){ if(!(got.page>0||got.site>0)) box.hidden=true; }
+
+  if(seen()){
+    read(page).then(function(n){ show("page",n); }).catch(fail);
+    read("_site").then(function(n){ show("site",n); }).catch(fail);
+    return;
+  }
+  bump(page).then(function(n){ mark(); show("page",n); }).catch(fail);
+  bump("_site").then(function(n){ show("site",n); }).catch(fail);
+})();
+</script>
+</body>
+</html>
