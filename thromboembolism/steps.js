@@ -1,5 +1,5 @@
 // Text © 2026 Dr Harvinder Singh Chhabra, CC BY-NC-ND 4.0
-// Teaching text for every step. The narration reads this word for word.
+// Teaching text for every step. The spoken script is in narration.js.
 export const STEPS=[
 {g:"The clot's journey",k:'Introduction',t:'Thromboembolism',
  term:'Venous thromboembolism: a clot forms in a deep vein, breaks loose and blocks an artery of the lung.',
@@ -10,7 +10,7 @@ export const STEPS=[
  txt:"The soleal veins lie inside the soleus muscle of the calf. Blood moves through them only when the muscle squeezes. In a person lying still, the blood pools and a thrombus can form. In a study of 100 fatal cases, the soleal veins were the commonest site.",
  look:[['Stasis.','Blood that is slow or still, as in bed rest or a long journey.'],['Vessel wall injury.','Damage to the lining, as in a fracture or an operation.'],['Hypercoagulability.','Blood that clots too easily, as in cancer or pregnancy.']],
  note:"These three causes together are called Virchow's triad.",
- lb:[['Soleus muscle',[-.112,.055,.28]],['Thrombus in a soleal vein','sol'],['Posterior tibial vein',[-.068,.047,.215]],['Peroneal (fibular) vein',[-.099,.064,.225]],['Popliteal vein',[-.077,.064,.449]]]},
+ lb:[['Soleus muscle',[-.052,.056,.285]],['Thrombus in a soleal vein','sol'],['Posterior tibial vein',[-.068,.047,.215]],['Peroneal (fibular) vein',[-.0935,.0647,.175]],['Popliteal vein',[-.077,.064,.449]]]},
 {k:'Journey 2',t:'The clot grows upwards',
  term:'Proximal propagation: the thrombus extends with the flow of blood, towards the heart.',
  txt:"New layers are added at the upper end. The clot passes into the popliteal vein behind the knee, and then into the femoral vein in the thigh. Its lower end is fixed to the vein wall. Its upper end floats free, and that's the part that can break off.",

@@ -162,8 +162,21 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1
 #view{position:fixed;inset:0}#view canvas{display:block}
 #lines{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 #labs{position:fixed;inset:0;pointer-events:none;z-index:3}
-#labs div{position:absolute;left:0;top:0;font-size:12.5px;line-height:1.25;color:#fff;background:rgba(10,12,14,.84);border:1px solid rgba(255,255,255,.24);padding:3px 8px;border-radius:6px;white-space:nowrap}
-#labs div.num{padding:0;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--acc2);color:#17120a;border:0}
+#labs button{all:unset;box-sizing:border-box;cursor:pointer;pointer-events:auto;position:absolute;left:0;top:0;font-size:12.5px;line-height:1.25;color:#fff;background:rgba(10,12,14,.84);border:1px solid rgba(255,255,255,.24);padding:3px 8px;border-radius:6px;white-space:nowrap;}
+#labs button::after{content:"";position:absolute;inset:-7px}
+#labs button:hover{border-color:var(--acc2)}#labs button:focus-visible,#pick button:focus-visible,#cNum button:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+#labs button.num{padding:0;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;background:var(--acc2);color:#17120a;border:2px solid #17120a}
+#labs button.sel{background:var(--acc2);color:#17120a;border-color:#17120a;font-weight:650;z-index:2}
+body.picking #labs button:not(.sel){opacity:.5}
+#lines .ring{fill:none;stroke:#ffd27a;stroke-width:2.5;display:none;transform-box:fill-box;transform-origin:center;animation:ring 1.6s ease-out infinite}#lines g.sel .ring{display:block}
+@keyframes ring{from{transform:scale(.35);opacity:1}to{transform:scale(1.25);opacity:0}}
+@media (prefers-reduced-motion:reduce){#lines .ring{animation:none}}
+#hint{font-size:13px;color:var(--acc2);margin-top:8px}body.hinted #hint,body.nolabels #hint{display:none}
+#pick{display:none}#card.picked #pick{display:block}#card.picked>:not(#pick){display:none!important}
+#pick h3{margin:0 44px 6px 0;font-size:18px;line-height:1.25;display:flex;gap:9px;align-items:flex-start}#pick h3 b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--acc2);color:#17120a;display:grid;place-items:center;font-size:13px}
+#pick p{font-size:15px}#pick button{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;color:var(--ink);font-size:14px;border:1px solid var(--line);border-radius:10px;padding:0 14px;display:grid;place-items:center}
+#pick #pX{position:absolute;top:6px;right:8px;width:44px;padding:0;border:0;color:var(--mute);font-size:17px}
+#pNav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;color:var(--mute);font-size:13.5px}
 header{position:fixed;top:0;left:0;right:0;padding:14px 18px 16px;background:linear-gradient(rgba(13,16,18,.92),rgba(13,16,18,.75) 70%,transparent);display:flex;align-items:baseline;gap:14px;pointer-events:none;z-index:5}
 header h1{margin:0;font-size:17px;font-weight:650}header span{color:var(--mute);font-size:13px}
 #steps{position:fixed;top:50px;left:14px;width:262px;max-height:calc(100vh - 64px);overflow:auto;display:flex;flex-direction:column;gap:2px;z-index:5;scrollbar-width:thin;background:rgba(13,16,18,.86);border-radius:12px;padding:4px}
@@ -181,7 +194,7 @@ header h1{margin:0;font-size:17px;font-weight:650}header span{color:var(--mute);
 #cFold{all:unset;cursor:pointer;position:absolute;top:12px;right:14px;font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:3px 8px}
 #card.folded .term,#card.folded #cTxt,#card.folded .note,#card.folded #cLook,#card.folded #cNum{display:none!important}
 #cLook{margin:8px 0 0;padding-left:18px;font-size:14px;color:#d4dad8}#cLook li{margin:0 0 4px}#cLook b{color:var(--ink)}
-#cNum{display:none;margin:8px 0 0;padding:0;list-style:none;font-size:13px;color:#d4dad8}#cNum li{display:inline-block;margin:0 12px 3px 0}#cNum b{color:var(--acc2)}
+#cNum{display:none;margin:8px 0 0;padding:0;list-style:none;font-size:13px;color:#d4dad8}#cNum li{display:inline-block;margin:0 6px 6px 0}#cNum button{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:7px 10px}#cNum b{color:var(--acc2)}
 #card .note{font-size:13.5px;color:#b9c2c2;border-left:2px solid var(--acc2);padding-left:9px;margin-top:8px}
 #ctl{display:flex;align-items:center;gap:10px;margin-top:11px}
 #ctl button{all:unset;box-sizing:border-box;cursor:pointer;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--ink)}
@@ -202,6 +215,7 @@ body.nolabels #labs,body.nolabels #lines{display:none}
  #card{right:8px;left:8px;bottom:8px;width:auto;padding:11px 14px;max-height:46vh}
  #card h2{font-size:17px}#card p,#cLook{font-size:14px}#cNum{display:block}
  #tools{top:38px;right:8px;flex-direction:row;flex-wrap:wrap;justify-content:flex-end;left:8px}#tools label,#tools button{font-size:12px;padding:5px 8px}#tools .wide{display:none}
+ @media (min-width:385px){#tools #tLic{position:fixed;top:5px;right:8px}}
  #steps{background:none;padding-block:0!important}#steps button{background:rgba(13,16,18,.85)}
  #ctl{position:sticky;bottom:-11px;background:#111518;margin:8px -14px -11px;padding:8px 14px}
 }
@@ -225,6 +239,9 @@ body.nolabels #labs,body.nolabels #lines{display:none}
  <button id="cFold">Hide text</button>
  <div class="k" id="cK"></div><h2 id="cT"></h2><p class="term" id="cTerm"></p><p id="cTxt"></p>
  <ul id="cLook"></ul><div class="note" id="cNote"></div><ul id="cNum"></ul>
+ <div id="hint"></div>
+ <div id="pick"><button id="pX" aria-label="Back to the step">&#10005;</button><div aria-live="polite"><h3><b id="pN"></b><span id="pT"></span></h3><p id="pD"></p></div>
+  <div id="pNav"><button id="pB">&#9664;&ensp;Previous</button><span id="pC"></span><button id="pF">Next&ensp;&#9654;</button></div></div>
  <div id="ctl">
   <button id="prev" aria-label="Previous step">&#9664;</button><button id="play" aria-label="Play this step">&#9654;</button>
   <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Step progress">
@@ -267,7 +284,7 @@ body.nolabels #labs,body.nolabels #lines{display:none}
 <p>Part of the <a href="https://forensicworkbench.com/">Forensic Medicine Workbench</a>. Page text © 2026 Dr Harvinder Singh Chhabra, CC BY-NC-ND 4.0. 3D model data derived from Z-Anatomy and BodyParts3D, CC BY-SA 4.0.</p>
 </section>
 <div id="loading"><div>Loading 3D body model<i id="lbar"></i></div></div>
-<script type="module" src="./app.js?v=2"></script>
+<script type="module" src="./app.js?v=3"></script>
 <!-- visit counter: counts this page and the whole Workbench in the site's
      Firebase project, once per browser session. Not shown on this page because
      the 3D view fills the screen; the numbers still add to the site total. -->

@@ -3,7 +3,8 @@ import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {META,default as B64} from './model.js';
-import {STEPS} from './steps.js';
+import {STEPS} from './steps.js?v=3';
+import {INFO} from './labels.js?v=3';
 import {SAY} from './narration.js?v=2';
 import {SLAB,default as SB64} from './slabs.js';
 
@@ -401,7 +402,7 @@ function setState(i,p,instant,dt){
 /* ---------- camera ---------- */
 let camA=null;
 function area(){const W=innerWidth,H=innerHeight;if(W<=820){const c=$('card').offsetHeight+62;return{x0:6,x1:W-6,y0:78,y1:Math.max(H*.4,H-c)}}
- const l=$('steps').getBoundingClientRect().right+10,c=$('card').getBoundingClientRect();let r=W-$('tools').offsetWidth-24;if(c.height>H*.33)r=Math.min(r,c.left-10);return{x0:l,x1:r,y0:44,y1:H-34}}
+ const l=$('steps').getBoundingClientRect().right+10,c=$('card').getBoundingClientRect();let r=W-$('tools').offsetWidth-24;if(c.height>H*.33||pk>=0)r=Math.min(r,c.left-10);return{x0:l,x1:r,y0:44,y1:H-34}}
 function offs(){const W=innerWidth,H=innerHeight,f=area();camera.aspect=W/H;camera.setViewOffset(W,H,W/2-(f.x0+f.x1)/2,H/2-(f.y0+f.y1)/2,W,H);camera.updateProjectionMatrix()}
 function viewOf(i){const s=SCN[i],pq=POSE[s.pose];let D,T,r;const wc=s.wcam2&&prog>=.94?s.wcam2:s.wcam;if(wc){D=V(wc[0]).normalize();T=V(wc[1]);r=wc[2]}else{D=V(s.cam[0]).normalize().applyQuaternion(pq[0]);T=V(s.cam[1]);if(s.blk)T.add(new THREE.Vector3(-.725,.043,0));T.multiplyScalar(10).applyQuaternion(pq[0]).add(pq[1]);r=s.cam[2]}
  const f=area(),vh=Math.tan(THREE.MathUtils.degToRad(camera.fov/2)),h=Math.atan(vh*Math.min((f.x1-f.x0)/innerHeight*1.0,(f.y1-f.y0)/innerHeight));return[T.clone().addScaledVector(D,r/Math.sin(h)*.98),T]}
@@ -417,19 +418,40 @@ function anchor(a,sp){if(Array.isArray(a)){const v=V(a);return(sp==='b'?blk:root
  if(a==='sl')return solPieces[4].localToWorld(new THREE.Vector3(.01,0,.006));if(a==='sl2')return solTag[0]?solTag[0].getWorldPosition(new THREE.Vector3()):null;
  const u=spec.userData;return{s1:u.thr,s2:u.zah,s3:u.pmc,s4:u.yel,s5:u.red}[a].clone()}
 const labs=$('labs'),lines=$('lines');let LB_=[];const _p=new THREE.Vector3();
-function mkLabels(){labs.textContent='';lines.textContent='';const small=innerWidth<=820;LB_=(STEPS[cur].lb||[]).map((l,i)=>{const d=document.createElement('div');d.textContent=small?i+1:l[0];if(small)d.className='num';labs.appendChild(d);const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML='<line stroke="#fff" stroke-opacity=".7" stroke-width="1"/><circle r="3" fill="#e8b04a" stroke="#17120a"/>';lines.appendChild(g);return{l,d,g,w:d.offsetWidth,h:d.offsetHeight}});
- $('cNum').innerHTML=small?(STEPS[cur].lb||[]).map((l,i)=>`<li><b>${i+1}</b> ${l[0]}</li>`).join(''):''}
-function drawLabels(){if(!LB_.length)return;const f=area(),W=innerWidth,H=innerHeight,small=W<=820,s=SCN[cur],mv=prog<.93&&DUR[cur]>0;
+function mkLabels(){unpick();labs.textContent='';lines.textContent='';const small=innerWidth<=820;LB_=(STEPS[cur].lb||[]).map((l,i)=>{const d=document.createElement('button');d.type='button';d.textContent=small?i+1:l[0];d.setAttribute('aria-label',l[0]+': explain');if(small)d.className='num';d.onclick=()=>pk===i?unpick(true):pick(i);labs.appendChild(d);const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML='<line stroke="#fff" stroke-opacity=".7" stroke-width="1"/><circle class="ring" r="22"/><circle r="3" fill="#e8b04a" stroke="#17120a"/>';lines.appendChild(g);return{l,d,g,w:d.offsetWidth,h:d.offsetHeight}});
+ $('cNum').innerHTML=small?(STEPS[cur].lb||[]).map((l,i)=>`<li><button type="button"><b>${i+1}</b> ${l[0]}</button></li>`).join(''):'';$('cNum').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>pick(i));$('hint').textContent=small?'Tap a number on the model to see what that part is.':'Click a label on the model to see what that part is.'}
+function drawLabels(){if(!LB_.length)return;const f=area(),W=innerWidth,H=innerHeight,small=W<=820,s=SCN[cur],mv=pk<0&&prog<.93&&DUR[cur]>0;
  // during play, follow-the-clot steps keep only the moving label until the end
  const vis=[];LB_.forEach((o,i)=>{let ok=!camA||!mv;if(mv){ok=['tip'].includes(o.l[1])||(cur===1&&i!==1)||(cur===13&&false)}if((cur===14||cur===16)&&prog<.93)ok=false;const a=ok?anchor(o.l[1],o.l[2]):null;if(a){_p.copy(a).project(camera);o.x=(_p.x+1)/2*W;o.y=(1-_p.y)/2*H;ok=_p.z<1&&o.x>f.x0-10&&o.x<f.x1+10&&o.y>f.y0-6&&o.y<f.y1+20}o.on=!!a&&ok;o.d.style.display=o.g.style.display=o.on?'':'none';if(o.on)vis.push(o)});
- if(!vis.length)return;
- if(small){vis.forEach(o=>{o.d.style.transform=`translate(${o.x+7}px,${o.y-22}px)`;const L=o.g.firstChild;L.setAttribute('x1',o.x);L.setAttribute('y1',o.y);L.setAttribute('x2',o.x+12);L.setAttribute('y2',o.y-12);o.g.lastChild.setAttribute('cx',o.x);o.g.lastChild.setAttribute('cy',o.y)});return}
- if(s.calfsl){ // labels sit above and below the rows of slices, never over them
+ if(!vis.length)return;vis.forEach(o=>{const c=o.g.children[1];c.setAttribute('cx',o.x);c.setAttribute('cy',o.y)});
+ if(small){ // number badges, pushed apart when they would sit on each other
+  vis.forEach(o=>{const q=o.d.classList.contains('sel');o.w=o.d.offsetWidth;o.h=o.d.offsetHeight;o.bx=q?clamp(o.x,o.w/2+8,W-o.w/2-8):clamp(o.x+17,22,W-22);o.by=q?o.y-38:o.y-17;o.q=q});
+  for(let n=0;n<8;n++)for(let i=0;i<vis.length;i++)for(let j=i+1;j<vis.length;j++){const a=vis[i],b=vis[j],mx=(a.w+b.w)/2+4,my=(a.h+b.h)/2+4,dx=b.bx-a.bx,dy=b.by-a.by;if(Math.abs(dx)>=mx||Math.abs(dy)>=my)continue;const y=my-Math.abs(dy)<=mx-Math.abs(dx),k=y?(dy<0?-1:1)*(my-Math.abs(dy)):(dx<0?-1:1)*(mx-Math.abs(dx)),ka=a.q?0:b.q?1:.5;if(y){a.by-=k*ka;b.by+=k*(1-ka)}else{a.bx-=k*ka;b.bx+=k*(1-ka)}}
+  vis.forEach(o=>{o.d.style.transform=`translate(${(o.bx-o.w/2).toFixed(1)}px,${(o.by-o.h/2).toFixed(1)}px)`;const L=o.g.firstChild;L.setAttribute('x1',o.x);L.setAttribute('y1',o.y);L.setAttribute('x2',o.bx);L.setAttribute('y2',o.by);o.g.lastChild.setAttribute('cx',o.x);o.g.lastChild.setAttribute('cy',o.y)});return}
+ if(s.calfsl&&pk<0){ // labels sit above and below the rows of slices, never over them
   const mid=vis.reduce((a,o)=>a+o.y,0)/vis.length,T=_p.set(BOARDX,BT,2.6).project(camera),yT=(1-T.y)/2*H,B=_p.set(BOARDX,BT,6.15).project(camera),yB=(1-B.y)/2*H;
   for(const top of[1,0]){const g=vis.filter(o=>(o.y<mid)===!!top).sort((a,b)=>a.x-b.x),ends=[];g.forEach(o=>{const lx=clamp(o.x-o.w/2,f.x0+4,f.x1-o.w-4);let k=0;while(ends[k]!=null&&ends[k]>lx-8)k++;ends[k]=lx+o.w;const ly=top?yT-6-k*30:yB+10+k*30;o.d.style.transform=`translate(${lx.toFixed(1)}px,${(ly-o.h/2).toFixed(1)}px)`;const L=o.g.firstChild;L.setAttribute('x1',o.x);L.setAttribute('y1',o.y);L.setAttribute('x2',clamp(o.x,lx+6,lx+o.w-6));L.setAttribute('y2',top?ly+o.h/2:ly-o.h/2);o.g.lastChild.setAttribute('cx',o.x);o.g.lastChild.setAttribute('cy',o.y)})}return}
  const cx=vis.reduce((a,o)=>a+o.x,0)/vis.length,minx=Math.min(...vis.map(o=>o.x)),maxx=Math.max(...vis.map(o=>o.x));
  for(const side of[-1,1]){const g=vis.filter(o=>(o.x<=cx?-1:1)===side).sort((a,b)=>a.y-b.y);if(!g.length)continue;const gap=46;let y=-1e9;g.forEach(o=>{o.ly=Math.max(o.y,y+o.h+6);y=o.ly});const over=Math.max(0,y-(f.y1-14));let yy=1e9;for(let i=g.length-1;i>=0;i--){g[i].ly=Math.min(g[i].ly,(i===g.length-1?f.y1-14:1e9),yy-g[i].h-6);yy=g[i].ly}
   g.forEach(o=>{const lx=side<0?clamp(minx-gap-o.w,f.x0+4,f.x1-o.w):clamp(maxx+gap,f.x0,f.x1-o.w-4);o.d.style.transform=`translate(${lx.toFixed(1)}px,${(o.ly-o.h/2).toFixed(1)}px)`;const L=o.g.firstChild;L.setAttribute('x1',o.x);L.setAttribute('y1',o.y);L.setAttribute('x2',side<0?lx+o.w:lx);L.setAttribute('y2',o.ly);o.g.lastChild.setAttribute('cx',o.x);o.g.lastChild.setAttribute('cy',o.y)})}}
+
+/* ---------- tap a label: the part lights up, the camera moves in, the card explains it ---------- */
+let pk=-1;const GLOW=[],ZOOM={0:.34,10:.5,16:.36,17:.5,18:.30};
+const glowMat=()=>new THREE.ShaderMaterial({transparent:true,depthWrite:false,depthTest:false,uniforms:{c:{value:new THREE.Vector3()},r:{value:0},t:{value:0},b:{value:.16}},
+ vertexShader:'varying vec3 n,v,w;void main(){vec4 q=modelMatrix*vec4(position,1.);w=q.xyz;vec4 m=viewMatrix*q;n=normalize(normalMatrix*normal);v=normalize(-m.xyz);gl_Position=projectionMatrix*m;}',
+ fragmentShader:'uniform vec3 c;uniform float r,t,b;varying vec3 n,v,w;void main(){float e=pow(1.-abs(dot(normalize(n),normalize(v))),1.4),k=r>0.?1.-smoothstep(r*.65,r,distance(w,c)):1.;gl_FragColor=vec4(1.,.80,.36,k*min(.92,b+.62*e)*(.86+.14*sin(t*3.6)));\n#include <colorspace_fragment>\n}'});
+function glow(keys,r,c){(keys||[]).forEach(k=>{const m=M[k],h=new THREE.Mesh(m.geometry,glowMat());h.position.copy(m.position);h.quaternion.copy(m.quaternion);h.scale.copy(m.scale);h.renderOrder=30;h.userData.of=m;h.material.uniforms.c.value.copy(c);h.material.uniforms.r.value=(r||0)*10;if(/^(v_|trunkV|nerve|tape|inc)/.test(k))h.material.uniforms.b.value=.62;else if(cur>5&&cur<18)h.material.uniforms.b.value=.30;m.parent.add(h);GLOW.push(h)})}
+function unglow(){GLOW.forEach(h=>{h.parent.remove(h);h.material.dispose()});GLOW.length=0}
+function sized(){document.documentElement.style.setProperty('--cardh',$('card').offsetHeight+'px')}
+function unpick(back){if(pk<0)return;const o=LB_[pk],small=innerWidth<=820;if(o){o.d.classList.remove('sel');o.g.classList.remove('sel');if(small){o.d.textContent=pk+1;o.d.className='num'}}
+ pk=-1;unglow();$('card').classList.remove('picked');document.body.classList.remove('picking');sized();if(back){goCam(cur);if(o)o.d.focus({preventScroll:true})}}
+function pick(i,now){const n=LB_.length;if(!n)return;i=(i+n)%n;unpick();
+ if(prog<1){prog=1;scrub.value=1000}playing=false;icon();setState(cur,prog,true,0);root.updateMatrixWorld(true);
+ const o=LB_[i],[txt,keys,r]=INFO[cur][i],T=anchor(o.l[1],o.l[2]).clone();pk=i;o.d.className='sel';o.d.textContent=o.l[0];o.g.classList.add('sel');o.w=o.d.offsetWidth;o.h=o.d.offsetHeight;
+ $('pN').textContent=i+1;$('pT').textContent=o.l[0];$('pD').textContent=txt;$('pC').textContent=(i+1)+' of '+n;$('card').classList.add('picked');$('card').scrollTop=0;document.body.classList.add('picking','hinted');sized();
+ glow(keys,r,T);offs();const[P0,T0]=viewOf(cur),dir=camera.position.clone().sub(controls.target).normalize(),P=T.clone().addScaledVector(dir,P0.distanceTo(T0)*(ZOOM[cur]||(r?.5:.66)));
+ if(now){camera.position.copy(P);controls.target.copy(T);controls.update();camA=null}else camA={p0:camera.position.clone(),t0:controls.target.clone(),P,T,s:performance.now()}}
+$('pX').onclick=()=>unpick(true);$('pB').onclick=()=>pick(pk-1);$('pF').onclick=()=>pick(pk+1);
 
 /* ---------- page controls ---------- */
 const nav=$('steps');nav.innerHTML=STEPS.map((s,i)=>(s.g?`<div class="grp">${s.g}</div>`:'')+`<button data-i="${i}" aria-label="${s.t}"><b>${i}</b><span>${s.t}</span></button>`).join('');
@@ -449,21 +471,21 @@ function setTour(on){tour=on;tourAt=0;$('tTour').innerHTML=on?'&#10074;&#10074; 
 $('tTour').onclick=()=>setTour(!tour);
 function go(i,play){const was=cur,wp=cur>=0?SCN[cur].pose:'';cur=clamp(i,0,STEPS.length-1);prog=DUR[cur]?0:1;tourAt=0;if(was!==cur)narrate(cur);card();const jump=wp!==SCN[cur].pose;goCam(cur,jump);if(jump)setState(cur,prog,true,0);playing=!!play&&DUR[cur]>0;if(matchMedia('(prefers-reduced-motion:reduce)').matches&&!tour){playing=false;prog=1}scrub.value=prog*1000;icon()}
 playB.onclick=()=>{if(prog>=1)prog=0;playing=!playing;icon()};scrub.oninput=()=>{prog=scrub.value/1000;playing=false;icon()};
-$('prev').onclick=()=>go(cur-1,true);$('next').onclick=()=>go(cur+1,true);$('tView').onclick=()=>goCam(cur);
-$('tLabels').onchange=e=>document.body.classList.toggle('nolabels',!e.target.checked);
+$('prev').onclick=()=>go(cur-1,true);$('next').onclick=()=>go(cur+1,true);$('tView').onclick=()=>{unpick();goCam(cur)};
+$('tLabels').onchange=e=>{if(!e.target.checked&&pk>=0)unpick(true);document.body.classList.toggle('nolabels',!e.target.checked);sized()};
 $('tPan').onchange=e=>{const o=e.target.checked;controls.mouseButtons.LEFT=o?THREE.MOUSE.PAN:THREE.MOUSE.ROTATE;controls.mouseButtons.RIGHT=o?THREE.MOUSE.ROTATE:THREE.MOUSE.PAN};
 renderer.domElement.addEventListener('pointerdown',()=>camA=null);
-addEventListener('keydown',e=>{if($('lic').open)return;if(e.target.tagName==='INPUT'&&e.target.type==='range')return;if(e.key==='ArrowRight')go(cur+1,true);if(e.key==='ArrowLeft')go(cur-1,true);if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();playB.click()}});
+addEventListener('keydown',e=>{if($('lic').open)return;if(pk>=0){if(e.key==='Escape')return unpick(true);if(e.key==='ArrowRight')return pick(pk+1);if(e.key==='ArrowLeft')return pick(pk-1);if(e.key===' ')return}if(e.target.tagName==='INPUT'&&e.target.type==='range')return;if(e.key==='ArrowRight')go(cur+1,true);if(e.key==='ArrowLeft')go(cur-1,true);if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();playB.click()}});
 $('cFold').onclick=()=>{const f=$('card').classList.toggle('folded');$('cFold').textContent=f?'Show text':'Hide text';document.documentElement.style.setProperty('--cardh',$('card').offsetHeight+'px');goCam(cur)};
-let rz;addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);offs();clearTimeout(rz);rz=setTimeout(()=>{card();goCam(cur,true)},150)});
+let rz;addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);offs();clearTimeout(rz);rz=setTimeout(()=>{const k=pk;card();goCam(cur,true);if(k>=0)pick(k,true)},150)});
 
-function frame(dt,inst_){setState(cur,prog,inst_,dt);controls.update();renderer.render(scene,camera);drawLabels()}
+function frame(dt,inst_){setState(cur,prog,inst_,dt);GLOW.forEach(h=>{h.geometry=h.userData.of.geometry;h.material.uniforms.t.value=clock});controls.update();renderer.render(scene,camera);drawLabels()}
 let last=performance.now();
 function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;clock=now/1000;
  if(playing){const was=prog;prog=Math.min(1,prog+dt/DUR[cur]);if(SCN[cur].wcam2&&was<.94&&prog>=.94)goCam(cur);scrub.value=prog*1000;if(prog>=1){playing=false;icon()}}
- if(tour&&narrDone&&prog>=1){if(!tourAt)tourAt=now+1200;else if(now>tourAt){if(cur<STEPS.length-1)go(cur+1,true);else setTour(false)}}
+ if(tour&&narrDone&&prog>=1&&pk<0){if(!tourAt)tourAt=now+1200;else if(now>tourAt){if(cur<STEPS.length-1)go(cur+1,true);else setTour(false)}}
  if(camA){const k=ease((now-camA.s)/1400);camera.position.lerpVectors(camA.p0,camA.P,k);controls.target.lerpVectors(camA.t0,camA.T,k);if(k>=1)camA=null}
  frame(dt,false);requestAnimationFrame(loop)}
 $('loading').remove();
-if(FAST){window.__shot=(i,p)=>{cur=i;prog=p;clock=0;card();goCam(i,true);frame(0,true);frame(0,true)};window.__go=go;window.__ready=true}
+if(FAST){window.__shot=(i,p)=>{cur=i;prog=p;clock=0;card();goCam(i,true);frame(0,true);frame(0,true)};window.__go=go;window.__pick=i=>{i<0?unpick(true):pick(i,true);frame(0,true);frame(0,true)};window.__n=()=>LB_.map(o=>[o.l[0],o.on,Math.round(o.x),Math.round(o.y)]);window.__ready=true}
 else{prog=1;card();goCam(0,true);setState(0,1,true,0);requestAnimationFrame(loop)}
