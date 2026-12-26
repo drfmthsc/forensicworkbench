@@ -744,7 +744,7 @@ footer a:hover{color:#E2542B}
       "dateModified": "2026-10-13",
       "mainEntity": {
         "@type": "ItemList",
-        "numberOfItems": 13,
+        "numberOfItems": 14,
         "itemListOrder": "https://schema.org/ItemListOrderAscending",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Medico-legal Care of the Sexual Violence Survivor", "url": "https://forensicworkbench.com/medico-legal-care-sexual-violence-survivor.html" },
@@ -759,7 +759,8 @@ footer a:hover{color:#E2542B}
           { "@type": "ListItem", "position": 10, "name": "Common Poisons — Flashcards and Notes", "url": "https://forensicworkbench.com/poisons/" },
           { "@type": "ListItem", "position": 11, "name": "Brain Removal at Autopsy — 3D, Layer by Layer", "url": "https://forensicworkbench.com/brain-autopsy/" },
           { "@type": "ListItem", "position": 12, "name": "Master Consent Tool — Informed Consent for the Patient", "url": "https://forensicworkbench.com/patient-consent/" },
-          { "@type": "ListItem", "position": 13, "name": "Thromboembolism — From Calf to Lung, in 3D", "url": "https://forensicworkbench.com/thromboembolism/" }
+          { "@type": "ListItem", "position": 13, "name": "Thromboembolism — From Calf to Lung, in 3D", "url": "https://forensicworkbench.com/thromboembolism/" },
+          { "@type": "ListItem", "position": 14, "name": "The Kitchen Fire — A Burns Case, from Casualty to Court", "url": "https://forensicworkbench.com/kitchen-fire/" }
         ]
       }
     }
@@ -879,13 +880,14 @@ footer a:hover{color:#E2542B}
             <a href="poisons/">FMT-10 · Common Poisons — Flashcards and Notes</a> ·
             <a href="brain-autopsy/">FMT-11 · Brain Removal at Autopsy — 3D, Layer by Layer</a> ·
             <a href="patient-consent/">FMT-12 · Master Consent Tool — Informed Consent for the Patient</a> ·
-            <a href="thromboembolism/">FMT-13 · Thromboembolism — From Calf to Lung, in 3D</a>
+            <a href="thromboembolism/">FMT-13 · Thromboembolism — From Calf to Lung, in 3D</a> ·
+            <a href="kitchen-fire/">FMT-14 · The Kitchen Fire — A Burns Case, from Casualty to Court</a>
           </p>
         </div>
       </noscript>
 
       <div class="slot reveal">
-        <div class="tick"><span class="num">FMT-14</span><span class="dash"></span></div>
+        <div class="tick"><span class="num">FMT-15</span><span class="dash"></span></div>
         <strong>Next entry, in preparation</strong>
         <p>The Workbench grows. New guides and drills are added to the register as they are written.</p>
       </div>
@@ -1116,6 +1118,17 @@ const MODULES = [
     chips: ["3D", "Narrated", "Saddle embolus", "Calf dissection", "Thrombus or clot"],
     href: "thromboembolism/",
     action: "Open the 3D model"
+  },
+  {
+    ref: "FMT-14",
+    type: "Simulation film",
+    accent: "clay",
+    scope: "7 decisions",
+    title: "The Kitchen Fire — A Burns Case, from Casualty to Court",
+    blurb: "You are the night doctor in Casualty when a young woman is wheeled in with burns. The film stops whenever you must decide, and then follows your choice: treatment, the MLC, her clothes, her dying declaration, the body and your opinion. Calls and interruptions keep up the pressure, and two mistakes end the case early.",
+    chips: ["Interactive film", "Narrated", "Dying declaration", "Chain of custody", "Inquest", "BNSS and BSA"],
+    href: "kitchen-fire/",
+    action: "Start the film"
   }
 ];
 
