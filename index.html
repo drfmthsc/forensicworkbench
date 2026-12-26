@@ -741,10 +741,10 @@ footer a:hover{color:#E2542B}
       "author": { "@id": "https://forensicworkbench.com/#author" },
       "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
       "datePublished": "2026-07-29",
-      "dateModified": "2026-10-13",
+      "dateModified": "2026-12-26",
       "mainEntity": {
         "@type": "ItemList",
-        "numberOfItems": 14,
+        "numberOfItems": 15,
         "itemListOrder": "https://schema.org/ItemListOrderAscending",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Medico-legal Care of the Sexual Violence Survivor", "url": "https://forensicworkbench.com/medico-legal-care-sexual-violence-survivor.html" },
@@ -760,7 +760,8 @@ footer a:hover{color:#E2542B}
           { "@type": "ListItem", "position": 11, "name": "Brain Removal at Autopsy — 3D, Layer by Layer", "url": "https://forensicworkbench.com/brain-autopsy/" },
           { "@type": "ListItem", "position": 12, "name": "Master Consent Tool — Informed Consent for the Patient", "url": "https://forensicworkbench.com/patient-consent/" },
           { "@type": "ListItem", "position": 13, "name": "Thromboembolism — From Calf to Lung, in 3D", "url": "https://forensicworkbench.com/thromboembolism/" },
-          { "@type": "ListItem", "position": 14, "name": "The Kitchen Fire — A Burns Case, from Casualty to Court", "url": "https://forensicworkbench.com/kitchen-fire/" }
+          { "@type": "ListItem", "position": 14, "name": "The Kitchen Fire — A Burns Case, from Casualty to Court", "url": "https://forensicworkbench.com/kitchen-fire/" },
+          { "@type": "ListItem", "position": 15, "name": "Autopsy Techniques — Virchow, Rokitansky, Ghon and Letulle, in 3D", "url": "https://autopsy.forensicworkbench.com/" }
         ]
       }
     }
@@ -881,13 +882,14 @@ footer a:hover{color:#E2542B}
             <a href="brain-autopsy/">FMT-11 · Brain Removal at Autopsy — 3D, Layer by Layer</a> ·
             <a href="patient-consent/">FMT-12 · Master Consent Tool — Informed Consent for the Patient</a> ·
             <a href="thromboembolism/">FMT-13 · Thromboembolism — From Calf to Lung, in 3D</a> ·
-            <a href="kitchen-fire/">FMT-14 · The Kitchen Fire — A Burns Case, from Casualty to Court</a>
+            <a href="kitchen-fire/">FMT-14 · The Kitchen Fire — A Burns Case, from Casualty to Court</a> ·
+            <a href="https://autopsy.forensicworkbench.com/">FMT-15 · Autopsy Techniques — Virchow, Rokitansky, Ghon and Letulle, in 3D</a>
           </p>
         </div>
       </noscript>
 
       <div class="slot reveal">
-        <div class="tick"><span class="num">FMT-15</span><span class="dash"></span></div>
+        <div class="tick"><span class="num">FMT-16</span><span class="dash"></span></div>
         <strong>Next entry, in preparation</strong>
         <p>The Workbench grows. New guides and drills are added to the register as they are written.</p>
       </div>
@@ -1129,6 +1131,17 @@ const MODULES = [
     chips: ["Interactive film", "Narrated", "Dying declaration", "Chain of custody", "Inquest", "BNSS and BSA"],
     href: "kitchen-fire/",
     action: "Start the film"
+  },
+  {
+    ref: "FMT-15",
+    type: "3D model",
+    accent: "seal",
+    scope: "4 methods",
+    title: "Autopsy Techniques — Virchow, Rokitansky, Ghon and Letulle, in 3D",
+    blurb: "The same body, opened four ways. Each model starts with the I-shaped incision, the flaps and the chest plate, then shows how the organs come out: one by one in Virchow's method, examined where they lie in Rokitansky's, in four blocks in Ghon's, and all together in Letulle's. Turn and zoom the body, step through each stage, and compare the methods side by side.",
+    chips: ["3D", "Narrated", "Evisceration", "Organ blocks", "Methods compared"],
+    href: "https://autopsy.forensicworkbench.com/",
+    action: "Open the 3D models"
   }
 ];
 
