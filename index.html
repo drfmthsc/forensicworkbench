@@ -741,10 +741,10 @@ footer a:hover{color:#E2542B}
       "author": { "@id": "https://forensicworkbench.com/#author" },
       "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
       "datePublished": "2026-07-29",
-      "dateModified": "2026-12-26",
+      "dateModified": "2026-12-27",
       "mainEntity": {
         "@type": "ItemList",
-        "numberOfItems": 15,
+        "numberOfItems": 16,
         "itemListOrder": "https://schema.org/ItemListOrderAscending",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Medico-legal Care of the Sexual Violence Survivor", "url": "https://forensicworkbench.com/medico-legal-care-sexual-violence-survivor.html" },
@@ -761,7 +761,8 @@ footer a:hover{color:#E2542B}
           { "@type": "ListItem", "position": 12, "name": "Master Consent Tool — Informed Consent for the Patient", "url": "https://forensicworkbench.com/patient-consent/" },
           { "@type": "ListItem", "position": 13, "name": "Thromboembolism — From Calf to Lung, in 3D", "url": "https://forensicworkbench.com/thromboembolism/" },
           { "@type": "ListItem", "position": 14, "name": "The Kitchen Fire — A Burns Case, from Casualty to Court", "url": "https://forensicworkbench.com/kitchen-fire/" },
-          { "@type": "ListItem", "position": 15, "name": "Autopsy Techniques — Virchow, Rokitansky, Ghon and Letulle, in 3D", "url": "https://autopsy.forensicworkbench.com/" }
+          { "@type": "ListItem", "position": 15, "name": "Autopsy Techniques — Virchow, Rokitansky, Ghon and Letulle, in 3D", "url": "https://autopsy.forensicworkbench.com/" },
+          { "@type": "ListItem", "position": 16, "name": "The Liver — Anatomy, Autopsy and Findings, in 3D", "url": "https://forensicworkbench.com/liver/" }
         ]
       }
     }
@@ -883,13 +884,14 @@ footer a:hover{color:#E2542B}
             <a href="patient-consent/">FMT-12 · Master Consent Tool — Informed Consent for the Patient</a> ·
             <a href="thromboembolism/">FMT-13 · Thromboembolism — From Calf to Lung, in 3D</a> ·
             <a href="kitchen-fire/">FMT-14 · The Kitchen Fire — A Burns Case, from Casualty to Court</a> ·
-            <a href="https://autopsy.forensicworkbench.com/">FMT-15 · Autopsy Techniques — Virchow, Rokitansky, Ghon and Letulle, in 3D</a>
+            <a href="https://autopsy.forensicworkbench.com/">FMT-15 · Autopsy Techniques — Virchow, Rokitansky, Ghon and Letulle, in 3D</a> ·
+            <a href="liver/">FMT-16 · The Liver — Anatomy, Autopsy and Findings, in 3D</a>
           </p>
         </div>
       </noscript>
 
       <div class="slot reveal">
-        <div class="tick"><span class="num">FMT-16</span><span class="dash"></span></div>
+        <div class="tick"><span class="num">FMT-17</span><span class="dash"></span></div>
         <strong>Next entry, in preparation</strong>
         <p>The Workbench grows. New guides and drills are added to the register as they are written.</p>
       </div>
@@ -1142,6 +1144,17 @@ const MODULES = [
     chips: ["3D", "Narrated", "Evisceration", "Organ blocks", "Methods compared"],
     href: "https://autopsy.forensicworkbench.com/",
     action: "Open the 3D models"
+  },
+  {
+    ref: "FMT-16",
+    type: "3D model",
+    accent: "seal",
+    scope: "28 steps",
+    title: "The Liver — Anatomy, Autopsy and Findings, in 3D",
+    blurb: "See where the liver lies, what it touches, and how its vessels and segments are arranged. Then remove it by two methods, open the porta hepatis, and slice it in both of Ludwig's planes. The last steps turn a normal liver into a fatty, cirrhotic, congested, infected, torn, stabbed, shot or decomposed one, most of them shown on the whole organ and on its cut surface. Every step is narrated.",
+    chips: ["3D", "Narrated", "Porta hepatis", "Slicing", "Lacerations", "Foamy liver"],
+    href: "liver/",
+    action: "Open the 3D model"
   }
 ];
 

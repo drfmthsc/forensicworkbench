@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<!--
+  FMT-16 · The liver: anatomy, autopsy and findings, in 3D
+  Forensic Medicine Workbench · https://forensicworkbench.com/
+  Version 1.0 · 27 December 2026
+
+  Author:  Dr Harvinder Singh Chhabra
+  Contact: dr.fmt.hsc@gmail.com
+
+  ACKNOWLEDGEMENT
+    Dr Sanjoy Das, for always encouraging new innovation.
+
+  LICENCE (text, captions, narration, design and code of this page)
+    Copyright (c) 2026 Harvinder Singh Chhabra.
+    Creative Commons Attribution-NonCommercial-NoDerivatives 4.0
+    International (CC BY-NC-ND 4.0).
+    https://creativecommons.org/licenses/by-nc-nd/4.0/
+
+  3D MODEL DATA (model.js and cut-map.png): a DIFFERENT licence
+    Derived from Z-Anatomy (G. Kervyn, M. Zielinski), itself derived from
+    BodyParts3D (c) The Database Center for Life Science (DBCLS).
+    CHANGED for this page: parts selected, simplified and recoloured; liver
+    reshaped and sliced; stomach wall repaired; portal vein, vessels inside
+    the liver, ligaments, contact areas and cut surfaces added.
+    Licensed CC BY-SA 4.0. The ShareAlike term carries over to these
+    derived files, so they stay CC BY-SA 4.0 and are NOT covered by the
+    CC BY-NC-ND licence above.
+    https://creativecommons.org/licenses/by-sa/4.0/
+
+  THIRD-PARTY CODE
+    three.js and its addons (vendor/three/), MIT licence, (c) three.js authors.
+    Licence text in LICENCES.txt.
+
+  NARRATION
+    Computer-generated voice, recorded with Kokoro text-to-speech
+    (Apache 2.0) from the script in narration.js. No real person's voice.
+
+  SOURCE CITED, NOT REPRODUCED
+    Waters BL, editor. Handbook of Autopsy Practice, 4th edition.
+    Humana Press; 2009.
+
+  NOT MEDICAL, FORENSIC OR LEGAL ADVICE. A teaching aid for supervised
+  training, not a substitute for it. Not to scale for measurement.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Liver at Autopsy: 3D Model of Anatomy, Dissection and Findings, for MBBS &amp; MD</title>
+<meta name="description" content="Free interactive 3D model of the liver for forensic medicine: anatomy and relations, removal at autopsy by two methods, Ludwig&#x27;s slicing planes, and findings in disease, injury and decomposition, with narration.">
+<meta name="author" content="Dr Harvinder Singh Chhabra">
+<link rel="canonical" href="https://forensicworkbench.com/liver/">
+<meta name="keywords" content="liver autopsy, liver dissection, porta hepatis, hepatoduodenal ligament, Couinaud segments, liver laceration, haemoperitoneum, subcapsular haematoma, cirrhosis, nutmeg liver, fatty liver, amoebic liver abscess, foamy liver, putrefaction, forensic medicine, MBBS, MD forensic medicine">
+<meta name="theme-color" content="#0d1012">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The liver: anatomy, autopsy and findings, in 3D">
+<meta property="og:description" content="See what the liver touches, take it out by two methods, slice it, and read what disease, injury and decomposition leave behind. 28 narrated steps. Free. Forensic Medicine Workbench.">
+<meta property="og:url" content="https://forensicworkbench.com/liver/">
+<meta property="og:site_name" content="Forensic Medicine Workbench">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image" content="https://forensicworkbench.com/seal-card.jpg">
+<meta property="og:image:alt" content="Forensic Medicine Workbench">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The liver: anatomy, autopsy and findings, in 3D">
+<meta name="twitter:description" content="See what the liver touches, take it out by two methods, slice it, and read what disease, injury and decomposition leave behind. 28 narrated steps. Free. Forensic Medicine Workbench.">
+<meta name="twitter:image" content="https://forensicworkbench.com/seal-card.jpg">
+<meta property="article:modified_time" content="2026-12-27">
+<meta name="license" content="https://creativecommons.org/licenses/by-nc-nd/4.0/">
+<meta name="copyright" content="© 2026 Dr Harvinder Singh Chhabra">
+<meta name="dcterms.rights" content="CC BY-NC-ND 4.0 (page); CC BY-SA 4.0 (3D model data)">
+<meta name="dcterms.rightsHolder" content="Harvinder Singh Chhabra">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%236b2f2a'/%3E%3Cpath d='M16 5v22M8 12h16' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "@id": "https://forensicworkbench.com/liver/",
+ "url": "https://forensicworkbench.com/liver/",
+ "name": "The liver: anatomy, autopsy and findings, in 3D",
+ "headline": "The liver: anatomy, autopsy and findings",
+ "description": "Free interactive 3D model of the liver for forensic medicine: anatomy and relations, removal at autopsy by two methods, Ludwig's slicing planes, and findings in disease, injury and decomposition, with narration.",
+ "inLanguage": "en",
+ "learningResourceType": [
+  "Interactive 3D model",
+  "Simulation",
+  "Narrated walkthrough"
+ ],
+ "educationalLevel": [
+  "MBBS undergraduate",
+  "MD postgraduate"
+ ],
+ "educationalUse": [
+  "Self study",
+  "Teaching",
+  "Demonstration"
+ ],
+ "teaches": "What the liver touches and how its vessels run; how it is examined in place, removed alone or in the upper abdominal block, opened at the porta hepatis and sliced; and how to recognise fatty liver, cirrhosis, nutmeg liver, abscess, tumour deposits, lacerations, subcapsular haematoma, stab and bullet tracks and putrefaction.",
+ "about": [
+  {
+   "@type": "Thing",
+   "name": "Forensic medicine"
+  },
+  {
+   "@type": "Thing",
+   "name": "Forensic pathology"
+  },
+  {
+   "@type": "Thing",
+   "name": "Autopsy technique"
+  },
+  {
+   "@type": "Thing",
+   "name": "Liver"
+  },
+  {
+   "@type": "Thing",
+   "name": "Liver injury"
+  },
+  {
+   "@type": "Thing",
+   "name": "Cirrhosis"
+  },
+  {
+   "@type": "Thing",
+   "name": "Putrefaction"
+  }
+ ],
+ "keywords": "liver autopsy, liver dissection, porta hepatis, hepatoduodenal ligament, Couinaud segments, liver laceration, haemoperitoneum, subcapsular haematoma, cirrhosis, nutmeg liver, fatty liver, amoebic liver abscess, foamy liver, putrefaction, forensic medicine, MBBS, MD forensic medicine",
+ "isAccessibleForFree": true,
+ "author": {
+  "@type": "Person",
+  "name": "Dr Harvinder Singh Chhabra",
+  "email": "dr.fmt.hsc@gmail.com"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Forensic Medicine Workbench",
+  "url": "https://forensicworkbench.com/"
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "name": "Forensic Medicine Workbench",
+  "url": "https://forensicworkbench.com/"
+ },
+ "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+ "isBasedOn": [
+  {
+   "@type": "CreativeWork",
+   "name": "Z-Anatomy",
+   "url": "https://www.z-anatomy.com",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  }
+ ],
+ "citation": {
+  "@type": "Book",
+  "name": "Handbook of Autopsy Practice",
+  "bookEdition": "4th edition",
+  "editor": {
+   "@type": "Person",
+   "name": "Brenda L. Waters"
+  },
+  "publisher": {
+   "@type": "Organization",
+   "name": "Humana Press"
+  },
+  "datePublished": "2009"
+ },
+ "datePublished": "2026-12-27",
+ "dateModified": "2026-12-27",
+ "image": "https://forensicworkbench.com/seal-card.jpg"
+}
+</script>
+<style>
+:root{--bg:#0d1012;--panel:rgba(17,21,24,.93);--line:#2a3136;--ink:#eceeec;--mute:#a2acae;--acc:#d9644f;--acc2:#e8b04a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+#view{position:fixed;inset:0}#view canvas{display:block}
+#lines{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+#labs{position:fixed;inset:0;pointer-events:none;z-index:3}
+#labs button{all:unset;box-sizing:border-box;cursor:pointer;pointer-events:auto;position:absolute;left:0;top:0;font-size:12.5px;line-height:1.25;color:#fff;background:rgba(10,12,14,.84);border:1px solid rgba(255,255,255,.24);padding:3px 8px;border-radius:6px;white-space:nowrap;}
+#labs button::after{content:"";position:absolute;inset:-7px}
+#labs button:hover{border-color:var(--acc2)}#labs button:focus-visible,#pick button:focus-visible,#cNum button:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+#labs button.num{padding:0;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;background:var(--acc2);color:#17120a;border:2px solid #17120a}
+#labs button.sel{background:var(--acc2);color:#17120a;border-color:#17120a;font-weight:650;z-index:2}
+body.picking #labs button:not(.sel){opacity:.5}
+#lines .ring{fill:none;stroke:#ffd27a;stroke-width:2.5;display:none;transform-box:fill-box;transform-origin:center;animation:ring 1.6s ease-out infinite}#lines g.sel .ring{display:block}
+@keyframes ring{from{transform:scale(.35);opacity:1}to{transform:scale(1.25);opacity:0}}
+@media (prefers-reduced-motion:reduce){#lines .ring{animation:none}}
+#hint{font-size:13px;color:var(--acc2);margin-top:8px}body.hinted #hint,body.nolabels #hint{display:none}
+#pick{display:none}#card.picked #pick{display:block}#card.picked>:not(#pick){display:none!important}
+#pick h3{margin:0 44px 6px 0;font-size:18px;line-height:1.25;display:flex;gap:9px;align-items:flex-start}#pick h3 b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--acc2);color:#17120a;display:grid;place-items:center;font-size:13px}
+#pick p{font-size:15px}#pick button{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;color:var(--ink);font-size:14px;border:1px solid var(--line);border-radius:10px;padding:0 14px;display:grid;place-items:center}
+#pick #pX{position:absolute;top:6px;right:8px;width:44px;padding:0;border:0;color:var(--mute);font-size:17px}
+#pNav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;color:var(--mute);font-size:13.5px}
+header{position:fixed;top:0;left:0;right:0;padding:14px 18px 16px;background:linear-gradient(rgba(13,16,18,.92),rgba(13,16,18,.75) 70%,transparent);display:flex;align-items:baseline;gap:14px;pointer-events:none;z-index:5}
+header h1{margin:0;font-size:17px;font-weight:650}header span{color:var(--mute);font-size:13px}
+#steps{position:fixed;top:50px;left:14px;width:262px;max-height:calc(100vh - 64px);overflow:auto;display:flex;flex-direction:column;gap:2px;z-index:5;scrollbar-width:thin;background:rgba(13,16,18,.86);border-radius:12px;padding:4px}
+#steps button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:10px;align-items:center;padding:1px 9px;border-radius:8px;color:var(--mute);font-size:12.5px;line-height:1.2;background:none;border:1px solid transparent}
+#steps button b{flex:none;display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:50%;border:1px solid var(--line);font-size:11.5px;font-weight:600}
+#steps button:hover{color:var(--ink)}#steps button:focus-visible,#ctl button:focus-visible,#tools button:focus-visible{outline:2px solid var(--acc2)}
+#steps button.on{color:var(--ink);background:var(--panel);border-color:var(--line)}
+#steps button.on b{background:var(--acc);border-color:var(--acc);color:#fff}
+#steps button.done b{border-color:#5c6b6e;color:var(--ink)}
+#steps .grp{font-size:12px;color:#8d989a;padding:6px 10px 1px}
+#card{position:fixed;right:14px;bottom:14px;width:min(440px,calc(100vw - 28px));background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px 18px 13px;z-index:6;max-height:min(66vh,660px);overflow:auto}
+#card .k{font-size:12px;color:var(--acc2);font-weight:600}
+#card h2{margin:2px 70px 7px 0;font-size:19px;line-height:1.2}
+#card .term{font-weight:600;margin:0 0 5px}#card p{margin:0 0 6px;color:#d4dad8}
+#cFold{all:unset;cursor:pointer;position:absolute;top:12px;right:14px;font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:3px 8px}
+#card.folded .term,#card.folded #cTxt,#card.folded .note,#card.folded #cLook,#card.folded #cNum{display:none!important}
+#cLook{margin:8px 0 0;padding-left:18px;font-size:14px;color:#d4dad8}#cLook li{margin:0 0 4px}#cLook b{color:var(--ink)}
+#cNum{display:none;margin:8px 0 0;padding:0;list-style:none;font-size:13px;color:#d4dad8}#cNum li{display:inline-block;margin:0 6px 6px 0}#cNum button{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:7px 10px}#cNum b{color:var(--acc2)}
+#card .note{font-size:13.5px;color:#b9c2c2;border-left:2px solid var(--acc2);padding-left:9px;margin-top:8px}
+#ctl{display:flex;align-items:center;gap:10px;margin-top:11px}
+#ctl button{all:unset;box-sizing:border-box;cursor:pointer;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--ink)}
+#ctl #play{background:var(--acc);border-color:var(--acc)}#scrub{flex:1;min-width:0;accent-color:var(--acc)}
+#tools{position:fixed;top:50px;right:14px;display:flex;flex-direction:column;gap:6px;z-index:5}
+#tools label,#tools button{all:unset;cursor:pointer;font-size:12.5px;color:var(--mute);background:rgba(17,21,24,.78);border:1px solid var(--line);padding:6px 10px;border-radius:8px;display:flex;gap:6px;align-items:center}
+#tools input{accent-color:var(--acc);margin:0}#tools #tTour{color:#fff;background:#b94a37;border-color:var(--acc);font-weight:600}
+#loading{position:fixed;inset:0;display:grid;place-items:center;z-index:20;background:var(--bg);font-size:14px;color:var(--mute);text-align:center}
+#loading i{display:block;height:3px;width:0;background:var(--acc);margin-top:10px}
+body.nolabels #labs,body.nolabels #lines{display:none}
+#lic{width:min(520px,calc(100vw - 28px));max-height:84vh;overflow:auto;background:#14191c;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:20px 22px}#lic::backdrop{background:rgba(5,7,8,.66)}
+#lic h2{margin:0 48px 10px 0;font-size:19px}#lic h3{margin:12px 0 2px;font-size:14px;color:var(--acc2)}#lic p{margin:0;font-size:14.5px;color:#d4dad8}#lic .fine{margin-top:14px;color:var(--mute);font-size:13.5px}#lic a{color:#a9c8ee}
+#licX{all:unset;cursor:pointer;position:absolute;top:10px;right:10px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--mute)}#licX:hover{color:var(--ink)}#licX:focus-visible,#lic a:focus-visible{outline:2px solid var(--acc2)}
+@media (max-width:820px){
+ header{padding:9px 12px}header span{display:none}header h1{font-size:15px}
+ #steps{top:auto;bottom:calc(var(--cardh,260px) + 14px);left:0;right:0;width:auto;flex-direction:row;overflow-x:auto;padding:0 10px;gap:6px}
+ #steps button{flex:0 0 auto;padding:5px}#steps button b{min-width:30px;height:30px}#steps button span,#steps .grp{display:none}
+ #card{right:8px;left:8px;bottom:8px;width:auto;padding:11px 14px;max-height:46vh}
+ #card h2{font-size:17px}#card p,#cLook{font-size:14px}#cNum{display:block}
+ #tools{top:38px;right:8px;flex-direction:row;flex-wrap:wrap;justify-content:flex-end;left:8px}#tools label,#tools button{font-size:12px;padding:5px 8px}#tools .wide{display:none}
+ @media (min-width:385px){#tools #tLic{position:fixed;top:5px;right:8px}}
+ #steps{background:none;padding-block:0!important}#steps button{background:rgba(13,16,18,.85)}
+ #ctl{position:sticky;bottom:-11px;background:#111518;margin:8px -14px -11px;padding:8px 14px}
+}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head>
+<body>
+<div id="view" role="img" aria-label="Interactive 3D model. The text of every step is given below for screen readers."></div><svg id="lines" aria-hidden="true"></svg><div id="labs"></div>
+<header><h1>The liver in 3D</h1><span>Its relations, its dissection at autopsy, and what it can tell us</span></header>
+<nav id="steps" aria-label="Steps"></nav>
+<div id="tools">
+ <button id="tTour" aria-pressed="false">&#9654; Guided tour</button>
+ <label><input type="checkbox" id="tVoice"> Narration</label>
+ <label><input type="checkbox" id="tLabels" checked> Labels</label>
+ <label class="wide"><input type="checkbox" id="tPan"> Drag to move</label>
+ <button id="tView">Reset view</button>
+ <button id="tLic" aria-haspopup="dialog">See licence</button>
+</div>
+<section id="card">
+ <button id="cFold">Hide text</button>
+ <div class="k" id="cK"></div><h2 id="cT"></h2><p class="term" id="cTerm"></p><p id="cTxt"></p>
+ <ul id="cLook"></ul><div class="note" id="cNote"></div><ul id="cNum"></ul>
+ <div id="hint"></div>
+ <div id="pick"><button id="pX" aria-label="Back to the step">&#10005;</button><div aria-live="polite"><h3><b id="pN"></b><span id="pT"></span></h3><p id="pD"></p></div>
+  <div id="pNav"><button id="pB">&#9664;&ensp;Previous</button><span id="pC"></span><button id="pF">Next&ensp;&#9654;</button></div></div>
+ <div id="ctl">
+  <button id="prev" aria-label="Previous step">&#9664;</button><button id="play" aria-label="Play this step">&#9654;</button>
+  <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Step progress">
+  <button id="next" aria-label="Next step">&#9654;&#9654;</button>
+ </div>
+</section>
+<dialog id="lic" aria-labelledby="licH"><button id="licX" aria-label="Close">&#10005;</button>
+<h2 id="licH">Licence and credits</h2>
+<h3>3D model</h3><p><a href="https://www.z-anatomy.com" target="_blank" rel="noopener">Z-Anatomy</a> (G. Kervyn, M. Zielinski), derived from BodyParts3D © DBCLS, changed for this page. The liver was reshaped and sliced, and the portal vein, vessels inside the liver, ligaments, contact areas, cut surfaces and all findings were added. Licence: <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="license noopener">CC BY-SA 4.0</a>.</p>
+<h3>Text, narration and code</h3><p>© 2026 Dr Harvinder Singh Chhabra. Licence: <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="license noopener">CC BY-NC-ND 4.0</a>. The voice is computer-generated.</p>
+<h3>Source</h3><p>Slicing planes, slice thickness and the order of opening the porta hepatis: Handbook of Autopsy Practice, 4th edition (Ludwig's handbook, edited by B. L. Waters), Humana Press, 2009.</p>
+<h3>Acknowledgement</h3><p>Dr Sanjoy Das, for always encouraging new innovation.</p>
+<p class="fine">Teaching aid, not to scale, not medical or legal advice.</p>
+<p class="fine"><a href="../">Forensic Medicine Workbench</a> · <a href="../licence.html">Full licence page and how to cite</a></p></dialog>
+<section class="sr-only" aria-label="Text of every step">
+<h2>The liver, step by step</h2>
+<p>An interactive 3D teaching model from the Forensic Medicine Workbench (FMT-16), for MBBS and MD forensic medicine. The same text appears on the step cards beside the 3D view.</p>
+<ol>
+<li><h3>Introduction: The liver</h3><p><b>Hepar: the largest solid organ in the body.</b> We'll study the liver in three stages. First its anatomy and its neighbours, then its removal and dissection at autopsy, and then the findings that disease, injury and decomposition leave in it.</p></li>
+<li><h3>Anatomy 1: Where it lies</h3><p><b>Right hypochondrium and epigastrium, under ribs 7 to 11 on the right.</b> Most of the liver sits behind the lower right ribs. The rest crosses the midline and ends under the left dome of the diaphragm. In a healthy adult, the lower edge usually stays at or above the right costal margin.</p><p>This position explains two injuries. A broken lower rib can tear the liver, and a stab in the lower right chest can reach it through the pleura and the diaphragm.</p></li>
+<li><h3>Anatomy 2: Front surface and lobes</h3><p><b>Diaphragmatic surface; right and left lobes.</b> The falciform ligament marks the old division into a large right lobe and a smaller left lobe. The round ligament runs in its free edge towards the umbilicus. The fundus of the gallbladder peeps out below the sharp lower edge.</p></li>
+<li><h3>Anatomy 3: Ligaments and the bare area</h3><p><b>Coronary and triangular ligaments; area nuda.</b> We're now behind the liver. Peritoneum folds off the liver onto the diaphragm along these pale lines. Between the two layers of the coronary ligament the liver has no peritoneum at all. This bare area is stuck directly to the diaphragm, and the inferior vena cava runs beside it.</p><p>All these attachments must be cut before the liver can be lifted out.</p></li>
+<li><h3>Anatomy 4: What lies above it</h3><p><b>Superior relations: diaphragm, right lung and pleura, heart in its pericardium.</b> The diaphragm fits over the liver like a cap. Above the right dome is the base of the right lung. Above the left lobe is the heart, resting on the central tendon. Watch the lungs and the diaphragm fade, and the liver appears in the same place.</p><p>An abscess of the liver can burst upwards through this thin layer, into the pleura, the lung or the pericardium.</p></li>
+<li><h3>Anatomy 5: What lies below it</h3><p><b>Visceral surface: stomach, oesophagus, duodenum, colon, right kidney, suprarenal gland, gallbladder.</b> We're looking up at the liver from below. Each neighbour presses on it. When they're taken away, the coloured patches show where each one touched.</p></li>
+<li><h3>Anatomy 6: The door of the liver</h3><p><b>Porta hepatis: portal vein, hepatic artery proper and bile duct.</b> The liver has been drawn upwards here to open the view. Three structures run together in the free edge of the lesser omentum. The bile duct is in front and to the right, the hepatic artery is in front and to the left, and the portal vein lies behind both.</p><p>The portal vein brings about three quarters of the blood. The artery brings the rest, but that smaller share carries about half of the oxygen.</p></li>
+<li><h3>Anatomy 7: Vessels inside</h3><p><b>Portal triads run in; hepatic veins run out.</b> The capsule is see-through now. The portal vein enters at the hilum and branches outwards, with a branch of the artery and a bile duct beside it at every step. The hepatic veins run between these branches and drain upwards, straight into the inferior vena cava.</p><p>This is why a tear at the back of the liver is so dangerous. It can open a hepatic vein or the vena cava itself.</p></li>
+<li><h3>Anatomy 8: The eight segments</h3><p><b>Couinaud segments I to VIII.</b> Each segment has its own branch of the portal vein, artery and bile duct. The true right and left halves meet along a line from the gallbladder to the vena cava, not at the falciform ligament. Surgeons and radiologists report by segment, so naming the segment lets your findings be matched with a scan.</p></li>
+<li><h3>Autopsy 1: Look before you cut</h3><p><b>In situ examination of the liver.</b> The chest and abdomen are open, and the omentum is lifted away. Look at the liver where it lies. Where is its lower edge? Is the capsule smooth or nodular, tense or wrinkled? Is there blood, bile or pus around it?</p><ul><li><b>Fluid.</b> Measure any blood in the peritoneal cavity, and collect it before organs are moved.</li><li><b>Edge.</b> Record how far it extends below the costal margin.</li><li><b>Adhesions.</b> Feel over the dome with the flat of the hand, between the liver and the diaphragm.</li></ul></li>
+<li><h3>Autopsy 2a: First method: the liver alone</h3><p><b>Removal of the liver by itself (as in organ-by-organ evisceration).</b> First the round and falciform ligaments are cut. The structures in the hepatoduodenal ligament are examined where they lie, and then divided. The triangular and coronary ligaments follow. Last, the vena cava is cut above and below, and the liver is lifted to the board.</p><p>Keep the knife close to the diaphragm behind the liver. A careless cut into the bare area looks like a laceration later. If you do nick it, write it down at once.</p></li>
+<li><h3>Autopsy 2b: Second method: the upper abdominal block</h3><p><b>Coeliac block (Ghon): liver, stomach, duodenum, pancreas and spleen together.</b> The oesophagus is tied twice, just above the diaphragm, and cut between the ties. The end of the duodenum is tied and cut. The ligaments of the liver are divided, and the whole block is lifted out. Portal vein, artery and bile duct remain joined to their organs.</p><p>Choose this method when the bile duct or portal vein matters: jaundice, gallstones, portal hypertension or cancer of the pancreas. The ties also keep the stomach contents for toxicology.</p></li>
+<li><h3>Autopsy 3: Open the porta hepatis</h3><p><b>Ludwig's order: portal vein, then hepatic artery, then bile duct.</b> The block lies on its front, so we see it from behind. The vena cava is opened first. Next is the portal vein, the most superficial structure from this side. It's opened towards the liver and away from it. The artery is deeper and on the left. The bile duct is deeper and on the right, and it's followed to the duodenum.</p><ul><li><b>Portal vein.</b> Thrombus, or tumour growing inside it.</li><li><b>Bile duct.</b> Stones, a stricture or a tumour. Check whether it is wider above a block.</li><li><b>Gallbladder.</b> Press it gently. Bile should flow through the duct.</li></ul></li>
+<li><h3>Autopsy 4: Weigh, measure, open the gallbladder</h3><p><b>Weight, three dimensions, capsule, edge, and contents of the gallbladder.</b> Weigh the liver before you slice it, because blood runs out as soon as it's cut. An adult liver usually weighs about 1,400 to 1,600 g. Then open the gallbladder along its length and describe the bile, the lining and any stones.</p><p>In a poisoning case, collect the bile and the liver sample before the board is washed. Liver from deep in the right lobe is the best sample, because it lies away from the stomach.</p></li>
+<li><h3>Slicing 1: Transverse slices</h3><p><b>Horizontal plane: parallel slices, none thicker than 2 cm.</b> Ludwig's handbook allows two planes. This is the transverse one. It gives the most recognisable slices, with both lobes and the porta hepatis in view. Use a long knife and draw it through in one smooth sweep. The slices are laid out in order, with the lower face up, exactly as in a CT scan.</p></li>
+<li><h3>Slicing 2: Frontal slices</h3><p><b>Coronal plane: the knife runs parallel to the board.</b> This is Ludwig's other plane. The liver is sliced from front to back, and each slice shows the right and left lobes from top to bottom. Choose the plane that will show the lesion best, and use the same one for the whole organ.</p><p>Feel each slice between finger and thumb. Normal liver gives way easily. A fibrous one resists.</p></li>
+<li><h3>Slicing 3: Reading a normal slice</h3><p><b>Normal cut surface: uniform, reddish brown.</b> Two kinds of holes are seen, and it helps to know which is which. A portal vein has a pale collar, because it travels in a sheath of fibrous tissue with the artery and the bile duct. A hepatic vein has almost no collar. Its opening is just a hole in the liver.</p><ul><li><b>Colour.</b> Even reddish brown.</li><li><b>Lobules.</b> A fine pattern, only just visible.</li><li><b>Cut edge.</b> Sharp. The surface stays flat and doesn’t bulge.</li></ul></li>
+<li><h3>Disease 1: Fatty liver</h3><p><b>Hepatic steatosis.</b> The liver grows large, pale and yellow, and its edge becomes rounded. The cut surface is greasy and leaves a film on the knife. Alcohol, obesity and diabetes are the usual causes.</p><p>Fatty liver is common and is often not the cause of death. But don't dismiss it. An enlarged fatty liver tears more easily in blunt injury.</p></li>
+<li><h3>Disease 2: Cirrhosis</h3><p><b>Fibrous bands dividing the liver into nodules of regenerating cells.</b> The surface is knobbly and the liver is often small and hard. On the cut surface, pale bands of scar surround tan nodules. Nodules up to 3 mm are called micronodular, and larger ones macronodular. The knife meets resistance.</p><ul><li><b>Oesophagus.</b> Varices at the lower end, and blood in the stomach.</li><li><b>Spleen.</b> Often enlarged.</li><li><b>Abdomen.</b> Ascites.</li></ul><p>Cirrhosis can kill by bleeding from varices, liver failure, infection or liver cancer. State which of these you found.</p></li>
+<li><h3>Disease 3: Nutmeg liver</h3><p><b>Chronic passive congestion.</b> When the right side of the heart fails, blood backs up into the hepatic veins. The centre of each lobule turns dark red, and the outer part stays pale or fatty. The mottled pattern looks like the cut face of a nutmeg.</p><p>Whenever you see this, go back to the heart and lungs. The cause is there and not in the liver.</p></li>
+<li><h3>Disease 4: Abscess</h3><p><b>Amoebic liver abscess, the usual single large abscess in our region.</b> One large cavity lies in the upper back part of the right lobe. Its wall is shaggy, and a dark red rim surrounds it. Amoebic pus is thick and brown, and is compared to anchovy sauce. Pyogenic abscesses are more often multiple, with yellow pus.</p><ul><li><b>Rupture.</b> Look for pus in the peritoneum, right pleura, lung and pericardium.</li><li><b>Source.</b> Open the caecum and colon for amoebic ulcers. In a pyogenic abscess, look at the bile ducts and appendix.</li><li><b>Samples.</b> Take the wall for histology and the pus for culture.</li></ul></li>
+<li><h3>Disease 5: Tumour deposits</h3><p><b>Metastases: many separate, pale, firm nodules.</b> Several white nodules are scattered through both lobes, with liver of normal colour between them. Where one reaches the surface its centre is often sunken, because the middle has died. This is called umbilication.</p><p>Look for the primary growth in the colon, stomach, pancreas, lung and breast. A single large mass in a cirrhotic liver suggests a primary liver cancer instead.</p></li>
+<li><h3>Injury 1: Laceration and blood in the abdomen</h3><p><b>Liver laceration with haemoperitoneum.</b> A blow to the abdomen or a fall can split the liver. The right lobe is hit more often, being larger and fixed. The tears here run from front to back and branch like a star. Dark blood has filled the space around the organs.</p><ul><li><b>Volume.</b> Measure the blood and the clot separately, and write both down.</li><li><b>Skin.</b> Look for bruises, but don’t depend on them. The abdominal wall may show nothing.</li><li><b>Ribs.</b> Check the lower right ribs for fractures.</li></ul><p>Cardiac massage can also tear the liver. Such tears usually bleed little. Ask about resuscitation before you give an opinion.</p></li>
+<li><h3>Injury 2: The depth of a tear</h3><p><b>Laceration on the capsule and on the cut surface.</b> Slicing across the tear shows what the surface can't: how deep it goes, and whether it has reached a large vessel. The edges are ragged and blood has soaked into the liver around it.</p><ul><li><b>During life.</b> Bleeding into the edges, and plenty of blood in the abdomen.</li><li><b>After death.</b> Clean, pale or yellowish edges and little blood.</li></ul><p>Record the lobe, surface, length, depth and direction of each tear.</p></li>
+<li><h3>Injury 3: Blood under the capsule</h3><p><b>Subcapsular haematoma.</b> Here the liver has bled but its capsule hasn't torn. Blood collects beneath it and lifts it into a tense, dark swelling. On the slice it's a lens of clot, lying between the capsule and the liver.</p><p>The capsule can give way hours or even days later. The person may walk away from an assault or an accident, and then collapse. This is delayed rupture, and it matters when the court asks about the time of injury.</p></li>
+<li><h3>Injury 4: Stab and bullet tracks</h3><p><b>Penetrating wounds: incised track and firearm track.</b> The stab has a narrow slit with clean edges, and its track is flat. The bullet leaves a round tunnel with ragged, blood-soaked walls, and splits the liver in a star shape where it leaves. A blunt probe is passed gently along each track.</p><ul><li><b>Direction.</b> Give it in three planes: front or back, right or left, up or down.</li><li><b>Order.</b> Follow the track from the skin inwards, and only then slice the liver.</li><li><b>Bullet.</b> Pick it up with gloved fingers or covered forceps, so that the rifling marks aren’t scratched.</li></ul><p>The liver moves with breathing and posture. The depth of a track in the liver isn’t the length of the blade.</p></li>
+<li><h3>Decomposition: Foamy liver</h3><p><b>Putrefaction with gas: honeycomb, foamy or Swiss-cheese liver.</b> Bacteria spread from the gut after death and make gas inside the liver. Bubbles fill it until a slice looks like a sponge or a honeycomb. The colour turns greenish, and later black. A piece may float in water.</p><ul><li><b>Not cysts.</b> The bubbles are empty and have no lining.</li><li><b>Not an abscess.</b> There is no pus, no wall and no red rim.</li><li><b>Compare.</b> The rest of the body should be decomposing to the same degree.</li></ul><p>Rarely, infection with gas-forming clostridia makes the same bubbles in life. Suspect it if the liver is foamy but the body is still fresh, and send samples for culture.</p></li>
+<li><h3>Summary: What to write down</h3><p><b>Position, weight, surface, cut surface, vessels, bile, samples.</b> A good liver report follows the order of the dissection. Record what was looked for and not found, as well as what was found.</p><ul><li><b>In place.</b> Lower edge, adhesions, and the volume of any blood or fluid.</li><li><b>Whole organ.</b> Weight, size, capsule, edge, and each injury with its lobe, length and depth.</li><li><b>Slices.</b> Colour, pattern, firmness, and each lesion by segment.</li><li><b>Vessels and bile.</b> Portal vein, hepatic veins, bile duct and gallbladder.</li><li><b>Samples.</b> Right and left lobe for histology. Liver and bile for toxicology.</li></ul></li>
+</ol>
+<p>Acknowledgement: Dr Sanjoy Das, for always encouraging new innovation.</p>
+<p>Part of the <a href="https://forensicworkbench.com/">Forensic Medicine Workbench</a>. Page text © 2026 Dr Harvinder Singh Chhabra, CC BY-NC-ND 4.0. 3D model data derived from Z-Anatomy and BodyParts3D, CC BY-SA 4.0.</p>
+</section>
+<div id="loading"><div>Loading 3D body model<i id="lbar"></i></div></div>
+<script type="module" src="./app.js"></script>
+<!-- visit counter: counts this page and the whole Workbench in the site's
+     Firebase project, once per browser session. Not shown on this page because
+     the 3D view fills the screen; the numbers still add to the site total. -->
+<script>
+(function(){
+  var PROJECT="ospe-runner", KEY="AIzaSyAy_9SKkCaNTR1rYFZYF_6JLYtmwnk0MfM";
+  var base="https://firestore.googleapis.com/v1/projects/"+PROJECT+"/databases/(default)/documents";
+  var page=(location.pathname.replace(/^\/|\/$|index\.html$/g,"")||"home").replace(/[^A-Za-z0-9_-]+/g,"-").slice(0,80);
+  try{ if(sessionStorage.getItem("fw-counted:"+page)==="1") return; }catch(e){}
+  function docPath(k){ return "projects/"+PROJECT+"/databases/(default)/documents/counters/"+k; }
+  function post(body){
+    return fetch(base+":commit?key="+KEY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})
+      .then(function(r){ return r.ok?r.json():Promise.reject(r.status); });
+  }
+  function bump(k){
+    return post({writes:[{transform:{document:docPath(k),fieldTransforms:[{fieldPath:"hits",increment:{integerValue:"1"}}]},currentDocument:{exists:true}}]})
+      .catch(function(){ return post({writes:[{update:{name:docPath(k),fields:{hits:{integerValue:"1"}}},currentDocument:{exists:false}}]}); });
+  }
+  bump(page).then(function(){ try{ sessionStorage.setItem("fw-counted:"+page,"1"); }catch(e){} }).catch(function(){});
+  bump("_site").catch(function(){});
+})();
+</script>
+</body>
+</html>
