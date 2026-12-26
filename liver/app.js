@@ -2,11 +2,13 @@
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-import {META,default as B64} from './model.js';
+import {META,default as B64} from './model.js?v=3';
 import {STEPS} from './steps.js';
 import {INFO} from './labels.js';
 import {SAY} from './narration.js';
 
+/* the page draws only while something moves; wake() asks for a few more frames */
+let need=8;const wake=(n=8)=>{need=Math.max(need,n)};
 const $=id=>document.getElementById(id),params=new URLSearchParams(location.search),FAST=params.has('fast');
 const V=a=>new THREE.Vector3(a[0],a[1],a[2]);
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),seg=(p,a,b)=>clamp((p-a)/(b-a)),mix=(a,b,t)=>a+(b-a)*t;
@@ -74,7 +76,12 @@ function depthCut(mesh,kind){const d=new THREE.MeshDepthMaterial({depthPacking:T
 const ph=(c,o={})=>new THREE.MeshPhysicalMaterial({color:c,roughness:.46,clearcoat:.45,clearcoatRoughness:.35,side:THREE.DoubleSide,...o});
 
 /* ---------- unpack the model ---------- */
-const bin=Uint8Array.from(atob(B64),c=>c.charCodeAt(0)).buffer,GEO={};
+const bin=(()=>{const s=atob(B64),out=new ArrayBuffer(META.size),u8=new Uint8Array(out);let o=0;const B=()=>s.charCodeAt(o++);
+ for(const k in META.man){const e=META.man[k],n=e.n,m=e.t*3,p=new Uint16Array(out,e.p,n*3);
+  for(let c=0;c<3;c++){let v=0;for(let i=0;i<n;i++){const z=s.charCodeAt(o+i)|s.charCodeAt(o+n+i)<<8;v+=z>>>1^-(z&1);p[i*3+c]=v}o+=2*n}
+  const f=e.b?new Uint32Array(out,e.i,m):new Uint16Array(out,e.i,m);let v=0;for(let i=0;i<m;i++){const z=s.charCodeAt(o+i)|s.charCodeAt(o+m+i)<<8|(e.b?s.charCodeAt(o+2*m+i)<<16:0);v+=z>>>1^-(z&1);f[i]=v}o+=(e.b?3:2)*m;
+  for(const a in e.at||{}){const[q,w]=e.at[a];for(let i=0;i<n*w;i++)u8[q+i]=B()}}
+ return out})(),GEO={};
 for(const k in META.man){const e=META.man[k],q=new Uint16Array(bin,e.p,e.n*3),p=new Float32Array(e.n*3);for(let i=0;i<p.length;i++)p[i]=e.lo[i%3]+q[i]*e.sc;
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setIndex(new THREE.BufferAttribute(e.b?new Uint32Array(bin,e.i,e.t*3):new Uint16Array(bin,e.i,e.t*3),1));
  for(const a in e.at||{})g.setAttribute(a,new THREE.BufferAttribute(new Uint8Array(bin,e.at[a][0],e.n*e.at[a][1]),e.at[a][1],true));g.computeVertexNormals();GEO[k]=g}
@@ -95,7 +102,7 @@ const LAC=[];{const L=(x0,z0,x1,z1,dep,w,n=1)=>{for(let i=0;i<n;i++){const j=(t,
 const STB=(()=>{const A=front(-.022,ZC+.016),B=front(-.012,ZC-.015);return[A,B,new THREE.Vector3(-.10,1,.0).normalize(),.040,.0014]})();
 const BUL=[front(-.082,ZC),back(-.066,ZC)];BUL[0].z=BUL[1].z=ZC;
 const ABS=new THREE.Vector4(-.066,.004,ZC-.004,.027);
-const mapT=new THREE.TextureLoader().load('./cut-map.png',()=>{window.__map=1});mapT.flipY=false;mapT.generateMipmaps=false;mapT.minFilter=THREE.LinearFilter;
+const mapT=new THREE.TextureLoader().load('./cut-map.png',()=>{window.__map=1;wake()});mapT.flipY=false;mapT.generateMipmaps=false;mapT.minFilter=THREE.LinearFilter;
 const LU={hmC:{value:HM[0]},hmN:{value:HM[1]},dp:{value:DEP.map(d=>new THREE.Vector4(...d))},la:{value:LAC.map(l=>l[0])},lb:{value:LAC.map(l=>l[1])},ld:{value:LAC.map(l=>new THREE.Vector4(l[2].x,l[2].y,l[2].z,l[3]))},lw:{value:LAC.map(l=>l[4])},
  sa:{value:STB[0]},sb:{value:STB[1]},sd:{value:new THREE.Vector4(STB[2].x,STB[2].y,STB[2].z,STB[3])},b0:{value:BUL[0]},b1:{value:BUL[1]},ab:{value:ABS},mp:{value:mapT},atl:{value:new THREE.Vector2(...META.info.atlas)}};
 const LDEC=`uniform float fx;uniform int md;uniform vec3 hmC,hmN,la[${LAC.length}],lb[${LAC.length}],sa,sb,b0,b1;uniform vec4 dp[${DEP.length}],ld[${LAC.length}],sd,ab;uniform float lw[${LAC.length}];varying vec3 vO;varying float vD;
@@ -325,7 +332,7 @@ const liverP=(k)=>M.liver.material.userData.L[k];
 const cutC=(pts,parent)=>{const c=new THREE.CatmullRomCurve3(pts.map(V));return u=>{u=clamp(u,.002,.998);return[parent.localToWorld(c.getPointAt(u)),c.getTangentAt(u).transformDirection(parent.matrixWorld)]}};
 const cFal=cutC(META.sh.falc.map(p=>[p[0],p[1]-.012,p[2]]),root),cTer=cutC([[-.012,-.098,1.128],[.012,-.098,1.128]],root),cHd=cutC([[-.034,-.052,1.151],[-.018,-.055,1.150],[.006,-.052,1.150]],root),cTri=cutC(META.sh.triL.map(p=>[p[0],p[1]-.002,p[2]+.004]),root),cCor=cutC(META.sh.corU.map(p=>[p[0]*1.05,p[1]-.01,p[2]+.004]),root);
 const hdc={iv:null};
-let clock=0;
+let clock=0,gliding=false;
 function setState(i,p,instant,dt){
  const s=SCN[i];room.visible=s.pose!=='up';setPose(s.pose);scalpel.visible=sciss.visible=blade.visible=false;
  U.win.value=s.pose==='sup'?1:0;U.rib.value=s.pose==='sup'?1:0;U.diaC.value=s.pose==='sup'?1:i===4?0:0;U.gbO.value=s.wt?ease(seg(p,.45,.85)):0;stones.visible=!!s.wt&&p>.5;
@@ -353,7 +360,7 @@ function setState(i,p,instant,dt){
  FG.visible=!!s.find;if(s.find){finding(s.md,s.dur?ease(seg(p,.12,.8)):0,s.sc||1);fL.visible=!s.one;const pr=probes.userData.w;pr.forEach((r,n)=>{r.visible=!!s.probe&&p>.72})}
  scaleG.visible=!!s.wt;
  const T=s.op(p),k=instant?1:1-Math.exp(-dt*7);
- for(const n in OP){const t=T[n]||0;let v=OP[n]+(t-OP[n])*k;if(Math.abs(v-t)<.004)v=t;OP[n]=v;if(n[1]===':'&&n[0]==='g'){const m=GH[n.slice(2)];m.visible=v>0;m.material.uniforms.a.value=v}
+ gliding=false;for(const n in OP){const t=T[n]||0;let v=OP[n]+(t-OP[n])*k;if(Math.abs(v-t)<.004)v=t;else gliding=true;OP[n]=v;if(n[1]===':'&&n[0]==='g'){const m=GH[n.slice(2)];m.visible=v>0;m.material.uniforms.a.value=v}
   else{const m=M[n],on=v>.002;m.visible=on;if(!on)continue;const mt=m.material,tr=v<.985;if(mt.transparent!==tr){mt.transparent=tr;mt.needsUpdate=true}mt.opacity=v;mt.depthWrite=v>.5;m.castShadow=v>.6;if(n==='skin')m.children[0].visible=v>.5}}
 }
 /* ---------- camera ---------- */
@@ -367,13 +374,17 @@ function light(i){const p=SCN[i].pose,T=viewOf(i)[1],c=key.shadow.camera,w=p==='
 function goCam(i,now){offs();const[P,T]=viewOf(i);light(i);if(now){camera.position.copy(P);controls.target.copy(T);controls.update();camA=null;return}camA={p0:camera.position.clone(),t0:controls.target.clone(),P,T,s:performance.now()}}
 
 /* ---------- labels: columns either side, with leader lines ---------- */
+// surface points are searched for once and then remembered
+function find(a,sp){const k=a[0],q=a.slice(2).split(',').map(Number);
+ if(k==='a')return[sp==='F'?fL:gL,front(q[0],q[1])];if(k==='p')return[sp==='F'?fL:gL,back(q[0],q[1])];
+ if(k==='u'){let b=null,d=9;for(let i=0;i<LP.count;i++){if(LN.getZ(i)>-.1)continue;const e=Math.hypot(LP.getX(i)-q[0],LP.getY(i)-q[1]);if(e<d){d=e;b=i}}return[gL,new THREE.Vector3().fromBufferAttribute(LP,b)]}
+ if(k==='g'){const m=M['seg'+q[0]],g=m.geometry;g.computeBoundingBox();const c=g.boundingBox.getCenter(new THREE.Vector3());let b=0,e=9;const p=g.attributes.position;for(let i=0;i<p.count;i++){const d=Math.hypot(p.getX(i)-c.x,p.getZ(i)-c.z)+(p.getY(i)-c.y)*.6;if(d<e){e=d;b=i}}return[m,new THREE.Vector3().fromBufferAttribute(p,b)]}}
+const AC=new Map();
 function anchor(a,sp){
+ if(typeof a==='string'&&'apug'.includes(a[0])){let r=AC.get(a+(sp||''));if(!r){r=find(a,sp);AC.set(a+(sp||''),r)}return r[0].localToWorld(r[1].clone())}
  if(Array.isArray(a)){const v=V(a);return(sp==='L'?gL:sp==='U'?gU:root).localToWorld(v)}
  const k=a[0],q=a.slice(2).split(',').map(Number);
- if(k==='a')return(sp==='F'?fL:gL).localToWorld(front(q[0],q[1]));if(k==='p')return(sp==='F'?fL:gL).localToWorld(back(q[0],q[1]));
- if(k==='u'){let b=null,d=9;for(let i=0;i<LP.count;i++){if(LN.getZ(i)>-.1)continue;const e=Math.hypot(LP.getX(i)-q[0],LP.getY(i)-q[1]);if(e<d){d=e;b=i}}return gL.localToWorld(new THREE.Vector3().fromBufferAttribute(LP,b))}
- if(k==='c')return fS.localToWorld(new THREE.Vector3(q[0],q[1],ZC-.0004));
- if(k==='g'){const m=M['seg'+q[0]],g=m.geometry;g.computeBoundingBox();const c=g.boundingBox.getCenter(new THREE.Vector3());let b=0,e=9;const p=g.attributes.position;for(let i=0;i<p.count;i++){const d=Math.hypot(p.getX(i)-c.x,p.getZ(i)-c.z)+(p.getY(i)-c.y)*.6;if(d<e){e=d;b=i}}return m.localToWorld(new THREE.Vector3().fromBufferAttribute(p,b))}
+  if(k==='c')return fS.localToWorld(new THREE.Vector3(q[0],q[1],ZC-.0004));
  if(k==='s'){const L=SL[SCN[cur].sl].L[q[0]];return L.g.localToWorld(new THREE.Vector3(q[1],q[2],q[3]).sub(L.c))}
  return V(q)}
 const labs=$('labs'),lines=$('lines');let LB_=[];const _p=new THREE.Vector3();
@@ -435,13 +446,26 @@ addEventListener('keydown',e=>{if($('lic').open)return;if(pk>=0){if(e.key==='Esc
 $('cFold').onclick=()=>{const f=$('card').classList.toggle('folded');$('cFold').textContent=f?'Show text':'Hide text';document.documentElement.style.setProperty('--cardh',$('card').offsetHeight+'px');goCam(cur)};
 let rz;addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);offs();clearTimeout(rz);rz=setTimeout(()=>{const k=pk;card();goCam(cur,true);if(k>=0)pick(k,true)},150)});
 
-function frame(dt,inst_){setState(cur,prog,inst_,dt);GLOW.forEach(h=>{h.geometry=h.userData.of.geometry;h.material.uniforms.t.value=clock});controls.update();renderer.render(scene,camera);drawLabels()}
-let last=performance.now();
-function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;clock=now/1000;
- if(playing){const was=prog;prog=Math.min(1,prog+dt/DUR[cur]);{const A2=SCN[cur].at2||.94;if(SCN[cur].wcam2&&was<A2&&prog>=A2)goCam(cur)}scrub.value=prog*1000;if(prog>=1){playing=false;icon()}}
+function frame(dt,inst_){setState(cur,prog,inst_,dt);GLOW.forEach(h=>{h.geometry=h.userData.of.geometry;h.material.uniforms.t.value=clock});if(FAST)controls.update();renderer.render(scene,camera);drawLabels()}
+const FULL=()=>Math.min(devicePixelRatio,2),SOFT=()=>Math.max(.8,FULL()*.66);
+let last=performance.now(),soft=false,still=0,drew=false,held=false;const pv=new THREE.Vector3();const slow=[];
+const sharp=on=>{if(soft!==on)return;soft=!on;renderer.setPixelRatio(on?FULL():SOFT());frame(0,false);wake(2)};
+if(!FAST){renderer.shadowMap.autoUpdate=false;addEventListener('pointerdown',()=>held=true,true);for(const e of['pointerup','pointercancel','blur'])addEventListener(e,()=>held=false,true);for(const e of['click','input','change','keydown','pointerdown','wheel','resize','focus'])addEventListener(e,()=>wake(),{capture:true,passive:true});
+ document.addEventListener('visibilitychange',()=>{slow.length=0;wake()});renderer.domElement.addEventListener('webglcontextrestored',()=>wake())}
+function loop(now){const gap=now-last,dt=Math.min(.1,gap/1000);last=now;clock=now/1000;
+ if(playing){const was=prog;prog=Math.min(1,prog+dt/DUR[cur]);{const A2=SCN[cur].at2||.94;if(SCN[cur].wcam2&&was<A2&&prog>=A2)goCam(cur)}scrub.value=prog*1000;wake(2);if(prog>=1){playing=false;icon()}}
  if(tour&&narrDone&&prog>=1&&pk<0){if(!tourAt)tourAt=now+1200;else if(now>tourAt){if(cur<STEPS.length-1)go(cur+1,true);else setTour(false)}}
- if(camA){const k=ease((now-camA.s)/1400);camera.position.lerpVectors(camA.p0,camA.P,k);controls.target.lerpVectors(camA.t0,camA.T,k);if(k>=1)camA=null}
- frame(dt,false);requestAnimationFrame(loop)}
+ if(camA){const k=ease((now-camA.s)/1400);camera.position.lerpVectors(camA.p0,camA.P,k);controls.target.lerpVectors(camA.t0,camA.T,k);wake(2);if(k>=1)camA=null}
+ if(drew){slow.push(gap>38);if(slow.length>12)slow.shift();if(!soft&&slow.length===12&&slow.filter(Boolean).length>8)sharp(false)} // time taken by the frame just drawn
+ // the glide after a drag lasts the same time on every device, and ends once it is too small to see
+ controls.dampingFactor=1-Math.pow(.95,Math.min(gap,250)*.06);pv.copy(camera.position);let turned=controls.update();
+ if(turned&&!held&&!camA&&pv.distanceTo(camera.position)<.0006*camera.position.distanceTo(controls.target)){controls.enableDamping=false;controls.update();controls.enableDamping=true}
+ const parts=need>0||gliding,busy=turned||parts||GLOW.length>0;
+ if(busy){ // shadows are redrawn only when parts move, not when the viewer merely turns the model
+  if(parts)renderer.shadowMap.needsUpdate=true;if(need>0)need--;frame(dt,false);
+  drew=true;still=now}
+ else{drew=false;if(now-still>250){slow.length=0;if(soft)sharp(true)}}
+ requestAnimationFrame(loop)}
 $('loading').remove();
 if(FAST){window.__shot=(i,p)=>{cur=i;prog=p;clock=0;card();goCam(i,true);frame(0,true);frame(0,true)};window.__go=go;window.__pick=i=>{i<0?unpick(true):pick(i,true);frame(0,true);frame(0,true)};window.__n=()=>LB_.map(o=>[o.l[0],o.on,Math.round(o.x),Math.round(o.y)]);window.__ready=true}
 else{prog=1;card();goCam(0,true);setState(0,1,true,0);requestAnimationFrame(loop)}
