@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Forensic Workbench">
 <meta property="og:title" content="The Reading Room: FMT study notes for MBBS">
-<meta property="og:description" content="Forensic medicine notes arranged by the CBME 2024 topics. Asphyxial deaths is open to all; the rest open for students on the class list.">
+<meta property="og:description" content="Forensic medicine notes arranged by the CBME 2024 topics. All 37 chapters are open to everyone, in English and Hindi.">
 <meta property="og:url" content="https://forensicworkbench.com/notes/">
 <meta property="og:locale" content="en_IN">
 <meta property="og:image" content="https://forensicworkbench.com/seal-card.jpg">
@@ -231,7 +231,7 @@ nav.tabs button:hover{transform:translateY(-1px)}
   <h1>The <span class="a">Reading Room</span></h1>
   <p class="said">Forensic medicine, topic by topic</p>
   <p class="lede">Study notes for MBBS, arranged by the CBME 2024 competency topics. Each topic is written the way it is asked in the examination and met on the table: the principle first, then the findings, then the law that governs what you write.</p>
-  <p class="lede"><strong>The chapter library is open to everyone, in English and Hindi.</strong> The topic pages below it, now in preparation, open for students whose email is on the class list.</p>
+  <p class="lede"><strong>The chapter library is open to everyone, in English and Hindi.</strong> Below it, the same chapters are arranged under the CBME topics.</p>
   <p class="by">
     Dr Harvinder Singh Chhabra &middot; <a href="mailto:dr.fmt.hsc@gmail.com">dr.fmt.hsc@gmail.com</a><br>
     Aligned with BNS, BNSS and BSA, 2023, in force 1 July 2024
@@ -264,7 +264,7 @@ nav.tabs button:hover{transform:translateY(-1px)}
 .libh{font-size:15px;margin:20px 0 6px}
 ul.lib{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:0 22px}
 ul.lib li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid rgba(127,127,127,.28);font-size:15.5px;line-height:1.35}
-ul.lib a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px} ul.lib a.hi{white-space:nowrap;font-size:14px;opacity:.8}
+li.topic ul.lib{margin-top:10px} ul.lib a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px} ul.lib a.hi{white-space:nowrap;font-size:14px;opacity:.8}
 </style>
 <section class="library" aria-labelledby="lib-h">
     <h2 id="lib-h">Chapter library</h2>
@@ -430,25 +430,26 @@ ul.lib a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-
 const ROLL = [];
 
 /* ============================== the topics =============================
-   Arranged by the CBME 2024 competency topics. "url" makes a topic live;
-   leave it empty and the topic shows as in preparation. "open:true" means
-   anyone may read it without signing in.                                */
+   Arranged by the CBME 2024 competency topics. "ch" lists the chapters
+   of a topic as [name, folder]; each gets an English and a Hindi link.
+   "tools" lists other Workbench pages, without a Hindi link. A topic with
+   neither shows as in preparation. Everything listed is open to all.     */
 const TOPICS = [
-  {n:1,  t:"Introduction and legal procedure", c:"FM1", d:"Definitions, the courts and their powers, inquests, summons and the witness box, dying declaration, documentation.", tc:"var(--c5)"},
-  {n:2,  t:"Death and post-mortem changes", c:"FM2", d:"Death and its types, the signs, cooling, lividity, rigor, decomposition, and what each is worth for time since death.", tc:"var(--c4)"},
-  {n:3,  t:"The medico-legal autopsy", c:"FM2", d:"Objectives, the statutory basis, obscure autopsy, exhumation, artefacts, preservation of viscera, crime scene visit.", tc:"var(--c3)"},
-  {n:4,  t:"Asphyxial deaths", c:"FM2", d:"Hanging, strangulation, suffocation and drowning, with the signs, the neck findings and the sections that govern the inquest.", tc:"var(--c7)", url:"asphyxial-deaths/", open:true},
-  {n:5,  t:"Thermal deaths, electrocution and starvation", c:"FM2", d:"Burns and scalds, flame and chemical injury, lightning and electrical marks, neglect and starvation.", tc:"var(--c1)"},
-  {n:6,  t:"Infant deaths and infanticide", c:"FM2", d:"Live birth and viability, the hydrostatic test, sudden infant death, battered baby, foeticide and stillbirth.", tc:"var(--c2)"},
-  {n:7,  t:"Identification", c:"FM3", d:"Corpus delicti, race, sex, stature and age, teeth and ossification, scars, tattoos, fingerprints and DNA.", tc:"var(--c6)"},
-  {n:8,  t:"Mechanical injuries and their description", c:"FM3", d:"Abrasion, contusion, laceration, incised, stab and chop wounds, defence wounds, age of the injury, and the certificate.", tc:"var(--c5)"},
-  {n:9,  t:"Firearm, regional and transport injuries", c:"FM3", d:"Wound ballistics and range, blast injury, head and neck injuries, falls from height, and vehicular deaths.", tc:"var(--c4)"},
-  {n:10, t:"Sexual offences and related examinations", c:"FM3", d:"Rape and POCSO, the survivor's examination, the accused, pregnancy, delivery, abortion, impotence and sterility.", tc:"var(--c3)"},
-  {n:11, t:"Forensic psychiatry", c:"FM4", d:"Delusion and hallucination, testamentary capacity, criminal responsibility, and the Mental Healthcare Act.", tc:"var(--c7)"},
-  {n:12, t:"Medical jurisprudence, ethics and consent", c:"FM5", d:"Registration and misconduct, negligence, consent, professional secrecy, and the statutes a doctor works under.", tc:"var(--c1)"},
-  {n:13, t:"General toxicology", c:"FM6", d:"The law on poisons, diagnosis and management of poisoning, samples to preserve, and the autopsy in a suspected poisoning.", tc:"var(--c2)"},
-  {n:14, t:"Poisons, group by group", c:"FM7 to FM13", d:"Corrosives, irritants, heavy metals, agricultural poisons, alcohol and drugs of abuse, plant and animal poisons.", tc:"var(--c6)"},
-  {n:15, t:"Practical skills", c:"FM14", d:"The skills you are examined on: examination, documentation, certificates, samples, and evidence in court.", tc:"var(--c5)"}
+  {n:1,  t:"Introduction and legal procedure", c:"FM1", d:"Definitions, the courts and their powers, inquests, summons and the witness box, dying declaration, documentation.", tc:"var(--c5)", ch:[["Introduction and Legal Procedure","legal-procedure/"]]},
+  {n:2,  t:"Death and post-mortem changes", c:"FM2", d:"Death and its types, the signs, cooling, lividity, rigor, decomposition, and what each is worth for time since death.", tc:"var(--c4)", ch:[["Death and its Cause","death-and-cause/"],["Postmortem Changes","postmortem-changes/"]]},
+  {n:3,  t:"The medico-legal autopsy", c:"FM2", d:"Objectives, the statutory basis, obscure autopsy, exhumation, artefacts, preservation of viscera, crime scene visit.", tc:"var(--c3)", ch:[["Medicolegal Autopsy","medicolegal-autopsy/"],["Artefacts","artefacts/"],["Anaesthetic and Operative Deaths","anaesthetic-operative-deaths/"]]},
+  {n:4,  t:"Asphyxial deaths", c:"FM2", d:"Hanging, strangulation, suffocation and drowning, with the signs, the neck findings and the sections that govern the inquest.", tc:"var(--c7)", ch:[["Asphyxial Deaths","asphyxial-deaths/"]]},
+  {n:5,  t:"Thermal deaths, electrocution and starvation", c:"FM2", d:"Burns and scalds, flame and chemical injury, lightning and electrical marks, neglect and starvation.", tc:"var(--c1)", ch:[["Thermal Deaths","thermal-deaths/"],["Starvation and Neglect","starvation-neglect/"]]},
+  {n:6,  t:"Infant deaths and infanticide", c:"FM2", d:"Live birth and viability, the hydrostatic test, sudden infant death, battered baby, foeticide and stillbirth.", tc:"var(--c2)", ch:[["Infanticide and Foeticide","infanticide-foeticide/"]]},
+  {n:7,  t:"Identification", c:"FM3", d:"Corpus delicti, race, sex, stature and age, teeth and ossification, scars, tattoos, fingerprints and DNA.", tc:"var(--c6)", ch:[["Identification","identification/"],["Blood Stains, Blood Groups and DNA","blood-stains-dna/"],["Forensic Science Laboratory","forensic-science-laboratory/"]]},
+  {n:8,  t:"Mechanical injuries and their description", c:"FM3", d:"Abrasion, contusion, laceration, incised, stab and chop wounds, defence wounds, age of the injury, and the certificate.", tc:"var(--c5)", ch:[["Mechanical Injuries","mechanical-injuries/"],["Medicolegal Aspects of Wounds","medicolegal-aspects-of-wounds/"]]},
+  {n:9,  t:"Firearm, regional and transport injuries", c:"FM3", d:"Wound ballistics and range, blast injury, head and neck injuries, falls from height, and vehicular deaths.", tc:"var(--c4)", ch:[["Firearm and Explosive Injuries","firearm-explosive-injuries/"],["Regional Injuries","regional-injuries/"]]},
+  {n:10, t:"Sexual offences and related examinations", c:"FM3", d:"Rape and POCSO, the survivor's examination, the accused, pregnancy, delivery, abortion, impotence and sterility.", tc:"var(--c3)", ch:[["Sexual Offences","sexual-offences/"],["Virginity, Pregnancy and Delivery","virginity-pregnancy-delivery/"],["Abortion","abortion/"],["Impotence and Sterility","impotence-sterility/"]]},
+  {n:11, t:"Forensic psychiatry", c:"FM4", d:"Delusion and hallucination, testamentary capacity, criminal responsibility, and the Mental Healthcare Act.", tc:"var(--c7)", ch:[["Forensic Psychiatry","forensic-psychiatry/"]]},
+  {n:12, t:"Medical jurisprudence, ethics and consent", c:"FM5", d:"Registration and misconduct, negligence, consent, professional secrecy, and the statutes a doctor works under.", tc:"var(--c1)", ch:[["Medical Law and Ethics","medical-law-ethics/"],["Medical Ethics and the Medical Acts","medical-ethics-acts/"]]},
+  {n:13, t:"General toxicology", c:"FM6", d:"The law on poisons, diagnosis and management of poisoning, samples to preserve, and the autopsy in a suspected poisoning.", tc:"var(--c2)", ch:[["Toxicology, General Considerations","general-toxicology/"]]},
+  {n:14, t:"Poisons, group by group", c:"FM7 to FM13", d:"Corrosives, irritants, heavy metals, agricultural poisons, alcohol and drugs of abuse, plant and animal poisons.", tc:"var(--c6)", ch:[["Corrosive Poisons","corrosive-poisons/"],["Inorganic Irritant Poisons","inorganic-irritant-poisons/"],["Organic Irritant Poisons","organic-irritant-poisons/"],["Metallic Poisons","metallic-poisons/"],["Agricultural Poisons","agricultural-poisons/"],["Snake Bite","snake-bite/"],["Alcohol","alcohol/"],["Opioids, Sedatives and Other CNS Depressants","opioids-sedatives/"],["Psychotropic Drugs, Deliriants and Dependence","psychotropic-deliriant-drugs/"],["Spinal, Nerve and Cardiac Poisons","spinal-cardiac-poisons/"],["Asphyxiant Gases and Cyanide","asphyxiant-gases-cyanide/"],["Drug and Food Poisons","drug-food-poisons/"]]},
+  {n:15, t:"Practical skills", c:"FM14", d:"The skills you are examined on: examination, documentation, certificates, samples, and evidence in court.", tc:"var(--c5)", tools:[["How to Describe an Injury","../how-to-describe-an-injury.html"],["OP Poisoning: Writing the MLR","../op-poisoning/mlr/"],["OP Poisoning: Writing the Post-mortem Report","../op-poisoning/post-mortem-report/"],["Medico-legal Care of the Sexual Violence Survivor","../medico-legal-care-sexual-violence-survivor.html"],["SAFE Evidence Sequencer","../safe-evidence-sequencer.html"]]}
 ];
 
 /* ============================== plumbing =============================== */
@@ -485,11 +486,9 @@ function signedIn(){ return !!recall()[0]; }
 function drawTopics(){
   const on = signedIn();
   $("topicList").innerHTML = TOPICS.map(t => {
-    let state;
-    if(t.url && (t.open || on))      state = `<a class="state open" href="${t.url}">Open the notes &rarr;</a>`;
-    else if(t.url && !on)            state = `<span class="state">Opens when you sign in</span>`;
-    else if(t.open)                  state = `<span class="state soon">In preparation &middot; will be open to all</span>`;
-    else                             state = `<span class="state soon">In preparation</span>`;
+    const list = [...(t.ch || []).map(([name, dir]) => `<li><a href="${dir}">${name}</a> <a class="hi" lang="hi" hreflang="hi" href="${dir}hi/" aria-label="${name} in Hindi">हिन्दी</a></li>`),
+                  ...(t.tools || []).map(([name, url]) => `<li><a href="${url}">${name}</a></li>`)].join("");
+    const state = list ? `<ul class="lib">${list}</ul>` : `<span class="state soon">In preparation</span>`;
     return `<li class="topic" style="--tc:${t.tc}">
       <span class="no">Topic ${t.n}</span>
       <h3>${t.t}</h3>
@@ -750,10 +749,10 @@ function watchTopics(){
 
 /* ------------------------------ Dr Bones ------------------------------ */
 /* He knows four things and says them in turn. Nothing clever, but a page
-   of fifteen locked topics is friendlier with someone standing in it.   */
+   of fifteen topics is friendlier with someone standing in it.   */
 const BONES = [
-  ["Dr Bones here", "Topic 4, asphyxial deaths, is open to everyone. Start there. The banner at the top takes you straight in."],
-  ["Locked topics", "The rest open once your email and roll number are on the class list. Ask Dr Chhabra to add you."],
+  ["Dr Bones here", "Every topic is open to everyone. New here? Start with Topic 4, asphyxial deaths. The banner at the top takes you straight in."],
+  ["Finding a chapter", "Look under its topic, or in the chapter library above. Tap हिन्दी beside a name to read it in Hindi."],
   ["A word on the bones", "The hyoid is the one everybody asks about. In hanging it fractures far less often than students expect, and almost never under thirty."],
   ["How to use these notes", "Read the principle, then the findings, then the law. In the examination the marks sit in that order too."],
   ["One device, one sign-in", "Sign in once and this device remembers you. On a shared computer, press Sign out when you finish."]
