@@ -367,7 +367,7 @@
         <textarea id="fbText" placeholder="Describe it here…" aria-label="Your feedback"></textarea>
         <div class="fb-actions">
           <button class="fb-send" id="fbSend" disabled>Send feedback</button>
-          <button class="fb-link" id="fbExport">Export all feedback</button>
+          <button class="fb-link" id="fbExport" title="Downloads the notes saved in this browser only">Download my feedback</button>
           <span class="fb-count" id="fbCount"></span>
         </div>
       </div>
@@ -470,9 +470,9 @@
         <tr><td class="old"><span class="lw">IPC</span> S 366B</td><td class="new"><span class="lw">BNS</span> S 141</td><td class="sub">Importation of a boy (&lt;16) / girl (&lt;18) from abroad</td><td class="prov">Importing a minor from a foreign country for illicit intercourse — up to 10 years + fine.</td></tr>
         <tr class="grp"><th colspan="4" scope="colgroup">Public decency &amp; the dead <span class="n">4 sections</span></th></tr>
         <tr><td class="old"><span class="lw">IPC</span> S 510</td><td class="new"><span class="lw">BNS</span> S 355</td><td class="sub">Misconduct in public by a drunken person</td><td class="prov">Misconduct in public by a drunken person — up to 24 hours, or fine, or both.</td></tr>
-        <tr><td class="old"><span class="lw">IPC</span> S 290</td><td class="new"><span class="lw">BNS</span> S 292</td><td class="sub">Public nuisance (e.g. frotteurism)</td><td class="prov">Public nuisance not otherwise punishable — fine up to ₹1,000.<span class="chg">What changed: Fine raised ₹200 → ₹1,000.</span></td></tr>
+        <tr><td class="old"><span class="lw">IPC</span> S 290</td><td class="new"><span class="lw">BNS</span> S 292</td><td class="sub">Public nuisance (minor sexual nuisance where no graver section fits; frotteurism is usually charged under BNS S 74)</td><td class="prov">Public nuisance not otherwise punishable — fine up to ₹1,000.<span class="chg">What changed: Fine raised ₹200 → ₹1,000.</span></td></tr>
         <tr><td class="old"><span class="lw">IPC</span> S 294</td><td class="new"><span class="lw">BNS</span> S 296</td><td class="sub">Obscene acts and songs (e.g. exhibitionism)</td><td class="prov">Obscene acts/songs in a public place to another's annoyance — up to 3 months, or fine, or both.</td></tr>
-        <tr><td class="old"><span class="lw">IPC</span> S 297</td><td class="new"><span class="lw">BNS</span> S 301</td><td class="sub">Trespass on burial places (necrophilia / necrophagia)</td><td class="prov">Trespass on a place of worship/sepulture/funeral rites with intent to wound feelings — up to 1 year, or fine, or both.</td></tr>
+        <tr><td class="old"><span class="lw">IPC</span> S 297</td><td class="new"><span class="lw">BNS</span> S 301</td><td class="sub">Trespass on burial places (the section usually invoked for necrophilia, which has no offence of its own)</td><td class="prov">Trespass on a place of worship/sepulture/funeral rites with intent to wound feelings — up to 1 year, or fine, or both.</td></tr>
         <tr class="grp"><th colspan="4" scope="colgroup">Poisons <span class="n">1 sections</span></th></tr>
         <tr><td class="old"><span class="lw">IPC</span> S 284</td><td class="new"><span class="lw">BNS</span> S 286</td><td class="sub">Negligent conduct with a poisonous substance</td><td class="prov">Negligent handling of poison endangering human life — up to 6 months, or fine up to ₹5,000, or both.<span class="chg">What changed: Fine raised ₹1,000 → ₹5,000.</span></td></tr>
         <tr class="grp"><th colspan="4" scope="colgroup">False evidence &amp; documents <span class="n">7 sections</span></th></tr>
@@ -650,9 +650,9 @@ const DECK = [
 
   // ---------- PUBLIC DECENCY & THE DEAD (forensic sexology) ----------
   {t:"Public decency & the dead", c:"Misconduct in public by a drunken person", ol:"IPC", os:"510", nl:"BNS", ns:"355", law:"Misconduct in public by a drunken person — up to 24 hours, or fine, or both."},
-  {t:"Public decency & the dead", c:"Public nuisance (e.g. frotteurism)", ol:"IPC", os:"290", nl:"BNS", ns:"292", law:"Public nuisance not otherwise punishable — fine up to ₹1,000.", ch:"Fine raised ₹200 → ₹1,000."},
+  {t:"Public decency & the dead", c:"Public nuisance (minor sexual nuisance where no graver section fits; frotteurism is usually charged under BNS S 74)", ol:"IPC", os:"290", nl:"BNS", ns:"292", law:"Public nuisance not otherwise punishable — fine up to ₹1,000.", ch:"Fine raised ₹200 → ₹1,000."},
   {t:"Public decency & the dead", c:"Obscene acts and songs (e.g. exhibitionism)", ol:"IPC", os:"294", nl:"BNS", ns:"296", law:"Obscene acts/songs in a public place to another's annoyance — up to 3 months, or fine, or both."},
-  {t:"Public decency & the dead", c:"Trespass on burial places (necrophilia / necrophagia)", ol:"IPC", os:"297", nl:"BNS", ns:"301", law:"Trespass on a place of worship/sepulture/funeral rites with intent to wound feelings — up to 1 year, or fine, or both."},
+  {t:"Public decency & the dead", c:"Trespass on burial places (the section usually invoked for necrophilia, which has no offence of its own)", ol:"IPC", os:"297", nl:"BNS", ns:"301", law:"Trespass on a place of worship/sepulture/funeral rites with intent to wound feelings — up to 1 year, or fine, or both."},
 
   // ---------- POISONS / PUBLIC SAFETY ----------
   {t:"Poisons", c:"Negligent conduct with a poisonous substance", ol:"IPC", os:"284", nl:"BNS", ns:"286", law:"Negligent handling of poison endangering human life — up to 6 months, or fine up to ₹5,000, or both.", ch:"Fine raised ₹1,000 → ₹5,000."},

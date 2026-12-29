@@ -4,58 +4,58 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Forensic Medicine Workbench: Free FMT Notes, Tools &amp; 3D Autopsy</title>
-<meta name="description" content="Free forensic medicine and toxicology (FMT) resources for MBBS students, interns and doctors: notes, drills and 3D autopsy models, aligned with BNS, BNSS and BSA 2023.">
+<meta name="description" content="Free forensic medicine and toxicology (FMT) resources for MBBS students, residents and doctors: notes, drills, simulations and 3D autopsy models, aligned with BNS, BNSS and BSA 2023. Search 30 tools by topic.">
 <meta name="author" content="Dr Harvinder Singh Chhabra">
 <meta name="copyright" content="© 2026 Dr Harvinder Singh Chhabra">
 <meta name="license" content="https://creativecommons.org/licenses/by-nc-nd/4.0/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Forensic Medicine Workbench">
 <meta property="og:title" content="Forensic Medicine Workbench">
-<meta property="og:description" content="Medico-legal practice, step by step. Reference guides and interactive drills for the examining doctor.">
+<meta property="og:description" content="Medico-legal practice, step by step. Guides, drills, simulations and 3D autopsy models for forensic medicine and toxicology.">
 <meta property="og:url" content="https://forensicworkbench.com/">
 <meta property="og:image" content="https://forensicworkbench.com/seal-card.jpg">
+<meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://forensicworkbench.com/">
-<meta name="theme-color" content="#0D1719">
-<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#FBF9FF">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Workbench">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230D1719'/%3E%3Ctext x='50' y='68' font-family='Georgia,serif' font-size='54' font-weight='bold' fill='%23fff' text-anchor='middle'%3E%C2%A7%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* ============================================================================
-   FORENSIC MEDICINE WORKBENCH — the register
-   Design concept: the measuring rule. In forensic practice nothing counts
-   unless there is a scale beside it, so the register is registered against one.
-   Ground is lab-bench grey-green, not cream. Spine colours are carried over
-   unchanged from the tool pages so the two halves of the site stay related.
+   FORENSIC MEDICINE WORKBENCH: the register
+   ----------------------------------------------------------------------------
+   One self-contained page, no build step, editable in the GitHub web editor.
+   Everything the page shows about the tools (cards, collections, counts,
+   search, the hand-lens tour, the A-Z index and the structured data for
+   search engines) is generated from MODULES, SECTIONS and FEATURED in the
+   script at the bottom. Edit those, nothing else.
    ========================================================================= */
 
 :root{
-  /* ground */
-  --field:#0D1719;          /* the darkened reading room: hero and footer */
-  --field-2:#14252A;
-  --bench:#E9EEEC;          /* cool bench grey-green */
-  --bench-2:#DFE6E3;
-  --card:#FFFFFF;
-  --ink:#111D1F;
-  --ink-2:#3C4E50;
-  --muted:#65777A;
-  --rule:#C5D2CF;
-  --rule-2:#AEBEBB;
-  --lume:#9FC7BD;
+  --bench:#FBF9FF; --bench-2:#F2EFFB; --card:#FFFFFF;
+  --ink:#171A33; --ink-2:#3F4468; --muted:#62688E;
+  --rule:#E6E3F5; --rule-2:#CFCBE8;
 
-  /* spines — unchanged from the tool pages */
-  --clay:#9C5B3B; --teal:#0E6B6B; --moss:#4A6B52;
-  --seal:#7C2A2E; --gold:#9A7524; --slate:#365158;
+  /* spine colours, shared with the tool pages */
+  --clay:#E2542B; --teal:#0E9E9E; --moss:#2FA36B;
+  --seal:#D63268; --gold:#E39A05; --slate:#4B63E8; --violet:#7A4BE8;
 
   --display:"Instrument Serif",Georgia,"Times New Roman",serif;
-  --sans:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
 
-  --lift:0 1px 0 rgba(17,29,31,.04), 0 24px 48px -34px rgba(17,29,31,.5);
-  --lift-hi:0 1px 0 rgba(17,29,31,.04), 0 34px 60px -32px rgba(17,29,31,.58);
+  --lift:0 1px 2px rgba(23,26,51,.05),0 12px 30px -18px rgba(23,26,51,.28);
+  --lift-hi:0 2px 4px rgba(23,26,51,.06),0 28px 54px -22px rgba(23,26,51,.36);
   --ease:cubic-bezier(.22,.68,.28,1);
+  --spring:cubic-bezier(.34,1.4,.64,1);
+  --radius:18px;
+  --tb:150px;               /* toolbar height; JS keeps it exact */
 }
 
 *{box-sizing:border-box}
@@ -66,608 +66,435 @@ body{
   -webkit-font-smoothing:antialiased;overflow-x:hidden;
 }
 a{color:inherit}
-:focus-visible{outline:2px solid var(--lume);outline-offset:3px;border-radius:2px}
-.wrap{max-width:1000px;margin:0 auto;padding:0 28px}
+img,svg{max-width:100%}
+:focus-visible{outline:2px solid var(--violet);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:#fff;
+  padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:600;transition:top .2s}
+.skip:focus{top:12px}
 
-/* ---------------------------------------------------------------- hero --- */
-.hero{
-  position:relative;background:var(--field);color:#E4EDEA;overflow:hidden;
-  padding:0 0 0;
+/* reading progress, driven by scroll where the browser can */
+.progress{position:fixed;left:0;top:0;height:3px;width:100%;z-index:90;pointer-events:none;
+  background:linear-gradient(90deg,var(--clay),var(--gold),var(--moss),var(--teal),var(--slate),var(--seal));
+  transform-origin:0 50%;transform:scaleX(var(--p,0))}
+@supports (animation-timeline:scroll()){
+  .progress{animation:prog linear both;animation-timeline:scroll(root)}
+  @keyframes prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 }
-.hero::after{           /* a slow wash of light across the dark field */
-  content:"";position:absolute;inset:-40% -20% auto -20%;height:150%;
-  background:radial-gradient(60% 55% at 22% 12%, rgba(159,199,189,.16), transparent 70%);
-  pointer-events:none;
-}
-.hero .wrap{position:relative;z-index:2;padding-top:26px;padding-bottom:46px}
 
-.hero-top{
-  display:flex;justify-content:space-between;align-items:center;gap:16px;
-  font-family:var(--mono);font-size:11px;letter-spacing:.15em;
-  color:#7F9A95;padding-bottom:54px;
+/* =================================================================== hero */
+.hero{position:relative;overflow:hidden;isolation:isolate;
+  background:linear-gradient(170deg,#FFF6EC 0%,#F6F2FF 48%,#EAF7F4 100%)}
+.hero::before{          /* three lights drifting across the ground */
+  content:"";position:absolute;inset:-30%;z-index:-1;
+  background:
+    radial-gradient(30% 34% at 18% 22%,rgba(255,196,120,.55),transparent 70%),
+    radial-gradient(28% 36% at 82% 12%,rgba(150,206,255,.55),transparent 70%),
+    radial-gradient(34% 40% at 60% 88%,rgba(196,176,255,.5),transparent 70%);
+  animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{
+  0%{transform:translate3d(0,0,0) rotate(0)}
+  50%{transform:translate3d(3%,-2%,0) rotate(4deg)}
+  100%{transform:translate3d(-3%,2%,0) rotate(-3deg)}
 }
-.hero-top a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(159,199,189,.3)}
-.hero-top a:hover{color:#CFE3DE;border-bottom-color:var(--lume)}
 
-.hero-grid{
-  display:grid;grid-template-columns:minmax(0,1fr) clamp(120px,16vw,182px);
-  gap:clamp(20px,4vw,48px);align-items:start;
-}
-.hero h1{
-  font-family:var(--display);font-weight:400;
-  font-size:clamp(46px,9.2vw,104px);line-height:.94;letter-spacing:-.022em;
-  margin:0;color:#F2F7F5;
-}
-/* each word masked, so the title wipes up rather than fading in */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:15px;letter-spacing:-.005em}
+.brand img{width:34px;height:34px}
+.topnav{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.topnav a{font-size:14px;color:var(--ink-2);text-decoration:none;padding:7px 12px;border-radius:999px;
+  transition:background .2s var(--ease),color .2s var(--ease)}
+.topnav a:hover{background:rgba(255,255,255,.75);color:var(--ink)}
+
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,5vw,64px);
+  align-items:center;padding:clamp(28px,6vw,64px) 0 clamp(40px,6vw,72px)}
+.kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 18px}
+.hero h1{font-family:var(--display);font-weight:400;font-size:clamp(48px,8.4vw,104px);line-height:.94;
+  letter-spacing:-.022em;margin:0;color:#141733}
 .hero h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.06em}
-.hero h1 .w > i{display:inline-block;font-style:normal}
-.hero .said{
-  font-family:var(--display);font-style:italic;font-weight:400;
-  font-size:clamp(21px,3.2vw,32px);line-height:1.22;color:var(--lume);
-  margin:20px 0 0;letter-spacing:-.005em;
-}
-.hero .lede{
-  margin:26px 0 0;max-width:50ch;font-size:17px;line-height:1.66;color:#B6C9C5;
-}
-.hero .by{
-  margin:30px 0 0;font-family:var(--mono);font-size:12px;line-height:1.9;color:#7F9A95;
-}
-.hero .by strong{color:#DCE8E5;font-weight:500;letter-spacing:.02em}
-.hero .by a{color:var(--lume);text-decoration:none;border-bottom:1px solid rgba(159,199,189,.35)}
-.hero .by a:hover{border-bottom-color:var(--lume)}
+.hero h1 .w>i{display:inline-block;font-style:normal}
+.hero h1 .w:nth-child(1)>i{color:var(--clay)}
+.hero h1 .w:nth-child(2)>i{color:var(--violet)}
+.hero h1 .w:nth-child(3)>i{color:var(--teal)}
+.said{font-family:var(--display);font-style:italic;font-size:clamp(22px,3vw,32px);line-height:1.2;color:#5A3FCB;margin:18px 0 0}
 
-.stamp{
-  width:100%;height:auto;justify-self:end;margin-top:6px;
-  opacity:.62;
-  transform:rotate(-5deg);pointer-events:none;user-select:none;
-}
+/* the verb that changes: the width morphs between words */
+.verbs{margin:22px 0 0;font-size:clamp(17px,2vw,20px);color:var(--ink-2);min-height:1.7em}
+.rot{position:relative;display:inline-block;vertical-align:bottom;white-space:nowrap;
+  padding:0 .35em;margin-left:.1em;border-radius:10px;
+  background:linear-gradient(120deg,rgba(122,75,232,.12),rgba(14,158,158,.12));
+  transition:width .55s var(--ease)}
+.rot-t{display:inline-block;font-weight:600;color:var(--ink);
+  transition:transform .3s var(--ease),opacity .3s var(--ease),filter .3s var(--ease)}
+.rot.out .rot-t{opacity:0;transform:translateY(-.55em);filter:blur(5px)}
+.rot.in .rot-t{opacity:0;transform:translateY(.55em);filter:blur(5px);transition:none}
+.rot-meas{position:absolute;visibility:hidden;white-space:nowrap;font-weight:600;padding:0 .35em}
 
-/* the measuring rule that closes the hero */
-.scale{display:block;width:100%;height:46px;margin-top:52px}
-.scale line{stroke:#31494B;stroke-width:1}
-.scale line.major{stroke:#5E7D7A}
-.scale .base{stroke:#5E7D7A;stroke-width:1.5}
+.lede{margin:16px 0 0;max-width:56ch;font-size:16.5px;line-height:1.66;color:var(--ink-2)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:999px;
+  font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;
+  font-family:var(--sans);
+  transition:transform .25s var(--spring),box-shadow .25s var(--ease),background .25s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{transition:transform .25s var(--ease)}
+.btn:hover svg{transform:translateX(4px)}
+.btn-a{background:linear-gradient(135deg,var(--slate),var(--violet));color:#fff;
+  box-shadow:0 14px 30px -14px rgba(75,99,232,.7)}
+.btn-a:hover{box-shadow:0 18px 36px -14px rgba(75,99,232,.85)}
+.btn-b{background:rgba(255,255,255,.8);color:var(--ink);border-color:var(--rule-2);backdrop-filter:blur(6px)}
+.btn-b:hover{background:#fff}
 
-/* --------------------------------------------------------- conference --- */
-.conf{
-  position:relative;background:var(--card);border:1px solid var(--rule);
-  border-radius:4px;box-shadow:var(--lift);
-  margin:-26px 0 0;padding:30px 34px 30px 38px;overflow:hidden;z-index:3;
-}
-.conf::before{
-  content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--gold);
-  transition:width .22s var(--ease);
-}
-.conf:hover::before{width:11px}
-.conf .tag{
-  font-family:var(--mono);font-size:10px;letter-spacing:.17em;color:var(--gold);
-  margin:0 0 12px;
-}
-.conf h2{
-  font-family:var(--display);font-weight:400;font-size:clamp(28px,4.4vw,42px);
-  line-height:1.04;letter-spacing:-.018em;margin:0 0 6px;color:var(--ink);
-}
-.conf .sub{
-  font-family:var(--display);font-style:italic;font-size:18px;color:var(--muted);
-  margin:0 0 18px;
-}
-.conf-facts{
-  list-style:none;margin:18px 0 0;padding:0;max-width:60ch;
-  font-size:14.5px;line-height:1.5;color:var(--ink-2);
-}
-.conf-facts li{
-  padding:8px 0;border-bottom:1px solid var(--rule);
-  display:grid;grid-template-columns:62px 1fr;gap:14px;
-}
-.conf-facts li:last-child{border-bottom:none}
-.conf-facts b{
-  font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.13em;
-  color:var(--muted);padding-top:3px;
-}
-.conf .body{margin:18px 0 0;font-size:15px;color:var(--ink-2);max-width:58ch}
-.conf-actions{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px;max-width:62ch}
-.cbtn{
-  display:flex;flex-direction:column;gap:5px;padding:16px 19px;border-radius:3px;
-  text-decoration:none;transition:transform .2s var(--ease),box-shadow .2s var(--ease);
-}
-.cbtn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(13,23,25,.18)}
-.cbtn .lab{font-size:14.5px;font-weight:600;line-height:1.3}
-.cbtn .s{font-family:var(--mono);font-size:10px;letter-spacing:.11em;line-height:1.5}
-.cbtn-a{background:var(--field);color:#fff}
-.cbtn-a .s{color:#9FB6B2}
-.cbtn-b{background:var(--card);color:var(--field);border:1px solid var(--rule-2)}
-.cbtn-b .s{color:var(--muted)}
+.stats{display:flex;flex-wrap:wrap;gap:10px 26px;margin:30px 0 0;padding:0;list-style:none}
+.stats li{display:flex;align-items:baseline;gap:8px;font-size:14px;color:var(--muted)}
+.stats b{font-family:var(--display);font-weight:400;font-size:30px;line-height:1;color:var(--ink);
+  font-variant-numeric:tabular-nums}
 
-/* ----------------------------------------------------------- register --- */
-.register{padding:76px 0 0}
-.reg-head{
-  display:flex;align-items:baseline;justify-content:space-between;gap:20px;
-  border-bottom:1px solid var(--rule-2);padding-bottom:12px;
-}
-.reg-head h2{
-  font-family:var(--display);font-weight:400;font-size:30px;letter-spacing:-.015em;
-  margin:0;color:var(--ink);
-}
-.reg-head .count{font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:.08em;white-space:nowrap}
+.by{margin:26px 0 0;font-family:var(--mono);font-size:12px;line-height:1.9;color:var(--muted)}
+.by strong{color:var(--ink);font-weight:500}
 
-/* the rule the entries are registered against */
-.rail{position:relative;padding-left:76px;margin-top:8px}
-.rail::before{
-  content:"";position:absolute;left:31px;top:0;bottom:64px;width:1px;
-  background:linear-gradient(180deg,var(--rule-2),var(--rule) 70%,transparent);
-  transform-origin:top;
-}
+/* the seal over a slowly morphing blob */
+.emblem{position:relative;justify-self:center;width:min(100%,360px);aspect-ratio:1}
+.emblem svg.blob{position:absolute;inset:-8%;width:116%;height:116%;overflow:visible}
+.emblem img{position:absolute;inset:16%;width:68%;height:68%;opacity:.86;
+  transform:rotate(-6deg);filter:drop-shadow(0 18px 30px rgba(23,26,51,.18))}
+.orbit{position:absolute;inset:4%;border-radius:50%;border:1px dashed rgba(122,75,232,.28);
+  animation:spin 60s linear infinite}
+.orbit::after{content:"";position:absolute;top:-5px;left:50%;width:10px;height:10px;border-radius:50%;
+  background:var(--teal);box-shadow:0 0 0 6px rgba(14,158,158,.15)}
+@keyframes spin{to{transform:rotate(360deg)}}
 
-.entry{
-  position:relative;background:var(--card);border:1px solid var(--rule);
-  border-radius:4px;margin-top:22px;box-shadow:var(--lift);
-  transition:transform .24s var(--ease),box-shadow .24s var(--ease),border-color .24s var(--ease);
-}
-.entry::before{
-  content:"";position:absolute;left:0;top:0;bottom:0;width:6px;
-  background:var(--accent);border-radius:4px 0 0 4px;transition:width .22s var(--ease);
-}
-.entry:hover{transform:translateY(-3px);box-shadow:var(--lift-hi);border-color:var(--rule-2)}
-.entry:hover::before{width:11px}
-.entry:focus-within{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:3px}
+/* ============================================================ conference */
+.notice{position:relative;margin:-26px auto 0;max-width:1124px;z-index:3;
+  display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;justify-content:space-between;
+  background:linear-gradient(110deg,#FFF8E6,#fff 55%);border:1px solid #F3DFAE;border-radius:var(--radius);
+  padding:16px 18px 16px 24px;box-shadow:var(--lift)}
+.notice::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:5px;border-radius:0 6px 6px 0;
+  background:linear-gradient(180deg,#F5B818,var(--gold))}
+.notice .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#9A6A04;margin:0}
+.notice h2{font-family:var(--display);font-weight:400;font-size:24px;line-height:1.15;margin:2px 0 0}
+.notice p.s{margin:2px 0 0;font-size:14px;color:var(--ink-2)}
+.notice .acts{display:flex;flex-wrap:wrap;gap:8px}
+.notice .btn{padding:10px 16px;font-size:14px}
+.notice .btn-b{background:#fff}
 
-/* the tick and catalogue number out on the rule */
-.entry .tick{
-  position:absolute;left:-76px;top:26px;width:76px;
-  display:flex;align-items:center;gap:0;pointer-events:none;
-}
-.entry .tick .num{
-  font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.04em;
-  color:var(--muted);width:45px;text-align:left;
-}
-.entry .tick .dash{flex:1;height:1px;background:var(--rule-2)}
-.entry:hover .tick .num{color:var(--accent)}
+/* ========================================================== collections */
+.paths{padding:64px 0 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:22px}
+.sec-head h2{font-family:var(--display);font-weight:400;font-size:clamp(30px,4vw,42px);line-height:1.05;
+  letter-spacing:-.015em;margin:0}
+.sec-head p{margin:6px 0 0;color:var(--ink-2);max-width:60ch}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tile{position:relative;overflow:hidden;isolation:isolate;display:flex;gap:16px;align-items:flex-start;
+  padding:20px 20px 20px 18px;border-radius:var(--radius);background:var(--card);border:1px solid var(--rule);
+  text-decoration:none;box-shadow:var(--lift);
+  transition:transform .3s var(--spring),box-shadow .3s var(--ease),border-color .3s var(--ease)}
+.tile::before{          /* the colour grows out of the icon */
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:color-mix(in oklab,var(--accent) 12%,#fff);
+  clip-path:circle(26px at 42px 42px);transition:clip-path .6s var(--ease)}
+.tile:hover,.tile:focus-visible{transform:translateY(-3px);box-shadow:var(--lift-hi);
+  border-color:color-mix(in oklab,var(--accent) 40%,var(--rule))}
+.tile:hover::before,.tile:focus-visible::before{clip-path:circle(150% at 42px 42px)}
+.ico{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:var(--accent)}
+.ico svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;
+  transition:transform .45s var(--spring)}
+.tile:hover .ico svg{transform:scale(1.12) rotate(-6deg)}
+.tile .k{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:color-mix(in oklab,var(--accent) 75%,#1A1A2E)}
+.tile .t{display:block;font-family:var(--display);font-size:22px;line-height:1.15;margin:3px 0 4px;color:var(--ink)}
+.tile .d{display:block;font-size:14px;line-height:1.5;color:var(--ink-2)}
+.tile .n{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-size:13.5px;font-weight:600;
+  color:color-mix(in oklab,var(--accent) 80%,#101223)}
+.tile .n svg{transition:transform .25s var(--ease)}
+.tile:hover .n svg{transform:translateX(5px)}
 
-.entry .in{padding:26px 32px 28px 30px}
-.entry .meta{
-  display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:12px;
-  font-family:var(--mono);font-size:11px;letter-spacing:.09em;color:var(--muted);
-}
-.entry .meta .kind{color:var(--accent);font-weight:600}
-.entry .meta .dot{color:var(--rule-2)}
-.entry h3{
-  font-family:var(--display);font-weight:400;font-size:clamp(24px,3.2vw,31px);
-  line-height:1.1;letter-spacing:-.016em;margin:0 0 10px;color:var(--ink);
-}
-.entry h3 a{text-decoration:none}
-.entry h3 a::after{content:"";position:absolute;inset:0;border-radius:4px}
-.entry p{margin:0;color:var(--ink-2);font-size:15.5px;max-width:62ch}
-.chips{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 0;padding:0}
-.chips li{
-  font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;color:var(--muted);
-  background:var(--bench);border:1px solid var(--rule);border-radius:2px;padding:4px 9px;
-}
-.go{
-  display:inline-flex;align-items:center;gap:9px;margin-top:22px;
-  font-size:14.5px;font-weight:600;color:var(--accent);
-}
-.go svg{transition:transform .22s var(--ease)}
-.entry:hover .go svg{transform:translateX(5px)}
+/* =============================================================== toolbar */
+.tools{padding:72px 0 0}
+.toolbar{position:sticky;top:0;z-index:40;margin:0 -28px;padding:12px 28px 0;
+  background:color-mix(in srgb,var(--bench) 86%,transparent);
+  backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);
+  border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+.toolbar.stuck{border-bottom-color:var(--rule);box-shadow:0 12px 24px -22px rgba(23,26,51,.4)}
+.tb-row{display:flex;align-items:center;gap:12px}
 
-/* next slot */
-.slot{
-  position:relative;margin-top:22px;border:1px dashed var(--rule-2);border-radius:4px;
-  padding:26px 30px;color:var(--muted);
-}
-.slot .tick{position:absolute;left:-76px;top:26px;width:76px;display:flex;align-items:center}
-.slot .tick .num{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--rule-2);width:45px}
-.slot .tick .dash{flex:1;height:1px;background:var(--rule)}
-.slot strong{
-  display:block;font-family:var(--display);font-weight:400;font-size:20px;
-  color:var(--ink-2);margin-bottom:4px;
-}
-.slot p{margin:0;font-size:14.5px;max-width:54ch}
+.search{position:relative;flex:1;min-width:0}
+.search svg{position:absolute;left:16px;top:50%;width:19px;height:19px;transform:translateY(-50%);
+  fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;pointer-events:none;transition:stroke .2s}
+.search input{width:100%;font:inherit;font-size:16px;color:var(--ink);
+  padding:14px 92px 14px 46px;border-radius:999px;border:1px solid var(--rule-2);background:#fff;
+  box-shadow:0 1px 2px rgba(23,26,51,.04);-webkit-appearance:none;appearance:none;
+  transition:border-color .25s var(--ease),box-shadow .35s var(--ease),padding .35s var(--ease)}
+.search input::-webkit-search-cancel-button{display:none}
+.search input::placeholder{color:#8C91B2}
+.search input:focus{outline:none;border-color:var(--violet);
+  box-shadow:0 0 0 4px rgba(122,75,232,.14),0 14px 30px -18px rgba(75,99,232,.55)}
+.search input:focus + svg,.search:focus-within svg{stroke:var(--violet)}
+.search .kbd{position:absolute;right:14px;top:50%;transform:translateY(-50%);
+  font-family:var(--mono);font-size:11.5px;color:var(--muted);border:1px solid var(--rule-2);
+  border-radius:6px;padding:2px 7px;background:var(--bench);pointer-events:none;transition:opacity .2s}
+.search:focus-within .kbd{opacity:0}
+.clear{position:absolute;right:8px;top:50%;transform:translateY(-50%) scale(.6);opacity:0;pointer-events:none;
+  border:none;background:var(--bench-2);color:var(--ink-2);width:32px;height:32px;border-radius:50%;
+  font-size:18px;line-height:1;cursor:pointer;transition:transform .25s var(--spring),opacity .2s}
+.search.has .clear{opacity:1;pointer-events:auto;transform:translateY(-50%) scale(1)}
+.search.has .kbd{opacity:0}
 
-/* -------------------------------------------------------------- about --- */
-.about{padding:80px 0 0}
-.about h2{
-  font-family:var(--display);font-weight:400;font-size:30px;letter-spacing:-.015em;
-  margin:0 0 26px;padding-bottom:12px;border-bottom:1px solid var(--rule-2);color:var(--ink);
-}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:38px}
-.cols h3{font-family:var(--display);font-weight:400;font-size:21px;margin:0 0 8px;color:var(--ink)}
-.cols p{margin:0;font-size:15px;color:var(--ink-2)}
-.caution{
-  margin-top:38px;border-left:3px solid var(--seal);background:var(--card);
-  border-radius:0 4px 4px 0;padding:20px 24px;border-top:1px solid var(--rule);
-  border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);
-}
-.caution p{margin:0;font-size:14.5px;color:var(--ink-2)}
-.caution p + p{margin-top:10px}
-.caution strong{color:var(--seal);font-weight:600}
-.licence-line{
-  margin:24px 0 0;font-size:14.5px;color:var(--ink-2);
-  display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;
-}
-.licence-line a{color:var(--clay);text-underline-offset:3px}
-.cite-link{font-weight:600;text-decoration:none;white-space:nowrap}
-.cite-link:hover{text-decoration:underline}
+.reset{flex:none;font:inherit;font-size:14px;font-weight:600;color:var(--violet);background:none;border:none;
+  cursor:pointer;padding:8px 6px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s}
+.reset.on{opacity:1;pointer-events:auto}
 
-/* ------------------------------------------------------------- footer --- */
-footer{margin-top:88px;background:var(--field);color:#8AA4A0}
-footer .wrap{
-  padding:34px 28px 52px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
-  font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;padding-bottom:12px}
+@media (max-width:760px){
+  .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent)}
 }
-footer a{color:#B6C9C5;text-underline-offset:3px}
-footer a:hover{color:#fff}
+.filters::-webkit-scrollbar{display:none}
+.fgroup{display:flex;gap:6px;align-items:center;flex:none}
+.flab{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.fsep{flex:none;width:1px;height:22px;background:var(--rule-2);margin:0 6px}
+.chip{flex:none;font:inherit;font-size:13.5px;color:var(--ink-2);background:#fff;border:1px solid var(--rule-2);
+  border-radius:999px;padding:6px 13px;cursor:pointer;white-space:nowrap;
+  transition:background .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease),transform .2s var(--spring)}
+.chip:hover{border-color:var(--violet);color:var(--ink)}
+.chip:active{transform:scale(.95)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip .c{font-family:var(--mono);font-size:11px;opacity:.6;margin-left:4px}
 
-/* ======================================================= the one sequence */
-/* On load: the seal stamps, the title wipes up word by word, the rule draws
-   and its ticks count out. Below the fold, entries unroll off the rule and
-   develop from grey to colour as they come into view. Nothing else moves. */
+/* the jump nav: an indicator slides and resizes to the section in view */
+.jump{position:relative;display:flex;gap:2px;border-top:1px solid var(--rule);margin:0 -4px;padding:6px 0 8px;
+  overflow-x:auto;scrollbar-width:none}
+.jump::-webkit-scrollbar{display:none}
+.jump a{position:relative;z-index:1;flex:none;font-size:13.5px;text-decoration:none;color:var(--muted);
+  padding:6px 12px;border-radius:999px;transition:color .25s}
+.jump a:hover{color:var(--ink)}
+.jump a.on{color:var(--ink);font-weight:600}
+.jump .ind{position:absolute;z-index:0;top:6px;height:calc(100% - 14px);left:0;width:0;border-radius:999px;
+  background:color-mix(in oklab,var(--ia,var(--violet)) 14%,#fff);
+  border:1px solid color-mix(in oklab,var(--ia,var(--violet)) 30%,#fff);opacity:0;
+  transition:transform .5s var(--ease),width .5s var(--ease),opacity .3s,background .4s,border-color .4s}
+.toolbar.q .jump{display:none}
 
-@keyframes stamp{
-  0%  {opacity:0;transform:rotate(-16deg) scale(1.5)}
-  60% {opacity:.62;transform:rotate(-4deg) scale(.95)}
-  100%{opacity:.5;transform:rotate(-5deg) scale(1)}
-}
+.status{font-size:14px;color:var(--muted);margin:18px 0 0;min-height:1.6em}
+.status b{color:var(--ink);font-weight:600}
+
+/* ============================================================ sections */
+.group{padding-top:46px;scroll-margin-top:calc(var(--tb) + 8px)}
+.group[hidden]{display:none}
+.ghead{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.ghead .ico{background:color-mix(in oklab,var(--accent) 12%,#fff);border:1px solid color-mix(in oklab,var(--accent) 22%,#fff)}
+.ghead h2{font-family:var(--display);font-weight:400;font-size:clamp(28px,3.4vw,36px);line-height:1.08;margin:0;letter-spacing:-.012em}
+.ghead p{margin:4px 0 0;color:var(--ink-2);font-size:15px;max-width:72ch}
+.ghead .cnt{margin-left:auto;align-self:flex-start;font-family:var(--mono);font-size:11.5px;color:var(--muted);
+  white-space:nowrap;padding-top:8px}
+.ghead.spot h2{color:color-mix(in oklab,var(--accent) 80%,#141733)}
+
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+
+/* =================================================================== card */
+.card{position:relative;display:flex;flex-direction:column;min-height:100%;
+  background:var(--card);border:1px solid var(--rule);border-radius:var(--radius);
+  padding:20px 22px 18px 24px;box-shadow:var(--lift);overflow:hidden;isolation:isolate;
+  transition:transform .3s var(--spring),box-shadow .3s var(--ease),border-color .3s var(--ease)}
+.card::before{          /* the spine */
+  content:"";position:absolute;left:0;top:0;bottom:0;width:5px;
+  background:linear-gradient(180deg,var(--accent),color-mix(in oklab,var(--accent) 55%,var(--violet)));
+  transition:width .3s var(--ease)}
+.card::after{           /* a light that follows the pointer */
+  content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .3s;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),color-mix(in oklab,var(--accent) 13%,transparent),transparent 70%)}
+.card:hover{transform:translateY(-4px);box-shadow:var(--lift-hi);border-color:color-mix(in oklab,var(--accent) 38%,var(--rule))}
+.card:hover::before{width:9px}
+.card:hover::after{opacity:1}
+.card:focus-within{outline:2px solid var(--accent);outline-offset:3px}
+.card a.stretch{text-decoration:none}
+.card a.stretch::after{content:"";position:absolute;inset:0;z-index:2;border-radius:var(--radius)}
+.card a.stretch:focus-visible{outline:none}
+
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-bottom:10px;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.07em}
+.ref{color:var(--muted);font-weight:600}
+.kind{color:color-mix(in oklab,var(--accent) 78%,#1A1A2E);background:color-mix(in oklab,var(--accent) 12%,#fff);
+  border-radius:999px;padding:3px 9px}
+.flag{border-radius:999px;padding:3px 8px;border:1px solid var(--rule-2);color:var(--ink-2);background:#fff}
+.flag.hi{font-family:var(--sans);letter-spacing:0;font-size:11.5px}
+.flag.lock{border-color:#F0C9D6;color:#A3204D;background:#FFF3F7}
+.card h3{font-family:var(--display);font-weight:400;font-size:23px;line-height:1.14;letter-spacing:-.01em;margin:0 0 8px;color:#141733}
+.card .blurb{margin:0;color:var(--ink-2);font-size:14.5px;line-height:1.58;
+  display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.card mark{background:linear-gradient(transparent 55%,rgba(227,154,5,.38) 55%);color:inherit;padding:0 1px}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:5px;margin:14px 0 0;padding:0}
+.chips li{font-family:var(--mono);font-size:10.5px;letter-spacing:.03em;border-radius:999px;padding:3px 9px;
+  color:color-mix(in oklab,var(--accent) 70%,#22243F);background:color-mix(in oklab,var(--accent) 8%,#fff);
+  border:1px solid color-mix(in oklab,var(--accent) 20%,#fff)}
+.foot{margin-top:auto;padding-top:16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.scope{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.go{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;
+  color:color-mix(in oklab,var(--accent) 82%,#101223)}
+.go svg{transition:transform .25s var(--ease)}
+.card:hover .go svg{transform:translateX(5px)}
+
+/* the three picks at the top are larger */
+.featured{padding-top:28px}
+.featured .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card.big{padding:24px 24px 20px 28px;
+  background:linear-gradient(150deg,color-mix(in oklab,var(--accent) 9%,#fff),#fff 60%)}
+.card.big .why{font-family:var(--display);font-style:italic;font-size:19px;line-height:1.2;
+  color:color-mix(in oklab,var(--accent) 80%,#141733);margin:0 0 12px}
+.card.big h3{font-size:26px}
+
+/* cards arriving as they scroll in */
+.js .card.pre{opacity:0;transform:translateY(18px) scale(.985)}
+.js .card.pre.in{opacity:1;transform:none;
+  transition:opacity .6s var(--ease),transform .7s var(--ease),box-shadow .3s var(--ease),border-color .3s var(--ease)}
+
+/* empty search */
+.empty{text-align:center;padding:56px 20px 20px;color:var(--ink-2)}
+.empty[hidden]{display:none}
+.empty h3{font-family:var(--display);font-weight:400;font-size:28px;margin:0 0 6px;color:var(--ink)}
+.empty .try{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+
+/* view transitions: cards morph to their new places when the list changes */
+::view-transition-group(*){animation-duration:.42s;animation-timing-function:cubic-bezier(.22,.68,.28,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
+
+/* ================================================================= about */
+.about{padding:88px 0 0}
+.about .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--lift)}
+.panel h3{font-family:var(--display);font-weight:400;font-size:22px;margin:0 0 8px}
+.panel p{margin:0;font-size:15px;color:var(--ink-2)}
+.panel p+p{margin-top:10px}
+.caution{margin-top:18px;border-radius:var(--radius);padding:22px 26px;
+  background:linear-gradient(120deg,#FFF3F7,#fff 62%);border:1px solid #F4D3DF;border-left:5px solid var(--seal)}
+.caution p{margin:0;font-size:15px;color:var(--ink-2)}
+.caution p+p{margin-top:10px}
+.caution strong{color:#B01E52}
+.licence-line{margin:20px 0 0;font-size:15px;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:6px 18px}
+.licence-line a{color:var(--violet);text-underline-offset:3px}
+
+/* A-Z: plain links, readable without script, used by search engines */
+.index{padding:72px 0 0}
+.index h2{font-family:var(--display);font-weight:400;font-size:28px;margin:0 0 14px}
+.index ol{list-style:none;margin:0;padding:0;columns:3 260px;column-gap:32px}
+.index li{break-inside:avoid;padding:5px 0;font-size:14.5px;border-bottom:1px solid var(--rule)}
+.index li span{display:inline-block;width:58px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.index a{text-decoration:none;color:var(--ink-2)}
+.index a:hover{color:var(--violet);text-decoration:underline;text-underline-offset:3px}
+
+/* ================================================================ footer */
+footer{margin-top:88px;color:var(--ink-2);background:linear-gradient(180deg,var(--bench) 0%,#F0ECFC 100%);
+  border-top:3px solid transparent;
+  border-image:linear-gradient(90deg,var(--clay),var(--gold),var(--moss),var(--teal),var(--slate),var(--seal)) 1}
+footer .wrap{padding:32px 28px 20px;display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;
+  font-family:var(--mono);font-size:12px;letter-spacing:.03em}
+footer a{color:#5A3FCB;text-underline-offset:3px}
+footer a:hover{color:var(--clay)}
+
+/* ============================================================ entrances */
 @keyframes wipeup{to{transform:translateY(0)}}
-@keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@keyframes tickin{from{opacity:0}to{opacity:1}}
-@keyframes railgrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-@keyframes develop{
-  from{opacity:0;clip-path:inset(0 100% 0 0);filter:saturate(0) contrast(.82)}
-  to  {opacity:1;clip-path:inset(0 0 0 0);filter:none}
-}
-
-.js .hero h1 .w > i{transform:translateY(102%);animation:wipeup .82s var(--ease) both}
-.js .hero h1 .w:nth-child(1) > i{animation-delay:.18s}
-.js .hero h1 .w:nth-child(2) > i{animation-delay:.27s}
-.js .hero h1 .w:nth-child(3) > i{animation-delay:.36s}
-.js .stamp{animation:stamp .95s var(--ease) .34s both}
-.js .hero .said{animation:fadein .7s var(--ease) .5s both}
-.js .hero .lede{animation:fadein .7s var(--ease) .6s both}
-.js .hero .by{animation:fadein .7s var(--ease) .7s both}
-.js .hero-top{animation:fadein .6s var(--ease) .06s both}
-.js .scale line{animation:tickin .5s linear both}
-.js .conf{animation:fadein .8s var(--ease) .92s both}
-.js .rail::before{animation:railgrow 1.1s var(--ease) both;animation-play-state:paused}
-.js .rail.on::before{animation-play-state:running}
-.js .reveal{opacity:0}
-.js .reveal.on{animation:develop .78s var(--ease) both}
+@keyframes fadein{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes popin{from{opacity:0;transform:scale(.86) rotate(-10deg)}to{opacity:1;transform:none}}
+.js .hero h1 .w>i{transform:translateY(104%);animation:wipeup .85s var(--ease) both}
+.js .hero h1 .w:nth-child(1)>i{animation-delay:.12s}
+.js .hero h1 .w:nth-child(2)>i{animation-delay:.22s}
+.js .hero h1 .w:nth-child(3)>i{animation-delay:.32s}
+.js .hero .kicker{animation:fadein .6s var(--ease) .04s both}
+.js .hero .said{animation:fadein .7s var(--ease) .45s both}
+.js .hero .verbs{animation:fadein .7s var(--ease) .55s both}
+.js .hero .lede{animation:fadein .7s var(--ease) .62s both}
+.js .hero .cta{animation:fadein .7s var(--ease) .7s both}
+.js .hero .stats{animation:fadein .7s var(--ease) .78s both}
+.js .emblem{animation:popin 1s var(--spring) .3s both}
+.js .notice{animation:fadein .8s var(--ease) .9s both}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none !important;transition:none !important}
-  .js .hero h1 .w > i{transform:none}
-  .js .reveal,.js .reveal.on{opacity:1;clip-path:none;filter:none}
-  .js .rail::before{transform:none}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .hero h1 .w>i{transform:none}
+  .js .card.pre{opacity:1;transform:none}
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
 }
 
-/* --------------------------------------------------------- responsive --- */
-@media (max-width:860px){
-  .conf-actions{grid-template-columns:1fr}
-  .cols{grid-template-columns:1fr;gap:26px}
+/* ============================================================ responsive */
+@media (max-width:980px){
+  .grid,.featured .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .about .cols{grid-template-columns:1fr}
 }
-@media (max-width:720px){
-  .wrap{padding:0 20px}
-  .hero-grid{grid-template-columns:1fr}
-  .stamp{width:78px;justify-self:start;order:-1;margin:0 0 22px;opacity:.6}
-  .hero-top{padding-bottom:34px;font-size:10px;letter-spacing:.1em}
-  .hero .lede{font-size:16px}
-  .scale{height:34px;margin-top:38px}
-  .conf{padding:24px 22px 24px 26px;margin-top:-20px}
-  .conf-facts li{grid-template-columns:1fr;gap:2px}
-  .conf-facts b{padding-top:0}
-  .register{padding-top:56px}
-  .rail{padding-left:0}
-  .rail::before{display:none}
-  .entry .tick,.slot .tick{
-    position:static;width:auto;padding:16px 22px 0 28px;
-  }
-  .entry .tick .num,.slot .tick .num{width:auto;font-size:11.5px}
-  .entry .tick .dash,.slot .tick .dash{margin-left:12px}
-  .entry .in{padding:12px 22px 24px 28px}
-  .slot{padding:0 22px 22px}
-  .slot .tick{padding:20px 0 12px 6px}
-  .about{padding-top:60px}
+@media (max-width:760px){
+  .wrap{padding:0 18px}
+  .toolbar{margin:0 -18px;padding:10px 18px 0}
+  .topnav a.hide-s{display:none}
+  .topnav{flex-wrap:nowrap}
+  .topnav a{padding:7px 8px;white-space:nowrap}
+  .brand{font-size:14px;line-height:1.25}
+  .hero-grid{grid-template-columns:1fr;padding-top:18px}
+  .emblem{order:-1;width:150px;justify-self:start}
+  .orbit{display:none}
+  .notice{margin:-20px 18px 0;padding:14px 14px 14px 20px}
+  .grid,.featured .grid,.tiles{grid-template-columns:1fr}
+  .tile{padding:16px}
+  .jump{display:none}
+  .ghead{flex-wrap:wrap;gap:12px}
+  .ghead .cnt{margin-left:0;padding-top:0;width:100%}
+  .search input{padding-right:52px}
+  .search .kbd{display:none}
+  .card h3{font-size:22px}
 }
 
-/* ============================================================== photo band */
-/* Four free-licence photographs from Pexels, hot-linked from their CDN so
-   nothing is added to the repo. They are duotoned in CSS so the band reads as
-   one considered strip rather than four stock pictures. To swap one, change
-   the id in the URL: https://images.pexels.com/photos/ID/pexels-photo-ID.jpeg
-   Pexels licence: free to use, no attribution required. Credited anyway. */
-.band{background:var(--field);padding:0 0 4px}
-.band-in{
-  max-width:1000px;margin:0 auto;padding:0 28px;
-  display:grid;grid-template-columns:repeat(4,1fr);gap:2px;
-}
-.plate{
-  position:relative;display:block;aspect-ratio:4/3;overflow:hidden;
-  background:var(--field-2);border-radius:2px;
-}
-.plate img{
-  width:100%;height:100%;object-fit:cover;display:block;
-  filter:grayscale(1) contrast(1.06) brightness(.78);
-  transform:scale(1.02);
-  transition:filter .5s var(--ease),transform .5s var(--ease);
-}
-.plate::after{           /* the petrol duotone that ties the four together */
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(13,23,25,.18),rgba(13,23,25,.82));
-  mix-blend-mode:multiply;transition:opacity .5s var(--ease);
-}
-.plate .cap{
-  position:absolute;left:0;right:0;bottom:0;z-index:2;padding:12px 14px;
-  font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:#C6DBD6;
-  transition:color .4s var(--ease);
-}
-.plate:hover img,.plate:focus-visible img{filter:grayscale(.15) contrast(1) brightness(.95);transform:scale(1)}
-.plate:hover::after,.plate:focus-visible::after{opacity:.45}
-.plate:hover .cap,.plate:focus-visible .cap{color:#fff}
-.band-note-wrap{max-width:1000px;margin:0 auto;padding:16px 28px 30px}
-.band-note{margin:0;max-width:72ch;font-size:14px;line-height:1.6;color:#8AA4A0}
-@media (max-width:720px){
-  .band-in{grid-template-columns:repeat(2,1fr);padding:0 20px}
-  .plate{aspect-ratio:3/2}
-  .plate .cap{font-size:9.5px;padding:9px 10px;letter-spacing:.1em}
-  .band-note-wrap{padding:14px 20px 24px}
-  .band-note{font-size:13.5px}
+@media print{
+  .progress,.toolbar,.guide,.notice,.emblem,.cta,.fw-visits,.paths,.featured{display:none!important}
+  body{background:#fff}
+  .hero{background:#fff}.hero::before{display:none}
+  .card{box-shadow:none;break-inside:avoid;border:1px solid #999}
+  .js .card.pre{opacity:1;transform:none}
+  .grid{grid-template-columns:1fr 1fr}
+  .card .blurb{-webkit-line-clamp:unset;display:block}
+  footer{background:#fff;border-image:none}
 }
 
-/* ============================================================== the guide */
-/* A hand lens that walks the reader through the register. Pure inline SVG:
-   no image files, no licence, a couple of kilobytes. Rename it freely. */
-.guide{
-  position:fixed;right:20px;bottom:20px;z-index:60;
-  display:none;align-items:flex-end;gap:10px;
-}
+/* ============================================================ hand lens */
+.guide{position:fixed;right:20px;bottom:20px;z-index:60;display:none;align-items:flex-end;gap:10px}
 .guide.on{display:flex}
-.lens-btn{
-  position:relative;width:82px;height:82px;padding:0;border:none;background:none;
-  cursor:pointer;flex:none;filter:drop-shadow(0 10px 22px rgba(13,23,25,.34));
-}
+.lens-btn{position:relative;width:76px;height:76px;padding:0;border:none;background:none;cursor:pointer;flex:none;
+  filter:drop-shadow(0 10px 22px rgba(13,23,25,.3))}
 .lens-btn svg{width:100%;height:100%;display:block;overflow:visible}
-.lens-btn:focus-visible{outline:2px solid var(--gold);outline-offset:6px;border-radius:50%}
-.lens-rim{fill:none;stroke:#A87F2B;stroke-width:7}
-.lens-glass{fill:#DCEBE7;stroke:#F2F8F6;stroke-width:1.5}
-.lens-handle{fill:#8A6722}
+.lens-btn:focus-visible{outline:2px solid var(--violet);outline-offset:6px;border-radius:50%}
+.lens-rim{fill:none;stroke:var(--gold);stroke-width:7}
+.lens-glass{fill:#EAF7F4;stroke:#fff;stroke-width:1.5}
+.lens-handle{fill:#C07F06}
 .lens-eye{fill:#fff}
-.lens-pupil{fill:#16262A}
+.lens-pupil{fill:#171A33}
 .lens-shine{fill:#fff;opacity:.9}
-.lens-brow{fill:none;stroke:#16262A;stroke-width:2.6;stroke-linecap:round}
-.lens-lid{fill:#DCEBE7;transform:scaleY(0);transform-origin:center;transform-box:fill-box}
-
-.bubble{
-  position:relative;max-width:300px;background:var(--card);color:var(--ink);
-  border:1px solid var(--rule);border-radius:12px 12px 4px 12px;
-  box-shadow:var(--lift-hi);padding:16px 18px 14px;
-}
-.bubble::after{
-  content:"";position:absolute;right:-7px;bottom:20px;width:12px;height:12px;
-  background:var(--card);border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);
-  transform:rotate(-45deg);
-}
+.lens-brow{fill:none;stroke:#171A33;stroke-width:2.6;stroke-linecap:round}
+.lens-lid{fill:#EAF7F4;transform:scaleY(0);transform-origin:center;transform-box:fill-box}
+.bubble{position:relative;max-width:310px;background:var(--card);color:var(--ink);border:1px solid var(--rule);
+  border-radius:16px 16px 6px 16px;box-shadow:var(--lift-hi);padding:16px 18px 14px}
+.bubble::after{content:"";position:absolute;right:-7px;bottom:20px;width:12px;height:12px;background:var(--card);
+  border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);transform:rotate(-45deg)}
 .bubble[hidden]{display:none}
-.bubble .step{
-  font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;color:var(--muted);
-  margin:0 0 7px;
-}
+.bubble .step{font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin:0 0 7px}
 .bubble p.say{margin:0;font-size:14.5px;line-height:1.55}
 .bubble .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.bubble button{
-  font-family:var(--sans);font-size:13px;font-weight:600;padding:7px 13px;
-  border-radius:3px;cursor:pointer;border:1px solid var(--rule-2);
-  background:var(--card);color:var(--ink);
-  transition:background .18s var(--ease),color .18s var(--ease),border-color .18s var(--ease);
-}
-.bubble button:hover{border-color:var(--field);background:var(--bench)}
-.bubble button.primary{background:var(--field);color:#fff;border-color:var(--field)}
-.bubble button.primary:hover{background:#1B3338}
-.bubble .shut{
-  position:absolute;top:6px;right:8px;border:none;background:none;padding:4px 6px;
-  font-size:17px;line-height:1;color:var(--muted);cursor:pointer;font-weight:400;
-}
-.bubble .shut:hover{color:var(--ink);background:none}
-
-/* the entry the lens is pointing at */
-.entry.spot{border-color:var(--accent)}
-.entry.spot::before{width:13px}
-
+.bubble button{font-family:var(--sans);font-size:13px;font-weight:600;padding:7px 14px;border-radius:999px;cursor:pointer;
+  border:1px solid var(--rule-2);background:var(--card);color:var(--ink)}
+.bubble button:hover{background:var(--bench-2)}
+.bubble button.primary{background:linear-gradient(135deg,var(--slate),var(--violet));color:#fff;border-color:transparent}
+.bubble .shut{position:absolute;top:6px;right:8px;border:none;background:none;padding:4px 6px;font-size:17px;line-height:1;color:var(--muted)}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 @keyframes arrive{from{opacity:0;transform:translateY(26px) scale(.82)}to{opacity:1;transform:none}}
 @keyframes blink{0%,94%,100%{transform:scaleY(0)}96%,98%{transform:scaleY(1)}}
 @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
 .js .guide.on{animation:arrive .7s var(--ease) both}
 .js .lens-btn{animation:bob 4.2s ease-in-out 1.2s infinite}
-.js .lens-lid{transform-origin:center;transform-box:fill-box;animation:blink 6.5s ease-in-out infinite}
+.js .lens-lid{animation:blink 6.5s ease-in-out infinite}
 .js .bubble{animation:pop .3s var(--ease) both}
-
-@media (max-width:720px){
+@media (max-width:760px){
   .guide{right:12px;bottom:12px;left:12px;justify-content:flex-end}
-  .lens-btn{width:62px;height:62px}
+  .lens-btn{width:58px;height:58px}
   .bubble{max-width:none;flex:1}
 }
-@media print{ .guide,.band{display:none} }
-
-@media print{
-  .hero{background:#fff;color:#000}
-  .stamp,.scale,.hero-top,footer{display:none}
-  .entry{box-shadow:none;break-inside:avoid;border:1px solid #999}
-  .rail{padding-left:0}
-  .rail::before{display:none}
-  body{background:#fff}
-}
-
-/* ==========================================================================
-   LIGHT EDITION — a brighter ground for the register.
-   The bones are unchanged: same rule, same spines, same sequence. What
-   changes is the light. The dark reading room becomes daylight, the spine
-   colours are pitched up, and the photographs keep their colour.
-   ========================================================================== */
-
-:root{
-  /* daylight ground */
-  --bench:#FBF9FF;
-  --bench-2:#F2EFFB;
-  --card:#FFFFFF;
-  --ink:#171A33;
-  --ink-2:#3F4468;
-  --muted:#6B7196;
-  --rule:#E6E3F5;
-  --rule-2:#CFCBE8;
-
-  /* spines, pitched up for daylight */
-  --clay:#E2542B;
-  --teal:#0E9E9E;
-  --moss:#2FA36B;
-  --seal:#D63268;
-  --gold:#E39A05;
-  --slate:#4B63E8;
-
-  --lift:0 1px 2px rgba(23,26,51,.05), 0 12px 30px -18px rgba(23,26,51,.28);
-  --lift-hi:0 2px 4px rgba(23,26,51,.06), 0 26px 50px -22px rgba(23,26,51,.34);
-}
-
-body{background:var(--bench)}
-
-/* ------------------------------------------------------------------ hero */
-.hero{
-  background:
-    radial-gradient(52% 58% at 8% 6%,   rgba(255,196,120,.55), transparent 62%),
-    radial-gradient(48% 62% at 92% 0%,  rgba(150,206,255,.55), transparent 60%),
-    radial-gradient(60% 70% at 62% 104%,rgba(196,176,255,.50), transparent 62%),
-    linear-gradient(170deg,#FFF6EC 0%,#F6F2FF 48%,#EAF7F4 100%);
-  color:var(--ink);
-}
-.hero::after{
-  background:radial-gradient(48% 46% at 26% 16%, rgba(255,255,255,.75), transparent 70%);
-}
-.hero-top{color:var(--muted)}
-.hero-top a{color:var(--ink-2);border-bottom-color:var(--rule-2)}
-.hero-top a:hover{color:var(--clay);border-bottom-color:var(--clay)}
-.hero h1{color:#141733}
-.hero h1 .w:nth-child(1) > i{color:#E2542B}   /* Forensic  */
-.hero h1 .w:nth-child(2) > i{color:#7A4BE8}   /* Medicine  */
-.hero h1 .w:nth-child(3) > i{color:#0E9E9E}   /* Workbench */
-.hero .said{color:#5A3FCB}
-.hero .lede{color:var(--ink-2)}
-.hero .by{color:var(--muted)}
-.hero .by strong{color:var(--ink)}
-.hero .by a{color:var(--clay);border-bottom-color:rgba(226,84,43,.35)}
-.hero .by a:hover{border-bottom-color:var(--clay)}
-.stamp{opacity:.5}
-.js .stamp{animation:none;opacity:.5;transform:rotate(-5deg)}
-
-.scale line{stroke:#D3CEEC}
-.scale line.major{stroke:#A79FD6}
-.scale .base{stroke:#A79FD6}
-
-/* ----------------------------------------------------------- photo band */
-/* The pictures carry their own colour now; a soft wash keeps them a set. */
-.band{
-  background:linear-gradient(180deg,#EAF7F4 0%,#F7F4FF 70%,var(--bench) 100%);
-  padding-bottom:6px;
-}
-.band-in{gap:10px}
-.plate{background:var(--bench-2);border-radius:14px}
-.plate img{filter:saturate(1.06) contrast(1.02) brightness(1.02);transform:scale(1.01)}
-.plate::after{
-  background:linear-gradient(180deg,rgba(23,26,51,0) 38%,rgba(23,26,51,.62) 100%);
-  mix-blend-mode:normal;
-}
-.plate .cap{color:#fff;font-weight:500}
-.plate:hover img,.plate:focus-visible img{filter:saturate(1.16) brightness(1.05);transform:scale(1.04)}
-.plate:hover::after,.plate:focus-visible::after{opacity:.85}
-.band-note{color:var(--ink-2)}
-
-/* ----------------------------------------------------------- conference */
-.conf{
-  border-radius:16px;border-color:var(--rule);
-  background:linear-gradient(180deg,#FFFDF6 0%,var(--card) 42%);
-}
-.conf::before{background:linear-gradient(180deg,#F5B818,var(--gold));border-radius:16px 0 0 16px}
-.conf .tag{color:#B87A05}
-.cbtn{border-radius:12px}
-.cbtn-a{background:linear-gradient(135deg,#4B63E8,#7A4BE8);color:#fff}
-.cbtn-a .s{color:#DCE0FF}
-.cbtn-b{background:var(--card);color:#2B3168;border-color:var(--rule-2)}
-.cbtn:hover{box-shadow:0 12px 26px -14px rgba(75,99,232,.65)}
-
-/* ------------------------------------------------------------- register */
-.reg-head{border-bottom-color:var(--rule-2)}
-.rail::before{background:linear-gradient(180deg,#C9B6FF,#9FE3D6 55%,transparent)}
-
-.entry{border-radius:16px;border-color:var(--rule)}
-.entry::before{
-  width:8px;border-radius:16px 0 0 16px;
-  background:linear-gradient(180deg,var(--accent),color-mix(in oklab,var(--accent) 55%,#7A4BE8));
-}
-.entry:hover::before{width:13px}
-.entry:hover{border-color:color-mix(in oklab,var(--accent) 38%,var(--rule))}
-.entry .in{
-  border-radius:0 16px 16px 0;
-  background:linear-gradient(120deg,color-mix(in oklab,var(--accent) 7%,#fff) 0%,var(--card) 58%);
-}
-.entry .meta .kind{
-  color:color-mix(in oklab,var(--accent) 78%,#1A1A2E);
-  background:color-mix(in oklab,var(--accent) 14%,#fff);
-  border-radius:999px;padding:3px 10px;
-}
-.entry h3{color:#141733}
-.chips li{
-  border-radius:999px;padding:5px 11px;
-  color:color-mix(in oklab,var(--accent) 72%,#22243F);
-  background:color-mix(in oklab,var(--accent) 10%,#fff);
-  border-color:color-mix(in oklab,var(--accent) 24%,#fff);
-}
-.go{color:color-mix(in oklab,var(--accent) 82%,#101223)}
-.slot{border-radius:16px;border-color:var(--rule-2);background:rgba(255,255,255,.55)}
-
-/* ---------------------------------------------------------------- about */
-.about h2,.reg-head h2{color:#141733}
-.caution{
-  border-radius:0 14px 14px 0;border-left-color:var(--seal);
-  background:linear-gradient(120deg,#FFF3F7,var(--card) 62%);
-}
-.caution strong{color:#C22A5E}
-.licence-line a{color:#7A4BE8}
-
-/* --------------------------------------------------------------- footer */
-footer{
-  margin-top:88px;color:var(--ink-2);
-  background:linear-gradient(180deg,var(--bench) 0%,#F0ECFC 100%);
-  border-top:3px solid transparent;
-  border-image:linear-gradient(90deg,#E2542B,#E39A05,#2FA36B,#0E9E9E,#4B63E8,#D63268) 1;
-}
-footer a{color:#5A3FCB}
-footer a:hover{color:#E2542B}
-
-/* ------------------------------------------------------------ hand lens */
-.bubble{border-radius:16px 16px 6px 16px;border-color:var(--rule)}
-.bubble::after{border-color:var(--rule)}
-.bubble button{border-radius:999px;border-color:var(--rule-2)}
-.bubble button:hover{background:var(--bench-2);border-color:#9FA3D6}
-.bubble button.primary{background:linear-gradient(135deg,#4B63E8,#7A4BE8);border-color:transparent}
-.bubble button.primary:hover{background:linear-gradient(135deg,#3B52D6,#6A3BD8)}
-.lens-rim{stroke:#E39A05}
-.lens-handle{fill:#C07F06}
-.lens-glass{fill:#EAF7F4;stroke:#fff}
-.lens-pupil{fill:#171A33}
-.lens-brow{stroke:#171A33}
-.lens-lid{fill:#EAF7F4}
-.lens-btn:focus-visible{outline-color:#7A4BE8}
-:focus-visible{outline-color:#7A4BE8}
-
-@media (max-width:720px){
-  .band-in{gap:8px}
-  .plate{border-radius:12px}
-  .entry .in{border-radius:0 0 16px 16px}
-}
-@media print{
-  .hero{background:#fff}
-  .hero h1{-webkit-text-fill-color:#000;color:#000}
-  footer{background:#fff;border-image:none}
-}
-
 </style>
 <script>document.documentElement.className="js";</script>
 <script type="application/ld+json">
@@ -682,26 +509,21 @@ footer a:hover{color:#E2542B}
       "email": "dr.fmt.hsc@gmail.com",
       "url": "https://forensicworkbench.com/",
       "jobTitle": "Forensic medicine educator",
-      "knowsAbout": [
-        "Forensic Medicine",
-        "Toxicology",
-        "Medical jurisprudence",
-        "Medico-legal practice"
-      ]
+      "knowsAbout": ["Forensic Medicine", "Toxicology", "Medical jurisprudence", "Medico-legal practice"]
     },
     {
       "@type": "WebSite",
       "@id": "https://forensicworkbench.com/#website",
       "name": "Forensic Medicine Workbench",
-      "alternateName": "Forensic Medicine Workbench — medico-legal practice, step by step",
+      "alternateName": "Forensic Workbench",
       "url": "https://forensicworkbench.com/",
       "inLanguage": "en-IN",
-      "description": "Open teaching resources in forensic medicine and toxicology — reference guides, interactive drills and a recall trainer for the examining doctor, aligned with the BNS, BNSS and BSA, 2023.",
+      "description": "Open teaching resources in forensic medicine and toxicology: reference guides, interactive drills, simulations and 3D autopsy models, aligned with the BNS, BNSS and BSA, 2023.",
       "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
       "author": { "@id": "https://forensicworkbench.com/#author" },
       "publisher": { "@id": "https://forensicworkbench.com/#author" },
       "datePublished": "2026-07-29",
-      "dateModified": "2026-10-13"
+      "dateModified": "2026-12-29"
     },
     {
       "@type": "Event",
@@ -716,282 +538,246 @@ footer a:hover{color:#E2542B}
       "location": {
         "@type": "Place",
         "name": "Swami Rama Himalayan University",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Jolly Grant, Dehradun",
-          "addressRegion": "Uttarakhand",
-          "addressCountry": "IN"
-        }
+        "address": { "@type": "PostalAddress", "addressLocality": "Jolly Grant, Dehradun", "addressRegion": "Uttarakhand", "addressCountry": "IN" }
       },
-      "url": "https://forms.srhu.edu.in/forensic-medicon-2027/",
-      "subjectOf": {
-        "@type": "WebPage",
-        "url": "https://forensicworkbench.com/medicon2027/",
-        "name": "FORENSIC MEDICON 2027 — Accommodation & Travel"
-      }
-    },
-    {
-      "@type": "CollectionPage",
-      "@id": "https://forensicworkbench.com/#register",
-      "url": "https://forensicworkbench.com/",
-      "name": "Forensic Medicine Workbench · Medico-legal practice, step by step",
-      "description": "A register of open medico-legal teaching resources for the examining doctor, aligned with the BNS, BNSS and BSA, 2023 and the MoHFW guidelines.",
-      "inLanguage": "en-IN",
-      "isPartOf": { "@id": "https://forensicworkbench.com/#website" },
-      "author": { "@id": "https://forensicworkbench.com/#author" },
-      "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
-      "datePublished": "2026-07-29",
-      "dateModified": "2026-12-27",
-      "mainEntity": {
-        "@type": "ItemList",
-        "numberOfItems": 30,
-        "itemListOrder": "https://schema.org/ItemListOrderAscending",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Medico-legal Care of the Sexual Violence Survivor", "url": "https://forensicworkbench.com/medico-legal-care-sexual-violence-survivor.html" },
-          { "@type": "ListItem", "position": 2, "name": "SAFE Evidence Sequencer", "url": "https://forensicworkbench.com/safe-evidence-sequencer.html" },
-          { "@type": "ListItem", "position": 3, "name": "MLR-Recall — IPC to BNS, BNSS and BSA", "url": "https://forensicworkbench.com/mlr-recall.html" },
-          { "@type": "ListItem", "position": 4, "name": "Consent in Medical and Medico-legal Practice", "url": "https://forensicworkbench.com/consent-study-notes.html" },
-          { "@type": "ListItem", "position": 5, "name": "How to Describe an Injury", "url": "https://forensicworkbench.com/how-to-describe-an-injury.html" },
-          { "@type": "ListItem", "position": 6, "name": "Opening the Organs — Organ Dissection at Autopsy", "url": "https://forensicworkbench.com/opening-the-organs.html" },
-          { "@type": "ListItem", "position": 7, "name": "OSPE Station Runner — Timed Stations on Tablets", "url": "https://forensicworkbench.com/ospe/" },
-          { "@type": "ListItem", "position": 8, "name": "Teaching Forensic Medicine Without the Patient", "url": "https://forensicworkbench.com/sim/" },
-          { "@type": "ListItem", "position": 9, "name": "The Reading Room — FMT Study Notes for MBBS", "url": "https://forensicworkbench.com/notes/" },
-          { "@type": "ListItem", "position": 10, "name": "Common Poisons — Flashcards and Notes", "url": "https://forensicworkbench.com/poisons/" },
-          { "@type": "ListItem", "position": 11, "name": "Brain Removal at Autopsy — 3D, Layer by Layer", "url": "https://forensicworkbench.com/brain-autopsy/" },
-          { "@type": "ListItem", "position": 12, "name": "Master Consent Tool — Informed Consent for the Patient", "url": "https://forensicworkbench.com/patient-consent/" },
-          { "@type": "ListItem", "position": 13, "name": "Thromboembolism — From Calf to Lung, in 3D", "url": "https://forensicworkbench.com/thromboembolism/" },
-          { "@type": "ListItem", "position": 14, "name": "The Kitchen Fire — A Burns Case, from Casualty to Court", "url": "https://forensicworkbench.com/kitchen-fire/" },
-          { "@type": "ListItem", "position": 15, "name": "Autopsy Techniques — Virchow, Rokitansky, Ghon and Letulle, in 3D", "url": "https://autopsy.forensicworkbench.com/" },
-          { "@type": "ListItem", "position": 16, "name": "The Liver — Anatomy, Autopsy and Findings, in 3D", "url": "https://forensicworkbench.com/liver/" },
-          { "@type": "ListItem", "position": 17, "name": "ECG Academy — From Novice to Expert", "url": "https://ecg.forensicworkbench.com/" },
-          { "@type": "ListItem", "position": 18, "name": "Big Five Personality Test — Traits and Facets", "url": "https://personality.forensicworkbench.com/" },
-          { "@type": "ListItem", "position": 19, "name": "OP Poisoning — Writing the Post-mortem Report", "url": "https://forensicworkbench.com/op-poisoning/post-mortem-report/" },
-          { "@type": "ListItem", "position": 20, "name": "OP Poisoning — Writing the MLR", "url": "https://forensicworkbench.com/op-poisoning/mlr/" },
-          { "@type": "ListItem", "position": 21, "name": "Toxidromes — Recognise the Pattern, Start the Treatment", "url": "https://forensicworkbench.com/toxidromes/" },
-          { "@type": "ListItem", "position": 22, "name": "Toxicology Dossier — MCQs and Flashcards", "url": "https://forensicworkbench.com/toxicology-dossier/" },
-          { "@type": "ListItem", "position": 23, "name": "The Constable’s Three Requests — A Casualty Simulation", "url": "https://forensicworkbench.com/constables-three-requests/" },
-          { "@type": "ListItem", "position": 24, "name": "Debrief Check Sheet — For Simulation Teaching", "url": "https://forensicworkbench.com/debrief-check-sheet/" },
-          { "@type": "ListItem", "position": 25, "name": "Simulation Teaching Lab — For FMT Faculty and Residents", "url": "https://forensicworkbench.com/simulation-teaching-lab/" },
-          { "@type": "ListItem", "position": 26, "name": "Legal Terms for Doctors", "url": "https://forensicworkbench.com/legal-terms/" },
-          { "@type": "ListItem", "position": 27, "name": "Neck Dissection at Autopsy — Layer by Layer, in 3D", "url": "https://forensicworkbench.com/neck-dissection/" },
-          { "@type": "ListItem", "position": 28, "name": "Medical Negligence — An Enquiry Engine for the Medical Board", "url": "https://forensicworkbench.com/negligence-enquiry/" },
-          { "@type": "ListItem", "position": 29, "name": "Antibiotic Stewardship Check", "url": "https://forensicworkbench.com/antibiotic-stewardship/" },
-          { "@type": "ListItem", "position": 30, "name": "The Block Dossier — Regional Anaesthesia", "url": "https://forensicworkbench.com/block-dossier/" }
-        ]
-      }
+      "url": "https://forms.srhu.edu.in/forensic-medicon-2027/"
     }
   ]
 }
 </script>
 </head>
 <body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<a class="skip" href="#tools">Skip to the tools</a>
 
 <header class="hero">
   <div class="wrap">
-
-    <div class="hero-top">
-      <span>Open medico-legal teaching resources</span>
-      <span><a href="mailto:dr.fmt.hsc@gmail.com">dr.fmt.hsc@gmail.com</a></span>
-    </div>
+    <nav class="topbar" aria-label="Site">
+      <a class="brand" href="./" aria-label="Forensic Medicine Workbench, home">
+        <img src="seal.png" alt="" width="34" height="34" decoding="async">
+        <span>Forensic Medicine Workbench</span>
+      </a>
+      <div class="topnav">
+        <a href="#tools">Tools</a>
+        <a href="#paths" class="hide-s">Collections</a>
+        <a href="#about" class="hide-s">About</a>
+        <a href="licence.html">Licence &amp; citation</a>
+      </div>
+    </nav>
 
     <div class="hero-grid">
       <div>
+        <p class="kicker">Open teaching resources · Forensic medicine &amp; toxicology</p>
         <h1><span class="w"><i>Forensic</i></span> <span class="w"><i>Medicine</i></span> <span class="w"><i>Workbench</i></span></h1>
         <p class="said">Medico-legal practice, step by step</p>
-        <p class="lede">Working tools for the doctor on duty when a survivor arrives — what to do, in what order, and how to record it so that it holds in court.</p>
+        <p class="verbs" aria-hidden="true">Learn to <span class="rot" id="rot"><span class="rot-t">examine the survivor</span></span></p>
+        <p class="lede">Guides, drills, simulations and 3D autopsy models for forensic medicine and toxicology: what to do, in what order, and how to record it so that it holds in court.</p>
+        <div class="cta">
+          <a class="btn btn-a" href="#tools" data-focus-search>Find a tool
+            <svg width="15" height="11" viewBox="0 0 15 11" fill="none" aria-hidden="true"><path d="M9.2 1 14 5.5 9.2 10M14 5.5H0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn btn-b" href="notes/">Open the Reading Room</a>
+        </div>
+        <ul class="stats" id="stats" aria-label="The Workbench in numbers"></ul>
         <p class="by">
           <strong>Dr Harvinder Singh Chhabra</strong> · <a href="mailto:dr.fmt.hsc@gmail.com">dr.fmt.hsc@gmail.com</a><br>
-          Aligned with BNS, BNSS and BSA, 2023, in force 1 July 2024<br>
-          MoHFW Guidelines &amp; Protocols for medico-legal care of survivors of sexual violence, 2014
+          Aligned with BNS, BNSS and BSA, 2023, in force 1 July 2024 · MoHFW Guidelines &amp; Protocols, 2014
         </p>
       </div>
-      <img class="stamp" src="seal.png" alt="" aria-hidden="true" decoding="async" width="640" height="640">
-    </div>
 
-    <svg class="scale" id="scale" viewBox="0 0 1000 46" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>
+      <div class="emblem" aria-hidden="true">
+        <svg class="blob" viewBox="0 0 200 200">
+          <defs>
+            <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#FFD29A"/><stop offset=".55" stop-color="#D9CCFF"/><stop offset="1" stop-color="#A8E6DA"/>
+            </linearGradient>
+            <linearGradient id="bg2" x1="1" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#9FD4FF" stop-opacity=".75"/><stop offset="1" stop-color="#F7B4C9" stop-opacity=".6"/>
+            </linearGradient>
+          </defs>
+          <path fill="url(#bg1)" opacity=".85" d="M100,20 C145,20 180,55 180,100 C180,145 145,180 100,180 C55,180 20,145 20,100 C20,55 55,20 100,20Z">
+            <animate class="morph" attributeName="d" dur="17s" repeatCount="indefinite" calcMode="spline"
+              keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1"
+              values="M100,20 C145,20 180,55 180,100 C180,145 145,180 100,180 C55,180 20,145 20,100 C20,55 55,20 100,20Z;
+                      M100,14 C150,24 188,52 176,104 C166,150 140,186 94,178 C46,170 16,140 24,92 C32,48 58,8 100,14Z;
+                      M106,24 C156,18 184,66 172,110 C160,156 128,188 84,174 C40,160 12,128 26,84 C38,44 66,28 106,24Z;
+                      M96,18 C138,30 192,60 182,108 C172,152 132,176 96,182 C54,186 18,150 22,100 C26,56 58,10 96,18Z;
+                      M100,20 C145,20 180,55 180,100 C180,145 145,180 100,180 C55,180 20,145 20,100 C20,55 55,20 100,20Z"/>
+          </path>
+          <path fill="url(#bg2)" d="M108,34 C148,40 170,70 164,108 C158,146 126,170 92,164 C54,158 32,126 38,90 C44,54 74,30 108,34Z">
+            <animate class="morph" attributeName="d" dur="13s" repeatCount="indefinite" calcMode="spline"
+              keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1"
+              values="M108,34 C148,40 170,70 164,108 C158,146 126,170 92,164 C54,158 32,126 38,90 C44,54 74,30 108,34Z;
+                      M96,30 C140,28 172,64 168,104 C164,148 120,172 86,160 C50,148 28,116 40,80 C52,46 66,32 96,30Z;
+                      M112,40 C150,52 166,84 156,120 C146,156 110,172 80,158 C46,142 34,108 46,76 C58,44 82,30 112,40Z;
+                      M108,34 C148,40 170,70 164,108 C158,146 126,170 92,164 C54,158 32,126 38,90 C44,54 74,30 108,34Z"/>
+          </path>
+        </svg>
+        <span class="orbit"></span>
+        <img src="seal.png" alt="" width="640" height="640" decoding="async">
+      </div>
+    </div>
   </div>
 </header>
 
-
-<section class="band" aria-label="The medico-legal pathway in four pictures">
-  <div class="band-in">
-    <a class="plate" href="#reg-h">
-      <img src="https://images.pexels.com/photos/2280547/pexels-photo-2280547.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"
-           alt="A laboratory microscope, lens and optics in close focus"
-           loading="lazy" decoding="async" width="800" height="600">
-      <span class="cap">At the bench</span>
-    </a>
-    <a class="plate" href="#reg-h">
-      <img src="https://images.pexels.com/photos/8851556/pexels-photo-8851556.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"
-           alt="A glass slide set up on the stage of a microscope"
-           loading="lazy" decoding="async" width="800" height="600">
-      <span class="cap">Under the lens</span>
-    </a>
-    <a class="plate" href="#reg-h">
-      <img src="https://images.pexels.com/photos/6098057/pexels-photo-6098057.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"
-           alt="A clinician in gloves and mask writing notes on a clipboard"
-           loading="lazy" decoding="async" width="800" height="600">
-      <span class="cap">In the record</span>
-    </a>
-    <a class="plate" href="#reg-h">
-      <img src="https://images.pexels.com/photos/6077123/pexels-photo-6077123.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"
-           alt="A figure of Justice holding scales, beside a gavel in a law library"
-           loading="lazy" decoding="async" width="800" height="600">
-      <span class="cap">In the court</span>
-    </a>
-  </div>
-  <div class="band-note-wrap"><p class="band-note">Four places a medico-legal case is decided: what you examine, what you analyse, what you write down, and what you can defend on oath. The register below works through all four.</p></div>
-</section>
-
-<main class="wrap">
-
-  <section class="conf" aria-labelledby="conf-h">
-    <p class="tag">Hosted here for delegates</p>
+<!-- Conference notice. It removes itself after data-until. -->
+<aside class="notice" id="notice" data-until="2027-02-07" aria-labelledby="conf-h">
+  <div>
+    <p class="tag">Conference · Indian Academy of Forensic Medicine</p>
     <h2 id="conf-h">FORENSIC MEDICON 2027</h2>
-    <p class="sub">48th Annual Conference of the Indian Academy of Forensic Medicine</p>
-    <ul class="conf-facts">
-      <li><b>Host</b> Indian Academy of Forensic Medicine · 48th annual conference</li>
-      <li><b>Dates</b> 2–6 February 2027</li>
-      <li><b>Venue</b> Swami Rama Himalayan University, Jolly Grant, Dehradun</li>
-      <li><b>Theme</b> Translational Forensics</li>
-      <li><b>Rail</b> Haridwar Junction · Doiwala · conference buses from both</li>
-      <li><b>Air</b> Jolly Grant Airport, beside the campus · shuttle on arrival days</li>
-    </ul>
-    <p class="body">Registration and programme are on the official site. Accommodation, conference rates and transfers are on the travel desk hosted here.</p>
-    <div class="conf-actions">
-      <a class="cbtn cbtn-a" href="https://forms.srhu.edu.in/forensic-medicon-2027/" rel="noopener">
-        <span class="lab">Official conference site &rarr;</span>
-        <span class="s">Registration · Abstracts · Programme</span>
-      </a>
-      <a class="cbtn cbtn-b" href="medicon2027/">
-        <span class="lab">MEDICON 2027 conference links &rarr;</span>
-        <span class="s">Accommodation · Hotels · Shuttles · Transfers</span>
-      </a>
-    </div>
-  </section>
+    <p class="s">48th annual conference · 2–6 February 2027 · Swami Rama Himalayan University, Dehradun · Theme: Translational Forensics</p>
+  </div>
+  <div class="acts">
+    <a class="btn btn-a" href="https://forms.srhu.edu.in/forensic-medicon-2027/" rel="noopener">Official site: register</a>
+    <a class="btn btn-b" href="medicon2027/">Travel and stay</a>
+  </div>
+</aside>
 
-  <section class="register" aria-labelledby="reg-h">
-    <div class="reg-head">
-      <h2 id="reg-h">The register</h2>
-      <span class="count" id="count"></span>
-    </div>
+<main>
+  <div class="wrap">
 
-    <div class="rail" id="rail">
-      <div id="entries"></div>
-
-      <noscript>
-        <div class="slot" style="padding:24px 28px">
-          <strong>Open a resource directly</strong>
-          <p>
-            <a href="medico-legal-care-sexual-violence-survivor.html">FMT-01 · Medico-legal Care of the Sexual Violence Survivor</a> ·
-            <a href="safe-evidence-sequencer.html">FMT-02 · SAFE Evidence Sequencer</a> ·
-            <a href="mlr-recall.html">FMT-03 · MLR-Recall — IPC to BNS, BNSS and BSA</a> ·
-            <a href="consent-study-notes.html">FMT-04 · Consent in Medical and Medico-legal Practice</a> ·
-            <a href="how-to-describe-an-injury.html">FMT-05 · How to Describe an Injury</a> ·
-            <a href="opening-the-organs.html">FMT-06 · Opening the Organs — Organ Dissection at Autopsy</a> ·
-            <a href="sim/">FMT-07 · Teaching Forensic Medicine Without the Patient</a> ·
-            <a href="ospe/">FMT-08 · OSPE Station Runner — Timed Stations on Tablets</a> ·
-            <a href="notes/">FMT-09 · The Reading Room — FMT Study Notes for MBBS</a> ·
-            <a href="notes/asphyxial-deaths/">FMT-09 · Asphyxial Deaths</a> ·
-            <a href="poisons/">FMT-10 · Common Poisons — Flashcards and Notes</a> ·
-            <a href="brain-autopsy/">FMT-11 · Brain Removal at Autopsy — 3D, Layer by Layer</a> ·
-            <a href="patient-consent/">FMT-12 · Master Consent Tool — Informed Consent for the Patient</a> ·
-            <a href="thromboembolism/">FMT-13 · Thromboembolism — From Calf to Lung, in 3D</a> ·
-            <a href="kitchen-fire/">FMT-14 · The Kitchen Fire — A Burns Case, from Casualty to Court</a> ·
-            <a href="https://autopsy.forensicworkbench.com/">FMT-15 · Autopsy Techniques — Virchow, Rokitansky, Ghon and Letulle, in 3D</a> ·
-            <a href="liver/">FMT-16 · The Liver — Anatomy, Autopsy and Findings, in 3D</a> ·
-            <a href="https://ecg.forensicworkbench.com/">FMT-17 · ECG Academy — From Novice to Expert</a> ·
-            <a href="https://personality.forensicworkbench.com/">FMT-18 · Big Five Personality Test — Traits and Facets</a> ·
-            <a href="op-poisoning/post-mortem-report/">FMT-19 · OP Poisoning — Writing the Post-mortem Report</a> ·
-            <a href="op-poisoning/mlr/">FMT-20 · OP Poisoning — Writing the MLR</a> ·
-            <a href="toxidromes/">FMT-21 · Toxidromes — Recognise the Pattern, Start the Treatment</a> ·
-            <a href="toxicology-dossier/">FMT-22 · Toxicology Dossier — MCQs and Flashcards</a> ·
-            <a href="constables-three-requests/">FMT-23 · The Constable’s Three Requests — A Casualty Simulation</a> ·
-            <a href="debrief-check-sheet/">FMT-24 · Debrief Check Sheet — For Simulation Teaching</a> ·
-            <a href="simulation-teaching-lab/">FMT-25 · Simulation Teaching Lab — For FMT Faculty and Residents</a> ·
-            <a href="legal-terms/">FMT-26 · Legal Terms for Doctors</a> ·
-            <a href="neck-dissection/">FMT-27 · Neck Dissection at Autopsy — Layer by Layer, in 3D</a> ·
-            <a href="negligence-enquiry/">FMT-28 · Medical Negligence — An Enquiry Engine for the Medical Board</a> ·
-            <a href="antibiotic-stewardship/">FMT-29 · Antibiotic Stewardship Check</a> ·
-            <a href="block-dossier/">FMT-30 · The Block Dossier — Regional Anaesthesia</a>
-          </p>
+    <section class="paths" id="paths" aria-labelledby="paths-h">
+      <div class="sec-head">
+        <div>
+          <h2 id="paths-h">Where are you working today?</h2>
+          <p>The tools are grouped by the job in front of you. Pick a collection, or search all of them below.</p>
         </div>
-      </noscript>
-
-      <div class="slot reveal">
-        <div class="tick"><span class="num">FMT-31</span><span class="dash"></span></div>
-        <strong>Next entry, in preparation</strong>
-        <p>The Workbench grows. New guides and drills are added to the register as they are written.</p>
       </div>
-    </div>
-  </section>
+      <div class="tiles" id="tiles"></div>
+    </section>
 
-  <section class="about" aria-labelledby="about-h">
-    <h2 id="about-h">About the Workbench</h2>
-    <div class="cols">
-      <div>
-        <h3>Who it is for</h3>
-        <p>Undergraduates, interns and residents, and any registered practitioner who may be called on to examine a survivor. The material assumes you are the examining doctor, not an observer.</p>
+    <section class="tools" id="tools" aria-labelledby="tools-h">
+      <h2 id="tools-h" class="sr">All tools</h2>
+
+      <div class="toolbar" id="toolbar">
+        <div class="tb-row">
+          <div class="search" id="searchbox" role="search">
+            <label for="q" class="sr">Search the tools</label>
+            <input id="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search"
+                   placeholder="Search: hanging, POCSO, IPC 304A, organophosphate, 3D…" aria-controls="results">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <span class="kbd" aria-hidden="true">/</span>
+            <button class="clear" id="clear" type="button" aria-label="Clear the search">&times;</button>
+          </div>
+          <button class="reset" id="reset" type="button">Reset</button>
+        </div>
+        <div class="filters" id="filters" aria-label="Filter the tools"></div>
+        <nav class="jump" id="jump" aria-label="Jump to a collection"><span class="ind" id="ind"></span></nav>
       </div>
-      <div>
-        <h3>How to use it</h3>
-        <p>Read the guide once end to end, then keep it open as a bedside reference. Use the drills to test whether the sequence holds up under pressure, before the night it matters.</p>
+
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+
+      <div id="results">
+        <section class="featured" id="featured" aria-labelledby="feat-h">
+          <h2 id="feat-h" class="sr">Start here</h2>
+          <div class="grid" id="feat-grid"></div>
+        </section>
+        <div id="groups"></div>
+        <div class="empty" id="empty" hidden>
+          <h3>Nothing matches that yet</h3>
+          <p>Try a broader word, or one of these:</p>
+          <div class="try" id="try"></div>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <div class="caution">
-      <p><strong>These are teaching aids.</strong> They do not replace the statutory proforma, your hospital's protocol, or the current text of the law. Where a resource and the official proforma differ, the proforma governs.</p>
-      <p>Clinical and legal responsibility for any examination rests with the examining doctor. Verify section numbers and procedural requirements against the current statute before relying on them in a report or in court.</p>
-    </div>
+    <section class="about" id="about" aria-labelledby="about-h">
+      <div class="sec-head"><div><h2 id="about-h">About the Workbench</h2></div></div>
+      <div class="cols">
+        <div class="panel">
+          <h3>Who it is for</h3>
+          <p>MBBS students, interns and residents, the faculty who teach them, and any registered practitioner who may be called on to examine, certify or give evidence. The material assumes you are the examining doctor, not an observer.</p>
+        </div>
+        <div class="panel">
+          <h3>How to use it</h3>
+          <p>Search for the problem in front of you, or open a collection. Read a guide once end to end, then keep it open as a bedside reference, and use the drills to test whether the sequence holds before the night it matters.</p>
+        </div>
+        <div class="panel">
+          <h3>What it costs</h3>
+          <p>Nothing. There is no sign-in and no advertising. Tools that save your progress keep it on your own device.</p>
+        </div>
+      </div>
+      <div class="caution">
+        <p><strong>These are teaching aids.</strong> They do not replace the statutory proforma, your hospital's protocol, or the current text of the law. Where a resource and the official proforma differ, the proforma governs.</p>
+        <p>Clinical and legal responsibility for any examination rests with the examining doctor. Verify section numbers and procedural requirements against the current statute before relying on them in a report or in court.</p>
+      </div>
+      <p class="licence-line">
+        <span>Licensed <a href="licence.html">CC BY-NC-ND 4.0</a>: teach with it, print it, share it, with credit and unchanged.</span>
+        <a href="licence.html#h-cite">How to cite this &rarr;</a>
+      </p>
+    </section>
 
-    <p class="licence-line">
-      Licensed <a href="licence.html">CC BY-NC-ND 4.0</a> — teach with it, print it, share it, with credit and unchanged.
-      <a class="cite-link" href="licence.html#h-cite">How to cite this &rarr;</a>
-    </p>
-  </section>
+    <!-- Every tool by number. Plain links so the list works without script and
+         search engines can follow it. The script rewrites it from MODULES, so
+         if this static copy falls behind, visitors still see the right list. -->
+    <section class="index" aria-labelledby="index-h">
+      <h2 id="index-h">Every tool, by number</h2>
+      <ol id="az">
+        <li><span>FMT-01</span><a href="medico-legal-care-sexual-violence-survivor.html">Medico-legal Care of the Sexual Violence Survivor</a></li>
+        <li><span>FMT-02</span><a href="safe-evidence-sequencer.html">SAFE Evidence Sequencer</a></li>
+        <li><span>FMT-03</span><a href="mlr-recall.html">MLR-Recall: IPC to BNS, BNSS and BSA</a></li>
+        <li><span>FMT-04</span><a href="consent-study-notes.html">Consent in Medical and Medico-legal Practice</a></li>
+        <li><span>FMT-05</span><a href="how-to-describe-an-injury.html">How to Describe an Injury</a></li>
+        <li><span>FMT-06</span><a href="opening-the-organs.html">Opening the Organs: Organ Dissection at Autopsy</a></li>
+        <li><span>FMT-07</span><a href="sim/">Teaching Forensic Medicine Without the Patient</a></li>
+        <li><span>FMT-08</span><a href="ospe/">OSPE Station Runner: Timed Stations on Tablets</a></li>
+        <li><span>FMT-09</span><a href="notes/">The Reading Room: FMT Study Notes for MBBS</a></li>
+        <li><span>FMT-10</span><a href="poisons/">Common Poisons: Flashcards and Notes</a></li>
+        <li><span>FMT-11</span><a href="brain-autopsy/">Brain Removal at Autopsy: 3D, Layer by Layer</a></li>
+        <li><span>FMT-12</span><a href="patient-consent/">Master Consent Tool: Informed Consent for the Patient</a></li>
+        <li><span>FMT-13</span><a href="thromboembolism/">Thromboembolism: From Calf to Lung, in 3D</a></li>
+        <li><span>FMT-14</span><a href="kitchen-fire/">The Kitchen Fire: A Burns Case, from Casualty to Court</a></li>
+        <li><span>FMT-15</span><a href="https://autopsy.forensicworkbench.com/">Autopsy Techniques: Virchow, Rokitansky, Ghon and Letulle, in 3D</a></li>
+        <li><span>FMT-16</span><a href="liver/">The Liver: Anatomy, Autopsy and Findings, in 3D</a></li>
+        <li><span>FMT-17</span><a href="https://ecg.forensicworkbench.com/">ECG Academy: From Novice to Expert</a></li>
+        <li><span>FMT-18</span><a href="https://personality.forensicworkbench.com/">Big Five Personality Test: Traits and Facets</a></li>
+        <li><span>FMT-19</span><a href="op-poisoning/post-mortem-report/">OP Poisoning: Writing the Post-mortem Report</a></li>
+        <li><span>FMT-20</span><a href="op-poisoning/mlr/">OP Poisoning: Writing the MLR</a></li>
+        <li><span>FMT-21</span><a href="toxidromes/">Toxidromes: Recognise the Pattern, Start the Treatment</a></li>
+        <li><span>FMT-22</span><a href="toxicology-dossier/">Toxicology Dossier: MCQs and Flashcards</a></li>
+        <li><span>FMT-23</span><a href="constables-three-requests/">The Constable’s Three Requests: A Casualty Simulation</a></li>
+        <li><span>FMT-24</span><a href="debrief-check-sheet/">Debrief Check Sheet: For Simulation Teaching</a></li>
+        <li><span>FMT-25</span><a href="simulation-teaching-lab/">Simulation Teaching Lab: For FMT Faculty and Residents</a></li>
+        <li><span>FMT-26</span><a href="legal-terms/">Legal Terms for Doctors</a></li>
+        <li><span>FMT-27</span><a href="neck-dissection/">Neck Dissection at Autopsy: Layer by Layer, in 3D</a></li>
+        <li><span>FMT-28</span><a href="negligence-enquiry/">Medical Negligence: An Enquiry Engine for the Medical Board</a></li>
+        <li><span>FMT-29</span><a href="antibiotic-stewardship/">Antibiotic Stewardship Check</a></li>
+        <li><span>FMT-30</span><a href="block-dossier/">The Block Dossier: Regional Anaesthesia</a></li>
+      </ol>
+    </section>
 
+  </div>
 </main>
 
 <footer>
   <div class="wrap">
     <span>© <span class="year">2026</span> Dr Harvinder Singh Chhabra · Forensic Medicine Workbench</span>
-    <span>Band photographs: Chokniti Khongchum, Mikhail Nilov, Laura James, Katrin Bolovtsova, via Pexels</span>
+    <span><a href="mailto:dr.fmt.hsc@gmail.com">dr.fmt.hsc@gmail.com</a></span>
     <span><a href="licence.html">Copyright, licence and citation</a></span>
   </div>
 </footer>
 
-
 <div class="guide" id="guide">
   <div class="bubble" id="bubble" role="status" aria-live="polite" hidden>
-    <button class="shut" id="g-shut" aria-label="Dismiss the guide" title="Dismiss">&times;</button>
+    <button class="shut" id="g-shut" type="button" aria-label="Dismiss the guide" title="Dismiss">&times;</button>
     <p class="step" id="g-step"></p>
     <p class="say" id="g-say"></p>
-    <div class="acts">
-      <button class="primary" id="g-next" type="button">Next</button>
-      <button id="g-open" type="button" hidden>Open it</button>
-    </div>
+    <div class="acts"><button class="primary" id="g-next" type="button">Next</button></div>
   </div>
-
-  <button class="lens-btn" id="g-lens" type="button"
-          aria-label="Open the guide to the register" aria-expanded="false">
+  <button class="lens-btn" id="g-lens" type="button" aria-label="Open the guide to the Workbench" aria-expanded="false">
     <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <rect class="lens-handle" x="59" y="60" width="12" height="36" rx="6"
-            transform="rotate(-45 65 78)"/>
+      <rect class="lens-handle" x="59" y="60" width="12" height="36" rx="6" transform="rotate(-45 65 78)"/>
       <circle class="lens-glass" cx="42" cy="40" r="28"/>
-      <g id="g-eyes">
+      <g>
         <ellipse class="lens-eye" cx="33" cy="40" rx="7.4" ry="9"/>
         <ellipse class="lens-eye" cx="51" cy="40" rx="7.4" ry="9"/>
         <g id="g-pupils">
-          <circle class="lens-pupil" cx="33" cy="41" r="3.9"/>
-          <circle class="lens-pupil" cx="51" cy="41" r="3.9"/>
-          <circle class="lens-shine" cx="31.4" cy="39" r="1.3"/>
-          <circle class="lens-shine" cx="49.4" cy="39" r="1.3"/>
+          <circle class="lens-pupil" cx="33" cy="41" r="3.9"/><circle class="lens-pupil" cx="51" cy="41" r="3.9"/>
+          <circle class="lens-shine" cx="31.4" cy="39" r="1.3"/><circle class="lens-shine" cx="49.4" cy="39" r="1.3"/>
         </g>
         <ellipse class="lens-lid" cx="33" cy="40" rx="8" ry="9.6"/>
         <ellipse class="lens-lid" cx="51" cy="40" rx="8" ry="9.6"/>
       </g>
-      <path class="lens-brow" d="M26 28c3-2.6 8-2.6 11 0"/>
-      <path class="lens-brow" d="M47 28c3-2.6 8-2.6 11 0"/>
+      <path class="lens-brow" d="M26 28c3-2.6 8-2.6 11 0"/><path class="lens-brow" d="M47 28c3-2.6 8-2.6 11 0"/>
       <path class="lens-brow" d="M36 53c3.4 3.2 8.6 3.2 12 0"/>
       <circle class="lens-rim" cx="42" cy="40" r="28"/>
     </svg>
@@ -1000,537 +786,771 @@ footer a:hover{color:#E2542B}
 
 <script>
 /* ==========================================================================
-   THE REGISTER
-   Add a resource: drop the .html file in the repo root, append one object
-   below, and add a matching entry to CITE_ITEMS in licence.html. The count,
-   the tick marks and the JSON-LD ItemList are the only other places a
-   resource is named — update the ItemList in the <head> too.
-   accent: clay | teal | moss | slate | seal | gold
+   THE DATA. This is the only part to edit when the register changes.
+
+   To add a tool:
+     1. Upload its file or folder to the repo.
+     2. Append one object to MODULES (copy the one above it).
+     3. Put its ref into one SECTIONS[].tools list, where you want it to sit.
+     4. Add a matching entry to CITE_ITEMS in licence.html, and a <url> to
+        sitemap.xml. Optionally add it to the static list under #az above.
+   Never renumber an existing FMT ref: citations and the licence use them.
+
+   Fields
+     ref     "FMT-31"                    permanent catalogue number
+     type    "3D model"                  shown on the card
+     accent  clay|teal|moss|slate|seal|gold
+     scope   "13 steps"                  small line on the card
+     title, blurb, chips, href, action   as shown on the card
+     fmt     formats, any of: 3d sim quiz notes tool       (filters)
+     aud     audiences, any of: mbbs pg faculty clinician  (filters)
+     hi      true if there is Hindi text or audio          (filter + badge)
+     keys    extra words people search for (synonyms, old section numbers)
+     status  "invite" if it needs an invitation word
    ========================================================================== */
 const MODULES = [
-  {
-    ref: "FMT-01",
-    type: "Reference guide",
-    accent: "clay",
-    scope: "6 sections",
-    title: "Medico-legal Care of the Sexual Violence Survivor",
-    blurb: "The whole pathway, from consent to deposition, written the way the examining doctor needs it at the bedside — the statutory position at each step and the wording to use. Includes the Opinion Engine, which builds the verbatim MoHFW provisional and final opinion for your case.",
-    chips: ["Consent", "History", "Examination", "Evidence collection", "Framing the opinion", "Deposition"],
-    href: "medico-legal-care-sexual-violence-survivor.html",
-    action: "Open the guide"
-  },
-  {
-    ref: "FMT-02",
-    type: "Interactive drill",
-    accent: "teal",
-    scope: "4 scenarios",
-    title: "SAFE Evidence Sequencer",
-    blurb: "Put the steps of a medico-legal examination into the correct protocol sequence, and set aside anything prohibited or not indicated for that case. The samples that matter change with the scenario. Scored, with a certificate at the end.",
-    chips: ["Adult survivor", "POCSO minor", "Male survivor", "Drug-facilitated assault"],
-    href: "safe-evidence-sequencer.html",
-    action: "Start the drill"
-  },
-  {
-    ref: "FMT-03",
-    type: "Recall trainer",
-    accent: "moss",
-    scope: "119 sections",
-    title: "MLR-Recall — IPC to BNS, BNSS and BSA",
-    blurb: "The old section numbers mapped to the new ones, with the provision itself on every card. Learn mode to work through them, quiz mode to test whether they stuck, and a running score of what you have mastered. Filter to one statute at a time.",
-    chips: ["BNS", "BNSS", "BSA", "Learn mode", "Quiz mode"],
-    href: "mlr-recall.html",
-    action: "Open the trainer"
-  },
-  {
-    ref: "FMT-04",
-    type: "Study notes",
-    accent: "seal",
-    scope: "14 sections",
-    title: "Consent in Medical and Medico-legal Practice",
-    blurb: "What makes consent valid, who may give it, and where it fails — written to the BNS, BNSS and BSA with the old IPC and CrPC numbers alongside. Every action that needs a sequence is given as a checklist you can tick, and the ticks are saved on your device.",
-    chips: ["General exceptions", "Informed consent", "Age and capacity", "Refusal", "Documentation"],
-    href: "consent-study-notes.html",
-    action: "Read the notes"
-  },
-  {
-    ref: "FMT-05",
-    type: "Interactive trainer",
-    accent: "gold",
-    scope: "7 sections",
-    title: "How to Describe an Injury",
-    blurb: "Build the description of a wound finding by finding, and watch it assemble itself as you work — with everything you have not recorded left standing in it as a coloured blank, which is how it will look to the lawyer cross-examining you. The nature of the injury, the age and the weapon are then worked out from the record rather than typed in.",
-    chips: ["Injury description", "Spot the defect", "Simple or grievous", "RIGHT head-injury score", "Samples", "Quick tables"],
-    href: "how-to-describe-an-injury.html",
-    action: "Open the trainer"
-  },
-  {
-    ref: "FMT-06",
-    type: "Dissection guide",
-    accent: "slate",
-    scope: "15 organs",
-    title: "Opening the Organs — Organ Dissection at Autopsy",
-    blurb: "Fifteen organs, each set out the same way — the block it leaves the body in and why, how the specimen is held, where the cut goes, and why that plane and no other. Pitched at two levels: nine organs with one accepted technique each for MBBS, all fifteen with the alternatives, the measurements and the special dissections for MD. A checklist for use at the table and worked practice questions on every organ.",
-    chips: ["Heart", "Brain", "Lungs and airway", "Abdominal viscera", "Special dissections", "Normal weights"],
-    href: "opening-the-organs.html",
-    action: "Open the guide"
-  },
-  {
-    ref: "FMT-07",
-    type: "Workshop workbook",
-    accent: "clay",
-    scope: "By invitation",
-    title: "Teaching Forensic Medicine Without the Patient",
-    blurb: "An introduction to simulation-based learning for faculty and residents. You watch a survivor-centred examination played out by a standardised patient, see how the discussion afterwards is run, and leave with a simulation designed for your own department. The reading comes first, and the notes page opens on the day. Open by invitation: you will need the word given to you by the faculty.",
-    chips: ["Simulation-based learning", "Standardised patient", "Debriefing", "Observer checklists", "Design your own"],
-    href: "sim/",
-    action: "Enter with your invitation word"
-  },
-  {
-    ref: "FMT-08",
-    type: "Examination tool",
-    accent: "teal",
-    scope: "For examiners",
-    title: "OSPE Station Runner — Timed Stations on Tablets",
-    blurb: "Run an OSCE or OSPE on ordinary tablets. The examiner sets the stations, publishes them with one code, and watches the marks arrive as each student finishes. Students are known only by made-up roll numbers, and the answers never reach a tablet, so marking happens in the examiner's console. Question stations draw from a CBME-mapped bank; observed stations run as report forms, procedure sequences, examiner checklists or a structured viva. A tablet that loses its Wi-Fi keeps working and sends the results later.",
-    chips: ["Anonymous roll numbers", "Answer-free tablets", "Live marks", "Works offline", "CBME skills competencies"],
-    href: "ospe/",
-    action: "Open the station runner"
-  },
-  {
-    ref: "FMT-09",
-    type: "Study notes",
-    accent: "slate",
-    scope: "37 chapters",
-    title: "The Reading Room — FMT Study Notes for MBBS",
-    blurb: "Forensic medicine and toxicology for the MBBS examination, arranged by the CBME 2024 competency topics. Each topic gives the principle first, then the findings, then the law that governs what you write. The chapter library is open to everyone: 37 chapters in English and Hindi, with mind maps, flashcards, a quiz and case files.",
-    chips: ["CBME 2024 topics", "English and हिन्दी", "Flashcards", "Quiz", "Case files"],
-    href: "notes/",
-    action: "Enter the Reading Room"
-  },
-  {
-    ref: "FMT-10",
-    type: "Flashcards",
-    accent: "clay",
-    scope: "26 poisons",
-    title: "Common Poisons — Flashcards and Notes",
-    blurb: "The twenty-six poisons of the MBBS toxicology syllabus, from abrus and dhatura to the mineral acids, organophosphates, lead and calomel. Each card gives the fatal dose, active principle, mechanism, signs, treatment and medicolegal aspects, with BNS sections and the old IPC numbers alongside. Turn the cards, drill one heading at a time, or read the full notes. Detailed notes and printable cards come as PDFs.",
-    chips: ["26 poisons", "Flip cards", "Recall drill", "Quick-reference table", "Printable PDFs"],
-    href: "poisons/",
-    action: "Open the flashcards"
-  },
-  {
-    ref: "FMT-11",
-    type: "3D model",
-    accent: "seal",
-    scope: "13 steps",
-    title: "Brain Removal at Autopsy — 3D, Layer by Layer",
-    blurb: "A 3D head on the block that you can turn and zoom. Play each step from the intermastoid incision, scalp flaps and skull cap to opening the dura and freeing the brain. Then the brain on the board: the circle of Willis, separation of the hindbrain, and serial slices of the brainstem, cerebellum and cerebrum, each slice labelled. Every step is narrated.",
-    chips: ["3D", "Narrated", "Circle of Willis", "Brain cutting", "Labelled slices"],
-    href: "brain-autopsy/",
-    action: "Open the 3D model"
-  },
-  {
-    ref: "FMT-12",
-    type: "Patient tool",
-    accent: "teal",
-    scope: "4 procedures",
-    title: "Master Consent Tool — Informed Consent for the Patient",
-    blurb: "For the bedside, not the lecture hall. Pick a procedure and the patient sees and hears, in English or Hindi, what is wrong, what will be done, the benefits, the risks from common to rare, the alternatives and the right to refuse, with 3D organ models for the gallbladder, the eye and the vein. A short teach-back game checks understanding in the patient's own words. The doctor then prints a tamper-evident consent record that can be verified later, a Section 63 BSA certificate, and pathways for a guardian, an emergency, an interpreter and a refusal (DAMA or LAMA).",
-    chips: ["English and Hindi", "Narrated", "3D anatomy", "Teach-back game", "Consent record", "BNS and BSA"],
-    href: "patient-consent/",
-    action: "Open the consent tool"
-  },
-  {
-    ref: "FMT-13",
-    type: "3D model",
-    accent: "seal",
-    scope: "19 steps",
-    title: "Thromboembolism — From Calf to Lung, in 3D",
-    blurb: "Follow a clot from the deep veins of the calf, through the right heart, to the arteries of the lung. Then find it at autopsy: the pulmonary artery opened in situ and on the board, the strained right ventricle, the lung infarct, and the calf dissected and sliced to show the source. The last steps set a thrombus beside a post-mortem clot. Every step is narrated.",
-    chips: ["3D", "Narrated", "Saddle embolus", "Calf dissection", "Thrombus or clot"],
-    href: "thromboembolism/",
-    action: "Open the 3D model"
-  },
-  {
-    ref: "FMT-14",
-    type: "Simulation film",
-    accent: "clay",
-    scope: "7 decisions",
-    title: "The Kitchen Fire — A Burns Case, from Casualty to Court",
-    blurb: "You are the night doctor in Casualty when a young woman is wheeled in with burns. The film stops whenever you must decide, and then follows your choice: treatment, the MLC, her clothes, her dying declaration, the body and your opinion. Calls and interruptions keep up the pressure, and two mistakes end the case early.",
-    chips: ["Interactive film", "Narrated", "Dying declaration", "Chain of custody", "Inquest", "BNSS and BSA"],
-    href: "kitchen-fire/",
-    action: "Start the film"
-  },
-  {
-    ref: "FMT-15",
-    type: "3D model",
-    accent: "seal",
-    scope: "4 methods",
-    title: "Autopsy Techniques — Virchow, Rokitansky, Ghon and Letulle, in 3D",
-    blurb: "The same body, opened four ways. Each model starts with the I-shaped incision, the flaps and the chest plate, then shows how the organs come out: one by one in Virchow's method, examined where they lie in Rokitansky's, in four blocks in Ghon's, and all together in Letulle's. Turn and zoom the body, step through each stage, and compare the methods side by side.",
-    chips: ["3D", "Narrated", "Evisceration", "Organ blocks", "Methods compared"],
-    href: "https://autopsy.forensicworkbench.com/",
-    action: "Open the 3D models"
-  },
-  {
-    ref: "FMT-16",
-    type: "3D model",
-    accent: "seal",
-    scope: "28 steps",
-    title: "The Liver — Anatomy, Autopsy and Findings, in 3D",
-    blurb: "See where the liver lies, what it touches, and how its vessels and segments are arranged. Then remove it by two methods, open the porta hepatis, and slice it in both of Ludwig's planes. The last steps turn a normal liver into a fatty, cirrhotic, congested, infected, torn, stabbed, shot or decomposed one, most of them shown on the whole organ and on its cut surface. Every step is narrated.",
-    chips: ["3D", "Narrated", "Porta hepatis", "Slicing", "Lacerations", "Foamy liver"],
-    href: "liver/",
-    action: "Open the 3D model"
-  },
-  {
-    ref: "FMT-17",
-    type: "Interactive course",
-    accent: "teal",
-    scope: "44 pages",
-    title: "ECG Academy — From Novice to Expert",
-    blurb: "Learn to read an ECG in five levels: the foundations, a step-by-step method for rate, rhythm, axis, intervals and shape, a library of eighteen rhythms, thirteen 12-lead patterns from bundle branch block to STEMI and hyperkalaemia, and mixed practice that brings back what you miss. Every trace is drawn live at paper speed beside a heart that lights up with it, with calipers to measure and quick questions after each idea. Written with Dr Sheetal, Department of Anaesthesia.",
-    chips: ["Animated traces", "Calipers", "Rhythm library", "12-lead patterns", "Self-check quizzes"],
-    href: "https://ecg.forensicworkbench.com/",
-    action: "Start the course"
-  },
-  {
-    ref: "FMT-18",
-    type: "Self-assessment",
-    accent: "moss",
-    scope: "120 statements",
-    title: "Big Five Personality Test — Traits and Facets",
-    blurb: "See how you describe yourself on the five broad traits of personality and the thirty facets beneath them. Rate 120 short statements, in English or Hindi, in about fifteen to twenty minutes. The scores are raw, not percentiles, and each is explained in a line. Your answers stay in your browser. For education and self-reflection; it is not a clinical or forensic assessment.",
-    chips: ["IPIP-NEO-120", "English and Hindi", "5 traits", "30 facets", "Answers stay private"],
-    href: "https://personality.forensicworkbench.com/",
-    action: "Take the test"
-  },
-  {
-    ref: "FMT-19",
-    type: "Report trainer",
-    accent: "seal",
-    scope: "Form VI",
-    title: "OP Poisoning — Writing the Post-mortem Report",
-    blurb: "Write the post-mortem report in organophosphorus poisoning, head by head in the order of Form VI. The trainer writes the report from what you record, forms the opinion, and flags what does not fit. It also drafts the letter to the chemical examiner and the final opinion.",
-    chips: ["MBBS and MD", "Practice cases", "Spot the defect", "Letters", "Word and PDF"],
-    href: "op-poisoning/post-mortem-report/",
-    action: "Start writing"
-  },
-  {
-    ref: "FMT-20",
-    type: "Report trainer",
-    accent: "teal",
-    scope: "Form II",
-    title: "OP Poisoning — Writing the MLR",
-    blurb: "The companion for a living patient. Record the findings in organophosphorus poisoning in the order of Form II, and see the medico-legal report build itself. Practice cases and a faulty report to correct are included.",
-    chips: ["MBBS and MD", "Living patient", "Practice cases", "Spot the defect", "Word and PDF"],
-    href: "op-poisoning/mlr/",
-    action: "Start writing"
-  },
-  {
-    ref: "FMT-21",
-    type: "Study page",
-    accent: "moss",
-    scope: "6 toxidromes",
-    title: "Toxidromes — Recognise the Pattern, Start the Treatment",
-    blurb: "Six patterns of poisoning you can recognise at the bedside: cholinergic, anticholinergic, sympathomimetic, opioid, sedative-hypnotic and serotonin syndrome. Learn the signs, the look-alikes, and what to do in the first hour.",
-    chips: ["3rd Prof MBBS", "First hour", "Look-alikes", "Cases", "Flashcards"],
-    href: "toxidromes/",
-    action: "Open the page"
-  },
-  {
-    ref: "FMT-22",
-    type: "MCQs and flashcards",
-    accent: "slate",
-    scope: "475 MCQs",
-    title: "Toxicology Dossier — MCQs and Flashcards",
-    blurb: "A question bank in forensic toxicology for MBBS and postgraduate students, sorted by class of poison. Every question explains its answer. Specimen drawings are the author’s own.",
-    chips: ["475 MCQs", "43 flashcards", "8 categories", "Explanations"],
-    href: "toxicology-dossier/",
-    action: "Open the dossier"
-  },
-  {
-    ref: "FMT-23",
-    type: "Serious game",
-    accent: "seal",
-    scope: "10 minutes",
-    title: "The Constable’s Three Requests — A Casualty Simulation",
-    blurb: "You are alone on night duty with a poisoned patient, and a head constable wants three things from you. He speaks in Hindi, with English subtitles. What you agree to comes back fourteen months later, in the witness box.",
-    chips: ["Hindi audio", "English subtitles", "Medico-legal certificate", "Court", "Debriefing"],
-    href: "constables-three-requests/",
-    action: "Take the shift"
-  },
-  {
-    ref: "FMT-24",
-    type: "Faculty tool",
-    accent: "teal",
-    scope: "2 scenarios",
-    title: "Debrief Check Sheet — For Simulation Teaching",
-    blurb: "Observers mark what they saw during a simulation. The tool then sets out the debriefing questions in order, in English and Hindi, for the debriefer to follow. Nothing leaves the device.",
-    chips: ["Observers", "Debriefer’s sheet", "English and Hindi", "Works offline once open"],
-    href: "debrief-check-sheet/",
-    action: "Open the check sheet"
-  },
-  {
-    ref: "FMT-25",
-    type: "Faculty course",
-    accent: "moss",
-    scope: "Novice to expert",
-    title: "Simulation Teaching Lab — For FMT Faculty and Residents",
-    blurb: "A self-paced course on simulation as a teaching method in forensic medicine. Work through interactive labs, from writing an objective to running a debriefing. The cases and people in it are fictitious.",
-    chips: ["Self-paced", "Interactive labs", "Faculty and PG residents"],
-    href: "simulation-teaching-lab/",
-    action: "Enter the lab"
-  },
-  {
-    ref: "FMT-26",
-    type: "Glossary",
-    accent: "slate",
-    scope: "English and Hindi",
-    title: "Legal Terms for Doctors",
-    blurb: "The words you meet in a summons, a courtroom or a judgment. Each entry gives the legal term, its plain meaning, and where the BNS, BNSS or BSA uses it. Search it, or revise with flashcards and a quiz.",
-    chips: ["Glossary", "Flashcards", "Quiz", "हिन्दी", "BNS, BNSS, BSA"],
-    href: "legal-terms/",
-    action: "Open the glossary"
-  },
-  {
-    ref: "FMT-27",
-    type: "3D model",
-    accent: "seal",
-    scope: "Layer by layer",
-    title: "Neck Dissection at Autopsy — Layer by Layer, in 3D",
-    blurb: "Raise the skin flap, lift each layer of the neck and see what lies beneath, in the order used at a layer-wise neck dissection. Turn it, zoom in, and tap a structure to name it. Every step is narrated.",
-    chips: ["3D", "Narrated", "Tap to name", "Neck autopsy"],
-    href: "neck-dissection/",
-    action: "Open the 3D model"
-  },
-  {
-    ref: "FMT-28",
-    type: "Decision aid",
-    accent: "teal",
-    scope: "Bolam’s test",
-    title: "Medical Negligence — An Enquiry Engine for the Medical Board",
-    blurb: "For the members of a District Medical Board on negligence. It follows the Punjab notification of February 2026, sets out the questions on duty, breach, causation and damage, and drafts the enquiry report from the answers. The opinion remains the Board’s own.",
-    chips: ["Bolam", "Jacob Mathew", "Published standards", "Hysterectomy branch", "Draft report"],
-    href: "negligence-enquiry/",
-    action: "Open the enquiry engine"
-  },
-  {
-    ref: "FMT-29",
-    type: "Decision aid",
-    accent: "moss",
-    scope: "Ward and ICU",
-    title: "Antibiotic Stewardship Check",
-    blurb: "Enter one adult patient’s antibiotics. The check flags what is not needed, what is broader than needed, a wrong dose or duration, and when to narrow, switch to oral or stop. Your hospital’s own policy and antibiogram come first.",
-    chips: ["WHO AWaRe", "Formulary", "Example cases", "For patients", "Nothing is saved"],
-    href: "antibiotic-stewardship/",
-    action: "Check a prescription"
-  },
-  {
-    ref: "FMT-30",
-    type: "Reference and drill",
-    accent: "slate",
-    scope: "17 blocks",
-    title: "The Block Dossier — Regional Anaesthesia",
-    blurb: "Seventeen nerve blocks for MD Anaesthesia, each with its target, sonoanatomy, coverage and what it fails to cover. Flashcards, MCQs, a safe-conduct drill and a local anaesthetic dose calculator. By Dr Sheetal, Department of Anaesthesia.",
-    chips: ["MD Anaesthesia", "Flashcards", "MCQs", "Safe conduct", "Dose calculator"],
-    href: "block-dossier/",
-    action: "Open the dossier"
-  }
+  { ref:"FMT-01", type:"Reference guide", accent:"clay", scope:"6 sections",
+    title:"Medico-legal Care of the Sexual Violence Survivor",
+    blurb:"The whole pathway, from consent to deposition, written the way the examining doctor needs it at the bedside: the statutory position at each step and the wording to use. Includes the Opinion Engine, which builds the verbatim MoHFW provisional and final opinion for your case.",
+    chips:["Consent","History","Examination","Evidence collection","Framing the opinion","Deposition"],
+    href:"medico-legal-care-sexual-violence-survivor.html", action:"Open the guide",
+    fmt:["notes","tool"], aud:["mbbs","pg","clinician"],
+    keys:"rape sexual assault survivor victim POCSO MoHFW 2014 protocol two-finger test opinion engine BNS 63 64 IPC 375 376 BNSS 184 CrPC 164A" },
+  { ref:"FMT-02", type:"Interactive drill", accent:"teal", scope:"4 scenarios",
+    title:"SAFE Evidence Sequencer",
+    blurb:"Put the steps of a medico-legal examination into the correct protocol sequence, and set aside anything prohibited or not indicated for that case. The samples that matter change with the scenario. Scored, with a certificate at the end.",
+    chips:["Adult survivor","POCSO minor","Male survivor","Drug-facilitated assault"],
+    href:"safe-evidence-sequencer.html", action:"Start the drill",
+    fmt:["quiz"], aud:["mbbs","pg","clinician"],
+    keys:"SAFE kit sexual assault forensic evidence collection swabs samples sequence order chain of custody certificate" },
+  { ref:"FMT-03", type:"Recall trainer", accent:"moss", scope:"119 sections",
+    title:"MLR-Recall: IPC to BNS, BNSS and BSA",
+    blurb:"The old section numbers mapped to the new ones, with the provision itself on every card. Learn mode to work through them, quiz mode to test whether they stuck, and a running score of what you have mastered. Filter to one statute at a time.",
+    chips:["BNS","BNSS","BSA","Learn mode","Quiz mode"],
+    href:"mlr-recall.html", action:"Open the trainer",
+    fmt:["quiz"], aud:["mbbs","pg","clinician"],
+    keys:"IPC CrPC IEA Evidence Act section numbers new criminal laws conversion table 304A 106 302 103 320 grievous hurt 174 194 176 196 Indian Penal Code" },
+  { ref:"FMT-04", type:"Study notes", accent:"seal", scope:"14 sections",
+    title:"Consent in Medical and Medico-legal Practice",
+    blurb:"What makes consent valid, who may give it, and where it fails, written to the BNS, BNSS and BSA with the old IPC and CrPC numbers alongside. Every action that needs a sequence is given as a checklist you can tick, and the ticks are saved on your device.",
+    chips:["General exceptions","Informed consent","Age and capacity","Refusal","Documentation"],
+    href:"consent-study-notes.html", action:"Read the notes",
+    fmt:["notes"], aud:["mbbs","pg","clinician"],
+    keys:"consent informed valid implied express minor guardian capacity refusal emergency IPC 87 88 89 92 BNS 25 26 27 30" },
+  { ref:"FMT-05", type:"Interactive trainer", accent:"gold", scope:"7 sections",
+    title:"How to Describe an Injury",
+    blurb:"Build the description of a wound finding by finding, and watch it assemble itself as you work, with everything you have not recorded left standing in it as a coloured blank: that is how it will look to the lawyer cross-examining you. The nature of the injury, the age and the weapon are then worked out from the record.",
+    chips:["Injury description","Spot the defect","Simple or grievous","RIGHT head-injury score","Samples","Quick tables"],
+    href:"how-to-describe-an-injury.html", action:"Open the trainer",
+    fmt:["tool","quiz"], aud:["mbbs","pg","clinician"],
+    keys:"wound injury abrasion bruise contusion laceration incised stab firearm age of injury weapon simple hurt grievous hurt dangerous MLC injury report BNS 114 116 IPC 319 320" },
+  { ref:"FMT-06", type:"Dissection guide", accent:"slate", scope:"15 organs",
+    title:"Opening the Organs: Organ Dissection at Autopsy",
+    blurb:"Fifteen organs, each set out the same way: the block it leaves the body in and why, how the specimen is held, where the cut goes, and why that plane and no other. Nine organs at MBBS level, all fifteen with the alternatives, measurements and special dissections at MD, with a table-side checklist.",
+    chips:["Heart","Brain","Lungs and airway","Abdominal viscera","Special dissections","Normal weights"],
+    href:"opening-the-organs.html", action:"Open the guide",
+    fmt:["notes"], aud:["mbbs","pg"],
+    keys:"autopsy post-mortem postmortem dissection organs heart lungs kidney spleen eye spinal cord organ weights" },
+  { ref:"FMT-07", type:"Workshop workbook", accent:"clay", scope:"By invitation",
+    title:"Teaching Forensic Medicine Without the Patient",
+    blurb:"An introduction to simulation-based learning for faculty and residents. Watch a survivor-centred examination played out by a standardised patient, see how the discussion afterwards is run, and leave with a simulation designed for your own department. Open by invitation, with the word given to you by the faculty.",
+    chips:["Simulation-based learning","Standardised patient","Debriefing","Observer checklists","Design your own"],
+    href:"sim/", action:"Enter with your invitation word",
+    fmt:["sim","notes"], aud:["faculty","pg"], status:"invite",
+    keys:"simulation workshop standardised patient SP debriefing faculty development" },
+  { ref:"FMT-08", type:"Examination tool", accent:"teal", scope:"For examiners",
+    title:"OSPE Station Runner: Timed Stations on Tablets",
+    blurb:"Run an OSCE or OSPE on ordinary tablets. The examiner sets the stations, publishes them with one code and watches the marks arrive as each student finishes. Students are known only by made-up roll numbers, and the answers never reach a tablet. A tablet that loses its Wi-Fi keeps working and sends the results later.",
+    chips:["Anonymous roll numbers","Answer-free tablets","Live marks","Works offline","CBME competencies"],
+    href:"ospe/", action:"Open the station runner",
+    fmt:["tool"], aud:["faculty"],
+    keys:"OSCE OSPE exam examination station tablet assessment marks examiner practical viva" },
+  { ref:"FMT-09", type:"Study notes", accent:"slate", scope:"37 chapters",
+    title:"The Reading Room: FMT Study Notes for MBBS",
+    blurb:"Forensic medicine and toxicology for the MBBS examination, arranged by the CBME 2024 competency topics. Each topic gives the principle first, then the findings, then the law that governs what you write. 37 chapters in English and Hindi, with mind maps, flashcards, a quiz and case files.",
+    chips:["CBME 2024 topics","English and हिन्दी","Flashcards","Quiz","Case files"],
+    href:"notes/", action:"Enter the Reading Room",
+    fmt:["notes","quiz"], aud:["mbbs"], hi:true,
+    keys:"notes textbook chapters syllabus hanging strangulation asphyxia drowning thanatology death changes identification age estimation mind maps Hindi" },
+  { ref:"FMT-10", type:"Flashcards", accent:"clay", scope:"26 poisons",
+    title:"Common Poisons: Flashcards and Notes",
+    blurb:"The twenty-six poisons of the MBBS toxicology syllabus, from abrus and dhatura to the mineral acids, organophosphates, lead and calomel. Each card gives the fatal dose, active principle, mechanism, signs, treatment and medicolegal aspects, with BNS and old IPC sections. Printable PDFs included.",
+    chips:["26 poisons","Flip cards","Recall drill","Quick-reference table","Printable PDFs"],
+    href:"poisons/", action:"Open the flashcards",
+    fmt:["quiz","notes"], aud:["mbbs"],
+    keys:"poison toxicology fatal dose abrus dhatura datura arsenic lead mercury calomel copper sulphuric acid organophosphate oleander aconite snake" },
+  { ref:"FMT-11", type:"3D model", accent:"seal", scope:"13 steps",
+    title:"Brain Removal at Autopsy: 3D, Layer by Layer",
+    blurb:"A 3D head on the block that you can turn and zoom. Play each step from the intermastoid incision, scalp flaps and skull cap to opening the dura and freeing the brain. Then the circle of Willis, separation of the hindbrain, and labelled serial slices. Every step is narrated.",
+    chips:["3D","Narrated","Circle of Willis","Brain cutting","Labelled slices"],
+    href:"brain-autopsy/", action:"Open the 3D model",
+    fmt:["3d"], aud:["mbbs","pg"],
+    keys:"brain skull calvarium dura scalp incision head injury neuropathology" },
+  { ref:"FMT-12", type:"Patient tool", accent:"teal", scope:"4 procedures",
+    title:"Master Consent Tool: Informed Consent for the Patient",
+    blurb:"For the bedside. Pick a procedure and the patient sees and hears, in English or Hindi, what is wrong, what will be done, the benefits, the risks, the alternatives and the right to refuse, with 3D organ models. A teach-back game checks understanding, then the doctor prints a tamper-evident consent record and a Section 63 BSA certificate.",
+    chips:["English and Hindi","Narrated","3D anatomy","Teach-back game","Consent record","BNS and BSA"],
+    href:"patient-consent/", action:"Open the consent tool",
+    fmt:["tool","3d"], aud:["clinician"], hi:true,
+    keys:"informed consent form patient DAMA LAMA guardian interpreter emergency refusal electronic record BSA 63 surgery" },
+  { ref:"FMT-13", type:"3D model", accent:"seal", scope:"19 steps",
+    title:"Thromboembolism: From Calf to Lung, in 3D",
+    blurb:"Follow a clot from the deep veins of the calf, through the right heart, to the arteries of the lung. Then find it at autopsy: the pulmonary artery opened, the strained right ventricle, the lung infarct and the calf sliced to show the source. The last steps set a thrombus beside a post-mortem clot.",
+    chips:["3D","Narrated","Saddle embolus","Calf dissection","Thrombus or clot"],
+    href:"thromboembolism/", action:"Open the 3D model",
+    fmt:["3d"], aud:["mbbs","pg"],
+    keys:"DVT deep vein thrombosis pulmonary embolism PE sudden death postmortem clot" },
+  { ref:"FMT-14", type:"Simulation film", accent:"clay", scope:"7 decisions",
+    title:"The Kitchen Fire: A Burns Case, from Casualty to Court",
+    blurb:"You are the night doctor in Casualty when a young woman is wheeled in with burns. The film stops whenever you must decide and then follows your choice: treatment, the MLC, her clothes, her dying declaration, the body and your opinion. Two mistakes end the case early.",
+    chips:["Interactive film","Narrated","Dying declaration","Chain of custody","Inquest","BNSS and BSA"],
+    href:"kitchen-fire/", action:"Start the film",
+    fmt:["sim"], aud:["mbbs","pg","clinician"],
+    keys:"burns dowry death bride burning dying declaration inquest MLC casualty BNS 80 IPC 304B rule of nines" },
+  { ref:"FMT-15", type:"3D model", accent:"seal", scope:"4 methods",
+    title:"Autopsy Techniques: Virchow, Rokitansky, Ghon and Letulle, in 3D",
+    blurb:"The same body, opened four ways. Each model starts with the I-shaped incision, the flaps and the chest plate, then shows how the organs come out: one by one, in situ, in four blocks, or all together. Turn and zoom the body, step through each stage, and compare the methods side by side.",
+    chips:["3D","Narrated","Evisceration","Organ blocks","Methods compared"],
+    href:"https://autopsy.forensicworkbench.com/", action:"Open the 3D models",
+    fmt:["3d"], aud:["mbbs","pg"],
+    keys:"evisceration autopsy methods en masse en bloc incision I-shaped Y-shaped postmortem technique" },
+  { ref:"FMT-16", type:"3D model", accent:"seal", scope:"28 steps",
+    title:"The Liver: Anatomy, Autopsy and Findings, in 3D",
+    blurb:"See where the liver lies and how its vessels and segments are arranged. Remove it by two methods, open the porta hepatis and slice it in both of Ludwig's planes. Then watch a normal liver turn fatty, cirrhotic, congested, infected, torn, stabbed, shot or decomposed.",
+    chips:["3D","Narrated","Porta hepatis","Slicing","Lacerations","Foamy liver"],
+    href:"liver/", action:"Open the 3D model",
+    fmt:["3d"], aud:["mbbs","pg"],
+    keys:"liver hepatic cirrhosis fatty liver nutmeg liver laceration decomposition" },
+  { ref:"FMT-17", type:"Interactive course", accent:"teal", scope:"44 pages",
+    title:"ECG Academy: From Novice to Expert",
+    blurb:"Learn to read an ECG in five levels: foundations, a step-by-step method, a library of eighteen rhythms, thirteen 12-lead patterns from bundle branch block to STEMI and hyperkalaemia, and mixed practice. Every trace is drawn live at paper speed beside a heart that lights up with it. Written with Dr Sheetal, Department of Anaesthesia.",
+    chips:["Animated traces","Calipers","Rhythm library","12-lead patterns","Self-check quizzes"],
+    href:"https://ecg.forensicworkbench.com/", action:"Start the course",
+    fmt:["notes","quiz"], aud:["mbbs","pg","clinician"],
+    keys:"ECG EKG electrocardiogram arrhythmia rhythm STEMI MI heart block atrial fibrillation axis" },
+  { ref:"FMT-18", type:"Self-assessment", accent:"moss", scope:"120 statements",
+    title:"Big Five Personality Test: Traits and Facets",
+    blurb:"See how you describe yourself on the five broad traits of personality and the thirty facets beneath them. Rate 120 short statements, in English or Hindi, in about fifteen to twenty minutes. Your answers stay in your browser. For education and self-reflection; not a clinical or forensic assessment.",
+    chips:["IPIP-NEO-120","English and Hindi","5 traits","30 facets","Answers stay private"],
+    href:"https://personality.forensicworkbench.com/", action:"Take the test",
+    fmt:["tool"], aud:["mbbs","pg"], hi:true,
+    keys:"personality psychology OCEAN openness conscientiousness extraversion agreeableness neuroticism IPIP" },
+  { ref:"FMT-19", type:"Report trainer", accent:"seal", scope:"Form VI",
+    title:"OP Poisoning: Writing the Post-mortem Report",
+    blurb:"Write the post-mortem report in organophosphorus poisoning, head by head in the order of Form VI. The trainer writes the report from what you record, forms the opinion and flags what does not fit. It also drafts the letter to the chemical examiner and the final opinion.",
+    chips:["MBBS and MD","Practice cases","Spot the defect","Letters","Word and PDF"],
+    href:"op-poisoning/post-mortem-report/", action:"Start writing",
+    fmt:["tool"], aud:["mbbs","pg"],
+    keys:"organophosphorus organophosphate OP pesticide insecticide PM report post-mortem report viscera chemical examiner FSL Form VI" },
+  { ref:"FMT-20", type:"Report trainer", accent:"teal", scope:"Form II",
+    title:"OP Poisoning: Writing the MLR",
+    blurb:"The companion for a living patient. Record the findings in organophosphorus poisoning in the order of Form II, and see the medico-legal report build itself. Practice cases and a faulty report to correct are included.",
+    chips:["MBBS and MD","Living patient","Practice cases","Spot the defect","Word and PDF"],
+    href:"op-poisoning/mlr/", action:"Start writing",
+    fmt:["tool"], aud:["mbbs","pg","clinician"],
+    keys:"organophosphorus organophosphate OP pesticide MLR MLC medico-legal report casualty Form II atropine" },
+  { ref:"FMT-21", type:"Study page", accent:"moss", scope:"6 toxidromes",
+    title:"Toxidromes: Recognise the Pattern, Start the Treatment",
+    blurb:"Six patterns of poisoning you can recognise at the bedside: cholinergic, anticholinergic, sympathomimetic, opioid, sedative-hypnotic and serotonin syndrome. Learn the signs, the look-alikes, and what to do in the first hour.",
+    chips:["3rd Prof MBBS","First hour","Look-alikes","Cases","Flashcards"],
+    href:"toxidromes/", action:"Open the page",
+    fmt:["notes","quiz"], aud:["mbbs","clinician"],
+    keys:"toxidrome cholinergic anticholinergic sympathomimetic opioid sedative serotonin syndrome antidote emergency poisoning" },
+  { ref:"FMT-22", type:"MCQs and flashcards", accent:"slate", scope:"475 MCQs",
+    title:"Toxicology Dossier: MCQs and Flashcards",
+    blurb:"A question bank in forensic toxicology for MBBS and postgraduate students, sorted by class of poison. Every question explains its answer. Specimen drawings are the author's own.",
+    chips:["475 MCQs","43 flashcards","8 categories","Explanations"],
+    href:"toxicology-dossier/", action:"Open the dossier",
+    fmt:["quiz"], aud:["mbbs","pg"],
+    keys:"MCQ question bank toxicology poisons practice test NEET PG exam" },
+  { ref:"FMT-23", type:"Serious game", accent:"seal", scope:"10 minutes",
+    title:"The Constable's Three Requests: A Casualty Simulation",
+    blurb:"You are alone on night duty with a poisoned patient, and a head constable wants three things from you. He speaks in Hindi, with English subtitles. What you agree to comes back fourteen months later, in the witness box.",
+    chips:["Hindi audio","English subtitles","Medico-legal certificate","Court","Debriefing"],
+    href:"constables-three-requests/", action:"Take the shift",
+    fmt:["sim"], aud:["mbbs","pg","clinician"], hi:true,
+    keys:"police constable casualty night duty game MLC certificate court witness ethics" },
+  { ref:"FMT-24", type:"Faculty tool", accent:"teal", scope:"2 scenarios",
+    title:"Debrief Check Sheet: For Simulation Teaching",
+    blurb:"Observers mark what they saw during a simulation. The tool then sets out the debriefing questions in order, in English and Hindi, for the debriefer to follow. Nothing leaves the device.",
+    chips:["Observers","Debriefer's sheet","English and Hindi","Works offline once open"],
+    href:"debrief-check-sheet/", action:"Open the check sheet",
+    fmt:["tool"], aud:["faculty"], hi:true,
+    keys:"debriefing simulation observer checklist PEARLS faculty" },
+  { ref:"FMT-25", type:"Faculty course", accent:"moss", scope:"Novice to expert",
+    title:"Simulation Teaching Lab: For FMT Faculty and Residents",
+    blurb:"A self-paced course on simulation as a teaching method in forensic medicine. Work through interactive labs, from writing an objective to running a debriefing. The cases and people in it are fictitious.",
+    chips:["Self-paced","Interactive labs","Faculty and PG residents"],
+    href:"simulation-teaching-lab/", action:"Enter the lab",
+    fmt:["notes","sim"], aud:["faculty","pg"],
+    keys:"simulation course faculty development learning objectives debriefing medical education" },
+  { ref:"FMT-26", type:"Glossary", accent:"slate", scope:"English and Hindi",
+    title:"Legal Terms for Doctors",
+    blurb:"The words you meet in a summons, a courtroom or a judgment. Each entry gives the legal term, its plain meaning, and where the BNS, BNSS or BSA uses it. Search it, or revise with flashcards and a quiz.",
+    chips:["Glossary","Flashcards","Quiz","हिन्दी","BNS, BNSS, BSA"],
+    href:"legal-terms/", action:"Open the glossary",
+    fmt:["notes","quiz"], aud:["mbbs","pg","clinician"], hi:true,
+    keys:"glossary legal terms summons subpoena court evidence witness deposition cross-examination inquest Hindi" },
+  { ref:"FMT-27", type:"3D model", accent:"seal", scope:"Layer by layer",
+    title:"Neck Dissection at Autopsy: Layer by Layer, in 3D",
+    blurb:"Raise the skin flap, lift each layer of the neck and see what lies beneath, in the order used at a layer-wise neck dissection. Turn it, zoom in, and tap a structure to name it. Every step is narrated.",
+    chips:["3D","Narrated","Tap to name","Neck autopsy"],
+    href:"neck-dissection/", action:"Open the 3D model",
+    fmt:["3d"], aud:["mbbs","pg"],
+    keys:"neck dissection hanging strangulation throttling hyoid thyroid cartilage bloodless field asphyxia" },
+  { ref:"FMT-28", type:"Decision aid", accent:"teal", scope:"Bolam's test",
+    title:"Medical Negligence: An Enquiry Engine for the Medical Board",
+    blurb:"For the members of a District Medical Board on negligence. It follows the Punjab notification of February 2026, sets out the questions on duty, breach, causation and damage, and drafts the enquiry report from the answers. The opinion remains the Board's own.",
+    chips:["Bolam","Jacob Mathew","Published standards","Hysterectomy branch","Draft report"],
+    href:"negligence-enquiry/", action:"Open the enquiry engine",
+    fmt:["tool"], aud:["clinician"],
+    keys:"medical negligence medical board malpractice Bolam Jacob Mathew BNS 106 IPC 304A duty breach causation damage" },
+  { ref:"FMT-29", type:"Decision aid", accent:"moss", scope:"Ward and ICU",
+    title:"Antibiotic Stewardship Check",
+    blurb:"Enter one adult patient's antibiotics. The check flags what is not needed, what is broader than needed, a wrong dose or duration, and when to narrow, switch to oral or stop. Your hospital's own policy and antibiogram come first.",
+    chips:["WHO AWaRe","Formulary","Example cases","For patients","Nothing is saved"],
+    href:"antibiotic-stewardship/", action:"Check a prescription",
+    fmt:["tool"], aud:["clinician"],
+    keys:"antibiotics antimicrobial stewardship AWaRe prescription dose ICU infection" },
+  { ref:"FMT-30", type:"Reference and drill", accent:"slate", scope:"17 blocks",
+    title:"The Block Dossier: Regional Anaesthesia",
+    blurb:"Seventeen nerve blocks for MD Anaesthesia, each with its target, sonoanatomy, coverage and what it fails to cover. Flashcards, MCQs, a safe-conduct drill and a local anaesthetic dose calculator. By Dr Sheetal, Department of Anaesthesia.",
+    chips:["MD Anaesthesia","Flashcards","MCQs","Safe conduct","Dose calculator"],
+    href:"block-dossier/", action:"Open the dossier",
+    fmt:["notes","quiz","tool"], aud:["pg"],
+    keys:"nerve block regional anaesthesia anesthesia ultrasound brachial plexus local anaesthetic toxicity LAST" }
 ];
 
-const esc = s => String(s).replace(/[&<>"']/g, c =>
-  ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* Collections, in the order a doctor meets the work. The order of refs inside
+   each list is the order of the cards. Every ref belongs to exactly one list. */
+const SECTIONS = [
+  { id:"living", kicker:"On duty", title:"Casualty and the living patient", accent:"clay", icon:"pulse",
+    desc:"The survivor, the injured, the poisoned. Examine in the right order, record what you find and write an opinion that holds.",
+    lens:"Start here if you are on duty tonight: the survivor pathway, the injury describer, the poisoned patient, and two cases that play out all the way to court.",
+    tools:["FMT-01","FMT-02","FMT-05","FMT-21","FMT-20","FMT-14","FMT-23"] },
+  { id:"autopsy", kicker:"Post-mortem", title:"At the autopsy table", accent:"seal", icon:"blade",
+    desc:"Open the body, take the organs out and write the report. Most of it in 3D that you can turn, zoom and step through.",
+    lens:"The autopsy, organ by organ. The 3D models let you see each step before you do it, and the last one teaches the report.",
+    tools:["FMT-06","FMT-15","FMT-11","FMT-27","FMT-16","FMT-13","FMT-19"] },
+  { id:"study", kicker:"For the exam", title:"Study and revise", accent:"slate", icon:"book",
+    desc:"Notes arranged by the CBME topics, then flashcards, MCQs and recall drills to check that it stuck.",
+    lens:"For the examination: the Reading Room first, then flashcards, MCQs and the old-to-new section numbers.",
+    tools:["FMT-09","FMT-22","FMT-10","FMT-03","FMT-26"] },
+  { id:"law", kicker:"Medical law", title:"Consent, negligence and the board", accent:"gold", icon:"scales",
+    desc:"Valid consent, in the notes and at the bedside, and the enquiry when care is questioned.",
+    lens:"Consent, explained for you and for the patient, and an engine for the Medical Board when negligence is alleged.",
+    tools:["FMT-04","FMT-12","FMT-28"] },
+  { id:"teach", kicker:"Faculty", title:"For teachers and examiners", accent:"teal", icon:"board",
+    desc:"Run an OSPE on ordinary tablets, design a simulation and debrief it well.",
+    lens:"For the teacher and the examiner: OSPE stations on tablets, and everything you need to run a simulation.",
+    tools:["FMT-08","FMT-25","FMT-07","FMT-24"] },
+  { id:"allied", kicker:"Allied subjects", title:"Beyond forensic medicine", accent:"moss", icon:"heart",
+    desc:"Written with colleagues in other departments: the ECG, antibiotics, nerve blocks and personality.",
+    lens:"A few tools written with colleagues in other departments: the ECG, antibiotics, nerve blocks and a personality test.",
+    tools:["FMT-17","FMT-29","FMT-30","FMT-18"] }
+];
 
-const ARROW = '<svg width="15" height="11" viewBox="0 0 15 11" fill="none" aria-hidden="true">' +
-  '<path d="M9.2 1 14 5.5 9.2 10M14 5.5H0" stroke="currentColor" stroke-width="1.6" ' +
-  'stroke-linecap="round" stroke-linejoin="round"/></svg>';
+/* The three large cards at the top, when nothing is searched. */
+const FEATURED = [
+  { ref:"FMT-09", why:"Studying for the MBBS exam?" },
+  { ref:"FMT-01", why:"On duty when a survivor arrives?" },
+  { ref:"FMT-15", why:"Want to see an autopsy before you do one?" }
+];
 
-/* --- build the entries ---------------------------------------------------- */
-document.getElementById('entries').innerHTML = MODULES.map(m => `
-  <article class="entry reveal" style="--accent:var(--${esc(m.accent)})">
-    <div class="tick"><span class="num">${esc(m.ref)}</span><span class="dash"></span></div>
-    <div class="in">
-      <p class="meta">
-        <span class="kind">${esc(m.type)}</span>
-        <span class="dot">/</span>
-        <span>${esc(m.scope)}</span>
-      </p>
-      <h3><a href="${esc(m.href)}">${esc(m.title)}</a></h3>
-      <p>${esc(m.blurb)}</p>
-      ${m.chips && m.chips.length
-        ? `<ul class="chips">${m.chips.map(c => `<li>${esc(c)}</li>`).join('')}</ul>`
-        : ''}
-      <span class="go">${esc(m.action)} ${ARROW}</span>
-    </div>
-  </article>`).join('');
-
-/* --- the measuring rule under the hero ------------------------------------ */
-(function drawScale(){
-  const svg = document.getElementById('scale');
-  if(!svg) return;
-  const W = 1000, N = 50, step = W / N;
-  let out = '';
-  for(let i = 0; i <= N; i++){
-    const x = +(i * step).toFixed(2);
-    const major = i % 5 === 0;
-    const h = major ? 17 : 8;
-    out += `<line class="${major ? 'major' : ''}" x1="${x}" y1="${34 - h}" x2="${x}" y2="34" ` +
-           `style="animation-delay:${(1.05 + i * 0.012).toFixed(3)}s"/>`;
-  }
-  out += `<line class="base" x1="0" y1="34" x2="${W}" y2="34" style="animation-delay:1.0s"/>`;
-  svg.innerHTML = out;
-})();
-
-/* --- count the register out ----------------------------------------------- */
-(function counter(){
-  const el = document.getElementById('count');
-  if(!el) return;
-  const n = MODULES.length;
-  const nextRef = 'FMT-' + String(n + 1).padStart(2, '0');
-  const label = v => `${v} ${v === 1 ? 'entry' : 'entries'} · ${nextRef} next`;
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ el.textContent = label(n); return; }
-  let v = 0;
-  el.textContent = label(0);
-  const t = setInterval(() => {
-    v++; el.textContent = label(v);
-    if(v >= n) clearInterval(t);
-  }, 95);
-})();
-
-/* --- develop the entries as they come into view --------------------------- */
-(function reveal(){
-  const items = document.querySelectorAll('.reveal');
-  const rail = document.getElementById('rail');
-  if(!('IntersectionObserver' in window)){
-    items.forEach(el => el.classList.add('on'));
-    if(rail) rail.classList.add('on');
-    return;
-  }
-  const io = new IntersectionObserver((rows, obs) => {
-    rows.forEach(r => {
-      if(!r.isIntersecting) return;
-      const i = [...items].indexOf(r.target);
-      r.target.style.animationDelay = (Math.min(i, 3) * 0.09) + 's';
-      r.target.classList.add('on');
-      obs.unobserve(r.target);
-    });
-  }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
-  items.forEach(el => io.observe(el));
-
-  if(rail){
-    new IntersectionObserver((rows, obs) => {
-      rows.forEach(r => { if(r.isIntersecting){ rail.classList.add('on'); obs.disconnect(); } });
-    }, { threshold: 0.02 }).observe(rail);
-  }
-})();
-
-/* --- failsafe: nothing stays hidden if something throws -------------------- */
-setTimeout(() => document.querySelectorAll('.reveal:not(.on)').forEach(el => {
-  el.style.opacity = '1'; el.style.clipPath = 'none'; el.style.filter = 'none';
-}), 2600);
-
+const FORMATS = [
+  ["3d","3D models"], ["sim","Simulations"], ["quiz","Quizzes & drills"], ["notes","Notes & guides"], ["tool","Tools & trainers"]
+];
+const AUDIENCES = [ ["mbbs","MBBS"], ["pg","MD / PG"], ["faculty","Faculty"], ["clinician","Doctors on duty"] ];
+const SUGGEST = ["hanging","POCSO","poison","consent","IPC 304A","brain","ECG","dying declaration"];
+const SITE = "https://forensicworkbench.com/";
 
 /* ==========================================================================
-   THE HAND LENS
-   A guide to the register. Lines are written here, not generated. To add a
-   stop, append to SCRIPT below; ref must match a MODULES ref so "Open it"
-   knows where to go. Session-scoped only: dismissing it is remembered for
-   the tab and forgotten when the tab closes. Nothing is stored about anyone.
+   Nothing below needs editing to add or reorder tools.
+   ========================================================================== */
+const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const BY_REF = new Map(MODULES.map(m => [m.ref, m]));
+const SEC_OF = new Map();
+SECTIONS.forEach(s => s.tools.forEach(r => SEC_OF.set(r, s)));
+
+const ICONS = {
+  pulse:'<path d="M2 12h4l2.5-6 4 12 2.5-6H22"/>',
+  blade:'<path d="M3 21 13.5 10.5"/><path d="M13.5 10.5 20 4c1.4 1.4 1.4 3.6 0 5l-4.5 4.5z"/><path d="m6 15 3 3"/>',
+  book:'<path d="M3 5.5C6 4.3 9 4.4 12 6.5v13C9 17.4 6 17.3 3 18.5z"/><path d="M21 5.5c-3-1.2-6-1.1-9 1v13c3-2.1 6-2.2 9-1z"/>',
+  scales:'<path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7 2 13a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>',
+  board:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="m8 21 4-5 4 5M7 9h6M7 12h9"/>',
+  heart:'<path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/><path d="M7.5 12h2.5l1-2 2 4 1-2h2.5"/>'
+};
+const icon = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k] || ""}</svg>`;
+const ARROW = '<svg width="15" height="11" viewBox="0 0 15 11" fill="none" aria-hidden="true"><path d="M9.2 1 14 5.5 9.2 10M14 5.5H0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const EXT = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4.5 1.5h6v6M10.5 1.5 4 8M8.5 7v3.5h-7v-7H5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+/* --- self-check: problems in the data are reported in the browser console -- */
+(function validate(){
+  const warn = (...a) => console.warn("[Workbench register]", ...a);
+  const seen = new Set();
+  MODULES.forEach(m => {
+    ["ref","type","accent","title","blurb","href","action"].forEach(k => { if(!m[k]) warn(m.ref || "?", "is missing", k); });
+    if(seen.has(m.ref)) warn("duplicate ref", m.ref);
+    seen.add(m.ref);
+    if(!SEC_OF.has(m.ref)) warn(m.ref, "is not in any SECTIONS list, so it is shown under the last collection");
+  });
+  const placed = new Set();
+  SECTIONS.forEach(s => s.tools.forEach(r => {
+    if(!BY_REF.has(r)) warn(s.id, "lists", r, "but MODULES has no such ref");
+    if(placed.has(r)) warn(r, "is listed in more than one collection");
+    placed.add(r);
+  }));
+  FEATURED.forEach(f => { if(!BY_REF.has(f.ref)) warn("FEATURED names unknown ref", f.ref); });
+  /* anything unplaced still appears, in the last collection */
+  MODULES.forEach(m => { if(!SEC_OF.has(m.ref)){ const s = SECTIONS[SECTIONS.length-1]; s.tools.push(m.ref); SEC_OF.set(m.ref, s); } });
+})();
+
+/* --- structured data for search engines, built from the register ---------- */
+(function ld(){
+  const abs = h => /^https?:/.test(h) ? h : SITE + h;
+  const data = {
+    "@context":"https://schema.org", "@type":"CollectionPage", "@id":SITE + "#register", url:SITE,
+    name:"Forensic Medicine Workbench: the register", inLanguage:"en-IN",
+    isPartOf:{ "@id":SITE + "#website" }, author:{ "@id":SITE + "#author" },
+    license:"https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    mainEntity:{ "@type":"ItemList", numberOfItems:MODULES.length,
+      itemListElement:[...MODULES].sort((a,b) => a.ref.localeCompare(b.ref)).map((m,i) => ({
+        "@type":"ListItem", position:i+1, name:m.title, url:abs(m.href) })) }
+  };
+  const s = document.createElement("script");
+  s.type = "application/ld+json"; s.textContent = JSON.stringify(data);
+  document.head.appendChild(s);
+})();
+
+/* --- search ----------------------------------------------------------------- */
+const norm = s => String(s).toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "")
+  .replace(/\bfmt\s*-?\s*0*(\d+)/g, "fmt$1");
+const WORD = /[a-z0-9ऀ-ॿ]+/g;
+const STOP = new Set(["the","of","and","a","an","to","in","for","at","on","with","how","what","is"]);
+const words = s => norm(s).match(WORD) || [];
+
+const INDEX = MODULES.map(m => {
+  const sec = SEC_OF.get(m.ref);
+  const refN = "fmt" + parseInt(m.ref.replace(/\D/g, ""), 10);
+  const fields = [
+    [m.title, 6], [refN, 8], [m.keys || "", 4], [(m.chips || []).join(" "), 3],
+    [m.type, 3], [sec ? sec.title + " " + sec.kicker : "", 2], [m.blurb, 1]
+  ].map(([t, w]) => ({ w, full:norm(t), set:new Set(words(t)) }));
+  return { m, fields };
+});
+
+function lev1(a, b){            /* true if a and b differ by at most one edit */
+  if(Math.abs(a.length - b.length) > 1) return false;
+  let i = 0, j = 0, d = 0;
+  while(i < a.length && j < b.length){
+    if(a[i] === b[j]){ i++; j++; continue; }
+    if(++d > 1) return false;
+    if(a.length > b.length) i++; else if(b.length > a.length) j++; else { i++; j++; }
+  }
+  return d + (a.length - i) + (b.length - j) <= 1;
+}
+function tokScore(entry, t){
+  let best = 0;
+  for(const f of entry.fields){
+    let s = 0;
+    if(f.set.has(t)) s = f.w * 3;
+    else { for(const w of f.set){ if(w.startsWith(t)){ s = f.w * 2; break; } } }
+    if(!s && t.length >= 3 && f.full.includes(t)) s = f.w;
+    if(!s && t.length >= 5 && f.w >= 3){ for(const w of f.set){ if(lev1(w, t)){ s = f.w * .8; break; } } }
+    if(s > best) best = s;
+  }
+  return best;
+}
+function search(q, pool){
+  let toks = words(q);
+  if(toks.length > 1) toks = toks.filter(t => !STOP.has(t));
+  if(!toks.length) return { list:[], toks:[], partial:false };
+  const ids = new Set(pool.map(m => m.ref));
+  const entries = INDEX.filter(e => ids.has(e.m.ref));
+  const rank = all => entries.map(e => {
+      const per = toks.map(t => tokScore(e, t));
+      if(all && per.some(s => !s)) return null;
+      const sum = per.reduce((a, b) => a + b, 0);
+      return sum ? { m:e.m, s:sum + per.filter(Boolean).length * 10 } : null;
+    }).filter(Boolean)
+    .sort((a, b) => b.s - a.s || a.m.ref.localeCompare(b.m.ref)).map(r => r.m);
+  let list = rank(true), partial = false;
+  if(!list.length && toks.length > 1){ list = rank(false); partial = list.length > 0; }
+  return { list, toks, partial };
+}
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+function hl(text, toks){
+  const safe = esc(text);
+  const ts = toks.filter(t => t.length >= 2 && !/^(amp|lt|gt|quot|39)$/.test(t));
+  if(!ts.length) return safe;
+  const re = new RegExp("(^|[^a-z0-9\\u0900-\\u097f])(" + ts.map(reEsc).join("|") + ")", "gi");
+  return safe.replace(re, "$1<mark>$2</mark>");
+}
+
+/* --- state, kept in the address so a search can be shared ----------------- */
+const state = { q:"", fmt:new Set(), aud:new Set(), hi:false };
+(function readURL(){
+  const p = new URLSearchParams(location.search);
+  state.q = p.get("q") || "";
+  (p.get("f") || "").split(",").filter(Boolean).forEach(v => state.fmt.add(v));
+  (p.get("a") || "").split(",").filter(Boolean).forEach(v => state.aud.add(v));
+  state.hi = p.get("hi") === "1";
+})();
+function writeURL(){
+  const p = new URLSearchParams();
+  if(state.q) p.set("q", state.q);
+  if(state.fmt.size) p.set("f", [...state.fmt].join(","));
+  if(state.aud.size) p.set("a", [...state.aud].join(","));
+  if(state.hi) p.set("hi", "1");
+  const s = p.toString();
+  history.replaceState(null, "", s ? "?" + s + location.hash : location.pathname + location.hash);
+}
+const filtering = () => state.fmt.size || state.aud.size || state.hi;
+const passes = m =>
+  (!state.fmt.size || (m.fmt || []).some(f => state.fmt.has(f))) &&
+  (!state.aud.size || (m.aud || []).some(a => state.aud.has(a))) &&
+  (!state.hi || m.hi);
+
+/* --- cards ------------------------------------------------------------------- */
+function card(m, o = {}){
+  const toks = o.toks || [];
+  const ext = /^https?:/.test(m.href);
+  const flags =
+    ((m.fmt || []).includes("3d") && m.type !== "3D model" ? '<span class="flag">3D</span>' : "") +
+    (m.hi ? '<span class="flag hi" title="Has Hindi">हिन्दी</span>' : "") +
+    (m.status === "invite" ? '<span class="flag lock">By invitation</span>' : "");
+  const vt = (o.big ? "f-" : "c-") + m.ref.toLowerCase();
+  return `<article class="card${o.big ? " big" : ""}${o.pre ? " pre" : ""}" style="--accent:var(--${esc(m.accent)});view-transition-name:${vt}">
+    ${o.why ? `<p class="why">${esc(o.why)}</p>` : ""}
+    <p class="meta"><span class="ref">${esc(m.ref)}</span><span class="kind">${esc(m.type)}</span>${flags}</p>
+    <h3><a class="stretch" href="${esc(m.href)}"${ext ? ' rel="noopener"' : ""}>${hl(m.title, toks)}</a></h3>
+    <p class="blurb">${hl(m.blurb, toks)}</p>
+    ${m.chips && m.chips.length ? `<ul class="chips">${m.chips.slice(0, o.big ? 6 : 5).map(c => `<li>${hl(c, toks)}</li>`).join("")}</ul>` : ""}
+    <div class="foot"><span class="scope">${esc(m.scope || "")}</span><span class="go">${esc(m.action)} ${ext ? EXT : ARROW}</span></div>
+  </article>`;
+}
+
+/* --- static parts built once: tiles, filters, jump nav, stats, A-Z --------- */
+$("#tiles").innerHTML = SECTIONS.map(s => `
+  <a class="tile" href="#sec-${s.id}" data-sec="${s.id}" style="--accent:var(--${s.accent})">
+    <span class="ico">${icon(s.icon)}</span>
+    <span><span class="k">${esc(s.kicker)}</span><span class="t">${esc(s.title)}</span>
+    <span class="d">${esc(s.desc)}</span>
+    <span class="n">${s.tools.length} tools ${ARROW}</span></span>
+  </a>`).join("");
+
+const count = (fn) => MODULES.filter(fn).length;
+$("#filters").innerHTML =
+  `<div class="fgroup" role="group" aria-label="Format"><span class="flab">Format</span>` +
+  FORMATS.map(([k, l]) => `<button class="chip" type="button" data-f="${k}" aria-pressed="false">${l}<span class="c">${count(m => (m.fmt || []).includes(k))}</span></button>`).join("") +
+  `</div><span class="fsep" aria-hidden="true"></span><div class="fgroup" role="group" aria-label="For"><span class="flab">For</span>` +
+  AUDIENCES.map(([k, l]) => `<button class="chip" type="button" data-a="${k}" aria-pressed="false">${l}</button>`).join("") +
+  `</div><span class="fsep" aria-hidden="true"></span>` +
+  `<button class="chip" type="button" data-hi aria-pressed="false">हिन्दी available<span class="c">${count(m => m.hi)}</span></button>`;
+
+$("#jump").insertAdjacentHTML("beforeend", SECTIONS.map(s =>
+  `<a href="#sec-${s.id}" data-sec="${s.id}" style="--ja:var(--${s.accent})">${esc(s.title)}</a>`).join(""));
+
+$("#stats").innerHTML = [
+  [MODULES.length, "free tools"],
+  [count(m => (m.fmt || []).includes("3d")), "in 3D"],
+  [count(m => (m.fmt || []).includes("sim")), "simulations"],
+  [count(m => m.hi), "with हिन्दी"]
+].map(([n, l]) => `<li><b data-n="${n}">${n}</b>${l}</li>`).join("");
+
+$("#az").innerHTML = [...MODULES].sort((a, b) => a.ref.localeCompare(b.ref)).map(m =>
+  `<li><span>${esc(m.ref)}</span><a href="${esc(m.href)}">${esc(m.title)}</a></li>`).join("");
+
+$("#try").innerHTML = SUGGEST.map(s => `<button class="chip" type="button" data-try="${esc(s)}">${esc(s)}</button>`).join("");
+
+/* --- render the list --------------------------------------------------------- */
+let firstRender = true;
+function renderList(){
+  const pool = MODULES.filter(passes);
+  const q = state.q.trim();
+  const tb = $("#toolbar");
+  tb.classList.toggle("q", !!q);
+  $("#searchbox").classList.toggle("has", !!q);
+  $("#reset").classList.toggle("on", !!q || !!filtering());
+  document.querySelectorAll("[data-f]").forEach(b => b.setAttribute("aria-pressed", state.fmt.has(b.dataset.f)));
+  document.querySelectorAll("[data-a]").forEach(b => b.setAttribute("aria-pressed", state.aud.has(b.dataset.a)));
+  document.querySelector("[data-hi]").setAttribute("aria-pressed", state.hi);
+
+  const pre = firstRender && !REDUCE;
+  let shown = 0, msg = "";
+
+  if(q){
+    const r = search(q, pool);
+    shown = r.list.length;
+    $("#featured").hidden = true;
+    $("#groups").innerHTML = shown ? `<section class="group" style="--accent:var(--violet)">
+        <div class="grid">${r.list.map(m => card(m, { toks:r.toks })).join("")}</div></section>` : "";
+    msg = shown
+      ? (r.partial ? `No tool matches every word. Showing <b>${shown}</b> that match some of “${esc(q)}”.`
+                   : `<b>${shown}</b> ${shown === 1 ? "tool matches" : "tools match"} “${esc(q)}”, best first.`)
+      : "";
+  } else {
+    $("#featured").hidden = !!filtering();
+    $("#feat-grid").innerHTML = FEATURED.map(f => BY_REF.get(f.ref)).filter(Boolean)
+      .map((m, i) => card(m, { big:true, why:FEATURED[i].why, pre })).join("");
+    $("#groups").innerHTML = SECTIONS.map(s => {
+      const list = s.tools.map(r => BY_REF.get(r)).filter(m => m && passes(m));
+      shown += list.length;
+      if(!list.length) return "";
+      return `<section class="group" id="sec-${s.id}" data-sec="${s.id}" style="--accent:var(--${s.accent})" aria-labelledby="h-${s.id}">
+        <div class="ghead" style="view-transition-name:h-${s.id}">
+          <span class="ico">${icon(s.icon)}</span>
+          <div><h2 id="h-${s.id}">${esc(s.title)}</h2><p>${esc(s.desc)}</p></div>
+          <span class="cnt">${list.length}${list.length !== s.tools.length ? " of " + s.tools.length : ""} ${s.tools.length === 1 ? "tool" : "tools"}</span>
+        </div>
+        <div class="grid">${list.map(m => card(m, { pre })).join("")}</div>
+      </section>`;
+    }).join("");
+    msg = filtering() ? `Showing <b>${shown}</b> of ${MODULES.length} tools.`
+                      : `<b>${MODULES.length}</b> tools in ${SECTIONS.length} collections. Search, or filter by format and level.`;
+  }
+  $("#status").innerHTML = msg;
+  $("#empty").hidden = shown > 0;
+  observeCards(pre);
+  spy();
+  firstRender = false;
+}
+
+/* change the list; where the browser supports it, cards morph to their new places */
+function update(){
+  writeURL();
+  if(document.startViewTransition && !REDUCE && !firstRender) document.startViewTransition(renderList);
+  else renderList();
+}
+
+/* --- cards arrive as they scroll in ------------------------------------------ */
+let cardIO = null;
+function observeCards(pre){
+  const cards = document.querySelectorAll(".card.pre:not(.in)");
+  if(!pre || !("IntersectionObserver" in window)){ cards.forEach(c => c.classList.add("in")); return; }
+  cardIO = cardIO || new IntersectionObserver(rows => rows.forEach(r => {
+    if(!r.isIntersecting) return;
+    const sib = [...r.target.parentNode.children].indexOf(r.target);
+    r.target.style.transitionDelay = (Math.min(sib, 5) * 0.07) + "s";
+    r.target.classList.add("in");
+    cardIO.unobserve(r.target);
+    setTimeout(() => { r.target.style.transitionDelay = ""; }, 900);
+  }), { rootMargin:"0px 0px -8% 0px", threshold:0.06 });
+  cards.forEach(c => cardIO.observe(c));
+  setTimeout(() => document.querySelectorAll(".card.pre:not(.in)").forEach(c => c.classList.add("in")), 4000);
+}
+
+/* --- the jump nav follows the section in view ------------------------------- */
+let spyIO = null;
+const ind = $("#ind");
+function moveInd(id){
+  const a = document.querySelector(`#jump a[data-sec="${id}"]`);
+  document.querySelectorAll("#jump a").forEach(x => x.classList.toggle("on", x === a));
+  if(!a){ ind.style.opacity = 0; return; }
+  ind.style.opacity = 1;
+  ind.style.width = a.offsetWidth + "px";
+  ind.style.transform = `translateX(${a.offsetLeft}px)`;
+  ind.style.setProperty("--ia", getComputedStyle(a).getPropertyValue("--ja"));
+}
+function spy(){
+  if(!("IntersectionObserver" in window)) return;
+  if(spyIO) spyIO.disconnect();
+  const vis = new Map();
+  spyIO = new IntersectionObserver(rows => {
+    rows.forEach(r => vis.set(r.target.dataset.sec, r.isIntersecting ? r.intersectionRatio : 0));
+    const top = SECTIONS.map(s => s.id).find(id => (vis.get(id) || 0) > 0);
+    moveInd(top);
+  }, { rootMargin:`-${parseInt(getComputedStyle(document.documentElement).getPropertyValue("--tb")) + 10}px 0px -55% 0px`, threshold:[0, .01] });
+  document.querySelectorAll(".group[data-sec]").forEach(g => spyIO.observe(g));
+}
+
+/* --- controls ------------------------------------------------------------------ */
+const qIn = $("#q");
+qIn.value = state.q;
+let deb;
+qIn.addEventListener("input", () => {
+  clearTimeout(deb);
+  deb = setTimeout(() => { state.q = qIn.value; update(); }, 140);
+});
+qIn.addEventListener("keydown", e => {
+  if(e.key === "Escape"){ qIn.value = ""; state.q = ""; update(); }
+  if(e.key === "Enter"){ const first = document.querySelector("#groups .card a"); if(first && state.q) first.focus(); }
+});
+$("#clear").addEventListener("click", () => { qIn.value = ""; state.q = ""; update(); qIn.focus(); });
+$("#reset").addEventListener("click", () => {
+  qIn.value = ""; state.q = ""; state.fmt.clear(); state.aud.clear(); state.hi = false; update();
+});
+$("#filters").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  if(b.dataset.f){ state.fmt.has(b.dataset.f) ? state.fmt.delete(b.dataset.f) : state.fmt.add(b.dataset.f); }
+  else if(b.dataset.a){ state.aud.has(b.dataset.a) ? state.aud.delete(b.dataset.a) : state.aud.add(b.dataset.a); }
+  else if(b.hasAttribute("data-hi")){ state.hi = !state.hi; }
+  update();
+});
+$("#try").addEventListener("click", e => {
+  const b = e.target.closest("[data-try]"); if(!b) return;
+  state.fmt.clear(); state.aud.clear(); state.hi = false;
+  qIn.value = state.q = b.dataset.try; update();
+});
+/* a collection tile clears any search first, so its section is there to land on */
+document.addEventListener("click", e => {
+  const a = e.target.closest("a[data-sec]");
+  if(!a) return;
+  if(state.q || filtering()){
+    e.preventDefault();
+    qIn.value = ""; state.q = ""; state.fmt.clear(); state.aud.clear(); state.hi = false;
+    writeURL(); renderList();
+    requestAnimationFrame(() => document.getElementById("sec-" + a.dataset.sec)?.scrollIntoView({ behavior:REDUCE ? "auto" : "smooth" }));
+  }
+});
+document.querySelectorAll("[data-focus-search]").forEach(a => a.addEventListener("click", () =>
+  setTimeout(() => qIn.focus({ preventScroll:true }), REDUCE ? 0 : 450)));
+/* "/" or Ctrl+K jumps to the search */
+document.addEventListener("keydown", e => {
+  const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) || document.activeElement.isContentEditable;
+  if((e.key === "/" && !typing) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k")){
+    e.preventDefault();
+    $("#tools").scrollIntoView({ behavior:REDUCE ? "auto" : "smooth" });
+    setTimeout(() => qIn.focus({ preventScroll:true }), REDUCE ? 0 : 350);
+  }
+});
+/* the pointer light on each card */
+document.addEventListener("pointermove", e => {
+  const c = e.target.closest && e.target.closest(".card");
+  if(!c) return;
+  const r = c.getBoundingClientRect();
+  c.style.setProperty("--mx", (e.clientX - r.left) + "px");
+  c.style.setProperty("--my", (e.clientY - r.top) + "px");
+}, { passive:true });
+
+/* --- toolbar: exact height for scroll offsets, and a shadow once it sticks --- */
+(function toolbar(){
+  const tb = $("#toolbar");
+  const setH = () => document.documentElement.style.setProperty("--tb", tb.offsetHeight + "px");
+  setH();
+  if("ResizeObserver" in window) new ResizeObserver(setH).observe(tb);
+  addEventListener("scroll", () => tb.classList.toggle("stuck", tb.getBoundingClientRect().top <= 0.5), { passive:true });
+  addEventListener("resize", () => { const on = document.querySelector("#jump a.on"); if(on) moveInd(on.dataset.sec); });
+})();
+
+/* --- progress bar where scroll-driven animation is not supported ------------ */
+if(!CSS.supports("animation-timeline: scroll()")){
+  const p = $("#progress");
+  const set = () => { const h = document.documentElement.scrollHeight - innerHeight; p.style.setProperty("--p", h > 0 ? scrollY / h : 0); };
+  addEventListener("scroll", set, { passive:true }); set();
+}
+
+/* --- the changing verb in the hero ------------------------------------------ */
+(function rotator(){
+  const rot = $("#rot");
+  if(!rot) return;
+  const txt = rot.querySelector(".rot-t");
+  const VERBS = ["examine the survivor","describe the wound","open the body","read the poison","write the report","answer in court","teach the next doctor"];
+  let k = 0;
+  const meas = document.createElement("span");
+  meas.className = "rot-meas"; rot.parentNode.appendChild(meas);
+  const width = w => { meas.textContent = w; return meas.getBoundingClientRect().width; };
+  const fit = () => { rot.style.width = width(txt.textContent) + "px"; };
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(fit);
+  if(REDUCE) return;
+  setInterval(() => {
+    if(document.hidden) return;
+    k = (k + 1) % VERBS.length;
+    const w = VERBS[k];
+    rot.classList.add("out");
+    rot.style.width = width(w) + "px";
+    setTimeout(() => {
+      txt.textContent = w;
+      rot.classList.remove("out"); rot.classList.add("in");
+      requestAnimationFrame(() => requestAnimationFrame(() => rot.classList.remove("in")));
+    }, 300);
+  }, 2600);
+})();
+
+/* --- numbers count up once they are seen ------------------------------------ */
+(function countUp(){
+  const els = document.querySelectorAll("#stats b[data-n]");
+  if(REDUCE || !("IntersectionObserver" in window)) return;
+  els.forEach(el => el.textContent = "0");
+  const io = new IntersectionObserver(rows => rows.forEach(r => {
+    if(!r.isIntersecting) return;
+    io.unobserve(r.target);
+    const n = +r.target.dataset.n, t0 = performance.now(), dur = 1100;
+    const step = t => {
+      const x = Math.min(1, (t - t0) / dur);
+      r.target.textContent = Math.round(n * (1 - Math.pow(1 - x, 3)));
+      if(x < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }));
+  els.forEach(el => io.observe(el));
+})();
+
+/* --- motion off: stop the morphing blob -------------------------------------- */
+if(REDUCE) document.querySelectorAll("animate.morph").forEach(a => a.remove());
+
+/* --- the conference notice removes itself when the conference is over ------- */
+(function expire(){
+  const n = $("#notice");
+  if(n && n.dataset.until && Date.now() > new Date(n.dataset.until + "T23:59:59+05:30").getTime()) n.remove();
+})();
+
+document.querySelectorAll(".year").forEach(el => el.textContent = new Date().getFullYear());
+renderList();
+/* a shared link with a search or filter in it opens at the results */
+if((state.q || filtering()) && !location.hash) requestAnimationFrame(() => $("#tools").scrollIntoView());
+
+/* ==========================================================================
+   THE HAND LENS: a short tour, one stop per collection, written from SECTIONS.
+   Dismissing it is remembered for the tab only. Nothing is stored about anyone.
    ========================================================================== */
 (function lens(){
-  const KEY = 'fmt-lens-dismissed';
-  const guide  = document.getElementById('guide');
-  const bubble = document.getElementById('bubble');
-  const btn    = document.getElementById('g-lens');
-  const stepEl = document.getElementById('g-step');
-  const sayEl  = document.getElementById('g-say');
-  const next   = document.getElementById('g-next');
-  const open   = document.getElementById('g-open');
-  const shut   = document.getElementById('g-shut');
-  if(!guide) return;
-
-  const SCRIPT = [
-    { ref:null, say:'I am the hand lens. Eight tools sit in the register below. Tap Next and I will take you through them.' },
-    { ref:'FMT-01', say:'FMT-01 is the whole pathway for a sexual violence survivor, from consent through to deposition. Start here if you are on casualty tonight.' },
-    { ref:'FMT-02', say:'FMT-02 drills the order of the examination, and makes you set aside anything prohibited or not indicated in that case.' },
-    { ref:'FMT-03', say:'FMT-03 maps the old IPC, CrPC and IEA numbers onto the new ones. A hundred and nineteen cards, learn mode and quiz mode.' },
-    { ref:'FMT-04', say:'FMT-04 is the long read on consent: who may give it, where it fails, and what has to be written down.' },
-    { ref:'FMT-05', say:'FMT-05 builds an injury description finding by finding and leaves every gap standing in it. That is how it will look in cross-examination.' },
-    { ref:'FMT-06', say:'FMT-06 takes fifteen organs apart. One accepted technique each at MBBS level, the alternatives and the measurements at MD.' },
-    { ref:'FMT-07', say:'FMT-07 is for the teacher. It shows how to run a simulation without a real patient, and how to run the discussion that follows it. It opens by invitation, with a word from the faculty.' },
-    { ref:'FMT-08', say:'FMT-08 is for the examiner. It runs an OSCE or OSPE on tablets, keeps the answers off them, and marks as the students finish. Students are known only by made-up roll numbers.' },
-    { ref:null, say:'That is the register. All of it is free, it runs offline once loaded, and it prints. Close me whenever you like.' }
+  const KEY = "fmt-lens-dismissed";
+  const guide = $("#guide"), bubble = $("#bubble"), btn = $("#g-lens");
+  const stepEl = $("#g-step"), sayEl = $("#g-say"), next = $("#g-next"), shut = $("#g-shut");
+  const STOPS = [
+    { label:"The Workbench", say:`I am the hand lens. There are ${MODULES.length} tools here, in ${SECTIONS.length} collections. Tap Next and I will take you through them.` },
+    ...SECTIONS.map(s => ({ sec:s.id, label:s.title, say:s.lens })),
+    { label:"One more thing", say:"Looking for something particular? Press / and type it: hanging, POCSO, IPC 304A, a poison or a section number. Everything here is free and needs no sign-in." }
   ];
-
   let i = 0, shown = false;
-  const store = {
-    get(){ try{ return sessionStorage.getItem(KEY); }catch(e){ return null; } },
-    set(){ try{ sessionStorage.setItem(KEY,'1'); }catch(e){} }
-  };
-  if(store.get()) return;
-
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  setTimeout(() => { guide.classList.add('on'); }, reduce ? 0 : 1900);
-
-  function cardFor(ref){
-    return [...document.querySelectorAll('.entry')].find(
-      el => el.querySelector('.tick .num')?.textContent.trim() === ref);
-  }
+  try{ if(sessionStorage.getItem(KEY)) return; }catch(e){}
+  setTimeout(() => guide.classList.add("on"), REDUCE ? 0 : 2600);
 
   function render(){
-    const s = SCRIPT[i];
-    stepEl.textContent = s.ref ? s.ref : (i === 0 ? 'The register' : 'That is all of it');
+    const s = STOPS[i];
+    stepEl.textContent = s.label;
     sayEl.textContent = s.say;
-    next.textContent = i >= SCRIPT.length - 1 ? 'Start again' : 'Next';
-    open.hidden = !s.ref;
-
-    document.querySelectorAll('.entry.spot').forEach(el => el.classList.remove('spot'));
-    if(s.ref){
-      const card = cardFor(s.ref);
-      if(card){
-        card.classList.add('spot');
-        card.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block:'center' });
-      }
+    next.textContent = i >= STOPS.length - 1 ? "Start again" : "Next";
+    document.querySelectorAll(".ghead.spot").forEach(el => el.classList.remove("spot"));
+    if(s.sec){
+      if(state.q || filtering()){ qIn.value = ""; state.q = ""; state.fmt.clear(); state.aud.clear(); state.hi = false; writeURL(); renderList(); }
+      const g = document.getElementById("sec-" + s.sec);
+      if(g){ g.querySelector(".ghead").classList.add("spot"); g.scrollIntoView({ behavior:REDUCE ? "auto" : "smooth", block:"start" }); }
     }
   }
-
   function show(on){
-    shown = on;
-    bubble.hidden = !on;
-    if(on){ bubble.style.animation = 'none'; void bubble.offsetWidth; bubble.style.animation = ''; }
-    btn.setAttribute('aria-expanded', String(on));
-    if(on) render();
-    else document.querySelectorAll('.entry.spot').forEach(el => el.classList.remove('spot'));
+    shown = on; bubble.hidden = !on; btn.setAttribute("aria-expanded", String(on));
+    if(on){ bubble.style.animation = "none"; void bubble.offsetWidth; bubble.style.animation = ""; render(); }
+    else document.querySelectorAll(".ghead.spot").forEach(el => el.classList.remove("spot"));
   }
+  btn.addEventListener("click", () => show(!shown));
+  next.addEventListener("click", () => { i = (i + 1) % STOPS.length; render(); });
+  shut.addEventListener("click", () => { try{ sessionStorage.setItem(KEY, "1"); }catch(e){} guide.classList.remove("on"); });
+  document.addEventListener("keydown", e => { if(e.key === "Escape" && shown) show(false); });
 
-  btn.addEventListener('click', () => show(!shown));
-  next.addEventListener('click', () => { i = (i + 1) % SCRIPT.length; render(); });
-  open.addEventListener('click', () => {
-    const card = cardFor(SCRIPT[i].ref);
-    const a = card && card.querySelector('h3 a');
-    if(a) window.location.href = a.getAttribute('href');
-  });
-  shut.addEventListener('click', () => { store.set(); guide.classList.remove('on'); });
-  document.addEventListener('keydown', e => { if(e.key === 'Escape' && shown) show(false); });
-
-  /* the eyes follow the pointer, a little */
-  const pupils = document.getElementById('g-pupils');
-  if(pupils && !reduce && matchMedia('(pointer:fine)').matches){
-    addEventListener('mousemove', e => {
+  const pupils = $("#g-pupils");
+  if(pupils && !REDUCE && matchMedia("(pointer:fine)").matches){
+    addEventListener("mousemove", e => {
       const r = btn.getBoundingClientRect();
-      const dx = e.clientX - (r.left + r.width * .45);
-      const dy = e.clientY - (r.top  + r.height * .42);
-      const d  = Math.hypot(dx, dy) || 1;
-      const k  = Math.min(d, 260) / 260 * 3.2;
-      pupils.style.transform = `translate(${(dx/d*k).toFixed(2)}px, ${(dy/d*k).toFixed(2)}px)`;
+      const dx = e.clientX - (r.left + r.width * .45), dy = e.clientY - (r.top + r.height * .42);
+      const d = Math.hypot(dx, dy) || 1, k = Math.min(d, 260) / 260 * 3.2;
+      pupils.style.transform = `translate(${(dx / d * k).toFixed(2)}px, ${(dy / d * k).toFixed(2)}px)`;
     }, { passive:true });
   }
 })();
-
-/* --- copyright year -------------------------------------------------------- */
-document.querySelectorAll('.year').forEach(el => el.textContent = new Date().getFullYear());
 </script>
 
 <!-- visit counter: an odometer for this page and for the whole Workbench.
@@ -1542,18 +1562,12 @@ document.querySelectorAll('.year').forEach(el => el.textContent = new Date().get
   <div class="fw-dial"><span class="fw-lab">The Workbench</span><span class="fw-reels" id="fw-site"></span></div>
 </div>
 <style>
-.fw-visits{
-  display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;
-  margin:0;padding:22px 20px 30px;
-  font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
-}
+.fw-visits{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;margin:0;padding:22px 20px 30px;
+  font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;color:var(--ink-2);background:#F0ECFC}
 .fw-dial{display:flex;align-items:center;gap:9px}
 .fw-lab{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.55}
 .fw-reels{display:inline-flex;gap:2px}
-.fw-reel{
-  position:relative;overflow:hidden;width:1.05em;height:1.55em;border-radius:3px;
-  font-size:16px;line-height:1.55em;text-align:center;
-}
+.fw-reel{position:relative;overflow:hidden;width:1.05em;height:1.55em;border-radius:3px;font-size:16px;line-height:1.55em;text-align:center}
 .fw-reel::before{content:"";position:absolute;inset:0;background:currentColor;opacity:.07;border-radius:3px}
 .fw-reel .fw-strip{position:absolute;left:0;right:0;top:0;z-index:1;transition:transform 1.05s cubic-bezier(.16,.84,.26,1)}
 .fw-reel .fw-strip i{display:block;height:1.55em;font-style:normal;opacity:.85}
@@ -1574,7 +1588,6 @@ document.querySelectorAll('.year').forEach(el => el.textContent = new Date().get
   var page=(location.pathname.replace(/^\/|\/$|index\.html$/g,"")||"home").replace(/[^A-Za-z0-9_-]+/g,"-").slice(0,80);
   var box=document.getElementById("fw-visits");
   var got={};
-
   function docPath(k){ return "projects/"+PROJECT+"/databases/(default)/documents/counters/"+k; }
   function post(body){
     return fetch(base+":commit?key="+KEY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})
@@ -1593,8 +1606,6 @@ document.querySelectorAll('.year').forEach(el => el.textContent = new Date().get
   }
   function seen(){ try{ return sessionStorage.getItem("fw-counted:"+page)==="1"; }catch(e){ return false; } }
   function mark(){ try{ sessionStorage.setItem("fw-counted:"+page,"1"); }catch(e){} }
-
-  // Each digit is a reel of 0 to 9 that rolls to its place.
   function roll(el,n){
     var s=String(Math.max(0,Math.round(n)));
     el.innerHTML=s.split("").map(function(){
@@ -1602,11 +1613,9 @@ document.querySelectorAll('.year').forEach(el => el.textContent = new Date().get
         "0123456789".split("").map(function(d){ return "<i>"+d+"</i>"; }).join("")+"</span></span>";
     }).join("");
     var strips=el.querySelectorAll(".fw-strip");
-    requestAnimationFrame(function(){
-      requestAnimationFrame(function(){
-        s.split("").forEach(function(d,i){ strips[i].style.transform="translateY(-"+(Number(d)*1.55)+"em)"; });
-      });
-    });
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){
+      s.split("").forEach(function(d,i){ strips[i].style.transform="translateY(-"+(Number(d)*1.55)+"em)"; });
+    }); });
   }
   function show(k,n){
     got[k]=n;
@@ -1615,7 +1624,6 @@ document.querySelectorAll('.year').forEach(el => el.textContent = new Date().get
     if(k==="site") roll(document.getElementById("fw-site"),n);
   }
   function fail(){ if(!(got.page>0||got.site>0)) box.hidden=true; }
-
   if(seen()){
     read(page).then(function(n){ show("page",n); }).catch(fail);
     read("_site").then(function(n){ show("site",n); }).catch(fail);

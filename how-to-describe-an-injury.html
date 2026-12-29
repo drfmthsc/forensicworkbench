@@ -473,7 +473,7 @@ th{background:var(--shade);font-size:11px;text-transform:uppercase;letter-spacin
 
   <div class="box">
     <p><strong>Where a burn or a corrosive is concerned</strong>, the routes to grievous are narrower. A corrosive does not fracture bone or knock out teeth; it reaches grievous through the eye, the face, a contracture across a joint, danger to life, and the fifteen-day limb. A burn is the same, reaching grievous through the area involved, the face, a contracture, the eye and the fifteen days, and not through fractures or avulsions. On area alone, danger to life is reached at forty per cent or more.</p>
-    <p>An abrasion of any size will not fracture, avulse or blind. What it can do is disfigure the face and keep someone off work. A bite can avulse tissue and disfigure a face; it will not fracture bone. A ligature mark points at danger to life, at disfiguration, and at hearing where the vessels of the neck were involved.</p>
+    <p>An abrasion is a surface injury: by itself it does not fracture, avulse or blind, though the same blow may have caused a deeper injury that you describe and classify separately. What it can do is disfigure the face and keep someone off work. A human bite can avulse tissue and disfigure a face; it seldom fractures bone, though an animal bite can. A ligature mark points at danger to life, at disfiguration, and at hearing where the vessels of the neck were involved.</p>
   </div>
 
   <h3>How old is the injury</h3>
@@ -1089,7 +1089,7 @@ const A = {
     'guessed. Working region by region also stops the two commonest errors: counting simple redness towards the ' +
     'total, and adding the front and back of a limb twice. In a child the proportions differ \u2014 the head is ' +
     'much larger and the legs smaller \u2014 so Lund and Browder is used instead, and saying which method you ' +
-    'applied matters as much as the figure. Two figures decide the nature: at 30% and above the burn is grievous, and at 40% and above it is taken to endanger life as well. Past about 60% the record turns itself round and lists the areas SPARED instead, because by then that is the shorter statement and the more useful one.',
+    'applied matters as much as the figure. Two working figures guide the nature: at 30% and above the burn is usually held grievous, and at 40% and above it is usually taken to endanger life as well. These are teaching conventions, not figures set by law: depth, age, inhalation injury and the patient\u2019s condition can move the opinion either way. Past about 60% the record turns itself round and lists the areas SPARED instead, because by then that is the shorter statement and the more useful one.',
   frag:()=>{
     const rows = burnParts(); if(!rows.length) return '';
     const total = Math.round(burnTotal()*10)/10;
@@ -1594,7 +1594,7 @@ const CLAUSE_TEXT = {
   x7:'The eye destroyed, or its sight permanently lost — the commonest route to grievous where a corrosive has reached the face',
   x8:'The eye injured with vision impaired, permanence not yet assessable (review at 6 weeks)'},
  burn:{
-  x1:'Hurt that endangers life. The burn is extensive, hot air or smoke has been breathed in, or the patient is in shock. On area alone this is reached at 40% or more',
+  x1:'Hurt that endangers life. The burn is extensive, hot air or smoke has been breathed in, or the patient is in shock. On area alone this is usually taken as 40% or more, by teaching convention rather than law',
   x7:'Permanent privation of the sight of an eye. The eye is destroyed or removed, or the sight will not return',
   x11:'Permanent disfiguration of the head or face. The scarring is already established',
   x8:'Permanent privation of the sight of an eye, not yet assessable. Vision is impaired. Review at 6 weeks',
@@ -1642,10 +1642,10 @@ const CLAUSES_WHY = {
  corrosive: 'A corrosive does not fracture bone or knock out teeth. Its routes to grievous are the eye, the face, a contracture across a joint, danger to life, and the fifteen-day limb.',
  burn:      'A burn reaches grievous through the area, the face, a contracture, the eye and the fifteen-day limb \u2014 not through fractures or avulsions.',
  scald:     'The same routes as a burn.',
- abrasion:  'An abrasion of any size will not fracture, avulse or blind. What it can do is disfigure the face and keep someone off work.',
+ abrasion:  'An abrasion is a surface injury: by itself it does not fracture, avulse or blind, though the same blow may have caused a deeper injury that you describe and classify separately. What it can do is disfigure the face and keep someone off work.',
  injection: 'A needle puncture engages very little on its own. What was injected is the question, and that is not on this list.',
  scar:      'A scar is the record of an old injury, so what matters is what it left behind \u2014 loss, impairment, disfiguration.',
- bite:      'A bite can avulse tissue and disfigure a face. It will not fracture bone.',
+ bite:      'A human bite can avulse tissue and disfigure a face. It seldom fractures bone, though an animal bite can.',
  ligature:  'A ligature mark points at danger to life, at disfiguration, and at hearing where the neck vessels were involved.'
 };
 
@@ -2270,7 +2270,7 @@ function opNature(t){
       if(!grievous.includes('Eighth')) grievous.push('Eighth');
       dangerous = true;
       g.push(['Area involved', pct+'% of the body surface',
-        'At 40% and above the '+what+' is taken to endanger life, which is the first limb of the Eighth clause. That ' +
+        'At 40% and above the '+what+' is usually taken to endanger life (a teaching convention, not a figure set by law), which is the first limb of the Eighth clause. That ' +
         'makes it grievous, and dangerous to life as well \u2014 two separate statements, and the certificate ' +
         'should carry both.']);
     } else if(pct >= 30){

@@ -27,27 +27,42 @@ together, or the links break.
 ## Adding a new resource
 
 1. Put the `.html` file in the repo root. Use a lowercase, hyphenated filename.
-2. Open `index.html`, scroll to the `<script>` block near the bottom, and add one entry
-   to the `MODULES` list:
+2. Open `index.html` and find the `<script>` block near the bottom. The home page is built
+   from three lists there: `MODULES` (every tool), `SECTIONS` (the collections and their
+   order) and `FEATURED` (the three "start here" cards). Add one entry to `MODULES`:
 
 ```js
 {
-  ref:    "FMT-03",              // catalogue number in the docket column
+  ref:    "FMT-31",              // permanent catalogue number: never renumber or reuse
   type:   "Interactive drill",   // what kind of resource it is
   accent: "moss",                // spine colour: clay | teal | moss | slate | seal | gold
-  scope:  "5 scenarios",         // small line under the format
+  scope:  "5 scenarios",         // small line at the foot of the card
   title:  "Title of the resource",
   blurb:  "One or two sentences on what it does.",
   chips:  ["Topic", "Topic", "Topic"],   // or [] for none
   href:   "your-file.html",
-  action: "Start the drill"      // link text, written as an action
+  action: "Start the drill",     // link text, written as an action
+  fmt:    ["quiz"],              // filters: 3d | sim | quiz | notes | tool
+  aud:    ["mbbs", "pg"],        // filters: mbbs | pg | faculty | clinician
+  hi:     false,                 // true if a Hindi version exists
+  keys:   "extra search words, synonyms, old and new section numbers"
 }
 ```
 
-The entry count updates on its own. Nothing else needs changing.
+3. Add its `ref` to one collection's `refs` list in `SECTIONS`. The position in that list
+   is the position on the page. A tool left out of every collection still appears (in
+   the last one) and the browser console warns you.
 
-Keep the placeholder slot at the bottom of the register (`FMT-03` in the markup) pointing
-at the *next* unwritten number, or delete that block if you would rather not show it.
+Counts, filters, the A to Z list, search, the jump bar, structured data for search
+engines and the hand-lens tour all update on their own. Open the page with the browser
+console showing: a self-check reports duplicate refs, missing fields or unknown refs.
+
+To reorder tools, reorder the `refs` lists in `SECTIONS`. To reorder collections, reorder
+`SECTIONS`. To change the "start here" cards, edit `FEATURED`. Never change a tool's
+`ref`: citations and the licence page use it.
+
+Search terms and filters are kept in the address (`?q=hanging`, `?f=3d&hi=1`), so a
+filtered view can be shared as a link.
 
 ## Before you publish
 
