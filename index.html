@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Forensic Medicine Workbench: Free FMT Notes, Tools &amp; 3D Autopsy</title>
-<meta name="description" content="Free forensic medicine and toxicology (FMT) resources for MBBS students, residents and doctors: notes, drills, simulations and 3D autopsy models, aligned with BNS, BNSS and BSA 2023. Search 30 tools by topic.">
+<meta name="description" content="Free forensic medicine and toxicology (FMT) resources for MBBS students, residents and doctors: notes, drills, simulations and 3D autopsy models, aligned with BNS, BNSS and BSA 2023. Search 33 tools by topic.">
 <meta name="author" content="Dr Harvinder Singh Chhabra">
 <meta name="copyright" content="© 2026 Dr Harvinder Singh Chhabra">
 <meta name="license" content="https://creativecommons.org/licenses/by-nc-nd/4.0/">
@@ -742,6 +742,9 @@ footer a:hover{color:var(--clay)}
         <li><span>FMT-28</span><a href="negligence-enquiry/">Medical Negligence: An Enquiry Engine for the Medical Board</a></li>
         <li><span>FMT-29</span><a href="antibiotic-stewardship/">Antibiotic Stewardship Check</a></li>
         <li><span>FMT-30</span><a href="block-dossier/">The Block Dossier: Regional Anaesthesia</a></li>
+        <li><span>FMT-31</span><a href="ent-past-papers/">ENT Past Papers: SRHU MBBS Final Prof Part I</a></li>
+        <li><span>FMT-32</span><a href="ophthalmology-past-papers/">Ophthalmology Past Papers: SRHU MBBS Final Prof Part I</a></li>
+        <li><span>FMT-33</span><a href="fmt-survival-guide/">FMT Survival Guide: How to Write the Paper</a></li>
       </ol>
     </section>
 
@@ -797,9 +800,9 @@ footer a:hover{color:var(--clay)}
    Never renumber an existing FMT ref: citations and the licence use them.
 
    Fields
-     ref     "FMT-31"                    permanent catalogue number
+     ref     "FMT-34"                    permanent catalogue number
      type    "3D model"                  shown on the card
-     accent  clay|teal|moss|slate|seal|gold
+     accent  clay|teal|moss|slate|seal|gold|violet
      scope   "13 steps"                  small line on the card
      title, blurb, chips, href, action   as shown on the card
      fmt     formats, any of: 3d sim quiz notes tool       (filters)
@@ -1018,7 +1021,28 @@ const MODULES = [
     chips:["MD Anaesthesia","Flashcards","MCQs","Safe conduct","Dose calculator"],
     href:"block-dossier/", action:"Open the dossier",
     fmt:["notes","quiz","tool"], aud:["pg"],
-    keys:"nerve block regional anaesthesia anesthesia ultrasound brachial plexus local anaesthetic toxicity LAST" }
+    keys:"nerve block regional anaesthesia anesthesia ultrasound brachial plexus local anaesthetic toxicity LAST" },
+  { ref:"FMT-31", type:"Past papers", accent:"violet", scope:"2013 to 2022",
+    title:"ENT Past Papers: SRHU MBBS Final Prof Part I",
+    blurb:"Thirteen SRHU papers, university and sessional, sorted by topic so you can see what is asked most. Model answers, MCQ practice with explanations, flashcards and a progress tracker.",
+    chips:["Most-asked topics","Model answers","MCQs","Flashcards","Progress"],
+    href:"ent-past-papers/", action:"Open the ENT papers",
+    fmt:["quiz","notes"], aud:["mbbs"],
+    keys:"SRHU HIMS ENT otorhinolaryngology ear nose throat larynx past papers previous year questions PYQ final prof university exam" },
+  { ref:"FMT-32", type:"Past papers", accent:"violet", scope:"2013 to 2021",
+    title:"Ophthalmology Past Papers: SRHU MBBS Final Prof Part I",
+    blurb:"Twelve SRHU university sittings, sorted by topic so you can see what is asked most. Model answers, MCQ practice with explanations, flashcards and a progress tracker.",
+    chips:["Most-asked topics","Model answers","MCQs","Flashcards","Progress"],
+    href:"ophthalmology-past-papers/", action:"Open the eye papers",
+    fmt:["quiz","notes"], aud:["mbbs"],
+    keys:"SRHU HIMS ophthalmology eye past papers previous year questions PYQ final prof university exam" },
+  { ref:"FMT-33", type:"Exam guide", accent:"violet", scope:"11 question types",
+    title:"FMT Survival Guide: How to Write the Paper",
+    blurb:"How to set out an answer in the Forensic Medicine paper. Eleven question types, the order to write each one in, skeletons for common topics and a one-page cheat sheet for the night before.",
+    chips:["Give reason","Problem-based","Differentiate","Flowcharts","Cheat sheet"],
+    href:"fmt-survival-guide/", action:"Open the guide",
+    fmt:["notes"], aud:["mbbs"],
+    keys:"SRHU HIMS FMT exam answer writing technique structure marks theory paper medico-legal importance MLI" }
 ];
 
 /* Collections, in the order a doctor meets the work. The order of refs inside
@@ -1036,6 +1060,10 @@ const SECTIONS = [
     desc:"Notes arranged by the CBME topics, then flashcards, MCQs and recall drills to check that it stuck.",
     lens:"For the examination: the Reading Room first, then flashcards, MCQs and the old-to-new section numbers.",
     tools:["FMT-09","FMT-22","FMT-10","FMT-03","FMT-26"] },
+  { id:"srhu", kicker:"SRHU MBBS", title:"For SRHU students", accent:"violet", icon:"cap",
+    desc:"Past papers from your own university, sorted by topic with model answers, and a guide to writing the FMT paper.",
+    lens:"For SRHU students: the ENT and Ophthalmology past papers with model answers, and how to write the FMT paper.",
+    tools:["FMT-31","FMT-32","FMT-33"] },
   { id:"law", kicker:"Medical law", title:"Consent, negligence and the board", accent:"gold", icon:"scales",
     desc:"Valid consent, in the notes and at the bedside, and the enquiry when care is questioned.",
     lens:"Consent, explained for you and for the patient, and an engine for the Medical Board when negligence is alleged.",
@@ -1078,6 +1106,7 @@ const ICONS = {
   pulse:'<path d="M2 12h4l2.5-6 4 12 2.5-6H22"/>',
   blade:'<path d="M3 21 13.5 10.5"/><path d="M13.5 10.5 20 4c1.4 1.4 1.4 3.6 0 5l-4.5 4.5z"/><path d="m6 15 3 3"/>',
   book:'<path d="M3 5.5C6 4.3 9 4.4 12 6.5v13C9 17.4 6 17.3 3 18.5z"/><path d="M21 5.5c-3-1.2-6-1.1-9 1v13c3-2.1 6-2.2 9-1z"/>',
+  cap:'<path d="M12 5 2 10l10 5 10-5z"/><path d="M6 12v4.5c3.5 2.7 8.5 2.7 12 0V12M22 10v5.5"/>',
   scales:'<path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7 2 13a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>',
   board:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="m8 21 4-5 4 5M7 9h6M7 12h9"/>',
   heart:'<path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/><path d="M7.5 12h2.5l1-2 2 4 1-2h2.5"/>'

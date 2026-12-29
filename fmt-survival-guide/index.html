@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FMT Survival Guide · Dr Harvinder Singh Chhabra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#181613;
+    --ink-soft:#514c44;
+    --paper:#F1EEE4;
+    --card:#FFFDF7;
+    --hl:#FFD83D;          /* highlighter */
+    --stamp:#E0322A;       /* rubber stamp red */
+    --teal:#0FA98C;        /* medical pop */
+    --pen:#2340D6;         /* blue pen */
+    --line:#DED8C9;
+    --line-ink:#C6BFAE;
+    --shadow:0 2px 0 rgba(24,22,19,.05), 0 20px 44px -30px rgba(24,22,19,.5);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Inter",system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(var(--line) 1px, transparent 1px);
+    background-size:26px 26px;
+  }
+  .wrap{max-width:1000px;margin:0 auto;padding:0 22px 90px;position:relative;z-index:1;}
+  .watermark{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.05;}
+  @media print{.watermark{opacity:.07;}}
+  h1,h2,h3,h4{font-family:"Bricolage Grotesque",sans-serif;margin:0;line-height:1.02;letter-spacing:-.01em;}
+  .mono{font-family:"Space Mono",monospace;}
+
+  /* highlighter swipe */
+  .hl{background:linear-gradient(180deg,transparent 58%, var(--hl) 58%, var(--hl) 94%, transparent 94%);
+      padding:0 .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone;font-weight:600;}
+  .hl.teal{--hl:#8DE8D8;}
+  .scrawl{font-family:"Caveat",cursive;color:var(--pen);font-weight:700;}
+
+  /* ---- MLI rubber stamp (running gag) ---- */
+  .stamp{
+    display:inline-flex;align-items:center;gap:6px;font-family:"Space Mono",monospace;font-weight:700;
+    font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--stamp);
+    border:2px solid var(--stamp);border-radius:6px;padding:4px 8px;transform:rotate(-3deg);
+    background:rgba(224,50,42,.05);white-space:nowrap;
+  }
+  .stamp::before{content:"§";font-size:.9rem;line-height:1;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;background:var(--ink);color:#F5F2E8;border-radius:26px;
+    padding:52px 44px 46px;margin:26px 0 20px;overflow:hidden;box-shadow:var(--shadow);
+  }
+  .hero::after{content:"";position:absolute;inset:0;
+    background:radial-gradient(90% 120% at 100% 0,rgba(15,169,140,.22),transparent 55%);pointer-events:none;}
+  .hero .kicker{font-family:"Space Mono",monospace;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#F1B0AC;position:relative;}
+  .hero h1{font-size:clamp(2.4rem,7vw,4.6rem);font-weight:800;color:#fff;margin:16px 0 0;position:relative;}
+  .hero h1 .hl{color:var(--ink);}
+  .hero p{position:relative;max-width:600px;color:#D8D2C4;font-size:1.08rem;margin:20px 0 0;}
+  .hero .note{position:absolute;right:40px;top:44px;transform:rotate(6deg);text-align:right;color:#8DE8D8;font-family:"Caveat",cursive;font-weight:700;font-size:1.3rem;line-height:1.1;max-width:180px;}
+  .hero .note svg{display:block;margin:2px 0 0 auto;width:46px;height:46px;opacity:.85;}
+  @media(max-width:720px){.hero{padding:38px 26px;} .hero .note{display:none;}}
+
+  .printbtn{
+    position:fixed;right:20px;bottom:20px;z-index:60;background:var(--hl);
+    border:2px solid var(--ink);color:var(--ink);font-family:"Space Mono",monospace;font-weight:700;
+    font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;padding:12px 16px;border-radius:12px;
+    cursor:pointer;display:inline-flex;gap:8px;align-items:center;transition:.18s;
+    box-shadow:0 10px 26px -10px rgba(0,0,0,.55);
+  }
+  .printbtn:hover{transform:translateY(-2px);box-shadow:0 16px 30px -12px rgba(0,0,0,.6);}
+  .printbtn svg{width:15px;height:15px;}
+
+  /* ---------- golden rule + examiner ---------- */
+  .rule-strip{
+    display:grid;grid-template-columns:1.3fr 1fr;gap:18px;margin:0 0 42px;
+  }
+  @media(max-width:720px){.rule-strip{grid-template-columns:1fr;}}
+  .goldbox,.exambox{background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:22px 24px;box-shadow:var(--shadow);}
+  .goldbox .tag,.exambox .tag{font-family:"Space Mono",monospace;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);font-weight:700;}
+  .goldbox h3{font-size:1.5rem;margin:8px 0 8px;}
+  .goldbox p,.exambox p{margin:0;font-size:.94rem;color:var(--ink-soft);}
+  .exambox h3{font-size:1.15rem;margin:8px 0 8px;}
+  .exambox .who{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+  .exambox .face{width:44px;height:44px;border-radius:50%;background:var(--hl);border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex:none;}
+
+  /* ---------- section head ---------- */
+  .shead{display:flex;align-items:baseline;gap:14px;margin:56px 0 8px;flex-wrap:wrap;}
+  .shead h2{font-size:2rem;font-weight:800;}
+  .shead .cnt{font-family:"Space Mono",monospace;font-size:.72rem;letter-spacing:.14em;color:var(--stamp);text-transform:uppercase;}
+  .ssub{color:var(--ink-soft);font-size:.98rem;margin:0 0 24px;max-width:640px;}
+  .ssub .scrawl{font-size:1.15rem;}
+
+  /* ---------- card grid ---------- */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  @media(max-width:720px){.grid{grid-template-columns:1fr;}}
+  .card{
+    background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:22px 22px 20px;
+    box-shadow:var(--shadow);position:relative;transition:transform .16s ease;
+  }
+  .card:hover{transform:translateY(-3px) rotate(-.4deg);}
+  .card.wide{grid-column:1 / -1;}
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:4px;}
+  .persona{font-family:"Caveat",cursive;font-weight:700;color:var(--pen);font-size:1.35rem;line-height:1;transform:rotate(-2deg);}
+  .marks{font-family:"Bricolage Grotesque";font-weight:800;background:var(--ink);color:var(--hl);border-radius:11px;padding:6px 12px;font-size:1.1rem;flex:none;line-height:1;text-align:center;min-width:52px;}
+  .marks small{display:block;font-family:"Space Mono",monospace;font-size:.42rem;letter-spacing:.14em;color:#cfc7b3;margin-top:3px;}
+  .card h3{font-size:1.42rem;font-weight:800;margin:2px 0 10px;}
+  .joke{font-size:.92rem;color:var(--ink-soft);margin:0 0 16px;}
+
+  /* step pills */
+  .pills{display:flex;flex-wrap:wrap;align-items:center;gap:6px 5px;margin-bottom:14px;}
+  .pill{background:#fff;border:1.5px solid var(--line-ink);border-radius:8px;padding:6px 10px;font-size:.8rem;font-weight:600;color:var(--ink);}
+  .pill.go{border-color:var(--teal);background:#e5f8f3;color:#0a6b58;}
+  .sep{color:var(--line-ink);font-weight:700;font-family:"Space Mono",monospace;}
+  .pill-mli{border:2px solid var(--stamp);color:var(--stamp);background:rgba(224,50,42,.06);border-radius:8px;padding:5px 9px;font-family:"Space Mono",monospace;font-weight:700;font-size:.72rem;letter-spacing:.06em;transform:rotate(-2deg);}
+
+  .micro{font-size:.82rem;background:var(--paper);border-left:3px solid var(--hl);border-radius:0 8px 8px 0;padding:9px 12px;color:var(--ink-soft);}
+  .micro b{color:var(--ink);}
+  .micro .lbl{font-family:"Space Mono",monospace;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);display:block;margin-bottom:3px;font-weight:700;}
+
+  .dont{margin-top:12px;font-size:.82rem;color:var(--stamp);font-weight:600;display:flex;gap:7px;align-items:flex-start;}
+  .dont svg{width:15px;height:15px;flex:none;margin-top:2px;}
+
+  /* ---------- table ---------- */
+  .tbl-wrap{overflow-x:auto;border-radius:12px;border:2px solid var(--ink);margin-top:6px;}
+  table.cmp{border-collapse:collapse;width:100%;font-size:.88rem;min-width:440px;}
+  table.cmp th{background:var(--ink);color:var(--hl);text-align:left;padding:11px 15px;font-family:"Bricolage Grotesque";font-weight:800;font-size:.92rem;}
+  table.cmp td{padding:10px 15px;border-bottom:1px solid var(--line);background:#fff;vertical-align:top;}
+  table.cmp tr:nth-child(even) td{background:#faf8f0;}
+  table.cmp td:first-child{font-weight:700;border-right:2px solid #e5f8f3;}
+  .vs{font-family:"Bricolage Grotesque";font-weight:800;color:var(--stamp);}
+
+  /* diagram */
+  .dia-row{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:center;}
+  @media(max-width:640px){.dia-row{grid-template-columns:1fr;}}
+  .svg-box{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:12px;}
+
+  /* ---------- cheat codes ---------- */
+  .codes{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media(max-width:720px){.codes{grid-template-columns:1fr;}}
+  .code{background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow);}
+  .code h4{font-size:1.05rem;font-weight:800;}
+  .code .sub{font-size:.8rem;color:var(--ink-soft);margin:2px 0 12px;}
+  .code .seq{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+  .code .seq .p{background:#e5f8f3;color:#0a6b58;border-radius:7px;padding:5px 9px;font-size:.78rem;font-weight:600;font-family:"Space Mono",monospace;}
+  .code .seq .p.red{background:rgba(224,50,42,.08);color:var(--stamp);}
+  .code .seq .a{color:var(--line-ink);font-weight:700;}
+  .konami{grid-column:1 / -1;background:var(--ink);color:#F5F2E8;}
+  .konami h4{color:#fff;}
+  .konami .sub{color:#bdb6a6;}
+  .konami .seq .p{background:transparent;border:1.5px solid #3a3630;color:#8DE8D8;}
+  .konami .seq .p.red{border-color:#7a2a26;color:#F1B0AC;background:transparent;}
+
+  /* ---------- cheat sheet ---------- */
+  .cheat{background:var(--card);border:2px solid var(--ink);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);}
+  .cheat-wrap{overflow-x:auto;}
+  .cheat table{border-collapse:collapse;width:100%;font-size:.85rem;min-width:560px;}
+  .cheat th{background:var(--ink);color:var(--hl);text-align:left;padding:11px 15px;font-family:"Bricolage Grotesque";font-weight:800;font-size:.82rem;}
+  .cheat td{padding:10px 15px;border-bottom:1px solid var(--line);}
+  .cheat tr:nth-child(even) td{background:#faf8f0;}
+  .cheat td:first-child{font-weight:800;white-space:nowrap;}
+  .cheat td:nth-child(2){font-family:"Space Mono",monospace;font-size:.72rem;color:var(--teal);font-weight:700;}
+  .cheat .skel{color:var(--ink-soft);}
+  .cheat .skel b{color:var(--stamp);font-weight:700;}
+
+  /* ---------- closing ---------- */
+  .close{background:var(--ink);color:#F5F2E8;border-radius:22px;padding:38px 40px;margin-top:50px;position:relative;overflow:hidden;box-shadow:var(--shadow);}
+  .close::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 120% at 0 100%,rgba(255,216,61,.22),transparent 55%);}
+  .close .kicker{font-family:"Space Mono",monospace;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:#8DE8D8;position:relative;}
+  .close h3{font-size:1.9rem;font-weight:800;color:#fff;margin:10px 0 12px;position:relative;max-width:640px;}
+  .close h3 .hl{color:var(--ink);}
+  .close p{position:relative;color:#D8D2C4;max-width:600px;margin:0;}
+  .close .sign{position:relative;margin-top:22px;font-family:"Caveat",cursive;font-weight:700;color:#8DE8D8;font-size:1.4rem;}
+
+  footer{text-align:center;margin-top:36px;font-family:"Space Mono",monospace;font-size:.72rem;letter-spacing:.1em;color:var(--ink-soft);}
+
+  /* ---- author credit ---- */
+  .byline{
+    position:relative;margin-top:26px;display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 12px;
+    background:var(--hl);color:var(--ink);border-radius:13px;padding:11px 18px;
+    box-shadow:0 14px 30px -18px rgba(0,0,0,.6);
+  }
+  .byline .lead{font-family:"Space Mono",monospace;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:#7a5b00;font-weight:700;}
+  .byline b{font-family:"Bricolage Grotesque";font-weight:800;font-size:1.02rem;}
+  .byline span.aff{font-size:.82rem;font-weight:600;color:#3f3a12;}
+  .credit-line{position:relative;margin-top:18px;font-family:"Caveat",cursive;font-weight:700;color:#8DE8D8;font-size:1.15rem;}
+
+  .runcredit{display:none;}
+  @media print{
+    .runcredit{display:block;position:fixed;bottom:5mm;left:0;right:0;text-align:center;
+      font-family:"Space Mono",monospace;font-size:7.5pt;letter-spacing:.06em;color:#444;}
+  }
+
+  @media(prefers-reduced-motion:reduce){.card:hover{transform:none;}}
+  @media print{
+    body{background:#fff;}
+    .printbtn{display:none;}
+    .card,.code,.hero,.close,.cheat,.goldbox,.exambox{box-shadow:none;}
+    .card,.code{page-break-inside:avoid;}
+    .hero,.close{border-radius:0;}
+  }
+</style>
+<meta name="description" content="How to structure an answer in the Forensic Medicine paper: eleven question types, what to write for each, and a one-page cheat sheet.">
+<meta name="author" content="Dr Harvinder Singh Chhabra">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://forensicworkbench.com/fmt-survival-guide/">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
+<link rel="icon" href="/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Forensic Medicine Workbench">
+<meta property="og:title" content="FMT Survival Guide: How to Write the Paper">
+<meta property="og:description" content="How to structure an answer in the Forensic Medicine paper: eleven question types, what to write for each, and a one-page cheat sheet.">
+<meta property="og:url" content="https://forensicworkbench.com/fmt-survival-guide/">
+<meta property="og:image" content="https://forensicworkbench.com/seal-card.jpg">
+<meta property="og:image:alt" content="Forensic Medicine Workbench">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "FMT Survival Guide: How to Write the Paper",
+ "alternateName": "FMT-33",
+ "description": "How to structure an answer in the Forensic Medicine paper: eleven question types, what to write for each, and a one-page cheat sheet.",
+ "url": "https://forensicworkbench.com/fmt-survival-guide/",
+ "inLanguage": "en-IN",
+ "learningResourceType": [
+  "Study guide"
+ ],
+ "isAccessibleForFree": true,
+ "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+ "dateModified": "2026-12-29",
+ "author": {
+  "@type": "Person",
+  "name": "Dr Harvinder Singh Chhabra"
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "name": "Forensic Medicine Workbench",
+  "url": "https://forensicworkbench.com/"
+ }
+}
+</script>
+</head>
+<body>
+<style>.fw-top{display:flex;gap:8px 16px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:9px 16px;font:500 13px/1.4 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;background:#fff;color:#1b2333;border-bottom:1px solid #d9dde6;position:relative;z-index:3}.fw-top a{color:inherit;text-decoration:none}.fw-top a:hover,.fw-top a:focus-visible{text-decoration:underline}@media print{.fw-top{display:none}}body.playing .fw-top{display:none}</style>
+<nav class="fw-top" aria-label="Forensic Workbench"><a href="/">&larr; Forensic Workbench</a></nav>
+  <div class="watermark" aria-hidden="true">
+    <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <defs><pattern id="wm" width="380" height="230" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+        <text x="0" y="120" font-family="'Space Mono',monospace" font-size="17" font-weight="700" fill="#181613">Dr Harvinder Singh Chhabra</text>
+      </pattern></defs>
+      <rect width="100%" height="100%" fill="url(#wm)"/>
+    </svg>
+  </div>
+  <button class="printbtn" onclick="window.print()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Print / PDF</button>
+  <div class="wrap">
+
+  <!-- ===================== HERO ===================== -->
+  <header class="hero">
+    <div class="kicker">Forensic Medicine &amp; Toxicology · Field Manual</div>
+    <h1>How to <span class="hl">not die</span><br>in the FMT paper</h1>
+    <p>You know the poisons. You know the post-mortems. You still bleed marks — because you write like a novelist and the examiner reads like a bloodhound. This is the antidote.</p>
+    <div class="byline">
+      <span class="lead">Created by</span>
+      <b>Dr Harvinder Singh Chhabra</b>
+      <span class="aff">Assistant Professor · Himalayan Institute of Medical Sciences, SRHU, Dehradun</span>
+    </div>
+    <div class="note">structure is<br>self-defence<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 30 C 14 12, 26 12, 34 8" stroke-linecap="round"/><path d="M28 8 L34 8 L34 14" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </header>
+
+  <!-- golden rule + examiner persona -->
+  <section class="rule-strip">
+    <div class="goldbox">
+      <div class="tag">The one golden rule</div>
+      <h3>The examiner scans before they read.</h3>
+      <p>Bold the keyword, box the flowchart, table the comparison. If your marks aren't <span class="hl">visible in 5 seconds</span>, they don't count. Structure is a love letter to a tired human.</p>
+    </div>
+    <div class="exambox">
+      <div class="tag">Know your enemy</div>
+      <div class="who"><span class="face">&#128064;</span><h3>The Examiner</h3></div>
+      <p>4&nbsp;PM. Coffee #3. Paper #187. They are not reading your prose — they are <b>hunting keywords</b> to award marks and go home. Make the hunt easy.</p>
+    </div>
+  </section>
+
+  <!-- ===================== THE 11 TYPES ===================== -->
+  <div class="shead"><h2>The 11 question types</h2><span class="cnt">// each one has a personality — meet them</span></div>
+  <p class="ssub">Every type is a different game. Play the right one. <span class="scrawl">and yes, that stamp will keep showing up &darr;</span></p>
+
+  <div class="grid">
+
+    <!-- 01 -->
+    <article class="card">
+      <div class="card-top"><span class="persona">The Speed Date</span><span class="marks">2<small>MARKS</small></span></div>
+      <h3>01 · Give Reason</h3>
+      <p class="joke">Two minutes, no small talk. Say the reason, show the mechanism, hit the effect. Open with a "definition" and you've been ghosted.</p>
+      <div class="pills"><span class="pill go">Reason</span><span class="sep">&rarr;</span><span class="pill">Mechanism</span><span class="sep">&rarr;</span><span class="pill">Effect</span></div>
+      <div class="micro"><span class="lbl">Specimen · atropine in OP poisoning</span>OP blocks acetylcholinesterase &rarr; <b>ACh piles up</b> at muscarinic receptors &rarr; atropine blocks them &rarr; salivation, bronchorrhoea &amp; bradycardia gone.</div>
+    </article>
+
+    <!-- 02 -->
+    <article class="card">
+      <div class="card-top"><span class="persona">The Detective</span><span class="marks">10<small>MARKS</small></span></div>
+      <h3>02 · Problem-Based</h3>
+      <p class="joke">You're the pathologist now. Name the culprit first, <em>then</em> lay out the evidence. Don't be the whodunit that reveals the killer on the last line.</p>
+      <div class="pills"><span class="pill go">Diagnosis</span><span class="sep">&rarr;</span><span class="pill">Features</span><span class="sep">&rarr;</span><span class="pill">Ix</span><span class="sep">&rarr;</span><span class="pill">Manage</span><span class="sep">&rarr;</span><span class="pill-mli">§ MLI</span></div>
+      <div class="dont"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="6" y1="18" x2="18" y2="6"/></svg>Don't save the diagnosis for a dramatic reveal. Examiners hate suspense.</div>
+    </article>
+
+    <!-- 03 -->
+    <article class="card">
+      <div class="card-top"><span class="persona">The Combo Meal</span><span class="marks">5<small>MARKS</small></span></div>
+      <h3>03 · Short Answer</h3>
+      <p class="joke">Five tidy items in one box. Like a value meal, except the free toy is marks. Skip the diagram and you've lost the fries.</p>
+      <div class="pills"><span class="pill go">Definition</span><span class="sep">&rarr;</span><span class="pill">Classify</span><span class="sep">&rarr;</span><span class="pill">Describe</span><span class="sep">&rarr;</span><span class="pill">Diagram</span><span class="sep">&rarr;</span><span class="pill-mli">§ MLI</span></div>
+    </article>
+
+    <!-- 04 -->
+    <article class="card">
+      <div class="card-top"><span class="persona">The Boss Fight</span><span class="marks">20<small>MARKS</small></span></div>
+      <h3>04 · Structured</h3>
+      <p class="joke">Four mini-bosses (a, b, c, d), 5 marks each. Blow all your energy on part (a) and you'll limp into (d) like a phone at 1%.</p>
+      <div class="pills"><span class="pill">(a)</span><span class="pill">(b)</span><span class="pill">(c)</span><span class="pill">(d)</span><span class="sep">=</span><span class="pill go">each fully structured</span></div>
+      <div class="micro"><span class="lbl">Pace yourself</span>Treat every subpart like its own mini short-answer. Same skeleton, four times.</div>
+    </article>
+
+    <!-- 05 differentiate (wide) -->
+    <article class="card wide">
+      <div class="card-top"><span class="persona">The Cage Match</span><span class="marks">5<small>MARKS</small></span></div>
+      <h3>05 · Differentiate</h3>
+      <p class="joke">Two contenders enter, a <b>table</b> decides who's guilty. Writing this as paragraphs is, frankly, a war crime against the examiner's patience.</p>
+      <div class="tbl-wrap">
+        <table class="cmp">
+          <thead><tr><th>Tale of the tape</th><th>Hanging</th><th>Ligature strangulation</th></tr></thead>
+          <tbody>
+            <tr><td>Ligature mark</td><td>Oblique</td><td>Horizontal</td></tr>
+            <tr><td>Level</td><td>Above thyroid cartilage</td><td>Below thyroid cartilage</td></tr>
+            <tr><td>Usual manner</td><td>Suicidal</td><td>Homicidal</td></tr>
+            <tr><td>Saliva dribble</td><td>Present</td><td>Usually absent</td></tr>
+            <tr><td>Neck</td><td>Stretched</td><td>Not stretched</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="dont"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="6" y1="18" x2="18" y2="6"/></svg><b>Golden rule: TABLE or nothing.</b> One feature per row. Never a paragraph.</div>
+    </article>
+
+    <!-- 06 -->
+    <article class="card">
+      <div class="card-top"><span class="persona">The Grocery List</span><span class="marks">&#8226;<small>LIST</small></span></div>
+      <h3>06 · Enumerate</h3>
+      <p class="joke">They asked for a list. Give a list. This is not your moment for a TED talk. Bullet, bullet, bullet, done.</p>
+      <div class="micro"><span class="lbl">Specimen · signs of recent delivery</span>Enlarged uterus &middot; dilated cervix &middot; lochia &middot; breast enlargement &middot; striae &middot; perineal tears.</div>
+      <div class="dont"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="6" y1="18" x2="18" y2="6"/></svg>No discussion unless the question begs for it.</div>
+    </article>
+
+    <!-- 07 -->
+    <article class="card">
+      <div class="card-top"><span class="persona">The Full Autopsy</span><span class="marks">&#8734;<small>ESSAY</small></span></div>
+      <h3>07 · Discuss</h3>
+      <p class="joke">Open everything up, examine every organ of the topic, then close with the paperwork. Go full documentary — start to conclusion, leave nothing on the table.</p>
+      <div class="pills"><span class="pill go">Def</span><span class="sep">&rarr;</span><span class="pill">Classify</span><span class="sep">&rarr;</span><span class="pill">Etiology</span><span class="sep">&rarr;</span><span class="pill">Features</span><span class="sep">&rarr;</span><span class="pill">Ix</span><span class="sep">&rarr;</span><span class="pill">Manage</span><span class="sep">&rarr;</span><span class="pill-mli">§ MLI</span><span class="sep">&rarr;</span><span class="pill">Conclude</span></div>
+    </article>
+
+    <!-- 08 -->
+    <article class="card">
+      <div class="card-top"><span class="persona">The TL;DR</span><span class="marks">1<small>PAGE</small></span></div>
+      <h3>08 · Short Notes</h3>
+      <p class="joke">One page. If it needs a scroll bar, you've missed the entire point of "notes."</p>
+      <div class="pills"><span class="pill go">Definition</span><span class="sep">&rarr;</span><span class="pill">Key headings</span><span class="sep">&rarr;</span><span class="pill-mli">§ MLI</span></div>
+    </article>
+
+    <!-- 09 diagram (wide) -->
+    <article class="card wide">
+      <div class="card-top"><span class="persona">The Doodle That Pays</span><span class="marks">&#9998;<small>DRAW</small></span></div>
+      <h3>09 · Diagram</h3>
+      <p class="joke">Your art teacher lied — here, stick figures <em>do</em> get marks. The trick is labels. Draw &rarr; label &rarr; drop 2&ndash;3 lines beneath.</p>
+      <div class="dia-row">
+        <div class="svg-box">
+          <svg viewBox="0 0 220 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic of a firearm entry wound">
+            <defs><radialGradient id="skin" cx="42%" cy="46%" r="65%"><stop offset="0%" stop-color="#f3e6dc"/><stop offset="100%" stop-color="#e6d3c4"/></radialGradient></defs>
+            <rect x="6" y="6" width="150" height="150" rx="12" fill="url(#skin)" stroke="#cbbcae"/>
+            <circle cx="80" cy="80" r="46" fill="#d8b7a0" stroke="#b98e73" stroke-width="1.5"/>
+            <circle cx="80" cy="80" r="30" fill="#7d5a44"/>
+            <circle cx="80" cy="80" r="15" fill="#181613"/>
+            <g stroke="#181613" stroke-width="1.2">
+              <line x1="80" y1="65" x2="176" y2="30"/>
+              <line x1="104" y1="74" x2="176" y2="82"/>
+              <line x1="112" y1="94" x2="176" y2="134"/>
+            </g>
+            <g font-family="Space Mono, monospace" font-size="8.5" fill="#181613">
+              <text x="150" y="28">Central defect</text>
+              <text x="150" y="84">Grease collar</text>
+              <text x="150" y="136">Abrasion collar</text>
+            </g>
+          </svg>
+        </div>
+        <div>
+          <div class="pills"><span class="pill go">Draw</span><span class="sep">&rarr;</span><span class="pill">Label</span><span class="sep">&rarr;</span><span class="pill">2&ndash;3 points</span></div>
+          <div class="micro"><span class="lbl">Specimen · entry wound</span><b>Abrasion collar</b> — margin scraped by the bullet. <b>Grease collar</b> — dirt wiped off it. <b class="scrawl" style="color:var(--stamp)">MLI:</b> confirms entry wound + helps judge range of fire.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 10 -->
+    <article class="card">
+      <div class="card-top"><span class="persona">The Domino Rally</span><span class="marks">&#8677;<small>FLOW</small></span></div>
+      <h3>10 · Flowchart</h3>
+      <p class="joke">One thought per box, arrows going down. Cause &rarr; effect &rarr; "oh no." Keep it clean and let the dominoes fall.</p>
+      <div class="pills" style="flex-direction:column;align-items:stretch;gap:5px;">
+        <span class="pill go">Exposure</span>
+        <span class="sep" style="text-align:center;">&darr;</span>
+        <span class="pill">Acetylcholinesterase blocked</span>
+        <span class="sep" style="text-align:center;">&darr;</span>
+        <span class="pill">&uarr; Acetylcholine</span>
+        <span class="sep" style="text-align:center;">&darr;</span>
+        <span class="pill">Muscarinic + Nicotinic + CNS</span>
+        <span class="sep" style="text-align:center;">&darr;</span>
+        <span class="pill" style="border-color:var(--stamp);color:var(--stamp);">Respiratory failure</span>
+      </div>
+    </article>
+
+    <!-- 11 -->
+    <article class="card">
+      <div class="card-top"><span class="persona">The Paperwork Boss</span><span class="marks">&#9878;<small>LEGAL</small></span></div>
+      <h3>11 · Medico-Legal Procedure</h3>
+      <p class="joke">The examiner's absolute favourite. Learn this sequence like your ATM PIN — it shows up every single year.</p>
+      <div class="pills"><span class="pill go">Definition</span><span class="sep">&rarr;</span><span class="pill">Indications</span><span class="sep">&rarr;</span><span class="pill">Procedure</span><span class="sep">&rarr;</span><span class="pill">Documentation</span><span class="sep">&rarr;</span><span class="pill-mli">§ MLI</span></div>
+      <div class="micro"><span class="lbl">Where it shows up</span>MLC exam · sexual assault examination · viscera preservation · chain of custody · certification of injuries.</div>
+    </article>
+
+  </div>
+
+  <!-- ===================== CHEAT CODES ===================== -->
+  <div class="shead"><h2>Cheat codes</h2><span class="cnt">// topic-based skeletons for when the question doesn't fit a box</span></div>
+  <p class="ssub">Memorise the top one and you can answer poisons you've literally never heard of. <span class="scrawl">the Konami code of FMT &darr;</span></p>
+
+  <div class="codes">
+    <div class="code konami">
+      <h4>D · C · C · I · M · L &nbsp;<span style="font-family:Caveat;color:#8DE8D8;font-size:1.1rem;">← the master code</span></h4>
+      <div class="sub">Clinical topics: poisoning, burns, snakebite &amp; friends</div>
+      <div class="seq">
+        <span class="p">Definition</span><span class="a">&rarr;</span>
+        <span class="p">Classification</span><span class="a">&rarr;</span>
+        <span class="p">Clinical features</span><span class="a">&rarr;</span>
+        <span class="p">Investigations / Mgmt</span><span class="a">&rarr;</span>
+        <span class="p red">Medico-legal importance</span><span class="a">&rarr;</span>
+        <span class="p red">Laws</span>
+      </div>
+    </div>
+    <div class="code">
+      <h4>Injury topics</h4><div class="sub">Wounds &amp; trauma</div>
+      <div class="seq"><span class="p">Definition</span><span class="a">&rarr;</span><span class="p">Classify</span><span class="a">&rarr;</span><span class="p">Features</span><span class="a">&rarr;</span><span class="p red">MLI</span><span class="a">&rarr;</span><span class="p">Diagram</span></div>
+    </div>
+    <div class="code">
+      <h4>Autopsy topics</h4><div class="sub">Post-mortem</div>
+      <div class="seq"><span class="p">Definition</span><span class="a">&rarr;</span><span class="p">Indications</span><span class="a">&rarr;</span><span class="p">Procedure</span><span class="a">&rarr;</span><span class="p">Findings</span><span class="a">&rarr;</span><span class="p red">MLI</span></div>
+    </div>
+    <div class="code">
+      <h4>Medical jurisprudence</h4><div class="sub">Law-governed practice</div>
+      <div class="seq"><span class="p">Definition</span><span class="a">&rarr;</span><span class="p">Legal provision</span><span class="a">&rarr;</span><span class="p">Procedure</span><span class="a">&rarr;</span><span class="p">Exceptions</span><span class="a">&rarr;</span><span class="p red">MLI</span></div>
+    </div>
+    <div class="code">
+      <h4>Psychiatry topics</h4><div class="sub">Forensic psychiatry</div>
+      <div class="seq"><span class="p">Definition</span><span class="a">&rarr;</span><span class="p">Features</span><span class="a">&rarr;</span><span class="p">Legal aspects</span><span class="a">&rarr;</span><span class="p red">MLI</span></div>
+    </div>
+    <div class="code">
+      <h4>Obstetrics &amp; sexual offences</h4><div class="sub">Evidence-heavy — write with care</div>
+      <div class="seq"><span class="p">Definition</span><span class="a">&rarr;</span><span class="p">Examination</span><span class="a">&rarr;</span><span class="p">Evidence collection</span><span class="a">&rarr;</span><span class="p">Relevant law</span><span class="a">&rarr;</span><span class="p red">MLI</span></div>
+    </div>
+  </div>
+
+  <!-- ===================== CHEAT SHEET ===================== -->
+  <div class="shead"><h2>The whole thing on one page</h2><span class="cnt">// screenshot this the night before</span></div>
+  <p class="ssub">Red = the closing move. <span class="scrawl">skip it and the MLI stamp cries &darr;</span></p>
+  <div class="cheat"><div class="cheat-wrap">
+    <table>
+      <thead><tr><th>Type</th><th>Marks</th><th>What to write</th></tr></thead>
+      <tbody>
+        <tr><td>Give Reason</td><td>2</td><td class="skel">Reason &rarr; mechanism &rarr; effect</td></tr>
+        <tr><td>Problem-Based</td><td>10</td><td class="skel">Diagnosis &rarr; features &rarr; Ix &rarr; manage &rarr; <b>MLI</b></td></tr>
+        <tr><td>Short Answer</td><td>5</td><td class="skel">Definition &rarr; classify &rarr; describe &rarr; diagram &rarr; <b>MLI</b></td></tr>
+        <tr><td>Structured</td><td>20</td><td class="skel">4 subparts &times; 5, each fully structured</td></tr>
+        <tr><td>Differentiate</td><td>5</td><td class="skel">Table only — one feature per row, never prose</td></tr>
+        <tr><td>Enumerate</td><td>&mdash;</td><td class="skel">Just list the points. No essay.</td></tr>
+        <tr><td>Discuss</td><td>&mdash;</td><td class="skel">Def &rarr; classify &rarr; etiology &rarr; features &rarr; Ix &rarr; manage &rarr; <b>MLI</b> &rarr; conclusion</td></tr>
+        <tr><td>Short Notes</td><td>&mdash;</td><td class="skel">Definition &rarr; headings &rarr; <b>MLI</b> (1 page)</td></tr>
+        <tr><td>Diagram</td><td>&mdash;</td><td class="skel">Draw &rarr; label &rarr; 2&ndash;3 points</td></tr>
+        <tr><td>Flowchart</td><td>&mdash;</td><td class="skel">Boxes + down-arrows, one idea each</td></tr>
+        <tr><td>ML Procedure</td><td>&mdash;</td><td class="skel">Definition &rarr; indications &rarr; procedure &rarr; documentation &rarr; <b>MLI</b></td></tr>
+      </tbody>
+    </table>
+  </div></div>
+
+  <!-- ===================== CLOSE ===================== -->
+  <section class="close">
+    <div class="kicker">The last word</div>
+    <h3>The examiner is tired, not <span class="hl">psychic</span>. Show your structure.</h3>
+    <p>Headings, bullets, tables, little labelled diagrams — reach for these before you reach for a paragraph. The points you make visible are the points you get. And whatever you do: never let the MLI stamp leave the room empty-handed.</p>
+    <div class="sign">now go embalm that syllabus. &mdash; good luck out there</div>
+    <div class="credit-line">Created by Dr Harvinder Singh Chhabra · Assistant Professor, HIMS · SRHU, Dehradun</div>
+  </section>
+
+  <footer>FMT SURVIVAL KIT · CREATED BY DR HARVINDER SINGH CHHABRA · ASST. PROFESSOR, HIMS, SRHU, DEHRADUN</footer>
+
+  <div class="runcredit">FMT Survival Kit &nbsp;·&nbsp; Created by Dr Harvinder Singh Chhabra · Assistant Professor, Himalayan Institute of Medical Sciences, SRHU, Dehradun</div>
+
+</div>
+</body>
+</html>
