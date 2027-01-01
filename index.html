@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Forensic Medicine Workbench: Free FMT Notes, Tools &amp; 3D Autopsy</title>
-<meta name="description" content="Free forensic medicine and toxicology (FMT) resources for MBBS students, residents and doctors: notes, drills, simulations and 3D autopsy models, aligned with BNS, BNSS and BSA 2023. Search 40 tools by topic.">
+<meta name="description" content="Free forensic medicine and toxicology (FMT) resources for MBBS students, residents and doctors: notes, drills, simulations and 3D autopsy models, aligned with BNS, BNSS and BSA 2023. Search 41 tools by topic.">
 <meta name="author" content="Dr Harvinder Singh Chhabra">
 <meta name="copyright" content="© 2026 Dr Harvinder Singh Chhabra">
 <meta name="license" content="https://creativecommons.org/licenses/by-nc-nd/4.0/">
@@ -752,6 +752,7 @@ footer a:hover{color:var(--clay)}
         <li><span>FMT-38</span><a href="let-him-sleep/">Let Him Sleep It Off: Drunk, or Bleeding Inside?</a></li>
         <li><span>FMT-39</span><a href="within-his-reach/">Within His Reach: Do the Wounds Fit the Story?</a></li>
         <li><span>FMT-40</span><a href="ice-factory/">The Ice Factory: Accident or Negligence?</a></li>
+        <li><span>FMT-41</span><a href="who-pays/">Who Pays for Tonight? An Acid Attack</a></li>
       </ol>
     </section>
 
@@ -807,7 +808,7 @@ footer a:hover{color:var(--clay)}
    Never renumber an existing FMT ref: citations and the licence use them.
 
    Fields
-     ref     "FMT-41"                    permanent catalogue number
+     ref     "FMT-42"                    permanent catalogue number
      type    "3D model"                  shown on the card
      accent  clay|teal|moss|slate|seal|gold|violet
      scope   "13 steps"                  small line on the card
@@ -1098,7 +1099,14 @@ const MODULES = [
     chips:["Interactive film","Narrated","Electrocution","Electric mark","Death at work","BNS and Electricity Act"],
     href:"ice-factory/", action:"Start the film",
     fmt:["sim"], aud:["mbbs","pg","clinician"],
-    keys:"electrocution electric shock electric mark joule burn current entry mark low voltage wet skin bare feet factory workplace industrial accident negligence accident manner of death earth wire safety switch main switch rescuer safety CPR defibrillator ventricular fibrillation ECG death certificate post-mortem inquest police intimation Electrical Inspector Electricity Act 161 BNS 106 expert opinion ice factory emergency casualty court" }
+    keys:"electrocution electric shock electric mark joule burn current entry mark low voltage wet skin bare feet factory workplace industrial accident negligence accident manner of death earth wire safety switch main switch rescuer safety CPR defibrillator ventricular fibrillation ECG death certificate post-mortem inquest police intimation Electrical Inspector Electricity Act 161 BNS 106 expert opinion ice factory emergency casualty court" },
+  { ref:"FMT-41", type:"Simulation film", accent:"clay", scope:"7 decisions",
+    title:"Who Pays for Tonight? An Acid Attack",
+    blurb:"On a cold January evening, a man throws acid on an e-rickshaw driver, and her sister rushes her to a small private hospital. The clerk wants twenty thousand rupees before he opens a file. The film stops whenever you must decide and then follows your choice: the tap, the baking soda, a scarf that is still dissolving, a bottle with a misleading label, a manager who doesn’t want the police, a bill, and a form with only two boxes. Two mistakes end the case early.",
+    chips:["Interactive film","Narrated","Acid attack","Chemical burns","Free treatment","BNS and BNSS"],
+    href:"who-pays/", action:"Start the film",
+    fmt:["sim"], aud:["mbbs","pg","clinician"],
+    keys:"acid attack vitriolage corrosive burn chemical burn sulphuric acid eye irrigation washing baking soda neutralise free treatment private hospital deposit bill certificate compensation BNSS 397 396 BNS 124 200 116 grievous hurt simple hurt loss of sight police intimation evidence glass container scarf bottle forensic laboratory Laxmi Supreme Court e-rickshaw emergency casualty court" }
 ];
 
 /* Collections, in the order a doctor meets the work. The order of refs inside
@@ -1106,8 +1114,8 @@ const MODULES = [
 const SECTIONS = [
   { id:"living", kicker:"On duty", title:"Casualty and the living patient", accent:"clay", icon:"pulse",
     desc:"The survivor, the injured, the poisoned. Examine in the right order, record what you find and write an opinion that holds.",
-    lens:"Start here if you are on duty tonight: the survivor pathway, the injury describer, the poisoned patient, and nine cases that play out all the way to court.",
-    tools:["FMT-01","FMT-02","FMT-05","FMT-21","FMT-20","FMT-14","FMT-34","FMT-35","FMT-36","FMT-37","FMT-38","FMT-39","FMT-40","FMT-23"] },
+    lens:"Start here if you are on duty tonight: the survivor pathway, the injury describer, the poisoned patient, and ten cases that play out all the way to court.",
+    tools:["FMT-01","FMT-02","FMT-05","FMT-21","FMT-20","FMT-14","FMT-34","FMT-35","FMT-36","FMT-37","FMT-38","FMT-39","FMT-40","FMT-41","FMT-23"] },
   { id:"autopsy", kicker:"Post-mortem", title:"At the autopsy table", accent:"seal", icon:"blade",
     desc:"Open the body, take the organs out and write the report. Most of it in 3D that you can turn, zoom and step through.",
     lens:"The autopsy, organ by organ. The 3D models let you see each step before you do it, and the last one teaches the report.",
