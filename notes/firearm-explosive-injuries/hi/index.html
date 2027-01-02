@@ -832,7 +832,7 @@ header.mast{top:env(safe-area-inset-top,0px)}
   <div class="footin">
     <div>
       <h4>कृपया पढ़ें</h4>
-      <p>This page guides your study. It doesn’t replace your textbook, your teachers or your own judgement, and any opinion you give in a report or in court is yours alone. The legal sections follow the BNS, BNSS and BSA of 2023, Arms Act 1959 और Explosive Substances Act 1908; check them against the bare Acts and current rules before you rely on them. For guidance, write to Dr Harvinder Singh Chhabra at <a href="mailto:dr.fmt.hsc@gmail.com">dr.fmt.hsc@gmail.com</a>.</p>
+      <p>This page guides your study. It doesn’t replace your textbook, your teachers or your own judgement, and any opinion you give in a report or in court is yours alone. The legal sections follow the BNS, BNSS and BSA of 2023, Arms Act 1959 और Explosive Substances Act 1908. For guidance, write to Dr Harvinder Singh Chhabra at <a href="mailto:dr.fmt.hsc@gmail.com">dr.fmt.hsc@gmail.com</a>.</p>
       <p>Sources: Reddy KSN, The Essentials of Forensic Medicine and Toxicology; Vij K, Textbook of Forensic Medicine and Toxicology, 5th ed. Facts are restated in our own words; no text or figure is reproduced.</p>
     </div>
     <div>
@@ -959,7 +959,7 @@ const CH=[
     ["Explosives Act 1884","विस्फोटकों के निर्माण, भंडारण, परिवहन और बिक्री को नियंत्रित करता है।","Statute"],
     ["सूचना दें","अस्पताल लाई गई कोई भी firearm चोट medico-legal मामला है; पुलिस को तुरंत सूचित करें।","Reddy"]]}
   ],
-  notes:[["उद्धृत करने से पहले जाँच लें","Arms Act की लाइसेंस श्रेणियाँ और प्रतिबंधित bore की सूची Arms (Amendment) Act 2019 तथा Arms Rules 2016 से बदली हैं। कहने से पहले मिलान कर लें।","warn"]]}
+  notes:[["आज का क़ानून","Arms (Amendment) Act 2019 के बाद एक व्यक्ति तीन नहीं, दो firearms रख सकता है, और licence पाँच वर्ष चलता है। बिना अधिकार prohibited arm रखना, S 25(1A): सात से चौदह वर्ष और जुर्माना। Prohibited arms के लिए S 7 में केंद्र सरकार की विशेष अनुमति चाहिए। Permissible arms, Arms Rules 2016 की Schedule I की Category III में आते हैं।","ok"]]}
 ];
 
 const TABLES={
@@ -1051,22 +1051,22 @@ const CARDS=[
 ];
 
 const QUIZ=[
- {q:"Shotgun के barrel का माप बताया जाता है:",o:["Calibre में","Gauge या bore में","गोली के मिलीमीटर में","Grains में"],a:1,e:"",s:"Reddy"},
+ {q:"Shotgun के barrel का माप बताया जाता है:",o:["Calibre में","Gauge या bore में","गोली के मिलीमीटर में","Grains में"],a:1,e:"Gauge का अर्थ है उस bore की कितनी सीसे की गोलियाँ एक पाउंड होती हैं। इसलिए 12 bore, 20 bore से चौड़ी है।",s:"Reddy"},
  {q:"12-bore का barrel 20-bore की तुलना में होता है:",o:["सँकरा","चौड़ा","बराबर","Rifled"],a:1,e:"संख्या जितनी छोटी, barrel उतना चौड़ा।",s:"Reddy"},
- {q:"गोली के प्रवेश का सबसे भरोसेमंद लक्षण है:",o:["उसका आकार","Abrasion collar","रक्तस्राव","उसका रूप"],a:1,e:"",s:"Reddy"},
+ {q:"गोली के प्रवेश का सबसे भरोसेमंद लक्षण है:",o:["उसका आकार","Abrasion collar","रक्तस्राव","उसका रूप"],a:1,e:"गोली भीतर धँसते हुए त्वचा को रगड़ती है। यह हर दूरी पर मिलता है, जबकि आकार और रूप बदलते रहते हैं।",s:"Reddy"},
  {q:"Tattooing कालेपन से अलग है क्योंकि यह:",o:["आसानी से पुँछ जाती है","पोंछी नहीं जा सकती","लौ से बनती है","केवल निकास में होती है"],a:1,e:"कण त्वचा में धँसे होते हैं।",s:"Reddy"},
- {q:"Handgun से बिना जले बारूद के कण पहुँचते हैं लगभग:",o:["8 सेमी","15 सेमी","40–50 सेमी","2 मीटर"],a:2,e:"",s:"Reddy"},
- {q:"छेद से अलग, बीच में साफ़ त्वचा छोड़ता कालिख का घेरा बताता है:",o:["Distant shot","Loose contact","निकास का घाव","Ricochet"],a:1,e:"",s:"Reddy"},
- {q:"खोपड़ी में प्रवेश का घाव कटोरीनुमा होता है:",o:["बाहरी table पर बाहर की ओर","भीतरी table पर अंदर की ओर","दोनों ओर बराबर","बिलकुल नहीं"],a:1,e:"",s:"Reddy"},
+ {q:"Handgun से बिना जले बारूद के कण पहुँचते हैं लगभग:",o:["8 सेमी","15 सेमी","40–50 सेमी","2 मीटर"],a:2,e:"Handgun का धुआँ पहले ही, लगभग 15 cm पर, गिर जाता है। दाने भारी होते हैं, इसलिए tattooing अधिक दूरी बताती है।",s:"Reddy"},
+ {q:"छेद से अलग, बीच में साफ़ त्वचा छोड़ता कालिख का घेरा बताता है:",o:["Distant shot","Loose contact","निकास का घाव","Ricochet"],a:1,e:"गैस त्वचा को नली के मुँह से थोड़ा उठा देती है और कालिख बगल से निकलकर छेद से कुछ हटकर बैठती है।",s:"Reddy"},
+ {q:"खोपड़ी में प्रवेश का घाव कटोरीनुमा होता है:",o:["बाहरी table पर बाहर की ओर","भीतरी table पर अंदर की ओर","दोनों ओर बराबर","बिलकुल नहीं"],a:1,e:"गोली हड्डी के दूर वाले हिस्से से बड़ा टुकड़ा तोड़ती है। इसलिए exit में bevel बाहरी table पर बाहर की ओर होता है।",s:"Reddy"},
  {q:"कटावदार, दाँतेदार किनारे और बिना झुलसन वाला shotgun घाव बताता है दूरी:",o:["Contact","30 सेमी से 1 मीटर","2 से 4 मीटर","10 मीटर से अधिक"],a:1,e:"Rat-hole।",s:"Reddy"},
- {q:"1 से 2 मीटर पर shotgun आम तौर पर बनाता है:",o:["अलग-अलग छर्रों के छेद","4 से 5 सेमी का एक छेद","Bore जितना छेद कालिख के साथ","कोई घाव नहीं"],a:1,e:"",s:"Reddy"},
- {q:"छर्रे पूरी तरह अलग-अलग घुसने लगते हैं लगभग:",o:["1 मीटर","2 मीटर","4 मीटर","20 मीटर"],a:2,e:"",s:"Reddy"},
- {q:"घाव में गहराई तक मिले wads बताते हैं दूरी लगभग:",o:["2 मीटर तक","5 से 10 मीटर","20 मीटर से अधिक","कोई भी दूरी"],a:0,e:"",s:"Reddy"},
+ {q:"1 से 2 मीटर पर shotgun आम तौर पर बनाता है:",o:["अलग-अलग छर्रों के छेद","4 से 5 सेमी का एक छेद","Bore जितना छेद कालिख के साथ","कोई घाव नहीं"],a:1,e:"Pellets अब भी साथ चलते हैं पर फैलना शुरू हो चुका है, इसलिए छेद का किनारा कुतरा हुआ दिखता है।",s:"Reddy"},
+ {q:"छर्रे पूरी तरह अलग-अलग घुसने लगते हैं लगभग:",o:["1 मीटर","2 मीटर","4 मीटर","20 मीटर"],a:2,e:"यह आँकड़ा choke और cartridge पर निर्भर है, इसलिए उसी हथियार से test firing करके पक्का करें।",s:"Reddy"},
+ {q:"घाव में गहराई तक मिले wads बताते हैं दूरी लगभग:",o:["2 मीटर तक","5 से 10 मीटर","20 मीटर से अधिक","कोई भी दूरी"],a:0,e:"Wads हल्के होते हैं और जल्दी धीमे पड़ जाते हैं। इन्हें निकालकर रखें; इनसे bore और cartridge का पता चलता है।",s:"Reddy"},
  {q:"गोली निकालनी चाहिए:",o:["धातु के forceps से","दस्ताने वाली उँगलियों या रबर नोक वाले forceps से","चुंबक से","किसी भी औज़ार से"],a:1,e:"खरोंचें rifling के निशान मिटा देती हैं।",s:"Reddy"},
- {q:"Dermal nitrate (paraffin) test है:",o:["गोली चलाने का पक्का प्रमाण","अविश्वसनीय, क्योंकि खाद और तंबाकू भी यही प्रतिक्रिया देते हैं","गोली ढूँढ़ने के लिए","खून की जाँच"],a:1,e:"",s:"Reddy"},
+ {q:"Dermal nitrate (paraffin) test है:",o:["गोली चलाने का पक्का प्रमाण","अविश्वसनीय, क्योंकि खाद और तंबाकू भी यही प्रतिक्रिया देते हैं","गोली ढूँढ़ने के लिए","खून की जाँच"],a:1,e:"यह nitrates पकड़ता है, gunshot residue नहीं। प्रयोगशालाएँ अब SEM–EDX से lead, barium और antimony के कण देखती हैं।",s:"Reddy"},
  {q:"आज primer residue पहचाना जाता है:",o:["Walker test से","Electron microscopy और तत्व विश्लेषण से","Paraffin test से","Benzidine test से"],a:1,e:"Lead, antimony और barium।",s:"सामान्य व्यवहार"},
- {q:"बम धमाके के बाद कान के पर्दे और फेफड़े फटना है:",o:["Primary blast injury","Secondary","Tertiary","Quaternary"],a:0,e:"",s:"Reddy"},
- {q:"बिना लाइसेंस firearm रखना अपराध है:",o:["Arms Act 1959 के तहत","Explosives Act 1884 के तहत","BNSS के तहत","NDPS Act के तहत"],a:0,e:"",s:"Statute"}
+ {q:"बम धमाके के बाद कान के पर्दे और फेफड़े फटना है:",o:["Primary blast injury","Secondary","Tertiary","Quaternary"],a:0,e:"दबाव की लहर हवा वाले अंगों को सीधे चोट पहुँचाती है। उड़ते टुकड़े secondary और उछलकर गिरना tertiary चोट करते हैं।",s:"Reddy"},
+ {q:"बिना लाइसेंस firearm रखना अपराध है:",o:["Arms Act 1959 के तहत","Explosives Act 1884 के तहत","BNSS के तहत","NDPS Act के तहत"],a:0,e:"S 3 licence ज़रूरी बनाती है और S 25 उसके बिना रखने पर दंड देती है। Explosives Act विस्फोटकों के लिए है, firearms के लिए नहीं।",s:"Statute"}
 ];
 
 const CASES=[

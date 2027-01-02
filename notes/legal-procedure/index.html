@@ -747,7 +747,7 @@ header.mast{top:env(safe-area-inset-top,0px)}
     <label class="micro" for="ctv">sentence: <b id="ctvl"></b></label>
     <select id="ctv" style="width:100%;margin-bottom:8px"><option value="1">1 year</option><option value="3">3 years</option><option value="5">5 years</option><option value="7">7 years</option><option value="10">10 years</option><option value="life">Life imprisonment</option><option value="death">Death</option></select>
     <div id="ctout"></div>
-    <p class="src">Powers under the BNSS; confirm current limits.</p>
+    <p class="src">Powers under BNSS S 22 and S 23.</p>
   </div>
 
   <div class="sorter">
@@ -826,7 +826,7 @@ header.mast{top:env(safe-area-inset-top,0px)}
   <div class="footin">
     <div>
       <h4>Please read</h4>
-      <p>This page guides your study. It doesn’t replace your textbook, your teachers or your own judgement, and any opinion you give in a report or in court is yours alone. The legal sections follow the BNS, BNSS and BSA of 2023, which replaced the IPC, CrPC and Evidence Act on 1 July 2024; check them against the bare Acts and current rules before you rely on them. For guidance, write to Dr Harvinder Singh Chhabra at <a href="mailto:dr.fmt.hsc@gmail.com">dr.fmt.hsc@gmail.com</a>.</p>
+      <p>This page guides your study. It doesn’t replace your textbook, your teachers or your own judgement, and any opinion you give in a report or in court is yours alone. The legal sections follow the BNS, BNSS and BSA of 2023, which replaced the IPC, CrPC and Evidence Act on 1 July 2024. For guidance, write to Dr Harvinder Singh Chhabra at <a href="mailto:dr.fmt.hsc@gmail.com">dr.fmt.hsc@gmail.com</a>.</p>
       <p>Sources: Reddy KSN, The Essentials of Forensic Medicine and Toxicology; Vij K, Textbook of Forensic Medicine and Toxicology, 5th ed. Facts are restated in our own words; no text or figure is reproduced.</p>
     </div>
     <div>
@@ -875,8 +875,8 @@ const CH=[
     ["The report","Describes the body, injuries and apparent cause; sent to the magistrate within 24 hours.","Statute"],
     ["Post-mortem","Ordered if there is any doubt about the cause of death or any suspicion of foul play.","Reddy"]]},
    {h:"Magistrate’s inquest",items:[
-    ["Magistrate’s inquiry, BNSS S 196 (CrPC S 176)","Held by a judicial or metropolitan magistrate where police involvement or the victim’s vulnerability demands independence.","Statute"],
-    ["When it is mandatory","Death, disappearance or rape of a person in police or judicial custody; death of a woman within seven years of marriage in suspicious circumstances (dowry death); exhumation.","Statute"],
+    ["Magistrate’s inquiry, BNSS S 196 (CrPC S 176)","Held where police involvement or the victim’s vulnerability demands independence: by a Judicial Magistrate for a death in custody, and by an Executive Magistrate empowered to hold inquests for a married woman’s death.","Statute"],
+    ["When it is mandatory","Death, disappearance or rape of a person in police or judicial custody; suicide or suspicious death of a woman within seven years of marriage. Exhumation too needs a magistrate’s order.","Statute"],
     ["Other occasions","Deaths in police firing, and any case the magistrate chooses to inquire into.","Reddy"],
     ["Relatives","Informed wherever practicable; the body is examined within 24 hours of death.","Statute"]]},
    {h:"Systems elsewhere",items:[
@@ -904,7 +904,7 @@ const CH=[
     ["By video","Evidence can now be given by audio-video link, BNSS S 530.","Statute"]]}
   ],
   tables:["courts"],
-  notes:[["Check before you quote","Court powers and fine limits changed with the BNSS; confirm them against the Act.","warn"]]},
+  notes:[["The law as it stands","BNSS S 22: a Sessions Judge may pass any sentence; the High Court confirms a death sentence. S 23: Chief Judicial Magistrate up to seven years; first class, three years, ₹50,000 or community service; second class, one year, ₹10,000 or community service. The BNSS has no Metropolitan Magistrates and no Assistant Sessions Judges.","ok"]]},
  {id:"c4",title:"Evidence",lede:"Evidence is either written or spoken. Doctors produce both, and each has rules that decide whether a court can use it.",
   groups:[
    {h:"Documentary evidence",items:[
@@ -950,7 +950,7 @@ const CH=[
 
 const TABLES={
  inquest:{title:"Police or magistrate’s inquest",head:["Feature","Police (BNSS S 194)","Magistrate (BNSS S 196)"],rows:[
-  ["Held by","Officer in charge of the police station","Judicial magistrate"],
+  ["Held by","Officer in charge of the police station","Judicial Magistrate for custody; Executive Magistrate for other inquests"],
   ["Usual cases","Suicide, homicide, accident, suspicious death","Custodial death, dowry death, exhumation, police firing"],
   ["Witnesses","Panchas","Relatives informed; evidence recorded"],
   ["Independence","Lower","Higher"]],
@@ -961,7 +961,7 @@ const TABLES={
   ["Chief Judicial Magistrate","Up to 7 years","Any"],
   ["Judicial Magistrate First Class","Up to 3 years","Up to ₹50,000"],
   ["Judicial Magistrate Second Class","Up to 1 year","Up to ₹10,000"]],
-  note:"BNSS 2023; confirm current limits."},
+  note:"BNSS 2023, S 22 and S 23."},
  order:{title:"The order of evidence",head:["Stage","By","Leading questions"],rows:[
   ["Examination-in-chief","Side that called the witness","Not allowed"],
   ["Cross-examination","Opposite side","Allowed"],
@@ -1035,22 +1035,22 @@ const CARDS=[
 ];
 
 const QUIZ=[
- {q:"Medical jurisprudence deals with:",o:["Medical aspects of law","Legal aspects of medical practice","Autopsy technique","Toxicology"],a:1,e:"",s:"Reddy"},
- {q:"Medical evidence in a criminal trial is:",o:["Substantive proof of guilt","Corroborative","Inadmissible","Hearsay"],a:1,e:"",s:"Reddy"},
- {q:"A police inquest is held under:",o:["BNSS S 194","BNSS S 196","BNS S 101","BSA S 26"],a:0,e:"",s:"Statute"},
- {q:"A death in police custody requires an inquest by:",o:["Police","A magistrate","A coroner","The hospital"],a:1,e:"",s:"Statute"},
- {q:"The coroner system in India is:",o:["Used in all states","Abolished","Used only in Delhi","Used for custodial deaths"],a:1,e:"",s:"Reddy"},
- {q:"A death sentence passed by a Sessions Judge must be confirmed by:",o:["Chief Judicial Magistrate","High Court","Governor","Supreme Court only"],a:1,e:"",s:"Reddy"},
- {q:"The maximum imprisonment a Judicial Magistrate First Class can impose is:",o:["1 year","3 years","7 years","10 years"],a:1,e:"",s:"Statute"},
+ {q:"Medical jurisprudence deals with:",o:["Medical aspects of law","Legal aspects of medical practice","Autopsy technique","Toxicology"],a:1,e:"Forensic medicine runs the other way: it applies medical knowledge to help the law.",s:"Reddy"},
+ {q:"Medical evidence in a criminal trial is:",o:["Substantive proof of guilt","Corroborative","Inadmissible","Hearsay"],a:1,e:"It supports or weakens the eyewitness account. The doctor didn’t see the act, only its effects.",s:"Reddy"},
+ {q:"A police inquest is held under:",o:["BNSS S 194","BNSS S 196","BNS S 101","BSA S 26"],a:0,e:"S 196 is the Magistrate’s inquiry. The police inquest was CrPC S 174 until 1 July 2024.",s:"Statute"},
+ {q:"A death in police custody requires an inquest by:",o:["Police","A magistrate","A coroner","The hospital"],a:1,e:"The police can’t be left to judge a death in their own custody. BNSS S 196(2) makes the inquiry compulsory.",s:"Statute"},
+ {q:"The coroner system in India is:",o:["Used in all states","Abolished","Used only in Delhi","Used for custodial deaths"],a:1,e:"Mumbai and Kolkata were the last cities to have coroners. Police and magistrate’s inquests remain.",s:"Reddy"},
+ {q:"A death sentence passed by a Sessions Judge must be confirmed by:",o:["Chief Judicial Magistrate","High Court","Governor","Supreme Court only"],a:1,e:"BNSS S 407 sends the case to the High Court, and the sentence can’t be carried out until it is confirmed.",s:"Reddy"},
+ {q:"The maximum imprisonment a Judicial Magistrate First Class can impose is:",o:["1 year","3 years","7 years","10 years"],a:1,e:"BNSS S 23 adds a fine up to ₹50,000 or community service. A Chief Judicial Magistrate can go up to seven years.",s:"Statute"},
  {q:"If summoned to a criminal and a civil court on the same day, the doctor attends:",o:["The civil court","The criminal court","Whichever is nearer","Neither"],a:1,e:"And informs the other court.",s:"Reddy"},
- {q:"Conduct money is paid:",o:["In criminal cases with the summons","In civil cases with the summons","Never","After conviction"],a:1,e:"",s:"Reddy"},
- {q:"A dying declaration is admissible under:",o:["BSA S 26","BSA S 39","BNS S 22","BNSS S 194"],a:0,e:"",s:"Statute"},
- {q:"If no magistrate is available, a doctor recording a dying declaration should have:",o:["No witnesses","Two witnesses","A police officer only","The accused present"],a:1,e:"",s:"Reddy"},
- {q:"A dying declaration should NOT include:",o:["The declarant’s own words","Leading questions","A fitness certificate","The time recorded"],a:1,e:"",s:"Reddy"},
- {q:"Leading questions are allowed in:",o:["Examination-in-chief","Cross-examination","Re-examination","None"],a:1,e:"",s:"Reddy"},
- {q:"Hearsay evidence is:",o:["Always admissible","Generally inadmissible, with exceptions such as dying declarations","Preferred by courts","Same as expert opinion"],a:1,e:"",s:"Reddy"},
- {q:"Giving false evidence on oath is:",o:["Contempt only","Perjury, punishable up to seven years","Not an offence","A civil wrong"],a:1,e:"",s:"Statute"},
- {q:"Doctors can now give evidence by video link under:",o:["BNSS S 530","BNS S 4","BSA S 63","IPC S 510"],a:0,e:"",s:"Statute"}
+ {q:"Conduct money is paid:",o:["In criminal cases with the summons","In civil cases with the summons","Never","After conviction"],a:1,e:"It covers the witness’s travel. In a criminal case the doctor must attend even if nothing is paid in advance.",s:"Reddy"},
+ {q:"A dying declaration is admissible under:",o:["BSA S 26","BSA S 39","BNS S 22","BNSS S 194"],a:0,e:"It was Evidence Act S 32. The person has died, so the statement comes in as an exception to hearsay.",s:"Statute"},
+ {q:"If no magistrate is available, a doctor recording a dying declaration should have:",o:["No witnesses","Two witnesses","A police officer only","The accused present"],a:1,e:"They hear the words and sign, so the court has more than the doctor’s word for what was said.",s:"Reddy"},
+ {q:"A dying declaration should NOT include:",o:["The declarant’s own words","Leading questions","A fitness certificate","The time recorded"],a:1,e:"A leading question puts words in her mouth. Ask openly, for example, ‘What happened to you?’",s:"Reddy"},
+ {q:"Leading questions are allowed in:",o:["Examination-in-chief","Cross-examination","Re-examination","None"],a:1,e:"The opposite side is testing the witness, so it may suggest the answer. The side that called him may not.",s:"Reddy"},
+ {q:"Hearsay evidence is:",o:["Always admissible","Generally inadmissible, with exceptions such as dying declarations","Preferred by courts","Same as expert opinion"],a:1,e:"The person who really saw or said it can’t be cross-examined, so the court can’t test the truth of it.",s:"Reddy"},
+ {q:"Giving false evidence on oath is:",o:["Contempt only","Perjury, punishable up to seven years","Not an offence","A civil wrong"],a:1,e:"BNS S 227 defines it and S 229 punishes it. The same law applies to a doctor who signs what he knows is false.",s:"Statute"},
+ {q:"Doctors can now give evidence by video link under:",o:["BNSS S 530","BNS S 4","BSA S 63","IPC S 510"],a:0,e:"S 530 lets trials, inquiries and evidence be held in electronic mode.",s:"Statute"}
 ];
 
 const CASES=[

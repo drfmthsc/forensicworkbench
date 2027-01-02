@@ -832,7 +832,7 @@ header.mast{top:env(safe-area-inset-top,0px)}
   <div class="footin">
     <div>
       <h4>Please read</h4>
-      <p>This page guides your study. It doesn’t replace your textbook, your teachers or your own judgement, and any opinion you give in a report or in court is yours alone. The legal sections follow the BNS, BNSS and BSA of 2023, the Arms Act 1959 and the Explosive Substances Act 1908; check them against the bare Acts and current rules before you rely on them. For guidance, write to Dr Harvinder Singh Chhabra at <a href="mailto:dr.fmt.hsc@gmail.com">dr.fmt.hsc@gmail.com</a>.</p>
+      <p>This page guides your study. It doesn’t replace your textbook, your teachers or your own judgement, and any opinion you give in a report or in court is yours alone. The legal sections follow the BNS, BNSS and BSA of 2023, the Arms Act 1959 and the Explosive Substances Act 1908. For guidance, write to Dr Harvinder Singh Chhabra at <a href="mailto:dr.fmt.hsc@gmail.com">dr.fmt.hsc@gmail.com</a>.</p>
       <p>Sources: Reddy KSN, The Essentials of Forensic Medicine and Toxicology; Vij K, Textbook of Forensic Medicine and Toxicology, 5th ed. Facts are restated in our own words; no text or figure is reproduced.</p>
     </div>
     <div>
@@ -959,7 +959,7 @@ const CH=[
     ["Explosives Act 1884","Governs the manufacture, storage, transport and sale of explosives.","Statute"],
     ["Report it","Any firearm injury brought to hospital is a medico-legal case; inform the police at once.","Reddy"]]}
   ],
-  notes:[["Check before you quote","Arms Act licensing categories and the prohibited bore list have changed with the Arms (Amendment) Act 2019 and the Arms Rules 2016. Confirm before citing.","warn"]]}
+  notes:[["The law as it stands","The Arms (Amendment) Act 2019 lets one person hold two firearms, down from three, and makes a licence last five years. Possessing a prohibited arm without authority, S 25(1A): seven to fourteen years and fine. Prohibited arms need the Central Government’s special authority under S 7. Permissible arms fall in Category III of Schedule I to the Arms Rules 2016.","ok"]]}
 ];
 
 const TABLES={
@@ -1051,22 +1051,22 @@ const CARDS=[
 ];
 
 const QUIZ=[
- {q:"The size of a shotgun barrel is expressed as:",o:["Calibre","Gauge or bore","Millimetres of bullet","Grains"],a:1,e:"",s:"Reddy"},
+ {q:"The size of a shotgun barrel is expressed as:",o:["Calibre","Gauge or bore","Millimetres of bullet","Grains"],a:1,e:"Gauge is the number of lead balls of that bore that weigh one pound. So a 12 bore is wider than a 20 bore.",s:"Reddy"},
  {q:"A 12-bore barrel compared with a 20-bore is:",o:["Narrower","Wider","The same","Rifled"],a:1,e:"The smaller the number, the wider the barrel.",s:"Reddy"},
- {q:"The most reliable sign of a bullet entry wound is:",o:["Its size","The abrasion collar","Bleeding","Its shape"],a:1,e:"",s:"Reddy"},
+ {q:"The most reliable sign of a bullet entry wound is:",o:["Its size","The abrasion collar","Bleeding","Its shape"],a:1,e:"The bullet rubs the skin as it pushes in. It is present at any range, whereas size and shape vary.",s:"Reddy"},
  {q:"Tattooing differs from blackening because it:",o:["Wipes away easily","Cannot be wiped away","Is caused by flame","Occurs only in exit wounds"],a:1,e:"Grains are embedded in the skin.",s:"Reddy"},
- {q:"With a handgun, unburnt powder grains reach about:",o:["8 cm","15 cm","40–50 cm","2 m"],a:2,e:"",s:"Reddy"},
- {q:"A corona of soot separated from the hole by clear skin indicates:",o:["Distant shot","Loose contact","Exit wound","Ricochet"],a:1,e:"",s:"Reddy"},
- {q:"In the skull, an entry wound is bevelled:",o:["Outward on the outer table","Inward on the inner table","Both ways equally","Not at all"],a:1,e:"",s:"Reddy"},
+ {q:"With a handgun, unburnt powder grains reach about:",o:["8 cm","15 cm","40–50 cm","2 m"],a:2,e:"Smoke from a handgun falls away sooner, at about 15 cm. Grains are heavier, so tattooing marks a longer range.",s:"Reddy"},
+ {q:"A corona of soot separated from the hole by clear skin indicates:",o:["Distant shot","Loose contact","Exit wound","Ricochet"],a:1,e:"Gas lifts the skin slightly off the muzzle and soot escapes sideways, settling a little away from the hole.",s:"Reddy"},
+ {q:"In the skull, an entry wound is bevelled:",o:["Outward on the outer table","Inward on the inner table","Both ways equally","Not at all"],a:1,e:"The bullet breaks a wider piece from the far side of the bone. The exit therefore bevels outward on the outer table.",s:"Reddy"},
  {q:"A shotgun wound with a scalloped, crenated margin and no burning suggests a range of:",o:["Contact","30 cm to 1 m","2 to 4 m","Over 10 m"],a:1,e:"The rat-hole.",s:"Reddy"},
- {q:"At 1 to 2 metres a shotgun typically produces:",o:["Separate pellet holes","A single hole 4 to 5 cm across","A hole the size of the bore with soot","No wound"],a:1,e:"",s:"Reddy"},
- {q:"Pellets enter completely separately beyond about:",o:["1 m","2 m","4 m","20 m"],a:2,e:"",s:"Reddy"},
- {q:"Wads found deep inside a wound suggest a range of about:",o:["Up to 2 m","5 to 10 m","Over 20 m","Any range"],a:0,e:"",s:"Reddy"},
+ {q:"At 1 to 2 metres a shotgun typically produces:",o:["Separate pellet holes","A single hole 4 to 5 cm across","A hole the size of the bore with soot","No wound"],a:1,e:"The pellets still travel together but have begun to spread, so the edge of the hole looks nibbled.",s:"Reddy"},
+ {q:"Pellets enter completely separately beyond about:",o:["1 m","2 m","4 m","20 m"],a:2,e:"The figure depends on the choke and the cartridge, so confirm it by test firing the same weapon.",s:"Reddy"},
+ {q:"Wads found deep inside a wound suggest a range of about:",o:["Up to 2 m","5 to 10 m","Over 20 m","Any range"],a:0,e:"Wads are light and lose speed quickly. Recover and keep them; they tell the bore and the make of cartridge.",s:"Reddy"},
  {q:"A bullet should be removed with:",o:["Metal forceps","Gloved fingers or rubber-tipped forceps","A magnet","Any instrument"],a:1,e:"Scratches destroy rifling marks.",s:"Reddy"},
- {q:"The dermal nitrate (paraffin) test is:",o:["Specific for firing a gun","Unreliable, because fertilisers and tobacco also give it","Used to find bullets","A test for blood"],a:1,e:"",s:"Reddy"},
+ {q:"The dermal nitrate (paraffin) test is:",o:["Specific for firing a gun","Unreliable, because fertilisers and tobacco also give it","Used to find bullets","A test for blood"],a:1,e:"It detects nitrates, not gunshot residue. Laboratories now look for lead, barium and antimony particles by SEM–EDX.",s:"Reddy"},
  {q:"Primer residue is identified in modern practice by:",o:["Walker test","Electron microscopy with elemental analysis","Paraffin test","Benzidine test"],a:1,e:"Lead, antimony and barium.",s:"General practice"},
- {q:"Rupture of the eardrums and lungs after a bomb blast is:",o:["Primary blast injury","Secondary","Tertiary","Quaternary"],a:0,e:"",s:"Reddy"},
- {q:"Possession of an unlicensed firearm is an offence under:",o:["The Arms Act 1959","The Explosives Act 1884","The BNSS","The NDPS Act"],a:0,e:"",s:"Statute"}
+ {q:"Rupture of the eardrums and lungs after a bomb blast is:",o:["Primary blast injury","Secondary","Tertiary","Quaternary"],a:0,e:"The pressure wave itself injures organs that hold air. Flying fragments cause secondary and being thrown causes tertiary injury.",s:"Reddy"},
+ {q:"Possession of an unlicensed firearm is an offence under:",o:["The Arms Act 1959","The Explosives Act 1884","The BNSS","The NDPS Act"],a:0,e:"S 3 requires the licence and S 25 punishes possession without one. The Explosives Act governs explosives, not firearms.",s:"Statute"}
 ];
 
 const CASES=[

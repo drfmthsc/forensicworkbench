@@ -827,7 +827,7 @@ header.mast{top:env(safe-area-inset-top,0px)}
   <div class="footin">
     <div>
       <h4>कृपया पढ़ें</h4>
-      <p>This page guides your study. It doesn’t replace your textbook, your teachers or your own judgement, and any opinion you give in a report or in court is yours alone. The legal sections follow the BNS, BNSS and BSA of 2023, and the NDPS Act 1985; check them against the bare Acts and current rules before you rely on them. For guidance, write to Dr Harvinder Singh Chhabra at <a href="mailto:dr.fmt.hsc@gmail.com">dr.fmt.hsc@gmail.com</a>.</p>
+      <p>This page guides your study. It doesn’t replace your textbook, your teachers or your own judgement, and any opinion you give in a report or in court is yours alone. The legal sections follow the BNS, BNSS and BSA of 2023, and the NDPS Act 1985. For guidance, write to Dr Harvinder Singh Chhabra at <a href="mailto:dr.fmt.hsc@gmail.com">dr.fmt.hsc@gmail.com</a>.</p>
       <p>Sources: Reddy KSN, The Essentials of Forensic Medicine and Toxicology; Vij K, Textbook of Forensic Medicine and Toxicology, 5th ed. Facts are restated in our own words; no text or figure is reproduced.</p>
     </div>
     <div>
@@ -1082,21 +1082,21 @@ const CARDS=[
 
 const QUIZ=[
  {q:"गरम, सूखी, लाल त्वचा, फैली पुतलियाँ और delirium किसका संकेत हैं?",o:["Cocaine","Datura","अफ़ीम","Organophosphate"],a:1,e:"यही anticholinergic toxidrome है। Cocaine में पसीना आता है।",s:"Reddy; सामान्य व्यवहार"},
- {q:"चादर नोचना और काल्पनिक धागे खींचना क्या कहलाता है?",o:["Formication","Carphologia","Synaesthesia","Akathisia"],a:1,e:"",s:"Reddy"},
- {q:"Datura की विषाक्तता का antidote है:",o:["Atropine","Physostigmine","Naloxone","Flumazenil"],a:1,e:"",s:"Reddy"},
- {q:"Datura के बीज मिर्च के बीजों से किस बात में अलग हैं?",o:["गोल और तीखे होने में","गुर्दे जैसे, गड्ढेदार और गंधहीन होने में","चिकने और हल्के होने में","बहुत छोटे और लाल होने में"],a:1,e:"",s:"Reddy"},
+ {q:"चादर नोचना और काल्पनिक धागे खींचना क्या कहलाता है?",o:["Formication","Carphologia","Synaesthesia","Akathisia"],a:1,e:"यह datura delirium की ख़ास पहचान है। Formication त्वचा के नीचे कीड़े रेंगने का एहसास है, जो cocaine में होता है।",s:"Reddy"},
+ {q:"Datura की विषाक्तता का antidote है:",o:["Atropine","Physostigmine","Naloxone","Flumazenil"],a:1,e:"यह acetylcholine बढ़ाता है और neostigmine के विपरीत मस्तिष्क तक पहुँचता है। Atropine विषाक्तता बढ़ा देगा।",s:"Reddy"},
+ {q:"Datura के बीज मिर्च के बीजों से किस बात में अलग हैं?",o:["गोल और तीखे होने में","गुर्दे जैसे, गड्ढेदार और गंधहीन होने में","चिकने और हल्के होने में","बहुत छोटे और लाल होने में"],a:1,e:"Datura में embryo बाहर की ओर मुड़ा होता है और मिर्च में भीतर की ओर। दोनों में भ्रम आम है, और datura को मिर्च बताकर दे दिया जाता है।",s:"Reddy"},
  {q:"‘Cocaine bug’ का अर्थ है:",o:["कीड़ों के दृश्य hallucination","त्वचा के नीचे कीड़े रेंगने का अहसास","संक्रमित इंजेक्शन की जगहें","जूँ"],a:1,e:"Magnan’s sign।",s:"Reddy"},
- {q:"Cocaine का उपयोग सिद्ध करने वाला metabolite है:",o:["Monoacetylmorphine","Benzoylecgonine","THC-COOH","Norketamine"],a:1,e:"",s:"Reddy"},
- {q:"Cocaine से हुई उत्तेजना और दौरों की पहली दवा है:",o:["Haloperidol","कोई benzodiazepine","Amyl nitrite","Physostigmine"],a:1,e:"",s:"सामान्य व्यवहार"},
+ {q:"Cocaine का उपयोग सिद्ध करने वाला metabolite है:",o:["Monoacetylmorphine","Benzoylecgonine","THC-COOH","Norketamine"],a:1,e:"Cocaine ख़ुद कुछ घंटों में मिट जाता है। Metabolite दो से चार दिन मूत्र में रहता है।",s:"Reddy"},
+ {q:"Cocaine से हुई उत्तेजना और दौरों की पहली दवा है:",o:["Haloperidol","कोई benzodiazepine","Amyl nitrite","Physostigmine"],a:1,e:"यह मस्तिष्क को शांत करता है और हृदय गति, रक्तचाप तथा तापमान घटाता है। Haloperidol से fit की आशंका बढ़ सकती है।",s:"सामान्य व्यवहार"},
  {q:"Tricyclic की अधिक मात्रा का सबसे ख़तरनाक असर है:",o:["यकृत का necrosis","हृदय के conduction का अवरोध और arrhythmia","गुर्दों की विफलता","Haemolysis"],a:1,e:"QRS चौड़ा होने पर sodium bicarbonate।",s:"Reddy; सामान्य व्यवहार"},
  {q:"Cannabis का सबसे तेज़ रूप है:",o:["भाँग","गाँजा","चरस","मजून"],a:2,e:"यह राल है।",s:"Reddy"},
- {q:"NDPS Act के तहत केवल पत्तियों से बनी भाँग:",o:["नशीली दवा है","‘cannabis’ से बाहर है; राज्य के आबकारी कानून से नियंत्रित","Psychotropic पदार्थ है","हर जगह बिना नियंत्रण के वैध है"],a:1,e:"",s:"Statute"},
- {q:"LSD किससे बनती है?",o:["Coca से","Ergot से","पोस्ते से","Peyote से"],a:1,e:"",s:"Reddy"},
- {q:"‘आवाज़ें देखना और रंग सुनना’ क्या है?",o:["Synaesthesia","Illusion","Delusion","Carphologia"],a:0,e:"",s:"Reddy"},
+ {q:"NDPS Act के तहत केवल पत्तियों से बनी भाँग:",o:["नशीली दवा है","‘cannabis’ से बाहर है; राज्य के आबकारी कानून से नियंत्रित","Psychotropic पदार्थ है","हर जगह बिना नियंत्रण के वैध है"],a:1,e:"S 2(iii) में charas, ganja और उनके मिश्रण आते हैं। बिना tops की पत्तियाँ और बीज बाहर हैं।",s:"Statute"},
+ {q:"LSD किससे बनती है?",o:["Coca से","Ergot से","पोस्ते से","Peyote से"],a:1,e:"Albert Hofmann ने इसे 1938 में lysergic acid से बनाया, जो Claviceps purpurea नाम की fungus में मिलता है।",s:"Reddy"},
+ {q:"‘आवाज़ें देखना और रंग सुनना’ क्या है?",o:["Synaesthesia","Illusion","Delusion","Carphologia"],a:0,e:"एक इंद्रिय दूसरी को जगा देती है। यह LSD की पहचान है, और उपयोगकर्ता प्रायः जानता है कि यह सच नहीं।",s:"Reddy"},
  {q:"निगली गई सारी पुड़ियाँ ढूँढ़ने के लिए सबसे अच्छी जाँच है:",o:["साधारण X-ray","CT scan","Ultrasound","मल की जाँच"],a:1,e:"X-ray अधिकांश दिखा देता है।",s:"Reddy"},
- {q:"कौन सी दवाएँ उल्लेखनीय शारीरिक निर्भरता नहीं करतीं?",o:["Morphine और heroin","Barbiturate और शराब","Cocaine, cannabis और LSD","Pethidine और methadone"],a:2,e:"",s:"Reddy"},
- {q:"‘Hot shot’ क्या है?",o:["बहुत शुद्ध मात्रा","विष मिली हुई मात्रा","गरम की गई cocaine","cannabis का एक रूप"],a:1,e:"",s:"Reddy"},
- {q:"Datura के delirium में काम करता व्यक्ति आपराधिक कानून में है:",o:["पूरी तरह उत्तरदायी","उत्तरदायी नहीं","केवल छोटे अपराधों के लिए उत्तरदायी","दोषी माना जाता है"],a:1,e:"",s:"Reddy"}
+ {q:"कौन सी दवाएँ उल्लेखनीय शारीरिक निर्भरता नहीं करतीं?",o:["Morphine और heroin","Barbiturate और शराब","Cocaine, cannabis और LSD","Pethidine और methadone"],a:2,e:"इन्हें छोड़ने पर तलब और उदासी होती है, पर शराब और opioids जैसी ख़तरनाक शारीरिक withdrawal नहीं।",s:"Reddy"},
+ {q:"‘Hot shot’ क्या है?",o:["बहुत शुद्ध मात्रा","विष मिली हुई मात्रा","गरम की गई cocaine","cannabis का एक रूप"],a:1,e:"मुख़बिर को चुप कराने के लिए strychnine या cyanide मिलाया जाता है, ताकि मृत्यु आकस्मिक overdose लगे।",s:"Reddy"},
+ {q:"Datura के delirium में काम करता व्यक्ति आपराधिक कानून में है:",o:["पूरी तरह उत्तरदायी","उत्तरदायी नहीं","केवल छोटे अपराधों के लिए उत्तरदायी","दोषी माना जाता है"],a:1,e:"उसे आमतौर पर बिना जानकारी के दवा दी गई होती है, और BNS S 23 उसे छूट देती है जो जान ही नहीं सकता था कि क्या कर रहा है।",s:"Reddy"}
 ];
 
 const CASES=[

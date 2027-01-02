@@ -834,7 +834,7 @@ header.mast{top:env(safe-area-inset-top,0px)}
   <div class="footin">
     <div>
       <h4>Please read</h4>
-      <p>This page guides your study. It doesn’t replace your textbook, your teachers or your own judgement, and any opinion you give in a report or in court is yours alone. The legal sections follow the BNS, BNSS and BSA of 2023, and the NDPS Act 1985; check them against the bare Acts and current rules before you rely on them. For guidance, write to Dr Harvinder Singh Chhabra at <a href="mailto:dr.fmt.hsc@gmail.com">dr.fmt.hsc@gmail.com</a>.</p>
+      <p>This page guides your study. It doesn’t replace your textbook, your teachers or your own judgement, and any opinion you give in a report or in court is yours alone. The legal sections follow the BNS, BNSS and BSA of 2023, and the NDPS Act 1985. For guidance, write to Dr Harvinder Singh Chhabra at <a href="mailto:dr.fmt.hsc@gmail.com">dr.fmt.hsc@gmail.com</a>.</p>
       <p>Sources: Reddy KSN, The Essentials of Forensic Medicine and Toxicology; Vij K, Textbook of Forensic Medicine and Toxicology, 5th ed. Facts are restated in our own words; no text or figure is reproduced.</p>
     </div>
     <div>
@@ -926,7 +926,7 @@ const CH=[
     ["Treatment instead of prosecution, NDPS Act S 64A","An addict charged with consumption or small quantities who volunteers for de-addiction treatment can be spared prosecution.","Statute"],
     ["Other uses","Opium given to quieten children; doping race horses; rarely homicide because of the bitter taste.","Reddy"]]}
   ],
-  notes:[["Check before you quote","NDPS sections come from the Act, not the textbook. Confirm them against the bare Act.","warn"]]},
+  notes:[["The law as it stands","NDPS Act S 27: up to one year, fine up to ₹20,000, or both, for heroin, morphine or cocaine; up to six months, ₹10,000, or both, for other drugs. S 64A: an addict who completes treatment is immune from prosecution for consumption or a small quantity. For heroin, a small quantity is up to 5 g and a commercial quantity is above 250 g.","ok"]]},
  {id:"c4",title:"Barbiturates and other sedatives",lede:"Sedatives cause deep but survivable coma if breathing and circulation are supported. Skin blisters and a history are often the only clues.",
   groups:[
    {h:"Barbiturates",items:[
@@ -1063,21 +1063,21 @@ const CARDS=[
 
 const QUIZ=[
  {q:"Coma, pinpoint pupils and respiratory depression suggest:",o:["Alcohol","Opioids","Barbiturates","Carbon monoxide"],a:1,e:"The opioid triad.",s:"Reddy"},
- {q:"The specific antidote for opioid poisoning is:",o:["Flumazenil","Naloxone","Atropine","Physostigmine"],a:1,e:"",s:"Reddy"},
+ {q:"The specific antidote for opioid poisoning is:",o:["Flumazenil","Naloxone","Atropine","Physostigmine"],a:1,e:"It pushes the opioid off the mu receptor within minutes. Its action is short, so watch for relapse.",s:"Reddy"},
  {q:"A patient who woke after naloxone becomes drowsy again an hour later. The most likely reason is:",o:["Naloxone allergy","A long-acting opioid outlasting naloxone","Hypoglycaemia","Alcohol"],a:1,e:"Repeat doses or an infusion.",s:"Reddy"},
- {q:"Which finding proves heroin rather than prescribed morphine?",o:["Morphine in urine","Monoacetylmorphine","Codeine","Pinpoint pupils"],a:1,e:"",s:"Reddy"},
- {q:"The Marquis test gives:",o:["Green then yellow","Purple-red then violet then blue","Brown precipitate","White crystals"],a:1,e:"",s:"Reddy"},
+ {q:"Which finding proves heroin rather than prescribed morphine?",o:["Morphine in urine","Monoacetylmorphine","Codeine","Pinpoint pupils"],a:1,e:"Only heroin is broken down through 6-monoacetylmorphine. Morphine and codeine never form it.",s:"Reddy"},
+ {q:"The Marquis test gives:",o:["Green then yellow","Purple-red then violet then blue","Brown precipitate","White crystals"],a:1,e:"The reagent is formalin in sulphuric acid. It is a screening test, so confirm by GC–MS.",s:"Reddy"},
  {q:"Clear skin blisters at pressure points in a deeply comatose patient suggest:",o:["Opioids","Barbiturates","Alcohol","Kerosene"],a:1,e:"About 6% of cases.",s:"Reddy"},
  {q:"The fatal blood level of a short-acting barbiturate is about:",o:["0.3 mg%","3 mg%","30 mg%","300 mg%"],a:1,e:"Long-acting about 10 mg%.",s:"Reddy"},
- {q:"The Scandinavian method of treating barbiturate poisoning relies on:",o:["Stimulant drugs","Supportive care of breathing and circulation","Specific antidote","Emetics"],a:1,e:"",s:"Reddy"},
+ {q:"The Scandinavian method of treating barbiturate poisoning relies on:",o:["Stimulant drugs","Supportive care of breathing and circulation","Specific antidote","Emetics"],a:1,e:"Stimulants once used to wake patients caused fits and deaths. Supporting the patient until the drug clears saves more lives.",s:"Reddy"},
  {q:"‘Knockout drops’ traditionally refer to:",o:["Opium","Chloral hydrate","Bromide","Ether"],a:1,e:"With alcohol, a Mickey Finn.",s:"Reddy"},
  {q:"The main danger of kerosene swallowed by a child is:",o:["Liver failure","Aspiration pneumonitis","Kidney failure","Haemolysis"],a:1,e:"No emesis, no lavage.",s:"Reddy"},
- {q:"Sudden death during glue or correction-fluid sniffing is usually due to:",o:["Asphyxia only","Cardiac arrhythmia","Liver necrosis","Brain haemorrhage"],a:1,e:"",s:"Reddy"},
+ {q:"Sudden death during glue or correction-fluid sniffing is usually due to:",o:["Asphyxia only","Cardiac arrhythmia","Liver necrosis","Brain haemorrhage"],a:1,e:"The solvent makes the heart over-sensitive to adrenaline, so a fright or a run can stop it.",s:"Reddy"},
  {q:"Naphthalene from mothballs is especially dangerous in:",o:["Diabetes","G6PD deficiency","Asthma","Hypertension"],a:1,e:"It causes haemolysis.",s:"Reddy"},
  {q:"An addict charged with consuming a narcotic who volunteers for treatment may be spared prosecution under:",o:["NDPS S 27","NDPS S 64A","BNS S 24","BNSS S 51"],a:1,e:"S 27 makes consumption an offence.",s:"Statute"},
  {q:"Opioids stimulate all EXCEPT:",o:["The oculomotor centre","The vomiting centre","Sweating","The respiratory centre"],a:3,e:"Respiration is depressed.",s:"Reddy"},
- {q:"Flumazenil should be used with care because it can:",o:["Cause hypoglycaemia","Trigger fits in dependent users or mixed overdoses","Cause bleeding","Cause pinpoint pupils"],a:1,e:"",s:"General practice"},
- {q:"Chronic benzene exposure is associated with:",o:["Pulmonary fibrosis","Aplastic anaemia and leukaemia","Peripheral neuropathy only","Cirrhosis"],a:1,e:"",s:"Reddy"}
+ {q:"Flumazenil should be used with care because it can:",o:["Cause hypoglycaemia","Trigger fits in dependent users or mixed overdoses","Cause bleeding","Cause pinpoint pupils"],a:1,e:"It removes benzodiazepine cover suddenly. In a tricyclic overdose, that cover may be what is holding back the fits.",s:"General practice"},
+ {q:"Chronic benzene exposure is associated with:",o:["Pulmonary fibrosis","Aplastic anaemia and leukaemia","Peripheral neuropathy only","Cirrhosis"],a:1,e:"Its metabolites poison the bone marrow. Workers with shoe glue, printing ink and petrol are at risk.",s:"Reddy"}
 ];
 
 const CASES=[

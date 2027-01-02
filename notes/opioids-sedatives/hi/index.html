@@ -834,7 +834,7 @@ header.mast{top:env(safe-area-inset-top,0px)}
   <div class="footin">
     <div>
       <h4>कृपया पढ़ें</h4>
-      <p>This page guides your study. It doesn’t replace your textbook, your teachers or your own judgement, and any opinion you give in a report or in court is yours alone. The legal sections follow the BNS, BNSS and BSA of 2023, and the NDPS Act 1985; check them against the bare Acts and current rules before you rely on them. For guidance, write to Dr Harvinder Singh Chhabra at <a href="mailto:dr.fmt.hsc@gmail.com">dr.fmt.hsc@gmail.com</a>.</p>
+      <p>This page guides your study. It doesn’t replace your textbook, your teachers or your own judgement, and any opinion you give in a report or in court is yours alone. The legal sections follow the BNS, BNSS and BSA of 2023, and the NDPS Act 1985. For guidance, write to Dr Harvinder Singh Chhabra at <a href="mailto:dr.fmt.hsc@gmail.com">dr.fmt.hsc@gmail.com</a>.</p>
       <p>Sources: Reddy KSN, The Essentials of Forensic Medicine and Toxicology; Vij K, Textbook of Forensic Medicine and Toxicology, 5th ed. Facts are restated in our own words; no text or figure is reproduced.</p>
     </div>
     <div>
@@ -926,7 +926,7 @@ const CH=[
     ["अभियोजन के बजाय इलाज, NDPS Act S 64A","सेवन या छोटी मात्रा के आरोपी ऐसे व्यसनी को, जो स्वेच्छा से नशामुक्ति इलाज के लिए तैयार हो, अभियोजन से बचाया जा सकता है।","Statute"],
     ["अन्य उपयोग","बच्चों को चुप कराने के लिए अफ़ीम; दौड़ के घोड़ों को दवा देना; और कड़वे स्वाद के कारण हत्या कम ही।","Reddy"]]}
   ],
-  notes:[["उद्धृत करने से पहले जाँच लें","NDPS की धाराएँ अधिनियम से आई हैं, पाठ्यपुस्तक से नहीं। इन्हें बेयर एक्ट से मिला लें।","warn"]]},
+  notes:[["आज का क़ानून","NDPS Act S 27: heroin, morphine या cocaine पर एक वर्ष तक, ₹20,000 तक जुर्माना, या दोनों; बाकी drugs पर छह महीने तक, ₹10,000, या दोनों। S 64A: इलाज पूरा करने वाले addict पर सेवन या छोटी मात्रा के लिए मुकदमा नहीं चलता। Heroin की छोटी मात्रा 5 ग्राम तक और commercial मात्रा 250 ग्राम से ऊपर है।","ok"]]},
  {id:"c4",title:"Barbiturate और अन्य sedative",lede:"Sedative गहरा पर बचने लायक coma करते हैं, बशर्ते साँस और रक्त संचार सँभाले जाएँ। त्वचा के छाले और इतिहास अक्सर अकेले सुराग होते हैं।",
   groups:[
    {h:"Barbiturate",items:[
@@ -1063,21 +1063,21 @@ const CARDS=[
 
 const QUIZ=[
  {q:"Coma, सुई की नोक जैसी पुतलियाँ और साँस का दबना किसका संकेत हैं?",o:["शराब","Opioid","Barbiturate","Carbon monoxide"],a:1,e:"यही opioid की त्रयी है।",s:"Reddy"},
- {q:"Opioid की विषाक्तता का विशिष्ट antidote है:",o:["Flumazenil","Naloxone","Atropine","Physostigmine"],a:1,e:"",s:"Reddy"},
+ {q:"Opioid की विषाक्तता का विशिष्ट antidote है:",o:["Flumazenil","Naloxone","Atropine","Physostigmine"],a:1,e:"यह मिनटों में opioid को mu receptor से हटा देता है। इसका असर छोटा है, इसलिए दोबारा बिगड़ने पर नज़र रखें।",s:"Reddy"},
  {q:"Naloxone के बाद जागा रोगी एक घंटे में फिर सुस्त हो जाता है। सबसे संभावित कारण है:",o:["Naloxone से एलर्जी","लंबे असर वाला opioid, जो naloxone से अधिक चलता है","Hypoglycaemia","शराब"],a:1,e:"बार-बार मात्राएँ या infusion दें।",s:"Reddy"},
- {q:"कौन सा निष्कर्ष heroin सिद्ध करता है, पर्ची वाली morphine नहीं?",o:["मूत्र में morphine","Monoacetylmorphine","Codeine","सुई की नोक जैसी पुतलियाँ"],a:1,e:"",s:"Reddy"},
- {q:"Marquis test क्या देता है?",o:["पहले हरा, फिर पीला","बैंगनी-लाल, फिर violet, फिर नीला","भूरा अवक्षेप","सफ़ेद crystal"],a:1,e:"",s:"Reddy"},
+ {q:"कौन सा निष्कर्ष heroin सिद्ध करता है, पर्ची वाली morphine नहीं?",o:["मूत्र में morphine","Monoacetylmorphine","Codeine","सुई की नोक जैसी पुतलियाँ"],a:1,e:"केवल heroin 6-monoacetylmorphine बनाकर टूटता है। Morphine और codeine से यह कभी नहीं बनता।",s:"Reddy"},
+ {q:"Marquis test क्या देता है?",o:["पहले हरा, फिर पीला","बैंगनी-लाल, फिर violet, फिर नीला","भूरा अवक्षेप","सफ़ेद crystal"],a:1,e:"Reagent, sulphuric acid में formalin है। यह screening test है, इसलिए GC–MS से पुष्टि करें।",s:"Reddy"},
  {q:"गहरे coma वाले रोगी में दबाव की जगहों पर साफ़ छाले किसका संकेत हैं?",o:["Opioid","Barbiturate","शराब","मिट्टी का तेल"],a:1,e:"लगभग 6% मामलों में।",s:"Reddy"},
  {q:"छोटे असर वाले barbiturate का घातक रक्त स्तर लगभग है:",o:["0.3 mg%","3 mg%","30 mg%","300 mg%"],a:1,e:"लंबे असर वाले में लगभग 10 mg%।",s:"Reddy"},
- {q:"Barbiturate की विषाक्तता के इलाज की Scandinavian method किस पर टिकी है?",o:["उत्तेजक दवाओं पर","साँस और रक्त संचार की सहायक देखभाल पर","विशिष्ट antidote पर","उल्टी कराने पर"],a:1,e:"",s:"Reddy"},
+ {q:"Barbiturate की विषाक्तता के इलाज की Scandinavian method किस पर टिकी है?",o:["उत्तेजक दवाओं पर","साँस और रक्त संचार की सहायक देखभाल पर","विशिष्ट antidote पर","उल्टी कराने पर"],a:1,e:"पहले जगाने के लिए दिए जाने वाले stimulants से fits और मृत्यु होती थीं। दवा निकलने तक सहारा देना ज़्यादा जानें बचाता है।",s:"Reddy"},
  {q:"‘Knockout drops’ परंपरागत रूप से किसे कहते हैं?",o:["अफ़ीम","Chloral hydrate","Bromide","Ether"],a:1,e:"शराब के साथ, Mickey Finn।",s:"Reddy"},
  {q:"बच्चे के मिट्टी का तेल पी लेने का मुख्य ख़तरा है:",o:["यकृत की विफलता","साँस में जाने से pneumonitis","गुर्दों की विफलता","Haemolysis"],a:1,e:"न उल्टी, न lavage।",s:"Reddy"},
- {q:"गोंद या correction fluid सूँघते समय अचानक मृत्यु आम तौर पर किससे होती है?",o:["केवल asphyxia से","हृदय के arrhythmia से","यकृत के necrosis से","मस्तिष्क के रक्तस्राव से"],a:1,e:"",s:"Reddy"},
+ {q:"गोंद या correction fluid सूँघते समय अचानक मृत्यु आम तौर पर किससे होती है?",o:["केवल asphyxia से","हृदय के arrhythmia से","यकृत के necrosis से","मस्तिष्क के रक्तस्राव से"],a:1,e:"Solvent हृदय को adrenaline के प्रति अति संवेदनशील बना देता है, इसलिए डर या दौड़ से हृदय रुक सकता है।",s:"Reddy"},
  {q:"Mothball का naphthalene विशेष रूप से किसमें ख़तरनाक है?",o:["मधुमेह में","G6PD की कमी में","दमे में","उच्च रक्तचाप में"],a:1,e:"यह haemolysis करता है।",s:"Reddy"},
  {q:"नशीली दवा के सेवन का आरोपी व्यसनी, जो स्वेच्छा से इलाज के लिए आए, किस धारा के तहत अभियोजन से बच सकता है?",o:["NDPS S 27","NDPS S 64A","BNS S 24","BNSS S 51"],a:1,e:"S 27 सेवन को अपराध बनाती है।",s:"Statute"},
  {q:"Opioid इनमें से किसे उत्तेजित नहीं करते?",o:["Oculomotor केंद्र को","उल्टी के केंद्र को","पसीने को","श्वसन केंद्र को"],a:3,e:"साँस दब जाती है।",s:"Reddy"},
- {q:"Flumazenil सावधानी से इस्तेमाल होता है क्योंकि वह:",o:["Hypoglycaemia कर सकता है","आदी लोगों या मिली-जुली अधिक मात्रा में दौरे ला सकता है","रक्तस्राव कर सकता है","सुई की नोक जैसी पुतलियाँ कर सकता है"],a:1,e:"",s:"सामान्य व्यवहार"},
- {q:"Benzene के लंबे संपर्क से क्या जुड़ा है?",o:["Pulmonary fibrosis","Aplastic anaemia और leukaemia","केवल peripheral neuropathy","Cirrhosis"],a:1,e:"",s:"Reddy"}
+ {q:"Flumazenil सावधानी से इस्तेमाल होता है क्योंकि वह:",o:["Hypoglycaemia कर सकता है","आदी लोगों या मिली-जुली अधिक मात्रा में दौरे ला सकता है","रक्तस्राव कर सकता है","सुई की नोक जैसी पुतलियाँ कर सकता है"],a:1,e:"यह benzodiazepine का असर अचानक हटा देता है। Tricyclic overdose में वही असर fits को रोके हुए हो सकता है।",s:"सामान्य व्यवहार"},
+ {q:"Benzene के लंबे संपर्क से क्या जुड़ा है?",o:["Pulmonary fibrosis","Aplastic anaemia और leukaemia","केवल peripheral neuropathy","Cirrhosis"],a:1,e:"इसके metabolites bone marrow को विषाक्त करते हैं। जूते के गोंद, छपाई की स्याही और petrol के कामगार जोखिम में हैं।",s:"Reddy"}
 ];
 
 const CASES=[

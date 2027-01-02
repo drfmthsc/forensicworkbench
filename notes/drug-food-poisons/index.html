@@ -834,7 +834,7 @@ header.mast{top:env(safe-area-inset-top,0px)}
   <div class="footin">
     <div>
       <h4>Please read</h4>
-      <p>This page guides your study. It doesn’t replace your textbook, your teachers or your own judgement, and any opinion you give in a report or in court is yours alone. The legal sections follow the BNS, BNSS and BSA of 2023, and the Food Safety and Standards Act 2006; check them against the bare Acts and current rules before you rely on them. For guidance, write to Dr Harvinder Singh Chhabra at <a href="mailto:dr.fmt.hsc@gmail.com">dr.fmt.hsc@gmail.com</a>.</p>
+      <p>This page guides your study. It doesn’t replace your textbook, your teachers or your own judgement, and any opinion you give in a report or in court is yours alone. The legal sections follow the BNS, BNSS and BSA of 2023, and the Food Safety and Standards Act 2006. For guidance, write to Dr Harvinder Singh Chhabra at <a href="mailto:dr.fmt.hsc@gmail.com">dr.fmt.hsc@gmail.com</a>.</p>
       <p>Sources: Reddy KSN, The Essentials of Forensic Medicine and Toxicology; Vij K, Textbook of Forensic Medicine and Toxicology, 5th ed. Facts are restated in our own words; no text or figure is reproduced.</p>
     </div>
     <div>
@@ -1064,22 +1064,22 @@ const CARDS=[
 ];
 
 const QUIZ=[
- {q:"Ringing in the ears with fast deep breathing after an overdose suggests:",o:["Paracetamol","Aspirin","Insulin","Antihistamine"],a:1,e:"",s:"Reddy"},
- {q:"The acid–base pattern of salicylate poisoning is:",o:["Metabolic alkalosis","Respiratory alkalosis, then metabolic acidosis","Respiratory acidosis only","Normal"],a:1,e:"",s:"Reddy"},
- {q:"Paracetamol overdose typically causes death by:",o:["Arrhythmia on day one","Liver failure after several days","Respiratory depression","Convulsions"],a:1,e:"",s:"Reddy"},
- {q:"N-acetylcysteine works by:",o:["Binding paracetamol in the gut","Restoring glutathione","Blocking absorption","Speeding excretion"],a:1,e:"",s:"Reddy"},
- {q:"High insulin with low C-peptide in a hypoglycaemic patient suggests:",o:["An insulinoma","Injected insulin","Liver failure","Sulphonylurea"],a:1,e:"",s:"Reddy"},
- {q:"Water intoxication can be supported after death by:",o:["High vitreous potassium","Low vitreous sodium and chloride","Raised blood glucose","Urine protein"],a:1,e:"",s:"Reddy"},
+ {q:"Ringing in the ears with fast deep breathing after an overdose suggests:",o:["Paracetamol","Aspirin","Insulin","Antihistamine"],a:1,e:"Salicylate acts on the inner ear and stimulates the respiratory centre directly.",s:"Reddy"},
+ {q:"The acid–base pattern of salicylate poisoning is:",o:["Metabolic alkalosis","Respiratory alkalosis, then metabolic acidosis","Respiratory acidosis only","Normal"],a:1,e:"Overbreathing washes out carbon dioxide first. Later the drug disturbs metabolism and acids build up.",s:"Reddy"},
+ {q:"Paracetamol overdose typically causes death by:",o:["Arrhythmia on day one","Liver failure after several days","Respiratory depression","Convulsions"],a:1,e:"The patient may look well on the first day. NAPQI, the toxic metabolite, is destroying the liver meanwhile.",s:"Reddy"},
+ {q:"N-acetylcysteine works by:",o:["Binding paracetamol in the gut","Restoring glutathione","Blocking absorption","Speeding excretion"],a:1,e:"Glutathione mops up NAPQI. The antidote works best within about 8 hours, before the liver’s store runs out.",s:"Reddy"},
+ {q:"High insulin with low C-peptide in a hypoglycaemic patient suggests:",o:["An insulinoma","Injected insulin","Liver failure","Sulphonylurea"],a:1,e:"The pancreas releases both in equal amounts. Injected insulin arrives without C-peptide.",s:"Reddy"},
+ {q:"Water intoxication can be supported after death by:",o:["High vitreous potassium","Low vitreous sodium and chloride","Raised blood glucose","Urine protein"],a:1,e:"Water dilutes the body’s salt and the vitreous keeps a record of it, because it changes slowly after death.",s:"Reddy"},
  {q:"Chocolate-brown blood that doesn’t turn red in air indicates:",o:["Carboxyhaemoglobin","Methaemoglobin","Sulphaemoglobin only","Anaemia"],a:1,e:"Treat with methylene blue.",s:"Reddy"},
- {q:"Vomiting two hours after a custard, without fever, suggests:",o:["Salmonella","Staphylococcal toxin","Botulism","Cholera"],a:1,e:"",s:"Reddy"},
- {q:"Double vision and descending paralysis a day after canned food suggest:",o:["Staphylococcus","Botulism","Guillain–Barré","Salmonella"],a:1,e:"",s:"Reddy"},
- {q:"Ptomaines:",o:["Are the main cause of food poisoning","Aren’t a cause of food poisoning","Cause botulism","Are bacteria"],a:1,e:"",s:"Reddy"},
+ {q:"Vomiting two hours after a custard, without fever, suggests:",o:["Salmonella","Staphylococcal toxin","Botulism","Cholera"],a:1,e:"The toxin is already formed in the food, so vomiting starts within hours. Infection by salmonella takes longer and brings fever.",s:"Reddy"},
+ {q:"Double vision and descending paralysis a day after canned food suggest:",o:["Staphylococcus","Botulism","Guillain–Barré","Salmonella"],a:1,e:"The toxin blocks release of acetylcholine. It starts at the eyes and moves down, and the mind stays clear.",s:"Reddy"},
+ {q:"Ptomaines:",o:["Are the main cause of food poisoning","Aren’t a cause of food poisoning","Cause botulism","Are bacteria"],a:1,e:"They form in putrefying protein. Food that has gone that far is too foul to eat, and the real cause is bacteria or their toxins.",s:"Reddy"},
  {q:"Lathyrism is caused by:",o:["Argemone oil","Kesari dal","Groundnuts","Potatoes"],a:1,e:"Spastic paraplegia.",s:"Reddy"},
- {q:"Epidemic dropsy follows adulteration of mustard oil with:",o:["Castor oil","Argemone oil","Croton oil","Kerosene"],a:1,e:"",s:"Reddy"},
- {q:"Amanita phalloides poisoning typically shows:",o:["Immediate death","Delayed gut symptoms, a lull, then liver failure","Only a rash","Muscarinic signs only"],a:1,e:"",s:"Reddy"},
+ {q:"Epidemic dropsy follows adulteration of mustard oil with:",o:["Castor oil","Argemone oil","Croton oil","Kerosene"],a:1,e:"Its sanguinarine makes capillaries leak. The legs swell, the heart fails and glaucoma may follow.",s:"Reddy"},
+ {q:"Amanita phalloides poisoning typically shows:",o:["Immediate death","Delayed gut symptoms, a lull, then liver failure","Only a rash","Muscarinic signs only"],a:1,e:"The lull misleads. Amatoxins are stopping protein synthesis in the liver while the patient feels better.",s:"Reddy"},
  {q:"Flushing and itching minutes after eating tuna is:",o:["Ciguatera","Scombroid poisoning","Tetrodotoxin","Botulism"],a:1,e:"Histamine from bacterial action.",s:"Reddy"},
  {q:"Adulteration of food for sale is an offence under:",o:["BNS S 274","BNS S 101","BNS S 63","BNS S 115"],a:0,e:"Formerly IPC S 272.",s:"Statute"},
- {q:"Aflatoxin is produced by:",o:["Claviceps","Aspergillus flavus","Clostridium","Staphylococcus"],a:1,e:"",s:"Reddy"}
+ {q:"Aflatoxin is produced by:",o:["Claviceps","Aspergillus flavus","Clostridium","Staphylococcus"],a:1,e:"It grows on damp groundnuts and maize. Large doses injure the liver and long exposure causes liver cancer.",s:"Reddy"}
 ];
 
 const CASES=[

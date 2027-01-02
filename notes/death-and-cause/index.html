@@ -825,7 +825,7 @@ header.mast{top:env(safe-area-inset-top,0px)}
   <div class="footin">
     <div>
       <h4>Please read</h4>
-      <p>This page guides your study. It doesn’t replace your textbook, your teachers or your own judgement, and any opinion you give in a report or in court is yours alone. The legal sections follow the BNS, BNSS and BSA of 2023, the Registration of Births and Deaths Act 1969 and the Transplantation of Human Organs and Tissues Act; check them against the bare Acts and current rules before you rely on them. For guidance, write to Dr Harvinder Singh Chhabra at <a href="mailto:dr.fmt.hsc@gmail.com">dr.fmt.hsc@gmail.com</a>.</p>
+      <p>This page guides your study. It doesn’t replace your textbook, your teachers or your own judgement, and any opinion you give in a report or in court is yours alone. The legal sections follow the BNS, BNSS and BSA of 2023, the Registration of Births and Deaths Act 1969 and the Transplantation of Human Organs and Tissues Act. For guidance, write to Dr Harvinder Singh Chhabra at <a href="mailto:dr.fmt.hsc@gmail.com">dr.fmt.hsc@gmail.com</a>.</p>
       <p>Sources: Reddy KSN, The Essentials of Forensic Medicine and Toxicology; Vij K, Textbook of Forensic Medicine and Toxicology, 5th ed. Facts are restated in our own words; no text or figure is reproduced.</p>
     </div>
     <div>
@@ -938,11 +938,11 @@ const CH=[
     ["Infants","Sudden infant death syndrome: a death that stays unexplained after autopsy, scene examination and review of the history.","Reddy; General practice"],
     ["In custody or after restraint","Always treat as medico-legal; a full autopsy is needed however clear the natural disease seems.","General practice"]]},
    {h:"Legal presumptions",items:[
-    ["Presumption of death","Seven years of silence from someone his family and friends would ordinarily have heard from raises a presumption that he is dead. When he died is a separate question, and has to be proved.","Statute; Reddy"],
+    ["Presumption of death","Seven years of silence from someone his family and friends would ordinarily have heard from raises a presumption that he is dead. When he died is a separate question, and has to be proved. BSA S 111 (Evidence Act S 108).","Statute; Reddy"],
     ["Survivorship","Where two people die in one accident and the order of death matters for inheritance, it must be proved; the law and the facts decide, not assumption.","Reddy"]]}
   ],
   tables:["sudden"],
-  notes:[["Check before you quote","The seven-year presumption has moved from the Evidence Act to the BSA. Confirm the current section.","warn"]]}
+  notes:[["The law as it stands","BSA S 111 (Evidence Act S 108): not heard of for seven years, so whoever says he is alive must prove it. BSA S 110 (Evidence Act S 107): known to be alive within the last thirty years, so whoever says he is dead must prove it. Neither section fixes the date of death.","ok"]]}
 ];
 
 const TABLES={
@@ -1033,22 +1033,22 @@ const CARDS=[
 ];
 
 const QUIZ=[
- {q:"Bishop’s tripod of life refers to:",o:["Liver, kidney, lung","Heart, lungs and brain","Brain, spinal cord, nerves","Heart, kidney, brain"],a:1,e:"",s:"Reddy"},
- {q:"Molecular death means:",o:["Death of the brain stem","Death of individual tissues over 1 to 2 hours","Death of the heart","Legal death"],a:1,e:"",s:"Reddy"},
+ {q:"Bishop’s tripod of life refers to:",o:["Liver, kidney, lung","Heart, lungs and brain","Brain, spinal cord, nerves","Heart, kidney, brain"],a:1,e:"Bichat described it. If one leg fails, the other two soon follow, which gives coma, syncope and asphyxia.",s:"Reddy"},
+ {q:"Molecular death means:",o:["Death of the brain stem","Death of individual tissues over 1 to 2 hours","Death of the heart","Legal death"],a:1,e:"Somatic death comes first. The tissues live on for a while, which is why muscles still respond and organs can be transplanted.",s:"Reddy"},
  {q:"In cortical death with an intact brain stem:",o:["Breathing stops","Breathing continues","The heart stops","Reflexes are lost"],a:1,e:"A vegetative state.",s:"Reddy"},
  {q:"Legal death in India for organ retrieval is:",o:["Cortical death","Brain-stem death","Cellular death","Cardiac arrest"],a:1,e:"Transplantation Act.",s:"Statute"},
- {q:"The apnoea test looks for:",o:["Pupil reaction","Absence of breathing as carbon dioxide rises","Corneal reflex","EEG activity"],a:1,e:"",s:"Reddy"},
- {q:"Which is NOT one of the three modes of death?",o:["Coma","Syncope","Asphyxia","Rigor"],a:3,e:"",s:"Reddy"},
- {q:"Icard’s test uses:",o:["A ligature on a finger","Injected fluorescein","A mirror","A candle flame"],a:1,e:"",s:"Reddy"},
- {q:"Segmentation of blood in retinal vessels after death is called:",o:["Trucking","Tardieu spots","Hypostasis","Cadaveric spasm"],a:0,e:"",s:"Reddy"},
- {q:"Suspended animation is a risk of wrongly certifying death in:",o:["Road accidents","Hypothermia, drowning and electrocution","Burns","Old age"],a:1,e:"",s:"Reddy"},
+ {q:"The apnoea test looks for:",o:["Pupil reaction","Absence of breathing as carbon dioxide rises","Corneal reflex","EEG activity"],a:1,e:"Rising carbon dioxide is the strongest drive to breathe. No effort at all means the respiratory centre in the brain stem is dead.",s:"Reddy"},
+ {q:"Which is NOT one of the three modes of death?",o:["Coma","Syncope","Asphyxia","Rigor"],a:3,e:"Rigor is a change after death. The modes describe how dying began: in the brain, the heart or the lungs.",s:"Reddy"},
+ {q:"Icard’s test uses:",o:["A ligature on a finger","Injected fluorescein","A mirror","A candle flame"],a:1,e:"If blood still circulates, the dye turns the skin and eyes yellow-green. In death nothing happens.",s:"Reddy"},
+ {q:"Segmentation of blood in retinal vessels after death is called:",o:["Trucking","Tardieu spots","Hypostasis","Cadaveric spasm"],a:0,e:"The column of blood breaks up like the wagons of a train once the pressure is gone. It is seen with an ophthalmoscope.",s:"Reddy"},
+ {q:"Suspended animation is a risk of wrongly certifying death in:",o:["Road accidents","Hypothermia, drowning and electrocution","Burns","Old age"],a:1,e:"Breathing and pulse may be too faint to find. Warm the cold patient and run an ECG before you declare death.",s:"Reddy"},
  {q:"The cause of death in a stab of the chest with fatal bleeding is:",o:["Haemorrhagic shock","The stab wound","Cardiac arrest","Homicide"],a:1,e:"Shock is the mechanism; homicide is the manner.",s:"Reddy"},
- {q:"On the certificate, the underlying cause goes:",o:["On line (a)","On the last line used in Part I","In Part II","Nowhere"],a:1,e:"",s:"General practice"},
+ {q:"On the certificate, the underlying cause goes:",o:["On line (a)","On the last line used in Part I","In Part II","Nowhere"],a:1,e:"Line (a) is the immediate cause. Each line below it is what led to the one above, so the chain begins at the bottom.",s:"General practice"},
  {q:"Which should NOT be written as the only cause of death?",o:["Perforated peptic ulcer","Cardiac arrest","Myocardial infarction","Pulmonary embolism"],a:1,e:"It is a mode, not a cause.",s:"General practice"},
- {q:"Sudden death, by the WHO definition, occurs within:",o:["1 hour","24 hours of onset of symptoms","48 hours","A week"],a:1,e:"",s:"Reddy"},
+ {q:"Sudden death, by the WHO definition, occurs within:",o:["1 hour","24 hours of onset of symptoms","48 hours","A week"],a:1,e:"Most such deaths are from heart disease. The short time alone doesn’t make a death natural.",s:"Reddy"},
  {q:"The commonest system involved in sudden natural death is:",o:["Respiratory","Cardiovascular","Central nervous","Alimentary"],a:1,e:"About half.",s:"Reddy"},
- {q:"A person unheard of for seven years is:",o:["Presumed alive","Presumed dead, though the date of death must be proved","Declared murdered","Registered as missing forever"],a:1,e:"",s:"Statute"},
- {q:"A previously healthy young man collapses and dies at a function. The doctor should:",o:["Certify heart attack","Inform the police for a medico-legal autopsy","Certify natural death","Refuse to see the body"],a:1,e:"",s:"Reddy"}
+ {q:"A person unheard of for seven years is:",o:["Presumed alive","Presumed dead, though the date of death must be proved","Declared murdered","Registered as missing forever"],a:1,e:"BSA S 111 shifts the burden to whoever says he is alive. It is silent on when he died.",s:"Statute"},
+ {q:"A previously healthy young man collapses and dies at a function. The doctor should:",o:["Certify heart attack","Inform the police for a medico-legal autopsy","Certify natural death","Refuse to see the body"],a:1,e:"No doctor treated him in a last illness, so nobody can certify the cause. Poisoning and injury have to be excluded.",s:"Reddy"}
 ];
 
 const CASES=[

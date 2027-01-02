@@ -826,7 +826,7 @@ header.mast{top:env(safe-area-inset-top,0px)}
   <div class="footin">
     <div>
       <h4>Please read</h4>
-      <p>This page guides your study. It doesn’t replace your textbook, your teachers or your own judgement, and any opinion you give in a report or in court is yours alone. The legal sections follow the BNS, BNSS and BSA of 2023, the Protection of Human Rights Act 1993 and the NHRC autopsy instructions; check them against the bare Acts and current rules before you rely on them. For guidance, write to Dr Harvinder Singh Chhabra at <a href="mailto:dr.fmt.hsc@gmail.com">dr.fmt.hsc@gmail.com</a>.</p>
+      <p>This page guides your study. It doesn’t replace your textbook, your teachers or your own judgement, and any opinion you give in a report or in court is yours alone. The legal sections follow the BNS, BNSS and BSA of 2023, the Protection of Human Rights Act 1993 and the NHRC autopsy instructions. For guidance, write to Dr Harvinder Singh Chhabra at <a href="mailto:dr.fmt.hsc@gmail.com">dr.fmt.hsc@gmail.com</a>.</p>
       <p>Sources: Reddy KSN, The Essentials of Forensic Medicine and Toxicology; Vij K, Textbook of Forensic Medicine and Toxicology, 5th ed. Facts are restated in our own words; no text or figure is reproduced.</p>
     </div>
     <div>
@@ -962,7 +962,7 @@ const CH=[
     ["Second autopsy","Ordered by a court when the first is disputed; findings are limited by the first dissection and by decomposition.","General practice"],
     ["Mass disaster","Number, photograph and examine each body or part before release; identity on fingerprints, dental comparison or DNA.","General practice"]]}
   ],
-  notes:[["Check before you quote","Custodial-death requirements come from the NHRC and the BNSS, not from Reddy. Confirm the current instructions.","warn"]]}
+  notes:[["The law as it stands","Report to the NHRC: within 24 hours, for police and judicial custody alike. Inquiry: a Magistrate’s, under BNSS S 196(2). Body: sent for examination within 24 hours of death, S 196(6). Video: always for a death in police custody; for a death in jail, where the inquest raises suspicion of foul play. Report: on the NHRC’s model autopsy form.","ok"]]}
 ];
 
 const TABLES={
@@ -1053,22 +1053,22 @@ const CARDS=[
 ];
 
 const QUIZ=[
- {q:"A medico-legal autopsy requires:",o:["Consent of relatives","An order from police or a magistrate","A court warrant only","Consent of the hospital"],a:1,e:"",s:"Reddy"},
- {q:"How many body cavities must be opened in a medico-legal autopsy?",o:["Only the injured one","Two","All three","As the police direct"],a:2,e:"",s:"Reddy"},
- {q:"Why is daylight preferred?",o:["It is cheaper","Colour changes are misjudged under artificial light","The police prefer it","Rigor sets faster"],a:1,e:"",s:"Reddy"},
- {q:"The neck is dissected:",o:["First","Last, layer by layer in a bloodless field","Only in hanging","Never"],a:1,e:"",s:"Reddy"},
- {q:"Removing all organs together in one block is:",o:["Virchow","Rokitansky","Ghon","Letulle"],a:3,e:"",s:"Reddy"},
- {q:"An autopsy where no cause of death is found despite full examination and analysis is:",o:["Obscure","Negative","Partial","Incomplete"],a:1,e:"",s:"Reddy"},
- {q:"The post-mortem report should be issued to:",o:["The family","The authority that ordered it","The newspapers","Any interested party"],a:1,e:"",s:"Reddy"},
- {q:"Which must be preserved in all suspected poisoning deaths?",o:["Brain and lung","Stomach and contents, upper small intestine, liver, kidney, blood, urine","Heart and spleen","Only blood"],a:1,e:"",s:"Reddy"},
- {q:"The usual preservative for viscera is:",o:["Formalin","Saturated salt solution","Glycerine","Water"],a:1,e:"",s:"Reddy"},
+ {q:"A medico-legal autopsy requires:",o:["Consent of relatives","An order from police or a magistrate","A court warrant only","Consent of the hospital"],a:1,e:"The state orders it to find the truth, so the relatives’ consent isn’t asked. A hospital autopsy does need it.",s:"Reddy"},
+ {q:"How many body cavities must be opened in a medico-legal autopsy?",o:["Only the injured one","Two","All three","As the police direct"],a:2,e:"Skull, chest and abdomen. An unopened cavity leaves room for the defence to suggest another cause.",s:"Reddy"},
+ {q:"Why is daylight preferred?",o:["It is cheaper","Colour changes are misjudged under artificial light","The police prefer it","Rigor sets faster"],a:1,e:"Fading bruises, lividity and jaundice look different under a lamp. If you must work at night, record the lighting.",s:"Reddy"},
+ {q:"The neck is dissected:",o:["First","Last, layer by layer in a bloodless field","Only in hanging","Never"],a:1,e:"Removing the brain and chest organs drains the neck veins, so bleeding made by the knife isn’t mistaken for throttling.",s:"Reddy"},
+ {q:"Removing all organs together in one block is:",o:["Virchow","Rokitansky","Ghon","Letulle"],a:3,e:"Virchow removes organs one by one, Ghon in groups, and Rokitansky dissects them largely in place.",s:"Reddy"},
+ {q:"An autopsy where no cause of death is found despite full examination and analysis is:",o:["Obscure","Negative","Partial","Incomplete"],a:1,e:"It happens in about 2 to 5% of autopsies. In an obscure one, the cause is unclear at the table but may emerge later.",s:"Reddy"},
+ {q:"The post-mortem report should be issued to:",o:["The family","The authority that ordered it","The newspapers","Any interested party"],a:1,e:"It is evidence in an investigation. Relatives obtain a copy from the police or the court.",s:"Reddy"},
+ {q:"Which must be preserved in all suspected poisoning deaths?",o:["Brain and lung","Stomach and contents, upper small intestine, liver, kidney, blood, urine","Heart and spleen","Only blood"],a:1,e:"Stomach shows what was swallowed, liver and kidney what was absorbed, and blood what was acting at death.",s:"Reddy"},
+ {q:"The usual preservative for viscera is:",o:["Formalin","Saturated salt solution","Glycerine","Water"],a:1,e:"Formalin hardens tissue and interferes with the tests for poisons. Keep it for histology.",s:"Reddy"},
  {q:"Rectified spirit should NOT be used when poisoning is suspected with:",o:["Arsenic","Kerosene and phenol","Lead","Barbiturates"],a:1,e:"Also alcohol, chloroform, phosphorus and paraldehyde.",s:"Reddy"},
  {q:"Blood for alcohol estimation is preserved with:",o:["Formalin","Sodium fluoride and potassium oxalate","Saturated salt","Nothing"],a:1,e:"Fluoride stops glycolysis.",s:"Reddy"},
  {q:"Finding poison only in the stomach contents:",o:["Proves absorption","Doesn’t prove absorption","Proves homicide","Proves suicide"],a:1,e:"Poison in urine or solid organs shows absorption.",s:"Reddy"},
- {q:"Exhumation in India can be ordered by:",o:["The police","A magistrate","The hospital","The family"],a:1,e:"",s:"Reddy"},
- {q:"The time limit for exhumation in India is:",o:["6 months","3 years","10 years","There is none"],a:3,e:"",s:"Reddy"},
- {q:"During exhumation, soil is collected:",o:["Only from the surface","From above, below and beside the body as controls","Not at all","From the next grave"],a:1,e:"",s:"Reddy"},
- {q:"In a death in police custody, the autopsy should be:",o:["Routine","Video-recorded, on the NHRC form, preferably by a board","Done by one doctor privately","Deferred"],a:1,e:"",s:"General practice"}
+ {q:"Exhumation in India can be ordered by:",o:["The police","A magistrate","The hospital","The family"],a:1,e:"BNSS S 196(4) gives the power to a Magistrate. The police can only ask for it.",s:"Reddy"},
+ {q:"The time limit for exhumation in India is:",o:["6 months","3 years","10 years","There is none"],a:3,e:"Bones, hair and metallic poisons last for years, so an old grave can still answer a question.",s:"Reddy"},
+ {q:"During exhumation, soil is collected:",o:["Only from the surface","From above, below and beside the body as controls","Not at all","From the next grave"],a:1,e:"Arsenic in the soil can seep into the body. The controls show whether the poison came from the ground.",s:"Reddy"},
+ {q:"In a death in police custody, the autopsy should be:",o:["Routine","Video-recorded, on the NHRC form, preferably by a board","Done by one doctor privately","Deferred"],a:1,e:"The record lets others check the findings later, when the police themselves may be under suspicion.",s:"General practice"}
 ];
 
 const CASES=[

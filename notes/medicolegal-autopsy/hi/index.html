@@ -826,7 +826,7 @@ header.mast{top:env(safe-area-inset-top,0px)}
   <div class="footin">
     <div>
       <h4>कृपया पढ़ें</h4>
-      <p>This page guides your study. It doesn’t replace your textbook, your teachers or your own judgement, and any opinion you give in a report or in court is yours alone. The legal sections follow the BNS, BNSS and BSA of 2023, Protection of Human Rights Act 1993 और NHRC के autopsy निर्देश; check them against the bare Acts and current rules before you rely on them. For guidance, write to Dr Harvinder Singh Chhabra at <a href="mailto:dr.fmt.hsc@gmail.com">dr.fmt.hsc@gmail.com</a>.</p>
+      <p>This page guides your study. It doesn’t replace your textbook, your teachers or your own judgement, and any opinion you give in a report or in court is yours alone. The legal sections follow the BNS, BNSS and BSA of 2023, Protection of Human Rights Act 1993 और NHRC के autopsy निर्देश. For guidance, write to Dr Harvinder Singh Chhabra at <a href="mailto:dr.fmt.hsc@gmail.com">dr.fmt.hsc@gmail.com</a>.</p>
       <p>Sources: Reddy KSN, The Essentials of Forensic Medicine and Toxicology; Vij K, Textbook of Forensic Medicine and Toxicology, 5th ed. Facts are restated in our own words; no text or figure is reproduced.</p>
     </div>
     <div>
@@ -962,7 +962,7 @@ const CH=[
     ["दूसरी autopsy","पहली विवादित हो तो अदालत आदेश देती है; निष्कर्ष पहली dissection और सड़न से सीमित रहते हैं।","सामान्य व्यवहार"],
     ["सामूहिक आपदा","सौंपने से पहले हर शव या अंग को क्रमांक दें, तस्वीर लें और जाँचें; पहचान fingerprints, dental मिलान या DNA पर।","सामान्य व्यवहार"]]}
   ],
-  notes:[["उद्धृत करने से पहले जाँच लें","हिरासत में मृत्यु की शर्तें NHRC और BNSS से आती हैं, Reddy से नहीं। वर्तमान निर्देश देख लें।","warn"]]}
+  notes:[["आज का क़ानून","NHRC को सूचना: 24 घंटे में, पुलिस और न्यायिक हिरासत दोनों में। जाँच: Magistrate की, BNSS S 196(2) में। शव: मृत्यु के 24 घंटे में जाँच के लिए भेजा जाए, S 196(6)। Video: पुलिस हिरासत में मृत्यु पर हमेशा; जेल में मृत्यु पर, जब inquest से foul play का संदेह उठे। रिपोर्ट: NHRC के model autopsy form पर।","ok"]]}
 ];
 
 const TABLES={
@@ -1053,22 +1053,22 @@ const CARDS=[
 ];
 
 const QUIZ=[
- {q:"Medico-legal autopsy के लिए चाहिए:",o:["परिजनों की सहमति","पुलिस या magistrate का आदेश","केवल अदालत का warrant","अस्पताल की सहमति"],a:1,e:"",s:"Reddy"},
- {q:"Medico-legal autopsy में कितनी गुहाएँ खोलनी चाहिए?",o:["केवल घायल गुहा","दो","तीनों","जैसा पुलिस कहे"],a:2,e:"",s:"Reddy"},
- {q:"दिन के उजाले को प्राथमिकता क्यों?",o:["सस्ता पड़ता है","कृत्रिम रोशनी में रंग के बदलाव गलत आँके जाते हैं","पुलिस को पसंद है","Rigor जल्दी आता है"],a:1,e:"",s:"Reddy"},
- {q:"गर्दन कब खोली जाती है?",o:["सबसे पहले","सबसे अंत में, खून सूखी अवस्था में परत-दर-परत","केवल फाँसी में","कभी नहीं"],a:1,e:"",s:"Reddy"},
- {q:"सारे अंग एक साथ block में निकालना है:",o:["Virchow","Rokitansky","Ghon","Letulle"],a:3,e:"",s:"Reddy"},
- {q:"पूरी जाँच और विश्लेषण के बाद भी कारण न मिले तो वह है:",o:["Obscure","Negative","Partial","Incomplete"],a:1,e:"",s:"Reddy"},
- {q:"Post-mortem रिपोर्ट किसे दी जानी चाहिए?",o:["परिवार को","जिस अधिकारी ने आदेश दिया","अख़बारों को","किसी भी इच्छुक पक्ष को"],a:1,e:"",s:"Reddy"},
- {q:"विषाक्तता के संदेह में क्या सुरक्षित रखना ज़रूरी है?",o:["मस्तिष्क और फेफड़ा","आमाशय और सामग्री, छोटी आँत का ऊपरी हिस्सा, यकृत, गुर्दा, रक्त, मूत्र","हृदय और प्लीहा","केवल रक्त"],a:1,e:"",s:"Reddy"},
- {q:"Viscera का सामान्य परिरक्षक है:",o:["Formalin","संतृप्त नमक का घोल","Glycerine","पानी"],a:1,e:"",s:"Reddy"},
+ {q:"Medico-legal autopsy के लिए चाहिए:",o:["परिजनों की सहमति","पुलिस या magistrate का आदेश","केवल अदालत का warrant","अस्पताल की सहमति"],a:1,e:"सच जानने के लिए राज्य इसका आदेश देता है, इसलिए परिजनों की सहमति नहीं ली जाती। Hospital autopsy में वह ज़रूरी है।",s:"Reddy"},
+ {q:"Medico-legal autopsy में कितनी गुहाएँ खोलनी चाहिए?",o:["केवल घायल गुहा","दो","तीनों","जैसा पुलिस कहे"],a:2,e:"खोपड़ी, छाती और पेट। जो cavity नहीं खोली, वहाँ बचाव पक्ष दूसरा कारण सुझा सकता है।",s:"Reddy"},
+ {q:"दिन के उजाले को प्राथमिकता क्यों?",o:["सस्ता पड़ता है","कृत्रिम रोशनी में रंग के बदलाव गलत आँके जाते हैं","पुलिस को पसंद है","Rigor जल्दी आता है"],a:1,e:"हल्के पड़ते bruise, lividity और jaundice लैंप में अलग दिखते हैं। रात में करना ही पड़े तो रोशनी का ज़िक्र करें।",s:"Reddy"},
+ {q:"गर्दन कब खोली जाती है?",o:["सबसे पहले","सबसे अंत में, खून सूखी अवस्था में परत-दर-परत","केवल फाँसी में","कभी नहीं"],a:1,e:"मस्तिष्क और छाती के अंग निकालने से गर्दन की नसें ख़ाली हो जाती हैं, और चाकू से हुआ रक्तस्राव throttling नहीं समझा जाता।",s:"Reddy"},
+ {q:"सारे अंग एक साथ block में निकालना है:",o:["Virchow","Rokitansky","Ghon","Letulle"],a:3,e:"Virchow अंगों को एक-एक करके, Ghon समूह में निकालते हैं, और Rokitansky उन्हें ज़्यादातर वहीं dissect करते हैं।",s:"Reddy"},
+ {q:"पूरी जाँच और विश्लेषण के बाद भी कारण न मिले तो वह है:",o:["Obscure","Negative","Partial","Incomplete"],a:1,e:"ऐसा लगभग 2 से 5% autopsy में होता है। Obscure में कारण उस समय साफ़ नहीं होता, पर बाद में मिल सकता है।",s:"Reddy"},
+ {q:"Post-mortem रिपोर्ट किसे दी जानी चाहिए?",o:["परिवार को","जिस अधिकारी ने आदेश दिया","अख़बारों को","किसी भी इच्छुक पक्ष को"],a:1,e:"यह जाँच का साक्ष्य है। परिजन इसकी प्रति पुलिस या अदालत से लेते हैं।",s:"Reddy"},
+ {q:"विषाक्तता के संदेह में क्या सुरक्षित रखना ज़रूरी है?",o:["मस्तिष्क और फेफड़ा","आमाशय और सामग्री, छोटी आँत का ऊपरी हिस्सा, यकृत, गुर्दा, रक्त, मूत्र","हृदय और प्लीहा","केवल रक्त"],a:1,e:"आमाशय बताता है क्या निगला गया, liver और kidney क्या सोखा गया, और रक्त मृत्यु के समय क्या असर में था।",s:"Reddy"},
+ {q:"Viscera का सामान्य परिरक्षक है:",o:["Formalin","संतृप्त नमक का घोल","Glycerine","पानी"],a:1,e:"Formalin ऊतक को कड़ा करता है और विष की जाँच में बाधा डालता है। उसे histology के लिए रखें।",s:"Reddy"},
  {q:"Rectified spirit किस विष के संदेह में नहीं इस्तेमाल करना चाहिए?",o:["Arsenic","Kerosene और phenol","Lead","Barbiturates"],a:1,e:"Alcohol, chloroform, phosphorus और paraldehyde में भी नहीं।",s:"Reddy"},
  {q:"Alcohol के आकलन के लिए रक्त किसके साथ रखा जाता है?",o:["Formalin","Sodium fluoride और potassium oxalate","संतृप्त नमक","कुछ नहीं"],a:1,e:"Fluoride glycolysis रोकता है।",s:"Reddy"},
  {q:"विष केवल आमाशय की सामग्री में मिलना:",o:["अवशोषण सिद्ध करता है","अवशोषण सिद्ध नहीं करता","हत्या सिद्ध करता है","आत्महत्या सिद्ध करता है"],a:1,e:"मूत्र या ठोस अंगों में मिलना अवशोषण दिखाता है।",s:"Reddy"},
- {q:"भारत में exhumation का आदेश कौन दे सकता है?",o:["पुलिस","Magistrate","अस्पताल","परिवार"],a:1,e:"",s:"Reddy"},
- {q:"भारत में exhumation की समय-सीमा है:",o:["6 माह","3 वर्ष","10 वर्ष","कोई नहीं"],a:3,e:"",s:"Reddy"},
- {q:"Exhumation के दौरान मिट्टी ली जाती है:",o:["केवल सतह से","शव के ऊपर, नीचे और बगल से control के रूप में","बिलकुल नहीं","बगल की कब्र से"],a:1,e:"",s:"Reddy"},
- {q:"पुलिस हिरासत में मृत्यु की autopsy होनी चाहिए:",o:["सामान्य","वीडियोग्राफी के साथ, NHRC प्रपत्र पर, हो सके तो board द्वारा","अकेले डॉक्टर द्वारा निजी तौर पर","बाद में"],a:1,e:"",s:"सामान्य व्यवहार"}
+ {q:"भारत में exhumation का आदेश कौन दे सकता है?",o:["पुलिस","Magistrate","अस्पताल","परिवार"],a:1,e:"BNSS S 196(4) यह अधिकार Magistrate को देती है। पुलिस केवल अनुरोध कर सकती है।",s:"Reddy"},
+ {q:"भारत में exhumation की समय-सीमा है:",o:["6 माह","3 वर्ष","10 वर्ष","कोई नहीं"],a:3,e:"हड्डी, बाल और धात्विक विष वर्षों टिकते हैं, इसलिए पुरानी कब्र भी उत्तर दे सकती है।",s:"Reddy"},
+ {q:"Exhumation के दौरान मिट्टी ली जाती है:",o:["केवल सतह से","शव के ऊपर, नीचे और बगल से control के रूप में","बिलकुल नहीं","बगल की कब्र से"],a:1,e:"मिट्टी का arsenic शरीर में रिस सकता है। Controls बताते हैं कि विष ज़मीन से आया या नहीं।",s:"Reddy"},
+ {q:"पुलिस हिरासत में मृत्यु की autopsy होनी चाहिए:",o:["सामान्य","वीडियोग्राफी के साथ, NHRC प्रपत्र पर, हो सके तो board द्वारा","अकेले डॉक्टर द्वारा निजी तौर पर","बाद में"],a:1,e:"इस record से दूसरे लोग बाद में निष्कर्ष जाँच सकते हैं, जब संदेह ख़ुद पुलिस पर हो।",s:"सामान्य व्यवहार"}
 ];
 
 const CASES=[

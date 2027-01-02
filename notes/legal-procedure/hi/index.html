@@ -747,7 +747,7 @@ header.mast{top:env(safe-area-inset-top,0px)}
     <label class="micro" for="ctv">सज़ा: <b id="ctvl"></b></label>
     <select id="ctv" style="width:100%;margin-bottom:8px"><option value="1">1 वर्ष</option><option value="3">3 वर्ष</option><option value="5">5 वर्ष</option><option value="7">7 वर्ष</option><option value="10">10 वर्ष</option><option value="life">आजीवन कारावास</option><option value="death">मृत्युदंड</option></select>
     <div id="ctout"></div>
-    <p class="src">BNSS के अनुसार शक्तियाँ; वर्तमान सीमाएँ जाँच लें।</p>
+    <p class="src">BNSS S 22 और S 23 के अनुसार शक्तियाँ।</p>
   </div>
 
   <div class="sorter">
@@ -826,7 +826,7 @@ header.mast{top:env(safe-area-inset-top,0px)}
   <div class="footin">
     <div>
       <h4>कृपया पढ़ें</h4>
-      <p>This page guides your study. It doesn’t replace your textbook, your teachers or your own judgement, and any opinion you give in a report or in court is yours alone. The legal sections follow the BNS, BNSS and BSA of 2023, जिन्होंने 1 जुलाई 2024 को IPC, CrPC और Evidence Act की जगह ली; check them against the bare Acts and current rules before you rely on them. For guidance, write to Dr Harvinder Singh Chhabra at <a href="mailto:dr.fmt.hsc@gmail.com">dr.fmt.hsc@gmail.com</a>.</p>
+      <p>This page guides your study. It doesn’t replace your textbook, your teachers or your own judgement, and any opinion you give in a report or in court is yours alone. The legal sections follow the BNS, BNSS and BSA of 2023, जिन्होंने 1 जुलाई 2024 को IPC, CrPC और Evidence Act की जगह ली. For guidance, write to Dr Harvinder Singh Chhabra at <a href="mailto:dr.fmt.hsc@gmail.com">dr.fmt.hsc@gmail.com</a>.</p>
       <p>Sources: Reddy KSN, The Essentials of Forensic Medicine and Toxicology; Vij K, Textbook of Forensic Medicine and Toxicology, 5th ed. Facts are restated in our own words; no text or figure is reproduced.</p>
     </div>
     <div>
@@ -875,8 +875,8 @@ const CH=[
     ["रिपोर्ट","शव, चोटों और प्रत्यक्ष कारण का विवरण; 24 घंटे के भीतर magistrate को भेजी जाती है।","Statute"],
     ["Post-mortem","मृत्यु के कारण पर ज़रा भी संदेह हो, या foul play की आशंका हो, तो कराया जाता है।","Reddy"]]},
    {h:"Magistrate का inquest",items:[
-    ["Magistrate’s inquiry, BNSS S 196 (CrPC S 176)","जहाँ पुलिस की भूमिका या पीड़ित की स्थिति स्वतंत्र जाँच माँगती है, वहाँ judicial या metropolitan magistrate जाँच करता है।","Statute"],
-    ["कब अनिवार्य है","पुलिस या न्यायिक हिरासत में मृत्यु, लापता होना या बलात्कार; विवाह के सात वर्ष के भीतर संदिग्ध परिस्थितियों में महिला की मृत्यु (dowry death); और exhumation।","Statute"],
+    ["Magistrate’s inquiry, BNSS S 196 (CrPC S 176)","जहाँ पुलिस की भूमिका या पीड़ित की स्थिति स्वतंत्र जाँच माँगती है, वहाँ magistrate जाँच करता है: हिरासत में मृत्यु पर Judicial Magistrate, और विवाहित महिला की मृत्यु पर inquest का अधिकार रखने वाला Executive Magistrate।","Statute"],
+    ["कब अनिवार्य है","पुलिस या न्यायिक हिरासत में मृत्यु, लापता होना या बलात्कार; विवाह के सात वर्ष के भीतर महिला की आत्महत्या या संदिग्ध मृत्यु। Exhumation के लिए भी magistrate का आदेश चाहिए।","Statute"],
     ["अन्य अवसर","पुलिस फायरिंग में हुई मृत्यु, और कोई भी मामला जिसकी जाँच magistrate करना चाहे।","Reddy"],
     ["परिजन","जहाँ संभव हो सूचित किए जाते हैं; शव की जाँच मृत्यु के 24 घंटे के भीतर।","Statute"]]},
    {h:"दूसरे देशों की व्यवस्था",items:[
@@ -904,7 +904,7 @@ const CH=[
     ["वीडियो से गवाही","अब audio-video माध्यम से भी गवाही दी जा सकती है, BNSS S 530।","Statute"]]}
   ],
   tables:["courts"],
-  notes:[["उद्धृत करने से पहले जाँच लें","अदालतों की शक्तियाँ और जुर्माने की सीमाएँ BNSS के साथ बदली हैं; बेयर एक्ट से मिलान कर लें।","warn"]]},
+  notes:[["आज का क़ानून","BNSS S 22: Sessions Judge कोई भी सज़ा दे सकता है; death sentence की पुष्टि High Court करता है। S 23: Chief Judicial Magistrate सात वर्ष तक; first class तीन वर्ष, ₹50,000 या community service; second class एक वर्ष, ₹10,000 या community service। BNSS में Metropolitan Magistrate और Assistant Sessions Judge के पद नहीं हैं।","ok"]]},
  {id:"c4",title:"Evidence",lede:"सबूत या तो लिखित होता है या मौखिक। डॉक्टर दोनों देता है, और हर एक के अपने नियम हैं जो तय करते हैं कि अदालत उसे ले सकती है या नहीं।",
   groups:[
    {h:"Documentary evidence",items:[
@@ -950,7 +950,7 @@ const CH=[
 
 const TABLES={
  inquest:{title:"Police या magistrate का inquest",head:["विशेषता","Police (BNSS S 194)","Magistrate (BNSS S 196)"],rows:[
-  ["कौन करता है","थाना प्रभारी","Judicial magistrate"],
+  ["कौन करता है","थाना प्रभारी","हिरासत में Judicial Magistrate; बाकी inquest में Executive Magistrate"],
   ["आम मामले","आत्महत्या, हत्या, दुर्घटना, संदिग्ध मृत्यु","हिरासत में मृत्यु, dowry death, exhumation, पुलिस फायरिंग"],
   ["गवाह","Panchas","परिजनों को सूचना; गवाही दर्ज"],
   ["स्वतंत्रता","कम","अधिक"]],
@@ -961,7 +961,7 @@ const TABLES={
   ["Chief Judicial Magistrate","7 वर्ष तक","कोई भी"],
   ["Judicial Magistrate First Class","3 वर्ष तक","₹50,000 तक"],
   ["Judicial Magistrate Second Class","1 वर्ष तक","₹10,000 तक"]],
-  note:"BNSS 2023; वर्तमान सीमाएँ जाँच लें।"},
+  note:"BNSS 2023, S 22 और S 23।"},
  order:{title:"गवाही का क्रम",head:["चरण","कौन पूछता है","Leading questions"],rows:[
   ["Examination-in-chief","बुलाने वाला पक्ष","अनुमति नहीं"],
   ["Cross-examination","विरोधी पक्ष","अनुमति है"],
@@ -1035,22 +1035,22 @@ const CARDS=[
 ];
 
 const QUIZ=[
- {q:"Medical jurisprudence किससे संबंधित है?",o:["कानून के चिकित्सकीय पहलू","चिकित्सा व्यवसाय के कानूनी पहलू","Autopsy की तकनीक","Toxicology"],a:1,e:"",s:"Reddy"},
- {q:"आपराधिक मुकदमे में medical evidence होता है:",o:["दोष का पूर्ण प्रमाण","Corroborative","अस्वीकार्य","Hearsay"],a:1,e:"",s:"Reddy"},
- {q:"Police inquest किस धारा के तहत होता है?",o:["BNSS S 194","BNSS S 196","BNS S 101","BSA S 26"],a:0,e:"",s:"Statute"},
- {q:"पुलिस हिरासत में मृत्यु का inquest कौन करेगा?",o:["पुलिस","Magistrate","Coroner","अस्पताल"],a:1,e:"",s:"Statute"},
- {q:"भारत में coroner व्यवस्था:",o:["सभी राज्यों में है","समाप्त हो चुकी है","केवल दिल्ली में है","हिरासत मृत्यु के लिए है"],a:1,e:"",s:"Reddy"},
- {q:"Sessions Judge द्वारा दी गई death sentence की पुष्टि करेगा:",o:["Chief Judicial Magistrate","High Court","राज्यपाल","केवल Supreme Court"],a:1,e:"",s:"Reddy"},
- {q:"Judicial Magistrate First Class अधिकतम कितने वर्ष की सज़ा दे सकता है?",o:["1 वर्ष","3 वर्ष","7 वर्ष","10 वर्ष"],a:1,e:"",s:"Statute"},
+ {q:"Medical jurisprudence किससे संबंधित है?",o:["कानून के चिकित्सकीय पहलू","चिकित्सा व्यवसाय के कानूनी पहलू","Autopsy की तकनीक","Toxicology"],a:1,e:"Forensic medicine इसका उल्टा है: वह क़ानून की मदद के लिए चिकित्सा ज्ञान लगाती है।",s:"Reddy"},
+ {q:"आपराधिक मुकदमे में medical evidence होता है:",o:["दोष का पूर्ण प्रमाण","Corroborative","अस्वीकार्य","Hearsay"],a:1,e:"यह प्रत्यक्षदर्शी की बात को बल देता है या कमज़ोर करता है। डॉक्टर ने कृत्य नहीं, केवल उसका असर देखा।",s:"Reddy"},
+ {q:"Police inquest किस धारा के तहत होता है?",o:["BNSS S 194","BNSS S 196","BNS S 101","BSA S 26"],a:0,e:"S 196 Magistrate की जाँच है। 1 जुलाई 2024 तक police inquest CrPC S 174 में था।",s:"Statute"},
+ {q:"पुलिस हिरासत में मृत्यु का inquest कौन करेगा?",o:["पुलिस","Magistrate","Coroner","अस्पताल"],a:1,e:"पुलिस अपनी ही हिरासत में हुई मृत्यु की अकेली निर्णायक नहीं हो सकती। BNSS S 196(2) जाँच को अनिवार्य बनाती है।",s:"Statute"},
+ {q:"भारत में coroner व्यवस्था:",o:["सभी राज्यों में है","समाप्त हो चुकी है","केवल दिल्ली में है","हिरासत मृत्यु के लिए है"],a:1,e:"Mumbai और Kolkata में सबसे आख़िर तक coroner रहे। अब police और magistrate के inquest ही बचे हैं।",s:"Reddy"},
+ {q:"Sessions Judge द्वारा दी गई death sentence की पुष्टि करेगा:",o:["Chief Judicial Magistrate","High Court","राज्यपाल","केवल Supreme Court"],a:1,e:"BNSS S 407 मामले को High Court भेजती है, और पुष्टि होने तक सज़ा लागू नहीं हो सकती।",s:"Reddy"},
+ {q:"Judicial Magistrate First Class अधिकतम कितने वर्ष की सज़ा दे सकता है?",o:["1 वर्ष","3 वर्ष","7 वर्ष","10 वर्ष"],a:1,e:"BNSS S 23 इसमें ₹50,000 तक जुर्माना या community service जोड़ती है। Chief Judicial Magistrate सात वर्ष तक जा सकता है।",s:"Statute"},
  {q:"एक ही दिन आपराधिक और civil अदालत के summons मिलें तो डॉक्टर जाएगा:",o:["Civil अदालत","आपराधिक अदालत","जो नज़दीक हो","किसी में नहीं"],a:1,e:"और दूसरी अदालत को सूचित करेगा।",s:"Reddy"},
- {q:"Conduct money दी जाती है:",o:["आपराधिक मामलों में summons के साथ","Civil मामलों में summons के साथ","कभी नहीं","सज़ा के बाद"],a:1,e:"",s:"Reddy"},
- {q:"Dying declaration किस धारा के तहत स्वीकार्य है?",o:["BSA S 26","BSA S 39","BNS S 22","BNSS S 194"],a:0,e:"",s:"Statute"},
- {q:"Magistrate उपलब्ध न हो तो dying declaration दर्ज करते समय डॉक्टर के साथ होने चाहिए:",o:["कोई गवाह नहीं","दो गवाह","केवल पुलिसकर्मी","अभियुक्त"],a:1,e:"",s:"Reddy"},
- {q:"Dying declaration में नहीं होना चाहिए:",o:["व्यक्ति के अपने शब्द","Leading questions","Fitness प्रमाणपत्र","दर्ज करने का समय"],a:1,e:"",s:"Reddy"},
- {q:"Leading questions की अनुमति है:",o:["Examination-in-chief में","Cross-examination में","Re-examination में","कहीं नहीं"],a:1,e:"",s:"Reddy"},
- {q:"Hearsay evidence:",o:["हमेशा स्वीकार्य है","आम तौर पर अस्वीकार्य, पर dying declaration जैसे अपवाद हैं","अदालतों को प्रिय है","Expert opinion के बराबर है"],a:1,e:"",s:"Reddy"},
- {q:"शपथ पर झूठी गवाही देना है:",o:["केवल contempt","Perjury, सात वर्ष तक की सज़ा","अपराध नहीं","सिविल गलती"],a:1,e:"",s:"Statute"},
- {q:"वीडियो लिंक से गवाही की अनुमति किस धारा से मिली?",o:["BNSS S 530","BNS S 4","BSA S 63","IPC S 510"],a:0,e:"",s:"Statute"}
+ {q:"Conduct money दी जाती है:",o:["आपराधिक मामलों में summons के साथ","Civil मामलों में summons के साथ","कभी नहीं","सज़ा के बाद"],a:1,e:"यह गवाह के आने-जाने का ख़र्च है। आपराधिक मामले में पहले पैसा न मिले तो भी डॉक्टर को जाना होगा।",s:"Reddy"},
+ {q:"Dying declaration किस धारा के तहत स्वीकार्य है?",o:["BSA S 26","BSA S 39","BNS S 22","BNSS S 194"],a:0,e:"पहले यह Evidence Act S 32 थी। व्यक्ति मर चुका है, इसलिए कथन hearsay के अपवाद के रूप में लिया जाता है।",s:"Statute"},
+ {q:"Magistrate उपलब्ध न हो तो dying declaration दर्ज करते समय डॉक्टर के साथ होने चाहिए:",o:["कोई गवाह नहीं","दो गवाह","केवल पुलिसकर्मी","अभियुक्त"],a:1,e:"वे शब्द सुनकर हस्ताक्षर करते हैं, ताकि अदालत के पास केवल डॉक्टर की बात न रहे।",s:"Reddy"},
+ {q:"Dying declaration में नहीं होना चाहिए:",o:["व्यक्ति के अपने शब्द","Leading questions","Fitness प्रमाणपत्र","दर्ज करने का समय"],a:1,e:"Leading question उसके मुँह में शब्द डाल देता है। खुला प्रश्न पूछें, जैसे ‘आपके साथ क्या हुआ?’",s:"Reddy"},
+ {q:"Leading questions की अनुमति है:",o:["Examination-in-chief में","Cross-examination में","Re-examination में","कहीं नहीं"],a:1,e:"विरोधी पक्ष गवाह को परख रहा है, इसलिए उत्तर सुझा सकता है। जिसने गवाह बुलाया, वह नहीं।",s:"Reddy"},
+ {q:"Hearsay evidence:",o:["हमेशा स्वीकार्य है","आम तौर पर अस्वीकार्य, पर dying declaration जैसे अपवाद हैं","अदालतों को प्रिय है","Expert opinion के बराबर है"],a:1,e:"जिसने सचमुच देखा या कहा, उससे जिरह नहीं हो सकती, इसलिए अदालत सच को परख नहीं पाती।",s:"Reddy"},
+ {q:"शपथ पर झूठी गवाही देना है:",o:["केवल contempt","Perjury, सात वर्ष तक की सज़ा","अपराध नहीं","सिविल गलती"],a:1,e:"BNS S 227 परिभाषा देती है और S 229 दंड। जानबूझकर झूठ पर हस्ताक्षर करने वाले डॉक्टर पर भी यही क़ानून लागू है।",s:"Statute"},
+ {q:"वीडियो लिंक से गवाही की अनुमति किस धारा से मिली?",o:["BNSS S 530","BNS S 4","BSA S 63","IPC S 510"],a:0,e:"S 530 मुकदमे, जाँच और गवाही को electronic mode में होने देती है।",s:"Statute"}
 ];
 
 const CASES=[
