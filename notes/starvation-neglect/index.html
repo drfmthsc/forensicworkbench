@@ -597,6 +597,7 @@ footer:before{content:"";display:block;height:5px;background:linear-gradient(90d
  }
 }
 </script>
+<link rel="stylesheet" href="/notes/richer.css">
 </head>
 <body>
 <style>.fw-top{display:flex;gap:8px 16px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:9px 16px;font:500 13px/1.4 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;background:#fff;color:#1b2333;border-bottom:1px solid #d9dde6;position:relative;z-index:3}.fw-top a{color:inherit;text-decoration:none}.fw-top a:hover,.fw-top a:focus-visible{text-decoration:underline}@media print{.fw-top{display:none}}body.playing .fw-top{display:none}</style>
@@ -903,9 +904,9 @@ const CH=[
     ["Exclude wasting disease","Cancer, progressive muscular atrophy, Addison’s disease, diabetes, tuberculosis, pernicious anaemia, chronic diarrhoea.","Reddy, Vij"],
     ["The deciding finding","Marked weight loss with fat almost absent, including around the organs, supports death from starvation.","Reddy"]]},
    {h:"Hunger strikes and forced feeding",items:[
-    ["No right to die","Reddy notes that the right to life under Article 21 does not include a right to die, so arresting and force-feeding a hunger striker is lawful. The Supreme Court said so in Gian Kaur v State of Punjab (1996).","Reddy, Case law"],
+    ["No right to die","In Gian Kaur v State of Punjab (1996) the Supreme Court held that the right to life under Article 21 doesn’t include a right to die. Reddy reasons from this that arresting and force-feeding a hunger striker is lawful. That last step is the textbook’s; the case itself was about abetment of suicide.","Reddy, Case law"],
     ["Prisoners","Force-feeding a prisoner isn’t assault; the State has a duty to keep them alive.","Vij"],
-    ["The ethical tension","The Declaration of Tokyo (1975) guides doctors facing a prisoner who refuses food: the duty to preserve life against the prisoner’s right to refuse.","Vij"],
+    ["The ethical tension","Medical ethics says something different from the law. Under the Declarations of Tokyo (1975) and Malta (1991, revised 2017), a prisoner who can judge the result of refusing food shouldn’t be fed by force.","Vij; WMA"],
     ["When to advise feeding","Loss of weight, and acidosis with ketone bodies in the urine.","Reddy, Vij"]]},
    {h:"Sections to know",items:[
     ["Exposure and abandonment of a child under 12, BNS S 93 (IPC S 317)","A parent or carer leaving a child intending to abandon it.","Vij, Statute"],
@@ -988,7 +989,7 @@ const QUIZ=[
  {q:"Which group withstands starvation longest?",o:["Infants","The elderly","Healthy, well-nourished adults with some fat","Labourers doing hard work"],a:2,e:"Fat stores, rest and a moderate temperature lengthen survival.",s:"Reddy"},
  {q:"Undigested food in the stomach of a starved child:",o:["Rules out starvation","May have been given shortly before death to avert suspicion","Proves natural death","Proves poisoning"],a:1,e:"Read it against the gut: tissue-paper intestines show nothing has passed for a long time.",s:"Vij"},
  {q:"Before autopsy on a starved child, the first special step is:",o:["Blood sugar","Whole-body X-ray","Hair analysis","Stomach wash"],a:1,e:"Physical abuse often accompanies neglect.",s:"Vij"},
- {q:"Forced feeding of a hunger striker in India is:",o:["Assault","Lawful","Allowed only with consent","Forbidden by Article 21"],a:1,e:"Article 21 does not include a right to die (Gian Kaur, 1996).",s:"Reddy"},
+ {q:"Forced feeding of a hunger striker in India is:",o:["Assault","Lawful","Allowed only with consent","Forbidden by Article 21"],a:1,e:"Textbooks rest this on Article 21, which doesn’t include a right to die (Gian Kaur, 1996). Medical ethics still advises against force-feeding a prisoner of clear mind.",s:"Reddy"},
  {q:"The criteria for advising forced feeding are:",o:["Thirst and hunger","Weight loss and ketoacidosis","Low blood pressure","Loss of consciousness"],a:1,e:"Ketone bodies in the urine show the body is burning fat for fuel.",s:"Reddy, Vij"},
  {q:"The international guidance for doctors when a prisoner refuses food is the:",o:["Declaration of Helsinki","Declaration of Tokyo","Declaration of Geneva","Declaration of Oslo"],a:1,e:"1975; it deals with torture and cruel treatment of prisoners.",s:"Vij"},
  {q:"Tuberculosis found in a starved body:",o:["Always caused the starvation","Is always a result of it","May be cause or effect","Is irrelevant"],a:2,e:"It is the classic dilemma in deciding whether starvation was the cause of death.",s:"Reddy, Vij"},
@@ -1665,5 +1666,7 @@ show(TABS.some(t=>t[0]===start)?start:"start");
   bump("_site").then(function(n){ show("site",n); }).catch(fail);
 })();
 </script>
+<script src="/notes/starvation-neglect/deep.js"></script>
+<script src="/notes/richer.js"></script>
 </body>
 </html>

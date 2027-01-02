@@ -265,10 +265,17 @@ nav.tabs button:hover{transform:translateY(-1px)}
 ul.lib{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:0 22px}
 ul.lib li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid rgba(127,127,127,.28);font-size:15.5px;line-height:1.35}
 li.topic ul.lib{margin-top:10px} ul.lib a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px} ul.lib a.hi{white-space:nowrap;font-size:14px;opacity:.8}
+.mix{margin:26px 0 30px;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:var(--shadow)}
+.mix h2{font-family:var(--serif);font-weight:600;font-size:28px;margin:0}.mixtop{display:flex;justify-content:space-between;align-items:center;gap:12px}.mixtop .btn{margin:0;padding:7px 14px;font-size:14px}
+.mix p{max-width:66ch;color:var(--ink2);margin:10px 0}.mixn{font-size:14px}.mixq{font-family:var(--serif);font-weight:500;font-size:22px;line-height:1.35;margin:4px 0 14px;outline:0}
+.mixo{display:grid;gap:8px}.mixo button{font:inherit;text-align:left;padding:11px 14px;min-height:46px;border-radius:12px;border:1px solid var(--line2);background:var(--paper);color:var(--ink);cursor:pointer}
+.mixo button:disabled{cursor:default;opacity:1}.mixo button.ok{border-color:var(--c3);box-shadow:inset 0 0 0 1px var(--c3)}.mixo button.no{border-color:var(--c6);box-shadow:inset 0 0 0 1px var(--c6)}
+.mix a{color:var(--c7)}
 </style>
+<section class="mix" id="mix" aria-label="Today’s mix"></section>
 <section class="library" aria-labelledby="lib-h">
     <h2 id="lib-h">Chapter library</h2>
-    <p>37 chapters in English and Hindi, open to everyone. Each has mind maps, study notes, flashcards, a quiz and case files.</p>
+    <p>37 chapters in English and Hindi, open to everyone. Each has mind maps, study notes, flashcards, a quiz and case files. In the English chapters every part also has a plain explanation and a worked case.</p>
     <h3 class="libh">Law, courts and ethics</h3>
     <ul class="lib">
       <li><a href="legal-procedure/">Introduction and Legal Procedure</a> <a class="hi" lang="hi" hreflang="hi" href="legal-procedure/hi/" aria-label="Introduction and Legal Procedure in Hindi">हिन्दी</a></li>
@@ -880,5 +887,6 @@ watchTopics();
   bump("_site").then(function(n){ show("site",n); }).catch(fail);
 })();
 </script>
+<script src="/notes/mix.js"></script>
 </body>
 </html>

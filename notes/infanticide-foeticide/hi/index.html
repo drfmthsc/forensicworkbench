@@ -579,6 +579,7 @@ footer:before{content:"";display:block;height:5px;background:linear-gradient(90d
  }
 }
 </script>
+<link rel="stylesheet" href="/notes/richer.css">
 </head>
 <body>
 <style>.fw-top{display:flex;gap:8px 16px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:9px 16px;font:500 13px/1.4 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;background:#fff;color:#1b2333;border-bottom:1px solid #d9dde6;position:relative;z-index:3}.fw-top a{color:inherit;text-decoration:none}.fw-top a:hover,.fw-top a:focus-visible{text-decoration:underline}@media print{.fw-top{display:none}}body.playing .fw-top{display:none}</style>
@@ -985,7 +986,7 @@ const CH=[
     ["जन्म छिपाना, BNS S 94 (IPC S 318)","जन्म छिपाने के लिए शिशु का शव गुप्त रूप से गाड़ना या ठिकाने लगाना, चाहे उसकी मृत्यु जन्म से पहले, दौरान या बाद हुई हो। 2 वर्ष तक।","Reddy, Statute"],
     ["हत्या, BNS S 101 और S 103 (IPC S 300, S 302)","जीवित जन्मे शिशु की हत्या, किसी और की हत्या की तरह।","Reddy, Statute"]]},
    {h:"Foeticide और गर्भ समापन",items:[
-    ["PCPNDT Act 1994","Pre-Conception and Pre-Natal Diagnostic Techniques (Prohibition of Sex Selection) Act, जिसका नाम 2002 में बदला, लिंग निर्धारण और लिंग चयन पर रोक लगाता है। S 23 क्लिनिक, डॉक्टर और माँगने वाले, तीनों को दंडित करता है; दोषी डॉक्टर का पंजीकरण रद्द हो सकता है।","Vij"],
+    ["PCPNDT Act 1994","Pre-Conception and Pre-Natal Diagnostic Techniques (Prohibition of Sex Selection) Act, जिसका नाम 2002 के संशोधन से बदला (14 फ़रवरी 2003 से लागू), लिंग निर्धारण और लिंग चयन पर रोक लगाता है। S 23 क्लिनिक, डॉक्टर और माँगने वाले, तीनों को दंडित करता है; दोषी डॉक्टर का पंजीकरण रद्द हो सकता है।","Vij"],
     ["MTP Act 1971, 2021 में संशोधित","20 सप्ताह तक एक डॉक्टर की राय पर समापन; निर्दिष्ट श्रेणियों की स्त्रियों के लिए 20 से 24 सप्ताह, दो डॉक्टरों की राय पर; उसके आगे केवल गंभीर भ्रूण विकृति पर, medical board के निर्णय से।","Statute"]]},
    {h:"प्रक्रिया",items:[
     ["Inquest, BNSS S 194 (CrPC S 174)","कोई भी अप्राकृतिक या संदिग्ध मृत्यु, जिसमें मृत मिला नवजात भी शामिल है।","Statute"]]}
@@ -1128,7 +1129,7 @@ const QUIZ=[
  {q:"SIDS सबसे अधिक किस आयु पर होता है?",o:["जन्म पर","2 से 4 महीने","1 से 2 वर्ष","5 वर्ष"],a:1,e:"लगभग हमेशा नींद के दौरान।",s:"Reddy"},
  {q:"SIDS का निदान किया जाता है:",o:["केवल petechiae से","केवल तब जब पूरी जाँच के बाद भी मृत्यु अस्पष्ट रहे","केवल इतिहास से","जब शिशु अपरिपक्व रहा हो"],a:1,e:"यह बाहर करके किया गया निदान है; smothering बिलकुल वैसा ही दिख सकता है।",s:"Reddy"},
  {q:"शव गुप्त रूप से ठिकाने लगाकर जन्म छिपाना दंडनीय है:",o:["BNS S 94 के तहत","BNS S 103 के तहत","BNS S 80 के तहत","BNSS S 194 के तहत"],a:0,e:"यह तब भी लागू है जब मृत्यु जन्म से पहले, दौरान या बाद हुई हो। पहले IPC S 318।",s:"BNS 2023"},
- {q:"भ्रूण का लिंग निर्धारण प्रतिबंधित है:",o:["MTP Act से","PCPNDT Act से","POCSO Act से","Juvenile Justice Act से"],a:1,e:"2002 में इसका नाम बदला ताकि गर्भधारण से पहले के चयन को भी शामिल किया जा सके।",s:"Vij"}
+ {q:"भ्रूण का लिंग निर्धारण प्रतिबंधित है:",o:["MTP Act से","PCPNDT Act से","POCSO Act से","Juvenile Justice Act से"],a:1,e:"2002 के संशोधन से (फ़रवरी 2003 से लागू) इसका नाम बदला ताकि गर्भधारण से पहले के चयन को भी शामिल किया जा सके।",s:"Vij"}
 ];
 
 const CASES=[
@@ -1918,5 +1919,6 @@ show(TABS.some(t=>t[0]===start)?start:"start");
   bump("_site").then(function(n){ show("site",n); }).catch(fail);
 })();
 </script>
+<script src="/notes/richer.js"></script>
 </body>
 </html>

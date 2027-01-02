@@ -638,6 +638,7 @@ header.mast{top:env(safe-area-inset-top,0px)}
  }
 }
 </script>
+<link rel="stylesheet" href="/notes/richer.css">
 </head>
 <body>
 <style>.fw-top{display:flex;gap:8px 16px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:9px 16px;font:500 13px/1.4 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;background:#fff;color:#1b2333;border-bottom:1px solid #d9dde6;position:relative;z-index:3}.fw-top a{color:inherit;text-decoration:none}.fw-top a:hover,.fw-top a:focus-visible{text-decoration:underline}@media print{.fw-top{display:none}}body.playing .fw-top{display:none}</style>
@@ -953,8 +954,8 @@ const CH=[
    {h:"सामान्य viscera",items:[
     ["आमाशय और उसकी सामग्री","एक ही पात्र में। पहले खोलकर परत देखी जाती है; ख़ाली हो तो दीवार भेजें।","Vij; Reddy"],
     ["छोटी आँत और उसकी सामग्री","वयस्कों में ऊपरी हिस्से का लगभग 30 सेमी, शिशुओं में पूरी, अलग पात्र में, ताकि खाने के बाद बीते समय का अनुमान लगाया जा सके।","Vij"],
-    ["यकृत, प्लीहा और गुर्दे","पित्ताशय सहित लगभग 500 ग्राम यकृत, आधी प्लीहा, और दोनों गुर्दों का आधा-आधा, टुकड़ों में काटकर, तीसरे पात्र में।","Vij"],
-    ["रक्त और मूत्र","Sodium fluoride और potassium oxalate के साथ 10 से 20 मिली रक्त; और sodium fluoride के साथ 50 से 100 मिली मूत्र।","Vij"],
+    ["यकृत, प्लीहा और गुर्दे","पित्ताशय सहित लगभग 500 ग्राम यकृत, आधी प्लीहा, और दोनों गुर्दों का आधा-आधा, टुकड़ों में काटकर, तीसरे पात्र में। Reddy 200 से 300 ग्राम यकृत कहता है; जाँच के लिए दोनों पर्याप्त हैं।","Vij; Reddy"],
+    ["रक्त और मूत्र","Sodium fluoride और potassium oxalate के साथ 10 से 20 मिली रक्त; और sodium fluoride के साथ 50 से 100 मिली मूत्र। Reddy दोनों के लिए 30 मिली कहता है।","Vij; Reddy"],
     ["परिरक्षक","संतृप्त साधारण नमक का घोल, या rectified spirit, जो बोतल का दो-तिहाई भर दे। शराब, acetic acid, phenol, paraldehyde या phosphorus की विषाक्तता में spirit नहीं। परिरक्षक का एक नमूना भी भेजें।","Vij"],
     ["सील","हर बोतल पर लेबल, अपनी मुहर से सील, सीलबंद डिब्बे में पैक, और साथ में inquest, autopsy रिपोर्ट, अस्पताल के नोट्स तथा सील का नमूना।","Vij"]]},
    {h:"विशेष नमूने",items:[
@@ -1818,5 +1819,6 @@ show(TABS.some(t=>t[0]===start)?start:"start");
   bump("_site").then(function(n){ show("site",n); }).catch(fail);
 })();
 </script>
+<script src="/notes/richer.js"></script>
 </body>
 </html>

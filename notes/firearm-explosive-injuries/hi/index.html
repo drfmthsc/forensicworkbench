@@ -635,6 +635,7 @@ header.mast{top:env(safe-area-inset-top,0px)}
  }
 }
 </script>
+<link rel="stylesheet" href="/notes/richer.css">
 </head>
 <body>
 <style>.fw-top{display:flex;gap:8px 16px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:9px 16px;font:500 13px/1.4 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;background:#fff;color:#1b2333;border-bottom:1px solid #d9dde6;position:relative;z-index:3}.fw-top a{color:inherit;text-decoration:none}.fw-top a:hover,.fw-top a:focus-visible{text-decoration:underline}@media print{.fw-top{display:none}}body.playing .fw-top{display:none}</style>
@@ -1063,7 +1064,7 @@ const QUIZ=[
  {q:"छर्रे पूरी तरह अलग-अलग घुसने लगते हैं लगभग:",o:["1 मीटर","2 मीटर","4 मीटर","20 मीटर"],a:2,e:"यह आँकड़ा choke और cartridge पर निर्भर है, इसलिए उसी हथियार से test firing करके पक्का करें।",s:"Reddy"},
  {q:"घाव में गहराई तक मिले wads बताते हैं दूरी लगभग:",o:["2 मीटर तक","5 से 10 मीटर","20 मीटर से अधिक","कोई भी दूरी"],a:0,e:"Wads हल्के होते हैं और जल्दी धीमे पड़ जाते हैं। इन्हें निकालकर रखें; इनसे bore और cartridge का पता चलता है।",s:"Reddy"},
  {q:"गोली निकालनी चाहिए:",o:["धातु के forceps से","दस्ताने वाली उँगलियों या रबर नोक वाले forceps से","चुंबक से","किसी भी औज़ार से"],a:1,e:"खरोंचें rifling के निशान मिटा देती हैं।",s:"Reddy"},
- {q:"Dermal nitrate (paraffin) test है:",o:["गोली चलाने का पक्का प्रमाण","अविश्वसनीय, क्योंकि खाद और तंबाकू भी यही प्रतिक्रिया देते हैं","गोली ढूँढ़ने के लिए","खून की जाँच"],a:1,e:"यह nitrates पकड़ता है, gunshot residue नहीं। प्रयोगशालाएँ अब SEM–EDX से lead, barium और antimony के कण देखती हैं।",s:"Reddy"},
+ {q:"Dermal nitrate (paraffin) test है:",o:["गोली चलाने का पक्का प्रमाण","अविश्वसनीय, क्योंकि खाद और तंबाकू भी यही प्रतिक्रिया देते हैं","गोली ढूँढ़ने के लिए","खून की जाँच"],a:1,e:"यह किसी भी स्रोत के nitrite और nitrate पर प्रतिक्रिया देता है, केवल gunshot residue पर नहीं। प्रयोगशालाएँ अब SEM–EDX से lead, barium और antimony के कण देखती हैं।",s:"Reddy"},
  {q:"आज primer residue पहचाना जाता है:",o:["Walker test से","Electron microscopy और तत्व विश्लेषण से","Paraffin test से","Benzidine test से"],a:1,e:"Lead, antimony और barium।",s:"सामान्य व्यवहार"},
  {q:"बम धमाके के बाद कान के पर्दे और फेफड़े फटना है:",o:["Primary blast injury","Secondary","Tertiary","Quaternary"],a:0,e:"दबाव की लहर हवा वाले अंगों को सीधे चोट पहुँचाती है। उड़ते टुकड़े secondary और उछलकर गिरना tertiary चोट करते हैं।",s:"Reddy"},
  {q:"बिना लाइसेंस firearm रखना अपराध है:",o:["Arms Act 1959 के तहत","Explosives Act 1884 के तहत","BNSS के तहत","NDPS Act के तहत"],a:0,e:"S 3 licence ज़रूरी बनाती है और S 25 उसके बिना रखने पर दंड देती है। Explosives Act विस्फोटकों के लिए है, firearms के लिए नहीं।",s:"Statute"}
@@ -1738,5 +1739,6 @@ show(TABS.some(t=>t[0]===start)?start:"start");
   bump("_site").then(function(n){ show("site",n); }).catch(fail);
 })();
 </script>
+<script src="/notes/richer.js"></script>
 </body>
 </html>

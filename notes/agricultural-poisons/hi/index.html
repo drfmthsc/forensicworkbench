@@ -635,6 +635,7 @@ header.mast{top:env(safe-area-inset-top,0px)}
  }
 }
 </script>
+<link rel="stylesheet" href="/notes/richer.css">
 </head>
 <body>
 <style>.fw-top{display:flex;gap:8px 16px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:9px 16px;font:500 13px/1.4 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;background:#fff;color:#1b2333;border-bottom:1px solid #d9dde6;position:relative;z-index:3}.fw-top a{color:inherit;text-decoration:none}.fw-top a:hover,.fw-top a:focus-visible{text-decoration:underline}@media print{.fw-top{display:none}}body.playing .fw-top{display:none}</style>
@@ -876,7 +877,7 @@ const CH=[
    {h:"तंत्र",items:[
     ["Cholinesterase का अवरोध","ये लाल कोशिकाओं, तंत्रिकाओं और मांसपेशी की acetylcholinesterase, तथा प्लाज़्मा की pseudocholinesterase से जुड़कर उसे phosphorylate कर देते हैं।","Reddy"],
     ["Ageing","24 से 36 घंटे के भीतर बँधा हुआ enzyme एक रासायनिक समूह खो देता है और फिर दोबारा सक्रिय नहीं किया जा सकता; तब नया enzyme बनना पड़ता है।","Reddy"],
-    ["स्तर और गंभीरता","सामान्य गतिविधि के लगभग 30% से नीचे लक्षण दिखने लगते हैं: 20 से 50% पर हल्के, 10 से 20% पर मध्यम, और 10% से नीचे गंभीर।","Reddy"]]},
+    ["स्तर और गंभीरता","गतिविधि सामान्य के लगभग आधे से नीचे जाए तो आम तौर पर लक्षण शुरू होते हैं: 20 से 50% पर हल्के, 10 से 20% पर मध्यम, और 10% से नीचे गंभीर। तेज़ गिरावट धीमी गिरावट से ज़्यादा तकलीफ़ देती है।","Reddy"]]},
    {h:"तीन तरह के असर",items:[
     ["Muscarinic (parasympathetic अति-सक्रियता)","लार, आँसू, मूत्र, मल, पेट में मरोड़, उल्टी (SLUDGE); पसीना; bronchospasm और bronchorrhoea; धीमी नाड़ी; सुई की नोक जैसी पुतलियाँ; धुँधली दृष्टि।","Reddy"],
     ["Nicotinic (मांसपेशी और ganglia)","पलकों, जीभ और चेहरे का फड़कना (fasciculation), ऐंठन, फिर कमज़ोरी और लकवा; ganglia की उत्तेजना से तेज़ नाड़ी, ऊँचा रक्तचाप और फैली पुतलियाँ भी हो सकती हैं।","Reddy"],
@@ -1777,5 +1778,6 @@ show(TABS.some(t=>t[0]===start)?start:"start");
   bump("_site").then(function(n){ show("site",n); }).catch(fail);
 })();
 </script>
+<script src="/notes/richer.js"></script>
 </body>
 </html>

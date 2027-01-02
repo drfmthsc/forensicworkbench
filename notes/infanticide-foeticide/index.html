@@ -579,6 +579,7 @@ footer:before{content:"";display:block;height:5px;background:linear-gradient(90d
  }
 }
 </script>
+<link rel="stylesheet" href="/notes/richer.css">
 </head>
 <body>
 <style>.fw-top{display:flex;gap:8px 16px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:9px 16px;font:500 13px/1.4 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;background:#fff;color:#1b2333;border-bottom:1px solid #d9dde6;position:relative;z-index:3}.fw-top a{color:inherit;text-decoration:none}.fw-top a:hover,.fw-top a:focus-visible{text-decoration:underline}@media print{.fw-top{display:none}}body.playing .fw-top{display:none}</style>
@@ -985,7 +986,7 @@ const CH=[
     ["Concealment of birth, BNS S 94 (IPC S 318)","Secretly burying or disposing of a child’s body to conceal the birth, whether it died before, during or after birth. Up to 2 years.","Reddy, Statute"],
     ["Murder, BNS S 101 and S 103 (IPC S 300, S 302)","Killing a live-born infant, like killing anyone else.","Reddy, Statute"]]},
    {h:"Foeticide and termination",items:[
-    ["PCPNDT Act 1994","The Pre-Conception and Pre-Natal Diagnostic Techniques (Prohibition of Sex Selection) Act, renamed in 2002, bans sex determination and sex selection. S 23 punishes the clinic, the doctor and the person seeking it; a convicted doctor can be struck off.","Vij"],
+    ["PCPNDT Act 1994","The Pre-Conception and Pre-Natal Diagnostic Techniques (Prohibition of Sex Selection) Act, renamed by the 2002 amendment (in force from 14 February 2003), bans sex determination and sex selection. S 23 punishes the clinic, the doctor and the person seeking it; a convicted doctor can be struck off.","Vij"],
     ["MTP Act 1971, amended 2021","Termination up to 20 weeks on one doctor’s opinion; 20 to 24 weeks for specified categories of women, on two doctors’ opinions; beyond that only for substantial foetal abnormality, on a medical board’s decision.","Statute"]]},
    {h:"Procedure",items:[
     ["Inquest, BNSS S 194 (CrPC S 174)","Any unnatural or suspicious death, including a newborn found dead.","Statute"]]}
@@ -1128,7 +1129,7 @@ const QUIZ=[
  {q:"SIDS most often occurs at:",o:["Birth","2 to 4 months","1 to 2 years","5 years"],a:1,e:"Almost always during sleep.",s:"Reddy"},
  {q:"A diagnosis of SIDS is made:",o:["From petechiae alone","Only after full investigation leaves the death unexplained","From the history alone","When the child was premature"],a:1,e:"It is a diagnosis of exclusion; smothering can look identical.",s:"Reddy"},
  {q:"Concealment of birth by secret disposal of the body is punishable under:",o:["BNS S 94","BNS S 103","BNS S 80","BNSS S 194"],a:0,e:"It applies whether the child died before, during or after birth. IPC S 318 earlier.",s:"BNS 2023"},
- {q:"Sex determination of a foetus is prohibited by the:",o:["MTP Act","PCPNDT Act","POCSO Act","Juvenile Justice Act"],a:1,e:"Renamed in 2002 to cover selection before conception too.",s:"Vij"}
+ {q:"Sex determination of a foetus is prohibited by the:",o:["MTP Act","PCPNDT Act","POCSO Act","Juvenile Justice Act"],a:1,e:"Renamed by the 2002 amendment, in force from February 2003, to cover selection before conception too.",s:"Vij"}
 ];
 
 const CASES=[
@@ -1918,5 +1919,7 @@ show(TABS.some(t=>t[0]===start)?start:"start");
   bump("_site").then(function(n){ show("site",n); }).catch(fail);
 })();
 </script>
+<script src="/notes/infanticide-foeticide/deep.js"></script>
+<script src="/notes/richer.js"></script>
 </body>
 </html>

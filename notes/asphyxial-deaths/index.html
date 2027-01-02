@@ -519,6 +519,7 @@ footer:before{content:"";display:block;height:5px;background:linear-gradient(90d
 .callbar .callno{font-family:var(--mono);font-size:12px;color:var(--muted)}
 @media print{.callbar{display:none}}
 </style>
+<link rel="stylesheet" href="/notes/richer.css">
 </head>
 <body>
 <div class="wm" aria-hidden="true">Dr H S Chhabra, Forensic Workbench</div>
@@ -881,7 +882,7 @@ const CH=[
    {h:"Inquest",items:[
     ["Police inquest, BNSS S 194 (CrPC S 174)","Suicide, homicide, accident or any suspicious death.","Statute"],
     ["Woman within seven years of marriage, BNSS S 194(3) (CrPC S 174(3))","Where there is any suspicion, police must send the body for post-mortem examination. A married woman found hanging falls squarely here.","Statute"],
-    ["Magistrate’s inquest, BNSS S 196 (CrPC S 176)","Mandatory for a death in police or judicial custody.","Statute"]]},
+    ["Magistrate’s inquest, BNSS S 196 (CrPC S 176)","Mandatory for a death in custody, and for the suicide or suspicious death of a woman within seven years of marriage.","Statute"]]},
    {h:"Offences",items:[
     ["Murder, BNS S 101 and S 103 (IPC S 300, S 302)","Throttling and ligature strangulation are almost always homicidal.","Statute"],
     ["Abetment of suicide, BNS S 108 (IPC S 306)","When someone drove the person to it.","Statute"],
@@ -949,7 +950,7 @@ const TRICKS=[
  {t:"Signs of drowning",hook:"Fishermen Eat Well: Pike, Carp, Dace.",letters:[["F","Froth"],["E","Emphysema aquosum"],["W","Water in stomach"],["P","Paltauf’s"],["C","Cadaveric spasm"],["D","Diatoms"]],p:"Washerwoman’s hands are not on the list for a reason: they time the soaking, not the death.",src:"Reddy, Knight"},
  {t:"Types of drowning",hook:"Wet, dry, shock, later.",p:"Wet: water inhaled. Dry: laryngeal spasm. Shock: immersion syndrome, vagal arrest in cold water. Later: secondary drowning after rescue.",src:"Reddy"},
  {t:"Traumatic asphyxia",hook:"A purple mask above a sharp line.",p:"Deep violet face, neck and upper chest with petechiae, stopping where the pressure stopped.",src:"Reddy, Knight"},
- {t:"Which inquest",hook:"Police at 194. Two steps up for the magistrate: 196.",p:"BNSS S 194 for the police inquest, S 194(3) for a woman within seven years of marriage, S 196 for a custodial death.",src:"BNSS 2023"}
+ {t:"Which inquest",hook:"Police at 194. Two steps up for the magistrate: 196.",p:"BNSS S 194 for the police inquest, S 194(3) for a woman within seven years of marriage, S 196 for the Magistrate: her case, and every custodial death.",src:"BNSS 2023"}
 ];
 
 const CARDS=[
@@ -1840,5 +1841,7 @@ show(TABS.some(t=>t[0]===start)?start:"start");
   bump("_site").then(function(n){ show("site",n); }).catch(fail);
 })();
 </script>
+<script src="/notes/asphyxial-deaths/deep.js"></script>
+<script src="/notes/richer.js"></script>
 </body>
 </html>
